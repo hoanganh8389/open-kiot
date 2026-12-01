@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P1-3 — quyền, chính sách nâng lõi)
+- 2026-12-01 — <!-- [2026-12-01 10:40 PM Johnny Chu - Chu Hoàng Anh] P1-3 --> 13 quyền `kiot:*` + vai `kiot_thu_ngan`, `kiot_quan_ly` khai qua sổ của lõi; `bizcity.authz.json` sinh bằng `authzManifest()` của lõi (`pnpm authz:manifest`); action `kiot.system.info` (GET `/api/v1/kiot/system/info`, gác `kiot:cau-hinh-xem`); máy chủ dừng khởi động nếu action khai quyền chưa đăng ký. ADR-0003 §Nâng lõi: không chờ 0.8 / 1.0, zod tương thích 3 ∩ 4 (selfcheck `ZOD-34`), lên 0.8.0-beta.1 cùng open-ketoan, Kiot vào ma trận app của lõi.
+
 ### Thêm (P1-1, P1-2 — khởi tạo trên OpenSilk)
 - 2026-12-01 — <!-- [2026-12-01 10:05 PM Johnny Chu - Chu Hoàng Anh] P0-R1 / P1-1 / P1-2 --> Chốt P0: 15 câu theo đề xuất, 11 ADR Chấp nhận; định hướng standalone trước, sẵn sàng đồng bộ Open-Ketoan (ROADMAP S-1…S-6). ADR-0004 dùng `entity_links` của lõi thay cho bảng `kiot_external_ref` (lõi trước).
   - Workspace pnpm 9.15.9; lõi open-silk **v0.7.7** ghim bằng `opensilk.lock.json` (sha256 sáu tgz) + `pnpm kiem-loi`.

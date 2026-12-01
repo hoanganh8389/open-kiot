@@ -35,7 +35,7 @@ P0 đã chốt (ADR Chấp nhận, [CAU-HOI-P0](docs/phases/CAU-HOI-P0.md)). Hư
 
 1. `node tests/conformance/selfcheck.mjs` → `KẾT LUẬN: PASS` (nợ mới phải sửa, không thêm vào baseline).
 2. `node ../bizcity-platform/tools/standard-check.mjs --repo .` và `node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json`.
-3. `pnpm typecheck`, `pnpm kiem-loi`, `pnpm test` (cần `docker compose up -d db`; luôn chạy trên `kiot_test`).
+3. `pnpm typecheck`, `pnpm kiem-loi`, `pnpm test`; đổi quyền / vai ⇒ `pnpm authz:manifest` rồi `node ../bizcity-platform/tools/users-check.mjs --repo .`. zod chỉ dùng phần chung zod 3 ∩ 4 (ZOD-34, ADR-0003) (cần `docker compose up -d db`; luôn chạy trên `kiot_test`).
 4. Cập nhật tài liệu liên quan (research / ADR / BACKLOG) cùng PR; ghi CHANGELOG.
 
 ## Tự trượt khi review

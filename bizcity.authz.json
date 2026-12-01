@@ -1,0 +1,142 @@
+{
+  "schema": "bizcity_authz_manifest@1",
+  "app": "open-kiot",
+  "core_permissions": [
+    "conformance:approve",
+    "conformance:read",
+    "conformance:run",
+    "devtools:read",
+    "documents:bypass-date-lock",
+    "documents:edit-all",
+    "documents:read",
+    "documents:write",
+    "reports:read",
+    "review:read",
+    "settings:write",
+    "users:write"
+  ],
+  "permissions": [
+    {
+      "key": "kiot:ban-hang-lap",
+      "label": "Bán hàng, thu tiền tại quầy",
+      "risk": "low",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:ban-hang-xem",
+      "label": "Xem đơn bán",
+      "risk": "low",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:ca-khoa",
+      "label": "Đóng ca, đếm tiền",
+      "risk": "low",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:ca-mo",
+      "label": "Mở ca, khai tiền đầu ca",
+      "risk": "low",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:cau-hinh-sua",
+      "label": "Sửa cấu hình cửa hàng, quầy, kết nối",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:cau-hinh-xem",
+      "label": "Xem cấu hình cửa hàng",
+      "risk": "low",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:chiet-khau-sua",
+      "label": "Sửa chiết khấu (giảm giá tay) trên đơn",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:danh-muc-sua",
+      "label": "Sửa danh mục hàng, bảng giá của cửa hàng",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:don-huy",
+      "label": "Huỷ đơn đã xác nhận (trong ca, trước khi gửi kế toán)",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:gia-sua",
+      "label": "Sửa giá bán tại quầy",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:ke-toan-gui",
+      "label": "Gửi lại, tạm dừng, tiếp tục gửi chứng từ kế toán",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:ke-toan-xem",
+      "label": "Xem trạng thái gửi chứng từ kế toán",
+      "risk": "low",
+      "module": "kiot"
+    },
+    {
+      "key": "kiot:tra-hang-lap",
+      "label": "Nhận trả / đổi hàng, hoàn tiền",
+      "risk": "high",
+      "module": "kiot"
+    }
+  ],
+  "roles": [
+    {
+      "key": "kiot_quan_ly",
+      "label": "Quản lý cửa hàng",
+      "admin": false,
+      "permissions": [
+        "kiot:ban-hang-lap",
+        "kiot:ban-hang-xem",
+        "kiot:ca-khoa",
+        "kiot:ca-mo",
+        "kiot:cau-hinh-xem",
+        "kiot:chiet-khau-sua",
+        "kiot:danh-muc-sua",
+        "kiot:don-huy",
+        "kiot:gia-sua",
+        "kiot:ke-toan-xem",
+        "kiot:tra-hang-lap"
+      ]
+    },
+    {
+      "key": "kiot_thu_ngan",
+      "label": "Thu ngân",
+      "admin": false,
+      "permissions": [
+        "kiot:ban-hang-lap",
+        "kiot:ban-hang-xem",
+        "kiot:ca-khoa",
+        "kiot:ca-mo"
+      ]
+    }
+  ],
+  "api_scopes": {
+    "documents:write": [
+      "documents:edit-all",
+      "documents:read",
+      "documents:write"
+    ],
+    "reports:read": [
+      "conformance:read",
+      "reports:read"
+    ]
+  },
+  "user_meta": [],
+  "settings": []
+}

@@ -51,6 +51,7 @@ pnpm kiem-loi                                                 # ghim lõi open-s
 node tests/conformance/selfcheck.mjs                          # tài liệu bắt buộc + fixture vàng + thuật toán tiền ADR-0011
 node ../bizcity-platform/tools/standard-check.mjs --repo .    # khuôn repo
 node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json
+node ../bizcity-platform/tools/users-check.mjs --repo .       # quyền / vai (bizcity.authz.json)
 ```
 
 ## Giấy phép

@@ -4,4 +4,4 @@
 
 | Đợt | Việc | Phạm vi | Người nhận | Nhánh | Trạng thái | Từ ngày |
 |---|---|---|---|---|---|---|
-| P1 | P1-1 + P1-2 khởi tạo trên OpenSilk | `apps/api/**`, `tools/kiem-loi.mjs`, `docker-compose.yml`, `docs/**` | chủ dự án | `p1/khoi-tao` | PR mở, chờ duyệt | 2026-12-01 |
+| P1 | P1-3 quyền `kiot:*`, ADR-0003 §Nâng lõi, selfcheck ZOD-34 | `apps/api/src/{authz,authz-manifest,server}.ts`, `apps/api/src/actions/**`, `bizcity.authz.json`, `tests/conformance/selfcheck.mjs`, `docs/**` | chủ dự án | `p1/quyen-zod` | PR mở, chờ duyệt | 2026-12-01 |

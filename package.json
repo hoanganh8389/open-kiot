@@ -5,7 +5,9 @@
   "type": "module",
   "license": "GPL-2.0-or-later",
   "description": "Open-Kiot 2.0 — bán lẻ TypeScript trên OpenSilk: kế toán tắt quầy vẫn bán, chứng từ gửi Open-Ketoan sau commit.",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "typecheck": "tsc -p apps/api --noEmit",
@@ -13,7 +15,8 @@
     "selfcheck": "node tests/conformance/selfcheck.mjs",
     "kiem-loi": "node tools/kiem-loi.mjs",
     "api:migrate": "pnpm --filter @open-kiot/api run migrate",
-    "api:dev": "pnpm --filter @open-kiot/api run dev"
+    "api:dev": "pnpm --filter @open-kiot/api run dev",
+    "authz:manifest": "tsx apps/api/src/authz-manifest.ts"
   },
   "devDependencies": {
     "@types/node": "20.17.6",
