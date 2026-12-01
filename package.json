@@ -1,0 +1,13 @@
+{
+  "name": "open-kiot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "description": "Open-Kiot 2.0 — bán lẻ TypeScript trên OpenSilk. Giai đoạn P0: chưa có mã ứng dụng.",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "selfcheck": "node tests/conformance/selfcheck.mjs",
+    "test": "node tests/conformance/selfcheck.mjs"
+  }
+}

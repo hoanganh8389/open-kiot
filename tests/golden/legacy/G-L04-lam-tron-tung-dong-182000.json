@@ -1,0 +1,31 @@
+{
+  "id": "G-L04",
+  "title": "Làm tròn từng dòng rồi mới cộng: 46.000 + 36.000 + 36.000 + 64.000 gồm 8% = 182.000",
+  "kind": "price_lines",
+  "evidence": "CODE",
+  "source": {
+    "repo": "hoanganh8389/open-pos",
+    "commit": "38c0e824",
+    "file": "functions/class-tgs-pos-money.php",
+    "lines": "37-52 (ví dụ ở chú thích 40-45)"
+  },
+  "input": {
+    "lines": [
+      { "lineKey": "1", "unitPriceGross": "46000", "unitQty": "1", "unitRatio": "1", "discountGross": "0", "taxRate": "8" },
+      { "lineKey": "2", "unitPriceGross": "36000", "unitQty": "1", "unitRatio": "1", "discountGross": "0", "taxRate": "8" },
+      { "lineKey": "3", "unitPriceGross": "36000", "unitQty": "1", "unitRatio": "1", "discountGross": "0", "taxRate": "8" },
+      { "lineKey": "4", "unitPriceGross": "64000", "unitQty": "1", "unitRatio": "1", "discountGross": "0", "taxRate": "8" }
+    ]
+  },
+  "expected": {
+    "lines": [
+      { "lineKey": "1", "qtyBase": "1", "gross": "46000", "net": "42593", "tax": "3407", "taxCode": "R08" },
+      { "lineKey": "2", "qtyBase": "1", "gross": "36000", "net": "33333", "tax": "2667", "taxCode": "R08" },
+      { "lineKey": "3", "qtyBase": "1", "gross": "36000", "net": "33333", "tax": "2667", "taxCode": "R08" },
+      { "lineKey": "4", "qtyBase": "1", "gross": "64000", "net": "59259", "tax": "4741", "taxCode": "R08" }
+    ],
+    "totals": { "beforeTax": "168518", "tax": "13482", "total": "182000" }
+  },
+  "legacy_differs": false,
+  "notes": "Chú thích nguồn chỉ nêu tổng 182.000 (cộng rồi tròn ra 182.001). net / tax từng dòng là kết quả của ADR-0011, được ghi để khoá hành vi; cần Kế toán xác nhận cùng ADR-0011."
+}

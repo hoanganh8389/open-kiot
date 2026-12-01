@@ -1,0 +1,30 @@
+{
+  "id": "G-L05",
+  "title": "Luật giá DM14: hàng chính chỉ giá công ty; hàng thường chi nhánh trước, công ty sau, có quy đổi ĐVT",
+  "kind": "price_resolution",
+  "evidence": "CODE+TEST",
+  "source": {
+    "repo": "hoanganh8389/open-pos",
+    "commit": "38c0e824",
+    "file": "tests/test-price-rules.php",
+    "lines": "44-75"
+  },
+  "input": {
+    "units": { "Hộp": "1", "Lốc_4": "4", "Thùng_24": "24" }
+  },
+  "cases": [
+    { "isMain": true,  "shop": { "Hộp": "7500", "Lốc_4": "29000" }, "company": { "Hộp": "8500", "Lốc_4": "32000" }, "expected": { "Hộp": "8500", "Lốc_4": "32000", "Thùng_24": "192000" } },
+    { "isMain": true,  "shop": { "Hộp": "7500" }, "company": { "Lốc_4": "32000" }, "expected": { "Hộp": "8000", "Lốc_4": "32000", "Thùng_24": "192000" } },
+    { "isMain": true,  "shop": {}, "company": { "Hộp": "9000", "Lốc_4": "32000" }, "expected": { "Hộp": "9000", "Lốc_4": "32000", "Thùng_24": "192000" } },
+    { "isMain": true,  "shop": { "Hộp": "7500", "Lốc_4": "29000", "Thùng_24": "170000" }, "company": {}, "expected": { "Hộp": null, "Lốc_4": null, "Thùng_24": null } },
+    { "isMain": true,  "shop": { "Hộp": "7500" }, "company": { "Hộp": "0" }, "expected": { "Hộp": "0", "Lốc_4": null, "Thùng_24": null } },
+    { "isMain": false, "shop": { "Hộp": "7500" }, "company": { "Hộp": "8500" }, "expected": { "Hộp": "7500", "Lốc_4": "30000", "Thùng_24": "180000" } },
+    { "isMain": false, "shop": { "Lốc_4": "30000" }, "company": { "Hộp": "8000" }, "expected": { "Hộp": "7500", "Lốc_4": "30000", "Thùng_24": "180000" } },
+    { "isMain": false, "shop": {}, "company": { "Hộp": "8000" }, "expected": { "Hộp": "8000", "Lốc_4": "32000", "Thùng_24": "192000" } },
+    { "isMain": false, "shop": { "Hộp": "0" }, "company": { "Lốc_4": "32000" }, "expected": { "Hộp": "8000", "Lốc_4": "32000", "Thùng_24": "192000" } },
+    { "isMain": false, "shop": {}, "company": {}, "expected": { "Hộp": null, "Lốc_4": null, "Thùng_24": null } }
+  ],
+  "expected": {},
+  "legacy_differs": false,
+  "notes": "Giá là giá gồm VAT của cả ĐVT. Bộ giải giá chạy ở P2 (BACKLOG P2-3); selfcheck P0 chỉ kiểm hình dạng fixture."
+}

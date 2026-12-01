@@ -1,0 +1,70 @@
+# BACKLOG — từng PR
+
+<!-- [2026-12-01 09:22 PM Johnny Chu - Chu Hoàng Anh] P0 — backlog PR-by-PR; mọi mục "unverified" cho tới khi có lệnh test và bằng chứng. -->
+
+Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` (có commit + lệnh + exit code) · `☑ unverified` (có tệp, chưa chạy kiểm). Ước lượng tương đối: S (≤ ½ ngày), M (1 ngày), L (2–3 ngày). Mỗi PR ≤ 1 ngày theo nếp R-FLOW; L phải tách nhỏ trước khi nhận.
+
+## P0 — Kiểm kê nguồn & chốt canon
+
+| PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
+|---|---|---|---|---|---|
+| P0-1 | Khởi tạo repo, tài liệu research 00–04, CONFLICTS, 11 ADR Đề xuất, golden G-L01…05 + ví dụ Ketoan, selfcheck | — | selfcheck PASS; `standard-check` không lỗi chặn | `node tests/conformance/selfcheck.mjs` | ☑ unverified (chờ review) |
+| P0-R1 | **Review của chủ dự án**: duyệt / sửa ADR-0001…0011; trả lời Q-01…Q-06 (02 §8); chốt C-01, C-03, C-04, C-06 | P0-1 | ADR sang "Chấp nhận" hoặc ghi lý do | — | ☐ |
+| P0-R2 | Đọc module `pos` của open-ketoan (`/api/v1/m/pos/*`): máy chủ có tính lại giá / khuyến mại / đối trừ không, có ca không, tắt theo tenant được không | — | Bổ sung 01 / 04 + CONFLICTS | — | ☐ |
+| P0-R3 | Trích thêm golden: A G-7, G-8, G-11, G-12, G-13; C G-9, G-11, G-18; vector `@tgs/pos-core` `*.legacy.test.ts` | P0-1 | Fixture có nguồn; selfcheck PASS | selfcheck | ☐ |
+| P0-R4 | Chụp màn React POS chạy với API giả (`VITE_API_MODE=fake`) cho ma trận tái dùng | — | Ảnh trong `docs/evidence/p0/` | — | ☐ |
+| P0-R5 | Xác nhận giấy phép tái dùng mã open-pos (L-1) | — | Ghi quyết định vào ADR-0006 | — | ☐ |
+| P0-R6 | Đăng ký repo ở opensilk-growth (`registry/repositories.json`), sinh khối README, `opensilk-seo.yml`, `npm run audit` 0 lỗi | tạo repo GitHub | audit 0 lỗi | `npm run audit` (ở opensilk-growth) | ☐ |
+| P0-R7 | Giữ chỗ dải migration `02xx` ở `open-silk/docs/phases/CLAIMS.md` | — | PR chỉ tài liệu merged | — | ☐ |
+
+## P1 — Khởi tạo trên OpenSilk (sau P0-R1)
+
+| PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
+|---|---|---|---|---|---|
+| P1-1 | Workspace pnpm (`apps/api`, `apps/web`, `packages/contracts`, `packages/retail-kernel`), pin `@bizcity/*` **v0.7.7** + `opensilk.lock.json` sha256 | P0-R1, P0-R7 | `pnpm install --frozen-lockfile`; kiểm sha256 | `pnpm typecheck`; `node tools/kiem-loi.mjs` | ☐ |
+| P1-2 | `apps/api`: Fastify + `registerRequestContext` + `registerErrorHandler` + `authPlugin` + `mountActions`; `migrate.ts` (lõi trước, app sau); vai `kiot_app`; docker compose (db, db-migrate, api) | P1-1 | `/health/ready` 200 sau migrate, 503 khi thiếu migration | `pnpm test` trên `kiot_test` | ☐ |
+| P1-3 | Quyền & vai `kiot:*` (`registerModulePermissions`), `bizcity.authz.json` | P1-2 | Test 403 khi thiếu quyền | `pnpm test` | ☐ |
+| P1-4 | Màn quản trị đầu tiên: `kiot.shop-setting` (`defineEntity` lớp `config`) + `defineScreen` + `ScreenRenderer` | P1-3 | CRUD trên DB thật, RLS chặn tenant khác | `pnpm test`; ảnh màn | ☐ |
+| P1-5 | Selfcheck nâng cấp: mọi bảng tenant `ENABLE` + `FORCE RLS`; bảng sổ có trigger chặn UPDATE / DELETE; cấm `parseFloat` / `Number(` trên trường tiền; `spine-check`, `standard-check` | P1-2 | 0 nợ mới | `node tests/conformance/selfcheck.mjs`; `node ../bizcity-platform/tools/standard-check.mjs --repo .` | ☐ |
+
+## P2 — Danh mục & mô hình bán lẻ
+
+| PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
+|---|---|---|---|---|---|
+| P2-1 | `retail-kernel`: `priceLine`, `cumulativeRefunds`, kiểu tiền bigint, chuyển đổi chuỗi ↔ numeric (ADR-0011) | P1-1 | Mọi `G-L*` + `ketoan/*` chạy bằng Vitest | `pnpm test --filter retail-kernel` | ☐ |
+| P2-2 | Danh mục `local` qua `@bizcity/catalog` (item, mã, ĐVT, kho) + lớp ghi đè `kiot.*` | P1-4 | Bán được không cần Ketoan (dữ liệu mẫu) | `pnpm test` | ☐ |
+| P2-3 | Bộ giải giá DM14 + bảng giá theo shop | P2-1, P2-2 | 10 ca G-L05 | `pnpm test` | ☐ |
+| P2-4 | Chế độ `ketoan`: bản sao bằng `syncReceiver` từ `/api/v1/sync/:axis` + feed giá; cờ `data_authority`; từ chối ghi trường chủ | P2-2 | G17, G18 | `pnpm test` (Ketoan giả có chủ đích + một lần với Ketoan thật) | ☐ |
+| P2-5 | Lược đồ bán: `kiot_sale*`, `kiot_stock_move` (chỉ thêm), `kiot_shift`, `defineDocumentType kiot.sale` | P1-5 | Trigger chỉ thêm; RLS | `pnpm test` | ☐ |
+
+## P3 — Checkout một cửa hàng (nửa đầu lát dọc)
+
+| PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
+|---|---|---|---|---|---|
+| P3-1 | Action `kiot.sale.quote` (máy chủ tính tổng) + `kiot.sale.confirm` (một transaction: sale + dòng + thanh toán + chuyển động + chứng từ + outbox) | P2-1, P2-5 | G01, G06, G08, G09 trên PG thật | `pnpm test` | ☐ |
+| P3-2 | Màn bán React (tái dùng theo ma trận 03): tìm / quét, giỏ nhiều tab IndexedDB, tiền mặt / chia tiền, **khoá ý định** truyền vào `createHttpCall` | P3-1, P0-R5 | E2E: bấm đôi → một đơn; reload giữa chừng → gửi lại cùng khoá | Playwright | ☐ |
+| P3-3 | In hoá đơn 80 mm + trang tra một mã (biên nhận → sale → chuyển động → trạng thái kế toán) | P3-1 | Ảnh + test | Playwright | ☐ |
+| P3-4 | Quyền thu ngân (sửa giá, giảm giá, huỷ) kiểm ở máy chủ | P3-1 | G25 | `pnpm test` | ☐ |
+
+## P4 — Cổng kế toán (nửa sau lát dọc)
+
+| PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
+|---|---|---|---|---|---|
+| P4-1 | `AccountingPort` + mapper `kiot.sale` → `sale` (payments trong sale, `offsets`), kiểm trước khi gửi; máy trạng thái giao thuần có vector | P3-1 | Đơn mẫu ra đúng `ban-hang.json` (trừ khoá / số phiếu) | `pnpm test` | ☐ |
+| P4-2 | `KetoanApiAdapter` (`/documents/batch`, preflight, status, tenant) + worker subscriber, lùi luỹ thừa + ngắt mạch theo shop | P4-1 | G10–G14 với Ketoan thật cục bộ (docker) | `pnpm test:it` | ☐ |
+| P4-3 | Màn hàng đợi gửi (`defineScreen`): lọc theo trạng thái, gửi lại, tạm dừng shop | P4-2 | Ảnh + test | Playwright | ☐ |
+| P4-4 | Selfcheck kết nối (cấu hình, `/tenant`, quyền khoá, ánh xạ, preflight 5 đơn, tuổi hàng đợi, lệch giờ) | P4-2 | G15, G16, G29 | `pnpm kiot:selfcheck` | ☐ |
+
+## P5–P8 (chia PR khi tới lượt)
+
+| Phase | Hạng mục chính | Chặn bởi |
+|---|---|---|
+| P5 | `kiot.return.*` (hoàn luỹ kế, hạn 3 ngày làm việc, quyền), đổi hàng = `offsets`; ca có đếm tiền; quỹ két | Lát dọc |
+| P6 | Nơi nhận `order_request` (pending → confirmed → sale), sự kiện trạng thái về Cake | ORDER-FLOW Chấp nhận + đường trung lập (C-10) |
+| P7 | Cấp phát instance qua Open-Setup, 2 instance + 2 shop, sao lưu / phục hồi, số đo | API cấp phát ở open-setup (C-12) |
+| P8 | Trích dữ liệu cũ, bóng, đối soát, chuyển từng shop, rollback, thí điểm 10 ngày | P5 + ADR-0010 Chấp nhận + cách tắt module `pos` theo tenant |
+| P-OFF | Máy bán ngoại tuyến | Số đo nhu cầu (ADR-0007) |
+
+## Tài liệu thiết kế còn nợ (brief §13 "Nhóm thiết kế")
+
+`docs/architecture/10…60`, `docs/contracts/` (Zod / JSON schema `kiot.sale`, `kiot.sale_return`, biên nhận kế toán): viết trong P1-1 / P2-5 / P4-1, khi ADR đã Chấp nhận. Không viết trước để tránh tài liệu lệch mã.

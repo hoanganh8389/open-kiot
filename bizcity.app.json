@@ -1,0 +1,26 @@
+{
+  "schema": "bizcity_app@1",
+  "id": "open-kiot",
+  "name": "Open Kiot (bán lẻ, bản TypeScript)",
+  "repo": "hoanganh8389/open-kiot",
+  "public": false,
+  "version": "0.0.0",
+  "runtime": "node-ts",
+  "license": "GPL-2.0-or-later",
+  "paid": false,
+  "axes": {
+    "owns": ["document"],
+    "uses": ["tenant", "user", "item", "uom", "branch", "partner"],
+    "replica": ["item", "uom", "partner"],
+    "local": ["item", "uom"]
+  },
+  "sync": {
+    "pull_via": "open-ketoan",
+    "push_via": "open-ketoan",
+    "outbox": ["document"],
+    "reconcile": ["RC-SPINE-item", "RC-SPINE-uom", "RC-SPINE-partner"]
+  },
+  "contracts": ["bizcity_spine@1", "bizcity_master_data@1"],
+  "docs": { "canon": "docs/canon/README.md" },
+  "notes": "P0 — chưa có mã. Chủ chứng từ kiot.sale / kiot.sale_return (doc_ref kiot.<type>:<ULID>), gửi Open-Ketoan sau commit. Danh mục local (@bizcity/catalog) hoặc bản sao từ Open-Ketoan theo từng tenant (ADR-0005)."
+}

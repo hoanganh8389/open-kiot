@@ -1,0 +1,30 @@
+{
+  "id": "G-L02",
+  "title": "Đơn React dự phòng: 2 hộp × 108.000đ (8%) giảm CTKM 10.800đ, chia tiền 100.000 tiền mặt + 105.200 QR",
+  "kind": "price_lines",
+  "evidence": "CODE+TEST",
+  "source": {
+    "repo": "hoanganh8389/open-pos",
+    "commit": "38c0e824",
+    "file": "tests/test-fallback-mapper.php",
+    "lines": "29-49, 85-112"
+  },
+  "input": {
+    "lines": [
+      { "lineKey": "l1", "sku": "TESTMAP", "unitPriceGross": "108000", "unitQty": "2", "unitRatio": "1", "discountGross": "10800", "taxRate": "8" }
+    ],
+    "payments": [
+      { "methodCode": "TM", "amount": "100000" },
+      { "methodCode": "QR", "amount": "105200" }
+    ]
+  },
+  "expected": {
+    "lines": [
+      { "lineKey": "l1", "qtyBase": "2", "gross": "205200", "net": "190000", "tax": "15200", "taxCode": "R08" }
+    ],
+    "totals": { "beforeTax": "190000", "tax": "15200", "total": "205200" },
+    "paymentsTotal": "205200"
+  },
+  "legacy_differs": false,
+  "notes": "Hệ cũ lưu dòng: giá trước thuế 100.000/hộp, chiết khấu 10.000 trước thuế, thuế 15.200. Bill Z (quà 0đ) của mẫu gốc tách ở fixture khác khi chốt Q-04."
+}

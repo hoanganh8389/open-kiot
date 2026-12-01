@@ -1,0 +1,23 @@
+{
+  "id": "G-L03",
+  "title": "Hoàn tiền làm tròn luỹ kế: dòng 1.330.000đ, SL 3, trả 1 + 1 + 1",
+  "kind": "refund_cumulative",
+  "evidence": "CODE",
+  "source": {
+    "repo": "hoanganh8389/open-pos",
+    "commit": "38c0e824",
+    "file": "functions/class-tgs-pos-return-service.php",
+    "lines": "775-861 (ví dụ ở chú thích 820-825)"
+  },
+  "input": {
+    "lineTotal": "1330000",
+    "qtySold": "3",
+    "returns": ["1", "1", "1"]
+  },
+  "expected": {
+    "refunds": ["443333", "443334", "443333"],
+    "refundTotal": "1330000"
+  },
+  "legacy_differs": false,
+  "notes": "round(1.330.000 × 1/3) = 443.333; round(× 2/3) = 886.667 → lần 2 = 443.334; lần cuối = 1.330.000 − 886.667 = 443.333. Hàm TGS_POS_Money::refund() (money.php:212-231) là công thức khác, không được dùng để lưu."
+}

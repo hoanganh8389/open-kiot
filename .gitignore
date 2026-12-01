@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+# [2026-12-01 09:22 PM Johnny Chu - Chu Hoàng Anh] INIT — dữ liệu chạy và bằng chứng sinh mỗi lần chạy không vào git
+data/
+output/
+tests/conformance/output/

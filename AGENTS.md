@@ -1,0 +1,69 @@
+# AGENTS.md — open-kiot
+
+<!-- [2026-12-01 09:22 PM Johnny Chu - Chu Hoàng Anh] INIT — nếp làm việc của Open-Kiot 2.0 kế thừa open-cake / open-silk; luật cấp trên là canon chung + chuẩn bizcity-platform. -->
+
+Đọc theo thứ tự: [canon chung](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/README.md) → [docs/canon/README.md](docs/canon/README.md) → [docs/00-CANON.md](docs/00-CANON.md) → [docs/research/](docs/research/) → [docs/adr/](docs/adr/) → phase đang mở ([docs/phases/ROADMAP.md](docs/phases/ROADMAP.md)).
+
+## open-kiot trong ba vai nền
+
+**open-platform** (`bizcity-platform`: chuẩn `BIZCITY-*`, bộ kiểm) quy định → **open-silk / open-core** (mã lõi `@bizcity/*`, pin **v0.7.7** theo [ADR-0003](docs/adr/ADR-0003-loi-va-ung-dung.md)) hiện thực → **open-kiot = lõi + nghiệp vụ bán lẻ** → **open-setup** cấp instance.
+
+- Cần sửa lõi ⇒ PR vào open-silk; kiot nhận qua bản phát hành. **Không** vá `node_modules/@bizcity/*`, không chép mã lõi vào repo.
+- Đổi chuẩn ⇒ PR ở bizcity-platform trước.
+
+## Bốn câu không được quên
+
+1. **Kế toán tắt, quầy vẫn bán.** Không gọi HTTP sang app khác trong transaction bán.
+2. **Một giao dịch không mất, không nhân đôi.** Mọi ghi là `defineAction` có `Idempotency-Key`; màn bán giữ một khoá cho một ý định trả tiền.
+3. **Không float cho tiền.** `numeric(18,2)` / `numeric(18,4)` trong DB; bigint / chuỗi thập phân trong mã; một hàm tiền duy nhất (`retail-kernel`).
+4. **Không suy danh tính.** Không lấy tenant / pháp nhân từ `blog_id`, không ghép khách theo tên / SĐT, không tự tạo `item_id` hay `contact_id`.
+
+## Trạng thái hiện tại: P0
+
+Repo chưa có mã ứng dụng. **Không bắt đầu P1** khi chưa có review P0 (BACKLOG P0-R1). Mọi khẳng định trong tài liệu phải có `repo@commit:file:line` hoặc ghi `TBD—SOURCE`.
+
+## Khi viết mã (từ P1)
+
+- Định danh tiếng Anh; chú thích, thông báo, tài liệu tiếng Việt. File < 200 dòng, kebab-case.
+- Mỗi file mã mới: `// Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.` + `// @bizcity-layer <platform|kernel|module|app|web>`.
+- **R-SIG:** mỗi sửa đổi chức năng mang dấu `[YYYY-MM-DD HH:MM AM/PM Johnny Chu - Chu Hoàng Anh] <CODE> — …` theo giờ máy thật (`date '+%Y-%m-%d %I:%M %p'`). **Không bao giờ** ghi tên agent hay model; không sửa dấu cũ.
+- Route ghi = `defineAction`; lỗi = `Errors.*`; zod ở cửa; Kysely tham số hoá; migration trong dải đã giữ chỗ (đề xuất `02xx`).
+- Không `setInterval` (chỉ `startEventRuntime`); không auto-CRUD cho bảng bán / sổ.
+- Test chạy trên PostgreSQL thật, tên DB chứa `test` (`kiot_test`), không bao giờ DB thật.
+
+## Trước khi xong việc
+
+1. `node tests/conformance/selfcheck.mjs` → `KẾT LUẬN: PASS` (nợ mới phải sửa, không thêm vào baseline).
+2. `node ../bizcity-platform/tools/standard-check.mjs --repo .` và `node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json`.
+3. Từ P1: `pnpm typecheck`, `pnpm test`.
+4. Cập nhật tài liệu liên quan (research / ADR / BACKLOG) cùng PR; ghi CHANGELOG.
+
+## Tự trượt khi review
+
+- Tiền tính bằng float; HTTP sang app khác trong transaction; ghi sổ từ tiền do máy khách tính; đọc DB của app khác.
+- Gửi chứng từ không có `docKey@version` ổn định; coi `received` / `pending` là `posted`.
+- Bảng tenant thiếu `ENABLE` + `FORCE RLS`; bảng sổ không chỉ-thêm.
+- Bịa đường dẫn / API / nghiệp vụ không có nguồn; thiếu dấu R-SIG.
+
+<!-- bizcity:loi-truoc@1 — khối chung do bizcity-platform phát (bizcity_core_first@1). Sửa ở bizcity-platform/templates/loi-truoc/AGENTS-khoi.md rồi chép lại nguyên khối; SC-STD-4 kiểm dấu này. -->
+## Lõi trước — bánh xe đóng góp
+
+Làm app thì lõi lớn lên: tối ưu open-ketoan, open-cake, open-kiot… là đồng thời hoàn thiện **open-core**; app làm sau hưởng toàn bộ thành quả.
+
+```text
+① App phát triển (nghiệp vụ mới) ─► ② Phát hiện năng lực chung ─► ③ Rút lên lõi (test · release) ─► ④ App dùng lại, xoá bản trùng ─┐
+        ▲                                                                                                                      │
+        └──────────────────────────────── app sau viết ít hơn ◄────────────────────────────────────────────────────────────────┘
+```
+
+1. **Trước khi viết thứ phổ thông** (danh sách, form, nhập / xuất, cài đặt, meta, quyền, chứng từ, sự kiện, đồng bộ, thông báo, báo cáo, CLI…): tra lõi — `bizcity doctor --tim <từ khoá>` (khi chưa có lệnh: đọc `open-core/packages/*/src` + `open-core/CHANGELOG.md`). Lõi có ⇒ **dùng**, không viết lại.
+2. **Lõi chưa có ⇒ chọn đúng một đường**, ghi vào ô **"Lõi hay app?"** của mẫu PR:
+   - **A — vào lõi:** ≥ 2 app cần, hoặc là hạ tầng chung ⇒ mở PR ở open-core trước (nhãn `rut-len-loi`); app dùng chế độ `core-dev` (`bizcity dev link-core`) trong lúc chờ bản phát hành.
+   - **B — ứng viên lõi:** mới một app cần nhưng rõ là phổ thông ⇒ viết trong `src/core-candidate/`, đầu tệp `@bizcity-core-candidate <mô tả>`, không chuỗi nghiệp vụ cứng — để rút lên được nguyên tệp.
+   - **C — nghiệp vụ:** chỉ app này có nghĩa ⇒ viết ở app như thường.
+3. **Phát hiện tự động:** `open-core/tools/ung-vien-loi.mjs` dò ứng viên đã đánh dấu + mã trùng giữa các app ⇒ bảng "Ứng viên lõi" trong scoreboard của open-core.
+4. **Rút lên lõi** có test chạy thật, CHANGELOG lõi ghi app nguồn ⇒ **app xoá bản riêng** khi lên bản lõi kế tiếp (codemod `open-core/tools/doi-nguon/` nếu đổi đường import).
+
+App PHP / WordPress (open-kiot, plugin bizcity-*): "lõi" = hợp đồng + vector chung ở bizcity-platform và PHP SDK chung; cùng bốn bước.
+Giữ chỗ việc ở lõi: `open-core/docs/phases/CLAIMS.md` · chia lane: `open-core/docs/phases/LANES.md` · chuẩn: [`bizcity_core_first@1`](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-CORE-FIRST-v1.md).
+<!-- /bizcity:loi-truoc -->

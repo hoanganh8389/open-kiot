@@ -1,0 +1,27 @@
+{
+  "id": "G-L01",
+  "title": "Đơn bán mẫu của bridge: 3 cái 25.000đ (8%) + 2 lốc_6 lon 10.000đ (8%) chiết khấu, tổng 193.920",
+  "kind": "price_lines",
+  "evidence": "CODE+TEST",
+  "source": {
+    "repo": "hoanganh8389/open-ketoan-bridge",
+    "commit": "928fc58",
+    "file": "tests/source-pos-test.php",
+    "lines": "127-139, 163-194"
+  },
+  "input": {
+    "lines": [
+      { "lineKey": "5001", "sku": "101010001", "unitPriceGross": "25000", "unitQty": "3", "unitRatio": "1", "discountGross": "0", "taxRate": "8" },
+      { "lineKey": "5002", "sku": "101010002", "unitPriceGross": "60000", "unitQty": "2", "unitRatio": "6", "discountGross": "1080", "taxRate": "8" }
+    ]
+  },
+  "expected": {
+    "lines": [
+      { "lineKey": "5001", "qtyBase": "3", "gross": "75000", "net": "69444", "tax": "5556", "taxCode": "R08" },
+      { "lineKey": "5002", "qtyBase": "12", "gross": "118920", "net": "110111", "tax": "8809", "taxCode": "R08" }
+    ],
+    "totals": { "beforeTax": "179555", "tax": "14365", "total": "193920" }
+  },
+  "legacy_differs": false,
+  "notes": "Bridge lưu chiết khấu dòng 2 là 1.000 trước thuế; ở đây nhập dạng gồm thuế 1.080 (1.000 × 1,08) vì ADR-0011 nhận chiết khấu gồm thuế. Số mong đợi lấy nguyên từ test bridge. Lốc_6: giá 1 lốc = 6 × 10.000."
+}
