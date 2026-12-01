@@ -49,6 +49,8 @@ importers:
         specifier: 8.11.10
         version: 8.11.10
 
+  packages/retail-kernel: {}
+
 packages:
 
   '@bizcity/contracts@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz':
