@@ -18,9 +18,9 @@
 3. **Không float cho tiền.** `numeric(18,2)` / `numeric(18,4)` trong DB; bigint / chuỗi thập phân trong mã; một hàm tiền duy nhất (`retail-kernel`).
 4. **Không suy danh tính.** Không lấy tenant / pháp nhân từ `blog_id`, không ghép khách theo tên / SĐT, không tự tạo `item_id` hay `contact_id`.
 
-## Trạng thái hiện tại: P0
+## Trạng thái hiện tại: P1
 
-Repo chưa có mã ứng dụng. **Không bắt đầu P1** khi chưa có review P0 (BACKLOG P0-R1). Mọi khẳng định trong tài liệu phải có `repo@commit:file:line` hoặc ghi `TBD—SOURCE`.
+P0 đã chốt (ADR Chấp nhận, [CAU-HOI-P0](docs/phases/CAU-HOI-P0.md)). Hướng: standalone trước, sẵn sàng đồng bộ Open-Ketoan (bất biến S-1…S-6 ở ROADMAP). Mọi khẳng định trong tài liệu phải có `repo@commit:file:line` hoặc ghi `TBD—SOURCE`.
 
 ## Khi viết mã (từ P1)
 
@@ -35,7 +35,7 @@ Repo chưa có mã ứng dụng. **Không bắt đầu P1** khi chưa có review
 
 1. `node tests/conformance/selfcheck.mjs` → `KẾT LUẬN: PASS` (nợ mới phải sửa, không thêm vào baseline).
 2. `node ../bizcity-platform/tools/standard-check.mjs --repo .` và `node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json`.
-3. Từ P1: `pnpm typecheck`, `pnpm test`.
+3. `pnpm typecheck`, `pnpm kiem-loi`, `pnpm test` (cần `docker compose up -d db`; luôn chạy trên `kiot_test`).
 4. Cập nhật tài liệu liên quan (research / ADR / BACKLOG) cùng PR; ghi CHANGELOG.
 
 ## Tự trượt khi review

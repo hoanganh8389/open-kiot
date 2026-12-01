@@ -1,0 +1,21 @@
+{
+  "schema": "opensilk_lock@1",
+  "_note": "[2026-12-01 10:05 PM Johnny Chu - Chu Hoàng Anh] P1-1 — ghim lõi open-silk v0.7.7 bằng sha256 từng tgz (pnpm-lock không lưu integrity cho tarball URL). Kiểm: pnpm kiem-loi. Nâng lõi = sửa version + url + sha256 ở đây và trong package.json cùng PR.",
+  "version": "0.7.7",
+  "release": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.7.7",
+  "sharedDeps": {
+    "zod": "3.25.76",
+    "kysely": "0.27.4",
+    "fastify": "5.12.8",
+    "fastify-type-provider-zod": "4.0.2",
+    "pg": "8.13.1"
+  },
+  "packages": {
+    "@bizcity/contracts": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz", "sha256": "a964f7dd44a0a6d38f80e759cf288e8d45dc7fbea4c79773e83e775da31b1d03" },
+    "@bizcity/accounting-contracts": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-accounting-contracts-0.7.7.tgz", "sha256": "416fa8ca7cdbafb4b81ec528993760ffe7450c270dd7ffb2ed642a352334e7a5" },
+    "@bizcity/platform": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz", "sha256": "36a4896faeaa3e37f9bb586967a72f3544c0aa3e91ee298ec9a4908e484772e8" },
+    "@bizcity/module-sdk": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz", "sha256": "3f6703de65cf189c74d152eed05db34bae0ab9f499d948ecaeb9ed04db375a3f" },
+    "@bizcity/catalog": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-catalog-0.7.7.tgz", "sha256": "f1ad17deaf88607f8dc2ebb09888b4933ef89cac9e58d30816d88a7e3a29012a" },
+    "@bizcity/web-shell": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-web-shell-0.7.7.tgz", "sha256": "e6f50df071b476952b46d3e2ec41df440d5f9a96648217f482b9911bd3a2ae21" }
+  }
+}
