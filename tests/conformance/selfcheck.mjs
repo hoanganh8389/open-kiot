@@ -129,6 +129,36 @@ for (const f of ['ban-hang.json', 'tra-hang-ban.json']) {
   }
 }
 
+// ---- 4. zod viết trong phần chung zod 3 ∩ zod 4 (ADR-0003 §Nâng lõi) ----
+// [2026-12-01 10:40 PM Johnny Chu - Chu Hoàng Anh] P1-3 — chặn API zod 3 bị bỏ / đổi nghĩa ở zod 4, để lên lõi 0.8 chỉ còn đổi phiên bản.
+const ZOD4_BREAKS = [
+  [/\.nonstrict\(/, '.nonstrict() bỏ ở zod 4'],
+  [/\.deepPartial\(/, '.deepPartial() bỏ ở zod 4'],
+  [/\bz\.o(string|number|boolean)\(/, 'z.ostring()/onumber()/oboolean() bỏ ở zod 4'],
+  [/\binvalid_type_error\b|\brequired_error\b/, 'invalid_type_error / required_error bỏ ở zod 4 — dùng tham số message'],
+  [/\berrorMap\s*:/, 'errorMap đổi thành error ở zod 4 — dùng tham số message'],
+  [/\bz\.setErrorMap\(/, 'z.setErrorMap() bỏ ở zod 4'],
+  [/\bz\.record\(\s*z\.[a-zA-Z]+\([^()]*\)\s*\)/, 'z.record(giá trị) một tham số bỏ ở zod 4 — viết z.record(z.string(), giá trị)'],
+  [/\.(errors|formErrors)\b(?=.*ZodError|\s*\.)/, 'ZodError.errors bỏ ở zod 4 — dùng .issues'],
+];
+function codeFiles(dir, acc = []) {
+  if (!existsSync(dir)) return acc;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (['node_modules', 'dist', 'coverage'].includes(e.name)) continue;
+    const p = join(dir, e.name);
+    if (e.isDirectory()) codeFiles(p, acc);
+    else if (/\.(ts|tsx|mts|mjs)$/.test(e.name)) acc.push(p);
+  }
+  return acc;
+}
+let zodHits = 0;
+for (const f of ['apps', 'packages', 'modules'].flatMap((d) => codeFiles(join(ROOT, d)))) {
+  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    for (const [re, why] of ZOD4_BREAKS) if (re.test(line)) { zodHits++; check(`ZOD-34 ${f.slice(ROOT.length + 1).replace(/\\/g, '/')}:${i + 1}`, false, why); }
+  });
+}
+check('ZOD-34 mã zod chỉ dùng phần chung zod 3 ∩ zod 4', zodHits === 0);
+
 // ---- kết luận ----
 const failed = results.filter((r) => !r.ok);
 for (const r of results) console.log(`${r.ok ? 'ĐẠT ' : 'TRƯỢT'}  ${r.id}${r.detail ? ` — ${r.detail}` : ''}`);

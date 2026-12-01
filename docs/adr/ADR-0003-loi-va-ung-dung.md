@@ -27,6 +27,24 @@
 - Nâng lõi lên 0.8 (zod 4) là một PR riêng, có ma trận tương thích với cake và ketoan.
 - Cần giữ chỗ dải migration ở `open-silk/docs/phases/CLAIMS.md` trước PR P1 đầu tiên.
 
+## Nâng lõi (bổ sung 2026-12-01, chủ dự án đồng ý)
+
+<!-- [2026-12-01 10:40 PM Johnny Chu - Chu Hoàng Anh] P1-3 — chính sách nâng lõi: không chờ 0.8 / 1.0; viết zod trong phần chung 3 ∩ 4; lên 0.8.0-beta.1 cùng open-ketoan; Kiot vào ma trận app của lõi. -->
+
+Bằng chứng (open-silk `main` b7a9c40, 2026-12-01):
+
+- `@bizcity/web-shell` khai `peerDependencies.react = 18.3.1` ở cả v0.7.7 lẫn `main`; ADR-0005 của lõi chốt React 18.3.1. Kế hoạch 0.8 **không** nâng React.
+- 0.8 chưa phát hành. Thứ tự (open-silk PHASE-004 · 50 §4a): open-ketoan đổi nguồn sang **0.7.x** → zod 4 ở **0.8.0-beta.1** → đợt A / B / C (beta.1…6) → 0.8.0. open-ketoan đang đổi nguồn sang 0.7.7 ở PR #831 (nháp, chưa merge): cùng bộ phụ thuộc với Kiot (tgz v0.7.7, zod 3.25.76, kysely 0.27.4, fastify 5.12.8).
+- `defineEntity` / `defineScreen` / `defineDocumentScreen` "đang hình thành — có thể đổi trước **1.0**" (KERNEL.md §5). Mốc ổn định là 1.0, sau bốn việc ở KERNEL.md §7 (số chính xác, sợi chỉ nhiều CSDL, `@bizcity/server` + CLI, nhân sạch nghiệp vụ).
+
+Chính sách:
+
+1. **Không chờ 0.8 / 1.0.** Làm trên bản phát hành mới nhất của dòng đang dùng (hiện 0.7.7). Không dựng trên `main` chưa phát hành.
+2. **zod tương thích 3 ∩ 4:** mã Kiot không dùng API zod 3 bị bỏ / đổi ở zod 4. Selfcheck `ZOD-34` chặn.
+3. **Lên `0.8.0-beta.1` ngay khi lõi phát hành và open-ketoan đã lên** — một PR riêng chỉ đổi phiên bản + `opensilk.lock.json`, chạy đủ test.
+4. **Kiot vào ma trận app của lõi** (`open-silk/tools/ma-tran-app.mjs`) cạnh open-cake, open-ketoan: lõi đổi API màn / thực thể thì Kiot báo ngay.
+5. **Đóng góp lên lõi** đúng các mục 1.0 Kiot cần: kiểu số chính xác (động cơ tiền bigint của Kiot đã có golden), máy trạng thái giao chứng từ (đường A / B của "Lõi trước").
+
 ## Phải xác minh trước P1
 
 - Tải và kiểm tgz v0.7.7 (sha256), chạy `examples` của lõi với Postgres thật.
