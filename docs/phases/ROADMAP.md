@@ -8,8 +8,8 @@ Nguyên tắc: mỗi phase chia thành PR nhỏ, mỗi PR có lệnh test và b�
 
 | Phase | Tên | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| **P0** | Kiểm kê nguồn & chốt canon | **Bản nháp xong, chờ review** | `docs/research/*`, `docs/adr/*` (11 ADR Đề xuất), `tests/golden/*`, `node tests/conformance/selfcheck.mjs` → PASS |
-| P1 | Khởi tạo trên OpenSilk | Chưa bắt đầu (**chặn bởi review P0**) | — |
+| **P0** | Kiểm kê nguồn & chốt canon | **Xong** — chủ dự án chốt 2026-12-01 | `docs/research/*`, 11 ADR Chấp nhận, `tests/golden/*`, selfcheck PASS |
+| **P1** | Khởi tạo trên OpenSilk | **Đang làm** — P1-1, P1-2 xong (nhánh `p1/khoi-tao`) | `pnpm kiem-loi`, `pnpm test` 6/6 trên PG thật |
 | P2 | Danh mục & mô hình bán lẻ | Chưa | — |
 | P3 | Checkout một cửa hàng | Chưa | — |
 | P4 | Cổng kế toán | Chưa | — |
@@ -17,6 +17,25 @@ Nguyên tắc: mỗi phase chia thành PR nhỏ, mỗi PR có lệnh test và b�
 | P6 | Đơn từ Open-Cake | Chưa (chặn: ORDER-FLOW còn nháp, nơi nhận là đường WP) | — |
 | P7 | Cấp phát / nhiều shop / vận hành | Chưa (chặn: Open-Setup chưa có API cho app TS) | — |
 | P8 | Chuyển đổi / bóng / thí điểm | Chưa | — |
+
+## Định hướng đã chốt (2026-12-01)
+
+<!-- [2026-12-01 09:22 PM Johnny Chu - Chu Hoàng Anh] P0-R1 — chủ dự án chốt 15 câu theo đề xuất; ưu tiên standalone, sẵn sàng đồng bộ open-ketoan theo chuẩn open-silk. -->
+
+**Standalone trước:** một shop cài Open-Kiot là bán được ngay, không cần Open-Ketoan. Danh mục `local` (`@bizcity/catalog`), tiền / thuế / ca / trả hàng đầy đủ trên DB của Kiot.
+
+**Sẵn sàng đồng bộ từ ngày đầu** (theo chuẩn open-silk, không phải làm lại khi nối Kế toán):
+
+| # | Bất biến | Chuẩn / cơ chế lõi |
+|---|---|---|
+| S-1 | Mỗi mặt hàng có `item_id` ULID cục bộ; khi nối Kế toán thì **ràng buộc muộn** với `item_id` của Ketoan qua `entity_links`; dòng chưa ràng buộc không được gửi sổ | SPINE R-SPINE-9, `entity_links` |
+| S-2 | Chủ dữ liệu ghi trong `data_authority` (trục `item`, `uom`, `price`, `tax`, `partner`) = `local`; chuyển sang `ketoan` là đổi chủ có nhật ký, không viết lại bảng | ADR-0005, `data_authority` |
+| S-3 | Mã dùng đúng khuôn của chủ sổ ngay từ đầu: thuế `KCT/R00/R05/R08/R10`, phương thức `TM/CK/QR/POS/VOUCHER/CONGNO/DOI_TRU`, `branch_code` `^[A-Z0-9_.-]{1,20}$`, khách vãng lai `KHACH-LE` | MASTER-DATA, SPINE §2 |
+| S-4 | Mọi đơn bán / trả là chứng từ `kiot.sale:<ULID>` có `version` + `content_hash` và có sự kiện outbox **ngay cả khi chưa cấu hình Kế toán** (`accounting_status = not_configured`); bật kết nối là gửi bù được | ADR-0001, `documentSpine`, `emitEvent` |
+| S-5 | Tiền / SL theo khuôn hợp đồng Ketoan (`amountBeforeTax`, `taxAmount`, `qty` theo ĐVT nhỏ nhất); mapper `sale` có test đối chiếu `ban-hang.json` từ P2 | ADR-0008, ADR-0011 |
+| S-6 | Không bảng nào tự chế cho thứ lõi đã có (catalog, outbox, chứng từ, quyền, cài đặt, bí mật) | ADR-0003 |
+
+Thứ tự vì thế: P2 làm danh mục `local` trước, bản sao `ketoan` (P2-4) đứng sau lát dọc standalone; P4 bật gửi.
 
 ## Phụ thuộc
 

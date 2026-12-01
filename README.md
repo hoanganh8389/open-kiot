@@ -4,7 +4,7 @@
 
 Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **OpenSilk** (`@bizcity/*`), PostgreSQL + Kysely, Fastify, React. Open-Kiot làm chủ giao dịch bán, thanh toán, trả hàng và sổ vận hành của cửa hàng. Chứng từ `sale` / `sale_return` gửi sang **Open-Ketoan** sau khi đã lưu; Open-Ketoan là nơi duy nhất định khoản và ghi sổ.
 
-> **Trạng thái: P0 — kiểm kê nguồn & chốt canon.** Chưa có mã ứng dụng. Mọi quyết định đang ở dạng ADR **Đề xuất**, chờ chủ dự án duyệt trước khi sang P1.
+> **Trạng thái: P1 — khởi tạo trên OpenSilk.** P0 đã chốt (11 ADR Chấp nhận, [câu hỏi chốt](docs/phases/CAU-HOI-P0.md)). Hướng đi: chạy độc lập trước, sẵn sàng đồng bộ Open-Ketoan theo chuẩn open-silk ([ROADMAP](docs/phases/ROADMAP.md)). Hiện có khung API trên lõi v0.7.7, chưa có nghiệp vụ bán.
 
 <!-- opensilk:value:start -->
 <!-- opensilk:value:end -->
@@ -28,14 +28,26 @@ Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **
 | [docs/research/03-react-reuse-matrix.md](docs/research/03-react-reuse-matrix.md) | Tái dùng React POS |
 | [docs/research/04-gap-analysis.md](docs/research/04-gap-analysis.md) | OpenSilk / Ketoan / Cake / Setup đáp ứng gì |
 | [docs/research/CONFLICTS.md](docs/research/CONFLICTS.md) | Mâu thuẫn và đề xuất xử lý |
-| [docs/adr/](docs/adr/) | ADR-0001…0011 (Đề xuất) |
+| [docs/adr/](docs/adr/) | ADR-0001…0011 (Chấp nhận 2026-12-01) |
 | [docs/phases/CAU-HOI-P0.md](docs/phases/CAU-HOI-P0.md) | **15 câu hỏi chốt P0**, mỗi câu có phương án và đề xuất |
 | [docs/phases/ROADMAP.md](docs/phases/ROADMAP.md) · [BACKLOG.md](docs/phases/BACKLOG.md) | Lộ trình P0–P8, từng PR |
 | [tests/golden/](tests/golden/) | Kịch bản G01–G30 và fixture vàng |
 
+## Chạy thử (P1)
+
+```bash
+corepack enable pnpm && pnpm install
+docker compose up -d db                 # PostgreSQL 16 ở 127.0.0.1:55530 (kiot + kiot_test)
+cp .env.example .env                    # rồi nạp biến môi trường
+pnpm api:migrate && pnpm api:dev        # http://127.0.0.1:8130/api/v1/system/health/ready
+pnpm test                               # test trên kiot_test (PostgreSQL thật)
+```
+
 ## Kiểm
 
 ```bash
+pnpm typecheck
+pnpm kiem-loi                                                 # ghim lõi open-silk v0.7.7 + sha256
 node tests/conformance/selfcheck.mjs                          # tài liệu bắt buộc + fixture vàng + thuật toán tiền ADR-0011
 node ../bizcity-platform/tools/standard-check.mjs --repo .    # khuôn repo
 node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Trạng thái | **Đề xuất** — 2026-12-01 |
+| Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | A04, §1.1, §6.3–6.4, ràng buộc 7 |
 | Liên quan | [CONFLICTS C-02, C-12](../research/CONFLICTS.md) |
 
@@ -19,7 +19,8 @@
 1. **Instance** = một PostgreSQL + một vai DB `kiot_app` (không superuser, RLS có hiệu lực).
 2. **Một shop bán = một tenant** trong instance Kiot. Chuỗi = nhiều tenant trong cùng instance khi cùng chủ vận hành.
 3. Mỗi tenant Kiot ghép với **đúng một** tenant Ketoan qua cấu hình kết nối (khoá `kt_` lưu bằng `secrets` của lõi). Selfcheck kiểm `GET /api/v1/tenant` khớp mã đã xác nhận; trùng / sai thì **dừng gửi** shop đó, vẫn bán.
-4. Bảng ánh xạ tường minh `kiot_external_ref(source_system, source_instance, entity_type, external_id) → id nội bộ`, UNIQUE. Ghi `legacy_installation_id`, `blog_id`, id phiếu cũ, `tgs_site_code`. **Không bao giờ** lấy tenant hay pháp nhân từ `blog_id`.
+4. Ánh xạ tường minh id ngoài ↔ id nội bộ dùng bảng **`entity_links` của lõi** (migration 0007: `entity_type`, `local_id`, `peer_instance`, `remote_id`, `remote_code`, `link_kind`, hiệu lực theo thời gian, UNIQUE theo bản ghi đang mở). Hệ cũ: `peer_instance = wp:<installation>:blog:<blog_id>`; Open-Ketoan: `peer_instance = open-ketoan:<mã tenant>`. Ghi id phiếu cũ, `tgs_site_code`. **Không bao giờ** lấy tenant hay pháp nhân từ `blog_id`.
+   <!-- [2026-12-01 10:05 PM Johnny Chu - Chu Hoàng Anh] P1-2 — bỏ bảng kiot_external_ref đề xuất ở P0: lõi v0.7.7 đã có entity_links đủ vai (lõi trước, ADR-0003). -->
 5. `deployment_profile` (`bizcity | chain | single`) là cấu hình bắt buộc của instance.
 6. `tenant_id`, `shop_id` không bao giờ nhận từ trình duyệt; lấy từ phiên đăng nhập.
 

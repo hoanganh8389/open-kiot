@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Trạng thái | **Đề xuất** — 2026-12-01 |
+| Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | A08, §6.1 |
 | Bằng chứng | [sources/E §1](../research/sources/E-ketoan-platform-okt-cake.md), [sources/C §5](../research/sources/C-open-pos-backend-bridge.md) |
 | Liên quan | CONFLICTS C-03, C-04, C-05 |

@@ -4,4 +4,4 @@
 
 | Đợt | Việc | Phạm vi | Người nhận | Nhánh | Trạng thái | Từ ngày |
 |---|---|---|---|---|---|---|
-| P0 | P0-1 khởi tạo repo + kiểm kê nguồn | `docs/**`, `tests/golden/**`, `tests/conformance/**` | chủ dự án | `main` (commit khởi tạo) | chờ review (P0-R1) | 2026-12-01 |
+| P1 | P1-1 + P1-2 khởi tạo trên OpenSilk | `apps/api/**`, `tools/kiem-loi.mjs`, `docker-compose.yml`, `docs/**` | chủ dự án | `p1/khoi-tao` | PR mở, chờ duyệt | 2026-12-01 |

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Trạng thái | **Đề xuất** — 2026-12-01, chờ chủ dự án duyệt |
+| Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | A01, §2.1, §4.4 |
 | Liên quan | [ADR-0002](ADR-0002-so-van-hanh-ban-le.md), [ADR-0008](ADR-0008-cong-ke-toan.md), [CONFLICTS C-01](../research/CONFLICTS.md) |
 

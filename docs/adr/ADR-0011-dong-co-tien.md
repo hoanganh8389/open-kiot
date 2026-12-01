@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Trạng thái | **Đề xuất** — 2026-12-01, **cần Kế toán trưởng duyệt** (đổi cách làm tròn so với hệ cũ) |
+| Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | ràng buộc 8, R04, I-5 |
 | Liên quan | CONFLICTS C-06; [02 §2](../research/02-retail-business-canon.md) |
 
