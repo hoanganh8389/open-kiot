@@ -38,8 +38,12 @@ Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **
 ```bash
 corepack enable pnpm && pnpm install
 docker compose up -d db                 # PostgreSQL 16 ở 127.0.0.1:55530 (kiot + kiot_test)
-cp .env.example .env                    # rồi nạp biến môi trường
-pnpm api:migrate && pnpm api:dev        # http://127.0.0.1:8130/api/v1/system/health/ready
+cp .env.example .env                    # đổi KIOT_DEV_KEY; apps/web/.env.local: VITE_KIOT_DEV_KEY=<cùng khoá>
+set -a; . ./.env; set +a
+env -u DB_SET_ROLE pnpm api:migrate     # migrate + seed chạy bằng chủ CSDL, không SET ROLE
+env -u DB_SET_ROLE pnpm api:seed        # đơn vị giả lập "cua-hang-mau"
+pnpm api:dev                            # API http://127.0.0.1:8130 (vai kiot_app, RLS bật)
+pnpm web:dev                            # web http://127.0.0.1:5180 — màn "Quầy bán"
 pnpm test                               # test trên kiot_test (PostgreSQL thật)
 ```
 

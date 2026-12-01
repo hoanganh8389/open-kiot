@@ -38,6 +38,7 @@ export const KIOT_ROLES = [
 
 let registered = false;
 
+// [2026-12-01 11:20 PM Johnny Chu - Chu Hoàng Anh] P1-4 — tự đăng ký khi nạp tệp: module (defineEntity) khai quyền kiot:* phải thấy sổ quyền đã có.
 /** Đăng ký một lần cho mỗi tiến trình (lõi báo lỗi khi khai trùng). */
 export function registerKiotAuthz(): void {
   if (registered) return;
@@ -45,3 +46,4 @@ export function registerKiotAuthz(): void {
   registerRoles(KIOT_MODULE, KIOT_ROLES.map((r) => ({ ...r, permissions: [...r.permissions] })));
   registered = true;
 }
+registerKiotAuthz();

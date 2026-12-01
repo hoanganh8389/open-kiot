@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P1-4 — mẫu màn quản trị đầu-cuối)
+- 2026-12-01 — <!-- [2026-12-01 11:55 PM Johnny Chu - Chu Hoàng Anh] P1-4 --> Quầy bán `kiot.quay`: migration `0201` (RLS), `modules/quay` (`defineEntity` + `defineScreen` — lõi sinh 10 action có quyền / bằng chứng / chống gửi lặp), `apps/web` (Vite + React 18.3.1 + `@bizcity/web-shell` 0.7.7, model / controller / view, token `bizcity_ux@1`), `/api/v1/system/core-routes`, đăng nhập dev `KIOT_DEV_AUTH` (mặc định tắt), `pnpm api:seed`. `.gitattributes` LF. Ảnh màn: `docs/evidence/p1-4/`.
+
 ### Thêm (P2-1 — động cơ tiền)
 - 2026-12-01 — <!-- [2026-12-01 11:05 PM Johnny Chu - Chu Hoàng Anh] P2-1 --> Gói `@open-kiot/retail-kernel` (thuần, không lõi / HTTP / SQL): `priceLine` (giá gồm VAT → gross / net / tax, làm tròn từng dòng), `sumLines`, `sumAmounts`, `cumulativeRefunds` (hoàn luỹ kế), `taxCodeOf`, số thập phân chuỗi ↔ bigint. Test nạp tự động mọi fixture `tests/golden/*` — thêm fixture là thêm test.
 

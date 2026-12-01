@@ -1,0 +1,5 @@
+# [2026-12-01 11:55 PM Johnny Chu - Chu Hoàng Anh] P1-4 — mọi tệp văn bản lưu LF trong repo (máy Windows / macOS / Linux như nhau); tệp sinh ra (authz, lock) không lệch vì xuống dòng.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.tgz binary

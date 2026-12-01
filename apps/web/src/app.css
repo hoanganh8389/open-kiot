@@ -1,0 +1,16 @@
+/* [2026-12-01 11:35 PM Johnny Chu - Chu Hoàng Anh] P1-4 — khung trang quản trị (kiot-*). Màu / chữ / khoảng cách CHỈ dùng token bizcity_ux@1 của web-shell; kiểu màn bz-* lấy từ screen-css. */
+body { margin: 0; background: var(--background); color: var(--foreground); font: var(--fs-md)/1.5 var(--font-sans); }
+.kiot-app { min-height: 100vh; display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: 52px 1fr auto; }
+.kiot-top { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-5); background: var(--card); border-bottom: 1px solid var(--border); }
+.kiot-sub { color: var(--muted-foreground); font-size: var(--fs-sm); }
+.kiot-nav { padding: var(--space-3) var(--space-2); display: grid; align-content: start; gap: var(--space-1); }
+.kiot-nav a { display: flex; align-items: center; min-height: var(--control); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--foreground); text-decoration: none; }
+.kiot-nav a:hover { background: var(--accent); }
+.kiot-nav a[aria-current='page'] { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.kiot-main { padding: var(--space-5) var(--space-7); min-width: 0; }
+.kiot-app > footer { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .kiot-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px auto 1fr auto; }
+  .kiot-nav { display: flex; overflow-x: auto; }
+  .kiot-main { padding: var(--space-4); }
+}

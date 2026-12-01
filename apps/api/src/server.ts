@@ -13,7 +13,9 @@ import { aboutMetaAction } from '@bizcity/platform/core/about';
 import { pendingMigrations } from '@bizcity/platform/db/migrate';
 import { pool } from '@bizcity/platform/db/client';
 import { MIGRATION_SOURCES } from './migrate.js';
-import { registerKiotAuthz } from './authz.js';
+import { registerKiotAuthz } from './authz.js'; // đứng TRƯỚC module: tự đăng ký quyền khi nạp
+import { screensMetaAction, menuMetaAction } from '@bizcity/platform/entity/screen';
+import { Quay } from '@open-kiot/module-quay';
 import { systemInfoAction } from './actions/system-info.js';
 
 export const APP_ID = 'open-kiot';
@@ -21,7 +23,15 @@ export const APP_VERSION = '0.0.0';
 
 // [2026-12-01 10:40 PM Johnny Chu - Chu Hoàng Anh] P1-3 — thêm kiot.system.info (gác kiot:cau-hinh-xem); quyền đăng ký TRƯỚC khi gắn action.
 /** Action gắn vào máy chủ: action đọc công khai của lõi + action của Kiot. */
-export const ACTIONS: AnyActionDef[] = [aboutMetaAction as AnyActionDef, systemInfoAction as AnyActionDef];
+// [2026-12-01 11:20 PM Johnny Chu - Chu Hoàng Anh] P1-4 — gắn action lõi sinh từ kiot.quay + metadata màn / menu cho web-shell.
+export const ACTIONS: AnyActionDef[] = [
+  aboutMetaAction, screensMetaAction, menuMetaAction, systemInfoAction,
+  ...Object.values(Quay.actions),
+] as AnyActionDef[];
+
+/** Bảng tuyến cho action-client của web-shell: mã action ⇒ method + đường dẫn (chỉ action có HTTP). */
+export const ROUTES = Object.fromEntries(ACTIONS.filter((a) => a.expose?.http)
+  .map((a) => [a.id, { method: a.expose.http!.method, path: a.expose.http!.path, write: a.effect === 'write' }]));
 
 export async function buildApp(opts: { logger?: boolean } = {}): Promise<FastifyInstance> {
   registerKiotAuthz();
@@ -41,6 +51,8 @@ export async function buildApp(opts: { logger?: boolean } = {}): Promise<Fastify
     }
     return { ok: true, data: { app: APP_ID, version: APP_VERSION, schema: 'ready' } };
   });
+
+  app.get('/api/v1/system/core-routes', { config: { public: true } }, async () => ROUTES);
 
   await app.register(authPlugin);
   mountActions(app, ACTIONS);

@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx src/main.ts",
-    "migrate": "tsx src/migrate.ts"
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed-dev.ts"
   },
   "dependencies": {
     "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz",
@@ -16,7 +17,9 @@
     "fastify-type-provider-zod": "4.0.2",
     "kysely": "0.27.4",
     "pg": "8.13.1",
-    "zod": "3.25.76"
+    "zod": "3.25.76",
+    "@open-kiot/module-quay": "workspace:*",
+    "@open-kiot/retail-kernel": "workspace:*"
   },
   "devDependencies": {
     "@types/pg": "8.11.10"

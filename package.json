@@ -10,13 +10,15 @@
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "typecheck": "tsc -p packages/retail-kernel --noEmit && tsc -p apps/api --noEmit",
+    "typecheck": "tsc -p packages/retail-kernel --noEmit && tsc -p modules/quay --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
     "test": "vitest run",
     "selfcheck": "node tests/conformance/selfcheck.mjs",
     "kiem-loi": "node tools/kiem-loi.mjs",
     "api:migrate": "pnpm --filter @open-kiot/api run migrate",
     "api:dev": "pnpm --filter @open-kiot/api run dev",
-    "authz:manifest": "tsx apps/api/src/authz-manifest.ts"
+    "authz:manifest": "tsx apps/api/src/authz-manifest.ts",
+    "api:seed": "pnpm --filter @open-kiot/api run seed",
+    "web:dev": "pnpm --filter @open-kiot/web run dev"
   },
   "devDependencies": {
     "@types/node": "20.17.6",
