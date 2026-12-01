@@ -9,7 +9,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
 |---|---|---|---|---|---|
 | P0-1 | Khởi tạo repo, tài liệu research 00–04, CONFLICTS, 11 ADR Đề xuất, golden G-L01…05 + ví dụ Ketoan, selfcheck | — | selfcheck PASS; `standard-check` không lỗi chặn | `node tests/conformance/selfcheck.mjs` | ☑ unverified (chờ review) |
-| P0-R1 | **Review của chủ dự án**: duyệt / sửa ADR-0001…0011; trả lời Q-01…Q-06 (02 §8); chốt C-01, C-03, C-04, C-06 | P0-1 | ADR sang "Chấp nhận" hoặc ghi lý do | — | ☐ |
+| P0-R1 | **Review của chủ dự án**: duyệt / sửa ADR-0001…0011; trả lời 15 câu ở [CAU-HOI-P0.md](CAU-HOI-P0.md) (gồm Q-01…Q-06, C-01, C-03, C-04, C-06) | P0-1 | ADR sang "Chấp nhận" hoặc ghi lý do | — | ☐ |
 | P0-R2 | Đọc module `pos` của open-ketoan (`/api/v1/m/pos/*`): máy chủ có tính lại giá / khuyến mại / đối trừ không, có ca không, tắt theo tenant được không | — | Bổ sung 01 / 04 + CONFLICTS | — | ☐ |
 | P0-R3 | Trích thêm golden: A G-7, G-8, G-11, G-12, G-13; C G-9, G-11, G-18; vector `@tgs/pos-core` `*.legacy.test.ts` | P0-1 | Fixture có nguồn; selfcheck PASS | selfcheck | ☐ |
 | P0-R4 | Chụp màn React POS chạy với API giả (`VITE_API_MODE=fake`) cho ma trận tái dùng | — | Ảnh trong `docs/evidence/p0/` | — | ☐ |

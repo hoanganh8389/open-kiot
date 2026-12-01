@@ -3,7 +3,7 @@
   "id": "open-kiot",
   "name": "Open Kiot (bán lẻ, bản TypeScript)",
   "repo": "hoanganh8389/open-kiot",
-  "public": false,
+  "public": true,
   "version": "0.0.0",
   "runtime": "node-ts",
   "license": "GPL-2.0-or-later",

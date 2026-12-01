@@ -29,6 +29,7 @@ Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **
 | [docs/research/04-gap-analysis.md](docs/research/04-gap-analysis.md) | OpenSilk / Ketoan / Cake / Setup đáp ứng gì |
 | [docs/research/CONFLICTS.md](docs/research/CONFLICTS.md) | Mâu thuẫn và đề xuất xử lý |
 | [docs/adr/](docs/adr/) | ADR-0001…0011 (Đề xuất) |
+| [docs/phases/CAU-HOI-P0.md](docs/phases/CAU-HOI-P0.md) | **15 câu hỏi chốt P0**, mỗi câu có phương án và đề xuất |
 | [docs/phases/ROADMAP.md](docs/phases/ROADMAP.md) · [BACKLOG.md](docs/phases/BACKLOG.md) | Lộ trình P0–P8, từng PR |
 | [tests/golden/](tests/golden/) | Kịch bản G01–G30 và fixture vàng |
 
