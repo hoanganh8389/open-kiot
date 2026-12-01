@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Trạng thái | **Đề xuất** — 2026-12-01 |
+| Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | A07, §7 "Điều cần phân biệt", G26 |
 
 ## Bối cảnh

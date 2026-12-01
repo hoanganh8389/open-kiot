@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Trạng thái | **Đề xuất** — 2026-12-01 |
+| Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | A06, §5, ràng buộc 6 |
 | Chi tiết | [03-react-reuse-matrix](../research/03-react-reuse-matrix.md) |
 
