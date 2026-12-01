@@ -1,0 +1,93 @@
+# Hướng dẫn dev — Open-Kiot 2.0
+
+<!-- [2026-12-02 12:10 AM Johnny Chu - Chu Hoàng Anh] P1-5 — sổ tay cho anh em vào làm: dựng máy, bản đồ mã, bốn công thức (màn quản trị, action ghi, luật tiền, test), bẫy đã gặp, nếp PR. -->
+
+Đọc trước: [AGENTS.md](../AGENTS.md) (luật) → [docs/00-CANON.md](00-CANON.md) → ADR liên quan việc của bạn ở [docs/adr/](adr/) → [BACKLOG](phases/BACKLOG.md) (nhận việc).
+
+## 1. Dựng máy (một lần)
+
+Cần: Node ≥ 22.12, Docker, Git. Thư mục `bizcity-platform` đặt cạnh repo (`../bizcity-platform`) để chạy bộ kiểm chung.
+
+```bash
+corepack enable pnpm && pnpm install          # pnpm 9.15.9 theo packageManager
+docker compose up -d db                       # PostgreSQL 16 ở 127.0.0.1:55530 (CSDL kiot + kiot_test)
+cp .env.example .env                          # sửa KIOT_DEV_KEY = kiotdev_ + ≥ 24 chữ / số ngẫu nhiên
+echo "VITE_KIOT_DEV_KEY=<cùng khoá>" > apps/web/.env.local
+set -a; . ./.env; set +a
+env -u DB_SET_ROLE pnpm api:migrate           # migration lõi rồi Kiot + tạo vai kiot_app
+env -u DB_SET_ROLE pnpm api:seed              # đơn vị giả lập "cua-hang-mau"
+pnpm api:dev                                  # API http://127.0.0.1:8130
+pnpm web:dev                                  # web http://127.0.0.1:5180
+```
+
+Chạy như bản thật: `COMPOSE_PROFILES=api docker compose up -d --build` → API ở `127.0.0.1:8131` (không đăng nhập dev).
+
+## 2. Bản đồ mã
+
+| Thư mục | Lớp (`@bizcity-layer`) | Chứa gì | Không được |
+|---|---|---|---|
+| `packages/retail-kernel` | kernel | Luật nghiệp vụ **thuần**: tiền, làm tròn, hoàn, (sắp) giá DM14, máy trạng thái | import lõi, HTTP, SQL, `Date.now()` ngầm |
+| `modules/<khoá>` | module | Một miền: `defineEntity`, `defineScreen`, action nghiệp vụ của miền | import module khác; ghi bảng của lõi |
+| `apps/api` | app | Lắp ráp: quyền, action, server, migrate, seed | chứa luật nghiệp vụ |
+| `apps/web` | web | Khung quản trị (web-shell) và (P3) màn bán | tự fetch trong view; tính tiền chuẩn |
+| `db/migrations` | — | SQL dải `02xx`, chỉ thêm | sửa tệp đã áp |
+| `tests/golden` | — | Fixture vàng có nguồn | sửa số để test qua |
+
+Lõi `@bizcity/*` ghim **v0.7.7** (`opensilk.lock.json`). Cần sửa lõi ⇒ PR ở open-silk, không vá `node_modules`.
+
+## 3. Công thức
+
+### 3.1 Thêm một màn quản trị (làm theo `modules/quay`)
+
+1. `node tools/so-migration.mjs ten-bang` → tạo tệp migration được gợi ý. Bảng có `id`, `tenant_id`, `created_by`, `created_at`, `updated_at`, `archived_at` + **RLS** (`ENABLE` + `FORCE` + policy `bizcity_tenant_visible`) — selfcheck `RLS-1` chặn nếu thiếu.
+2. `modules/<khoá>/`: `package.json` (chép từ `modules/quay`), `module.ts` có một `defineEntity` (lớp `record` hoặc `config`; quyền đọc / ghi là quyền `kiot:*` có sẵn) + một `defineScreen` (`menu.group: 'kiot'`).
+3. `apps/api/package.json` thêm `"@open-kiot/module-<khoá>": "workspace:*"`; `apps/api/src/server.ts` thêm `...Object.values(X.actions)` vào `ACTIONS`.
+4. Test HTTP như `apps/api/test/quay.test.ts`: chạy **vai `kiot_app`**, có ca 403, ca cách ly hai cửa hàng.
+5. Web **không cần sửa**: menu và màn tự hiện theo quyền.
+
+Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qua action riêng.
+
+### 3.2 Thêm một action ghi (bán, trả, mở ca…)
+
+`defineAction({ id: 'kiot.<thực-thể>.<động-từ>', permission: 'kiot:…', effect: 'write', idempotency: 'required', sideEffects: [...], input: z.object(...), output: …, expose: { http: { method: 'POST', path: '/api/v1/kiot/…' } }, handler })`.
+
+- Mọi ghi trong `ctx.data.tx` (một transaction). Không gọi HTTP sang app khác trong handler (R-KIOT-1) — phát sự kiện outbox, worker gửi sau.
+- Tiền / số lượng vào là **chuỗi thập phân**, tính bằng `@open-kiot/retail-kernel`; cột DB `numeric(18,2)` / `numeric(18,4)`.
+- Quyền mới ⇒ thêm vào `apps/api/src/authz.ts`, chạy `pnpm authz:manifest`, commit `bizcity.authz.json`.
+- Web gửi lại sau lỗi mạng **cùng** `Idempotency-Key` (web-shell mặc định sinh khoá mới mỗi lần gọi — truyền `idempotencyKey` gắn với ý định).
+
+### 3.3 Thêm / sửa một luật tiền
+
+Thêm fixture vào `tests/golden/legacy/G-Lxx-*.json` có `source.repo/commit/file/lines` → `pnpm test` tự chạy nó → sửa `packages/retail-kernel` tới khi đạt. Đổi cách làm tròn = sửa ADR-0011 trước.
+
+### 3.4 Viết test
+
+- Chạy trên `kiot_test` (test tự từ chối CSDL không chứa chữ `test`). API test chạy vai `kiot_app` (`DB_SET_ROLE`) — **superuser bỏ qua RLS**, test cách ly bằng superuser là đạt giả.
+- Khoá `Idempotency-Key` trong test phải khác nhau mỗi lần chạy (bảng `action_requests` giữ khoá cũ).
+- Tên `describe` mở đầu bằng mã phiếu nghiệm thu khi có (`NT-…`).
+
+## 4. Bẫy đã gặp (2026-12-01)
+
+| Triệu chứng | Nguyên nhân | Cách làm |
+|---|---|---|
+| `EnvError: DB_SET_ROLE` khi migrate | biến để rỗng là không hợp lệ | bỏ hẳn biến: `env -u DB_SET_ROLE …` |
+| `EnvError: JWT_SECRET` | lõi đòi ≥ 16 ký tự | đặt khoá dài |
+| Ô nhập không viền | chưa nạp `TOKENS_CSS` + `UI_KIT_CSS` | xem `apps/web/src/view/App.tsx` |
+| curl `127.0.0.1:5180` rỗng | Vite nghe `::1` | đã ép `host: '127.0.0.1'` |
+| Danh sách trả `{ data: { data, meta } }` | khuôn `bizcity_list@1` | đọc `.data.data`, con trỏ `meta.nextCursor` |
+| 409 khi chạy lại test | trùng `Idempotency-Key` với lần trước | thêm hậu tố theo lần chạy |
+| Tiếng Việt thành `?` khi curl trên Windows | terminal không gửi UTF-8 | gửi thân từ tệp: `--data-binary @tep.json` |
+| `GET /…/abc` trả 500 | hành vi lõi 0.7.7 (LOI-1) | đã ghi chờ báo open-silk |
+
+## 5. Trước khi mở PR
+
+```bash
+pnpm typecheck && pnpm kiem-loi && pnpm test && node tests/conformance/selfcheck.mjs
+node ../bizcity-platform/tools/standard-check.mjs --repo .
+node ../bizcity-platform/tools/users-check.mjs --repo .      # khi đổi quyền
+```
+
+- Một PR ≤ 1 ngày, một phạm vi; giữ chỗ ở [CLAIMS](phases/CLAIMS.md) trước khi làm.
+- Mỗi sửa đổi chức năng có dấu R-SIG `[YYYY-MM-DD HH:MM AM/PM Johnny Chu - Chu Hoàng Anh] <MÃ> — …` (giờ máy thật); không ghi tên agent / model.
+- Mô tả PR có ô **"Lõi hay app?"** và khối **Bằng chứng chạy máy** (lệnh + kết quả). CI GitHub đang khoá ⇒ chạy tại máy.
+- Cập nhật BACKLOG (trạng thái `☑ verified` kèm bằng chứng) và CHANGELOG cùng PR.

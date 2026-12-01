@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P1-5, P1-6 — bộ nền cho dev)
+- 2026-12-02 — <!-- [2026-12-02 12:10 AM Johnny Chu - Chu Hoàng Anh] P1-5 / P1-6 --> Selfcheck thêm luật tĩnh (`tests/conformance/luat-ma.mjs`): RLS-1, SO-1, TIEN-1, HDR-1, DAI-1 (+ ZOD-34 chuyển sang); `tools/so-migration.mjs`. Ảnh Docker API + job `db-migrate` (profile `api`, cổng 8131, vai `kiot_app`). Sổ tay `docs/HUONG-DAN-DEV.md`; BACKLOG §Việc sẵn nhận.
+
 ### Thêm (P1-4 — mẫu màn quản trị đầu-cuối)
 - 2026-12-01 — <!-- [2026-12-01 11:55 PM Johnny Chu - Chu Hoàng Anh] P1-4 --> Quầy bán `kiot.quay`: migration `0201` (RLS), `modules/quay` (`defineEntity` + `defineScreen` — lõi sinh 10 action có quyền / bằng chứng / chống gửi lặp), `apps/web` (Vite + React 18.3.1 + `@bizcity/web-shell` 0.7.7, model / controller / view, token `bizcity_ux@1`), `/api/v1/system/core-routes`, đăng nhập dev `KIOT_DEV_AUTH` (mặc định tắt), `pnpm api:seed`. `.gitattributes` LF. Ảnh màn: `docs/evidence/p1-4/`.
 

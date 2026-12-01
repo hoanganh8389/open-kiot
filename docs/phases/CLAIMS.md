@@ -4,4 +4,6 @@
 
 | Đợt | Việc | Phạm vi | Người nhận | Nhánh | Trạng thái | Từ ngày |
 |---|---|---|---|---|---|---|
-| P1 | P1-3 quyền `kiot:*`, ADR-0003 §Nâng lõi, selfcheck ZOD-34 | `apps/api/src/{authz,authz-manifest,server}.ts`, `apps/api/src/actions/**`, `bizcity.authz.json`, `tests/conformance/selfcheck.mjs`, `docs/**` | chủ dự án | `p1/quyen-zod` | PR mở, chờ duyệt | 2026-12-01 |
+| P2 | P2-1 retail-kernel (PR #4) | `packages/retail-kernel/**` | chủ dự án | `p2/retail-kernel` | PR mở, chờ merge | 2026-12-01 |
+| P1 | P1-4 mẫu màn quản trị (PR #5, chồng trên #4) | `modules/quay/**`, `apps/web/**`, `apps/api/**`, `db/migrations/0201*` | chủ dự án | `p1/man-cau-hinh` | PR mở, chờ merge | 2026-12-01 |
+| P1 | P1-5 + P1-6 + sổ tay dev (PR #6, chồng trên #5) | `tests/conformance/**`, `tools/**`, `docker/**`, `docker-compose.yml`, `docs/**` | chủ dự án | `p1/nen-cho-dev` | PR mở, chờ merge | 2026-12-02 |

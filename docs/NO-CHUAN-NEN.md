@@ -8,8 +8,10 @@
 
 | # | Nợ | Trả ở |
 |---|---|---|
-| N-1 | Chưa có mã ứng dụng, `pnpm typecheck` / test Postgres chưa tồn tại | P1-1, P1-2 |
-| N-2 | Selfcheck chưa kiểm RLS / sổ chỉ-thêm / cấm float trong mã | P1-5 |
+| ~~N-1~~ | ~~Chưa có mã ứng dụng~~ — trả ở P1-1…P1-4 | ☑ |
+| ~~N-2~~ | ~~Selfcheck chưa kiểm RLS / sổ chỉ-thêm / float~~ — trả ở P1-5 | ☑ |
+| N-6 | Ảnh Docker API chạy TypeScript bằng tsx, chưa biên dịch JS | P1-6b |
+| N-7 | Đăng nhập dev bằng khoá API; chưa có đăng nhập thật | P1-9 |
 | N-3 | Repo chưa đăng ký ở opensilk-growth; khối README `value` / `ecosystem` chưa sinh | P0-R6 |
 | N-4 | Dải migration chưa giữ chỗ ở open-silk CLAIMS | P0-R7 |
 | N-5 | `docs/architecture/10…60`, `docs/contracts/` chưa viết | P1 / P2 / P4 |

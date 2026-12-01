@@ -33,6 +33,10 @@ Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **
 | [docs/phases/ROADMAP.md](docs/phases/ROADMAP.md) · [BACKLOG.md](docs/phases/BACKLOG.md) | Lộ trình P0–P8, từng PR |
 | [tests/golden/](tests/golden/) | Kịch bản G01–G30 và fixture vàng |
 
+## Bắt đầu làm
+
+Anh em dev đọc **[docs/HUONG-DAN-DEV.md](docs/HUONG-DAN-DEV.md)** rồi nhận việc ở [BACKLOG §Việc sẵn nhận](docs/phases/BACKLOG.md).
+
 ## Chạy thử (P1)
 
 ```bash

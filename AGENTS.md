@@ -24,6 +24,8 @@ P0 đã chốt (ADR Chấp nhận, [CAU-HOI-P0](docs/phases/CAU-HOI-P0.md)). Hư
 
 ## Khi viết mã (từ P1)
 
+**Sổ tay: [docs/HUONG-DAN-DEV.md](docs/HUONG-DAN-DEV.md)** — dựng máy, bản đồ mã, công thức thêm màn / action / luật tiền / test, bẫy đã gặp. Việc sẵn nhận: [BACKLOG §Việc sẵn nhận](docs/phases/BACKLOG.md).
+
 - Định danh tiếng Anh; chú thích, thông báo, tài liệu tiếng Việt. File < 200 dòng, kebab-case.
 - Mỗi file mã mới: `// Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.` + `// @bizcity-layer <platform|kernel|module|app|web>`.
 - **R-SIG:** mỗi sửa đổi chức năng mang dấu `[YYYY-MM-DD HH:MM AM/PM Johnny Chu - Chu Hoàng Anh] <CODE> — …` theo giờ máy thật (`date '+%Y-%m-%d %I:%M %p'`). **Không bao giờ** ghi tên agent hay model; không sửa dấu cũ.

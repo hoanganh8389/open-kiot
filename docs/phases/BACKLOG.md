@@ -4,6 +4,21 @@
 
 Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` (có commit + lệnh + exit code) · `☑ unverified` (có tệp, chưa chạy kiểm). Ước lượng tương đối: S (≤ ½ ngày), M (1 ngày), L (2–3 ngày). Mỗi PR ≤ 1 ngày theo nếp R-FLOW; L phải tách nhỏ trước khi nhận.
 
+## Việc sẵn nhận (bộ nền đã xong — 2026-12-02)
+
+<!-- [2026-12-02 12:10 AM Johnny Chu - Chu Hoàng Anh] P1-5 — bảng việc cho anh em: mỗi việc ≤ 1 ngày, chỉ rõ công thức trong docs/HUONG-DAN-DEV.md và tiêu chí đạt. Nhận việc = thêm dòng vào CLAIMS.md bằng PR chỉ tài liệu. -->
+
+| Việc | Công thức (HUONG-DAN-DEV) | Đạt khi | Phụ thuộc |
+|---|---|---|---|
+| **P2-2a** Danh mục cục bộ: nối `@bizcity/catalog` (item + mã + ĐVT, kho) vào migrate + server; màn Hàng hoá, ĐVT, Kho hiện ở web | §3.1 (catalog có sẵn module — chỉ nối) | tạo hàng có `item_id` ULID, nhiều ĐVT; RLS 2 cửa hàng; ảnh màn | — |
+| **P2-2b** Lớp ghi đè theo cửa hàng (bật bán, tên hiển thị, thứ tự, min / max) trong `entity_meta "kiot.*"` | §3.1 + ADR-0005 §4 | sửa được khi danh mục do Kế toán làm chủ; không đè trường chủ | P2-2a |
+| **P2-3** Bộ giải giá DM14 trong `retail-kernel` + bảng giá theo cửa hàng | §3.3 — fixture G-L05 đã có (10 ca, đang `todo`) | 10/10 ca G-L05 đạt | — |
+| **P2-5** Lược đồ bán: `kiot_sale`, `kiot_sale_line`, `kiot_sale_payment`, `kiot_stock_move` (chỉ thêm) + `defineDocumentType kiot.sale` | §3.1 (migration) + ADR-0002 | selfcheck RLS-1 / SO-1 đạt; trigger chặn sửa sổ có test | — |
+| **P1-9** Đăng nhập thật (người dùng của lõi / SSO theo `BIZCITY-IDENTITY`), bỏ khoá dev ở web | §3.2 | web đăng nhập bằng tài khoản; test vai | — |
+| **P1-6b** Biên dịch API ra JS trong ảnh Docker (bỏ tsx khi chạy) | — | ảnh chạy `node dist/main.js`; kích thước ảnh giảm | — |
+| **P0-R2** Đọc module `pos` của open-ketoan (giá / khuyến mại phía máy chủ, ca, cách tắt theo tenant) | — | bổ sung research 01 / 04 + CONFLICTS | — |
+| **P3-1** `kiot.sale.quote` + `kiot.sale.confirm` (một transaction: đơn + dòng + thanh toán + chuyển động + outbox) | §3.2 + ADR-0001 | G01, G06, G08, G09 trên PG thật | P2-2a, P2-5 |
+
 ## P0 — Kiểm kê nguồn & chốt canon
 
 | PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
@@ -29,8 +44,8 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | LOI-1 | Báo open-silk: `GET /…/:id` với id không phải số trả **500** (nên 400 / 404); ô bool trong form web-shell bị canh giữa. Test ghi nhận ở `apps/api/test/quay.test.ts` | — | issue / PR ở open-silk | — | ☐ (cần đồng ý mở issue) |
 | P1-7 | Đưa open-kiot vào ma trận app của lõi (`open-silk/tools/ma-tran-app.mjs`) | P1-3 | `pnpm run ma-tran -- --kiot …` ở open-silk chạy được | ở open-silk | ☐ (PR sang open-silk, cần đồng ý) |
 | P1-8 | Lên `0.8.0-beta.1` (zod 4) khi lõi phát hành **và** open-ketoan đã lên (ADR-0003 §Nâng lõi) | lõi phát hành beta.1; open-ketoan #831 merge | chỉ đổi phiên bản + `opensilk.lock.json`, test đủ | `pnpm kiem-loi && pnpm test` | ☐ chờ lõi |
-| P1-6 | Ảnh docker API (`docker/api.Dockerfile`) + job `db-migrate` trong compose, API chạy `DB_SET_ROLE=kiot_app` | P1-2 | `docker compose up` → ready 200 | `docker compose up -d && curl …/health/ready` | ☐ |
-| P1-5 | Selfcheck nâng cấp: mọi bảng tenant `ENABLE` + `FORCE RLS`; bảng sổ có trigger chặn UPDATE / DELETE; cấm `parseFloat` / `Number(` trên trường tiền; `spine-check`, `standard-check` | P1-2 | 0 nợ mới | `node tests/conformance/selfcheck.mjs`; `node ../bizcity-platform/tools/standard-check.mjs --repo .` | ☐ |
+| P1-6 | Ảnh docker API (`docker/api.Dockerfile`) + job `db-migrate` (profile `api`), API chạy `DB_SET_ROLE=kiot_app` | P1-2 | `docker compose up` → ready 200 | `COMPOSE_PROFILES=api docker compose up -d --build && curl 127.0.0.1:8131/api/v1/system/health/ready` | ☑ verified — nhánh `p1/nen-cho-dev`: migrate exit 0, ready 200, không khoá ⇒ 401. Nợ N-6: chạy bằng tsx, chưa biên dịch JS |
+| P1-5 | Selfcheck nâng cấp (`tests/conformance/luat-ma.mjs`): RLS-1 bảng theo đơn vị bật RLS ép buộc; SO-1 bảng sổ có trigger chặn UPDATE / DELETE; TIEN-1 cấm `parseFloat` / `toFixed` / `Math.round` trong mã nghiệp vụ; HDR-1 bản quyền + `@bizcity-layer`; DAI-1 ≤ 200 dòng; ZOD-34; `tools/so-migration.mjs` | P1-2 | 0 nợ mới | `node tests/conformance/selfcheck.mjs` | ☑ verified — mỗi luật bắt đúng mẫu thử sai (5/5), mã hiện tại đạt |
 
 ## P2 — Danh mục & mô hình bán lẻ
 
