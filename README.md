@@ -33,13 +33,21 @@ Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **
 | [docs/phases/ROADMAP.md](docs/phases/ROADMAP.md) · [BACKLOG.md](docs/phases/BACKLOG.md) | Lộ trình P0–P8, từng PR |
 | [tests/golden/](tests/golden/) | Kịch bản G01–G30 và fixture vàng |
 
+## Bắt đầu làm
+
+Anh em dev đọc **[docs/HUONG-DAN-DEV.md](docs/HUONG-DAN-DEV.md)** rồi nhận việc ở [BACKLOG §Việc sẵn nhận](docs/phases/BACKLOG.md).
+
 ## Chạy thử (P1)
 
 ```bash
 corepack enable pnpm && pnpm install
 docker compose up -d db                 # PostgreSQL 16 ở 127.0.0.1:55530 (kiot + kiot_test)
-cp .env.example .env                    # rồi nạp biến môi trường
-pnpm api:migrate && pnpm api:dev        # http://127.0.0.1:8130/api/v1/system/health/ready
+cp .env.example .env                    # đổi KIOT_DEV_KEY; apps/web/.env.local: VITE_KIOT_DEV_KEY=<cùng khoá>
+set -a; . ./.env; set +a
+env -u DB_SET_ROLE pnpm api:migrate     # migrate + seed chạy bằng chủ CSDL, không SET ROLE
+env -u DB_SET_ROLE pnpm api:seed        # đơn vị giả lập "cua-hang-mau"
+pnpm api:dev                            # API http://127.0.0.1:8130 (vai kiot_app, RLS bật)
+pnpm web:dev                            # web http://127.0.0.1:5180 — màn "Quầy bán"
 pnpm test                               # test trên kiot_test (PostgreSQL thật)
 ```
 
