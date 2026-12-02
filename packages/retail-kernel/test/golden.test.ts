@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cumulativeRefunds, priceLine, sumAmounts, sumLines, toScaled } from '../src/index.js';
+import { cumulativeRefunds, priceLine, resolveUnitPrices, sumAmounts, sumLines, toScaled } from '../src/index.js';
 
 const GOLDEN = join(__dirname, '..', '..', '..', 'tests', 'golden');
 const load = (dir: string) => readdirSync(join(GOLDEN, dir)).filter((f) => f.endsWith('.json'))
@@ -27,7 +27,13 @@ describe('golden hệ cũ (tests/golden/legacy)', () => {
         expect(sumAmounts(got)).toBe(fx.expected.refundTotal);
       });
     } else if (fx.kind === 'price_resolution') {
-      it.todo(`${fx.id} bộ giải giá DM14 (P2-3) — ${file}`);
+      // [2026-12-02 12:30 AM Johnny Chu - Chu Hoàng Anh] P2-3 — chạy từng ca của bộ giải giá DM14 (thay cho todo)
+      const units = Object.entries(fx.input.units as Record<string, string>).map(([unit, ratio]) => ({ unit, ratio }));
+      fx.cases.forEach((c: { isMain: boolean; shop: Record<string, string>; company: Record<string, string>; expected: Record<string, string | null> }, i: number) => {
+        it(`${fx.id} ca ${i + 1} ${c.isMain ? 'hàng chính' : 'hàng thường'}: chi nhánh ${JSON.stringify(c.shop)} · công ty ${JSON.stringify(c.company)}`, () => {
+          expect(resolveUnitPrices({ isMain: c.isMain, units, shop: c.shop, company: c.company })).toEqual(c.expected);
+        });
+      });
     } else {
       it(`${file} có kind hợp lệ`, () => expect.fail(`kind lạ: ${fx.kind}`));
     }
@@ -69,5 +75,16 @@ describe('biên và lỗi', () => {
     const r = priceLine({ unitPriceGross: '9999999999999.99', unitQty: '1000', taxRate: '10' });
     expect(BigInt(r.net) + BigInt(r.tax)).toBe(BigInt(r.gross));
     expect(r.gross).toBe('9999999999999990');
+  });
+});
+
+// [2026-12-02 12:30 AM Johnny Chu - Chu Hoàng Anh] P2-3 — biên của bộ giải giá: quy đổi không chia hết giữ 4 số lẻ (không float), tỉ lệ ≤ 0 bị từ chối.
+describe('giá DM14 — biên', () => {
+  it('Lốc_3 = 10.000 ⇒ Hộp = 3333.3333 (4 số lẻ, làm tròn nửa xa 0)', () => {
+    const r = resolveUnitPrices({ isMain: false, units: [{ unit: 'Hộp', ratio: '1' }, { unit: 'Lốc_3', ratio: '3' }], shop: { 'Lốc_3': '10000' }, company: {} });
+    expect(r).toEqual({ 'Hộp': '3333.3333', 'Lốc_3': '10000' });
+  });
+  it('tỉ lệ ĐVT 0 ⇒ lỗi rõ', () => {
+    expect(() => resolveUnitPrices({ isMain: true, units: [{ unit: 'Hộp', ratio: '0' }], shop: {}, company: {} })).toThrow(/Tỉ lệ ĐVT/);
   });
 });

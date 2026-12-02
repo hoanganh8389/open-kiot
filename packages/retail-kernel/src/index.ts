@@ -4,3 +4,6 @@
 export { SCALE, DecimalError, toScaled, fromScaled, divRound } from './decimal.js';
 export { priceLine, sumLines, sumAmounts, cumulativeRefunds, taxCodeOf } from './money.js';
 export type { LineInput, LineResult, Totals, TaxRate } from './money.js';
+// [2026-12-02 12:30 AM Johnny Chu - Chu Hoàng Anh] P2-3 — bộ giải giá DM14
+export { resolveUnitPrices } from './price-list.js';
+export type { UnitDef, PriceMap, ResolveInput } from './price-list.js';

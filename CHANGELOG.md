@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P2-3 — giá DM14)
+- 2026-12-02 — <!-- [2026-12-02 12:30 AM Johnny Chu - Chu Hoàng Anh] P2-3 --> `resolveUnitPrices` trong `@open-kiot/retail-kernel`: luật giá DM14 của hệ cũ (hàng chính chỉ giá công ty; hàng thường chi nhánh trước; quy đổi theo ĐVT tỉ lệ lớn nhất; giá 0 = chưa có giá) tính bằng bigint, 4 số lẻ. Golden G-L05 chạy đủ 10 ca.
+
 ### Thêm (P1-5, P1-6 — bộ nền cho dev)
 - 2026-12-02 — <!-- [2026-12-02 12:10 AM Johnny Chu - Chu Hoàng Anh] P1-5 / P1-6 --> Selfcheck thêm luật tĩnh (`tests/conformance/luat-ma.mjs`): RLS-1, SO-1, TIEN-1, HDR-1, DAI-1 (+ ZOD-34 chuyển sang); `tools/so-migration.mjs`. Ảnh Docker API + job `db-migrate` (profile `api`, cổng 8131, vai `kiot_app`). Sổ tay `docs/HUONG-DAN-DEV.md`; BACKLOG §Việc sẵn nhận.
 
