@@ -21,7 +21,8 @@
     "zod": "3.25.76",
     "@open-kiot/module-quay": "workspace:*",
     "@open-kiot/retail-kernel": "workspace:*",
-    "tsx": "4.19.2"
+    "tsx": "4.19.2",
+    "@open-kiot/module-ban-hang": "workspace:*"
   },
   "devDependencies": {
     "@types/pg": "8.11.10"

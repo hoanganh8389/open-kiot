@@ -22,7 +22,7 @@ const MONEY_FLOAT = [
   [/\bMath\.round\(/, 'Math.round — dùng divRound() (bigint)'],
 ];
 // Bảng sổ (chỉ thêm, R-KIOT-3): tên khớp mẫu này phải có trigger chặn UPDATE / DELETE trong cùng migration.
-const LEDGER_TABLE = /^kiot_(stock_move|cash_move|sale_payment|ledger\w*)$/;
+const LEDGER_TABLE = /^kiot_(stock_move|cash_move|sale_payment|sale_line|ledger\w*)$/; // [2026-12-02 12:45 AM Johnny Chu - Chu Hoàng Anh] P2-5 — thêm kiot_sale_line
 
 function walk(dir, re, acc = []) {
   if (!existsSync(dir)) return acc;

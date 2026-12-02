@@ -78,6 +78,8 @@ Thêm fixture vào `tests/golden/legacy/G-Lxx-*.json` có `source.repo/commit/fi
 | 409 khi chạy lại test | trùng `Idempotency-Key` với lần trước | thêm hậu tố theo lần chạy |
 | Tiếng Việt thành `?` khi curl trên Windows | terminal không gửi UTF-8 | gửi thân từ tệp: `--data-binary @tep.json` |
 | `GET /…/abc` trả 500 | hành vi lõi 0.7.7 (LOI-1) | đã ghi chờ báo open-silk |
+| Test RLS bằng SQL thấy hết dữ liệu | `bizcity_tenant_visible` trả **true khi chưa đặt** `bizcity.tenant_id` (lõi dựa vào request context) | luôn `SET LOCAL ROLE kiot_app` + `set_config('bizcity.tenant_id', …, true)` — xem `apps/api/test/luoc-do-ban.test.ts` |
+| Test SQL để lại rác | ghi thẳng vào `kiot_test` | bọc cả tệp trong `BEGIN … ROLLBACK`, dùng `SAVEPOINT` cho ca lỗi |
 
 ## 5. Trước khi mở PR
 

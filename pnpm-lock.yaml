@@ -29,6 +29,9 @@ importers:
       '@bizcity/platform':
         specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
         version: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
+      '@open-kiot/module-ban-hang':
+        specifier: workspace:*
+        version: link:../../modules/ban-hang
       '@open-kiot/module-quay':
         specifier: workspace:*
         version: link:../../modules/quay
@@ -82,6 +85,12 @@ importers:
       vite:
         specifier: 5.4.11
         version: 5.4.11(@types/node@20.17.6)
+
+  modules/ban-hang:
+    dependencies:
+      '@bizcity/platform':
+        specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
+        version: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
 
   modules/quay:
     dependencies:
