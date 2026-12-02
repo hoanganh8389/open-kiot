@@ -13,7 +13,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | **P2-2a** Danh mục cục bộ: nối `@bizcity/catalog` (item + mã + ĐVT, kho) vào migrate + server; màn Hàng hoá, ĐVT, Kho hiện ở web | §3.1 (catalog có sẵn module — chỉ nối) | tạo hàng có `item_id` ULID, nhiều ĐVT; RLS 2 cửa hàng; ảnh màn | — |
 | **P2-2b** Lớp ghi đè theo cửa hàng (bật bán, tên hiển thị, thứ tự, min / max) trong `entity_meta "kiot.*"` | §3.1 + ADR-0005 §4 | sửa được khi danh mục do Kế toán làm chủ; không đè trường chủ | P2-2a |
 | ~~**P2-3**~~ Bộ giải giá DM14 trong `retail-kernel` — ☑ xong (bảng giá theo cửa hàng làm cùng P2-2a) | §3.3 | ☑ 10/10 ca G-L05 + 2 ca biên | — |
-| **P2-5** Lược đồ bán: `kiot_sale`, `kiot_sale_line`, `kiot_sale_payment`, `kiot_stock_move` (chỉ thêm) + `defineDocumentType kiot.sale` | §3.1 (migration) + ADR-0002 | selfcheck RLS-1 / SO-1 đạt; trigger chặn sửa sổ có test | — |
+| ~~**P2-5**~~ Lược đồ bán `0202` (đơn, dòng, thanh toán, chuyển động kho chỉ thêm, số dư kho) + `kiot.sale` phản chiếu — ☑ xong | §3.1 + ADR-0002 | ☑ 11 test: ràng buộc tiền / SL ở CSDL, chỉ thêm, chống trừ kho hai lần, RLS vai `kiot_app` | — |
 | **P1-9** Đăng nhập thật (người dùng của lõi / SSO theo `BIZCITY-IDENTITY`), bỏ khoá dev ở web | §3.2 | web đăng nhập bằng tài khoản; test vai | — |
 | **P1-6b** Biên dịch API ra JS trong ảnh Docker (bỏ tsx khi chạy) | — | ảnh chạy `node dist/main.js`; kích thước ảnh giảm | — |
 | **P0-R2** Đọc module `pos` của open-ketoan (giá / khuyến mại phía máy chủ, ca, cách tắt theo tenant) | — | bổ sung research 01 / 04 + CONFLICTS | — |

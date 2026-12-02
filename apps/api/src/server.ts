@@ -16,6 +16,7 @@ import { MIGRATION_SOURCES } from './migrate.js';
 import { registerKiotAuthz } from './authz.js'; // đứng TRƯỚC module: tự đăng ký quyền khi nạp
 import { screensMetaAction, menuMetaAction } from '@bizcity/platform/entity/screen';
 import { Quay } from '@open-kiot/module-quay';
+import '@open-kiot/module-ban-hang'; // [2026-12-02 12:45 AM Johnny Chu - Chu Hoàng Anh] P2-5 — đăng ký loại chứng từ kiot.sale + quyền theo loại
 import { systemInfoAction } from './actions/system-info.js';
 
 export const APP_ID = 'open-kiot';

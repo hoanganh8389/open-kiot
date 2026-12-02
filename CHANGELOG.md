@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P2-5 — lược đồ bán)
+- 2026-12-02 — <!-- [2026-12-02 12:45 AM Johnny Chu - Chu Hoàng Anh] P2-5 --> Migration `0202_kiot_ban_hang`: `kiot_sale` (doc_ref `kiot.sale:<ULID>`, hai trục trạng thái bán / kế toán, tổng = trước thuế + thuế), `kiot_sale_line` (chụp giá / thuế / ĐVT; SL quy đổi = SL × tỉ lệ; quà 0 đồng), `kiot_sale_payment`, `kiot_stock_move` (có dấu, không trùng theo chứng từ + dòng + lý do), `kiot_stock_balance`; dòng / thanh toán / chuyển động **chỉ thêm** (trigger); RLS mọi bảng. Module `@open-kiot/module-ban-hang`: loại chứng từ `kiot.sale` phản chiếu + quyền theo loại. Selfcheck SO-1 tính cả `kiot_sale_line`.
+
 ### Thêm (P2-3 — giá DM14)
 - 2026-12-02 — <!-- [2026-12-02 12:30 AM Johnny Chu - Chu Hoàng Anh] P2-3 --> `resolveUnitPrices` trong `@open-kiot/retail-kernel`: luật giá DM14 của hệ cũ (hàng chính chỉ giá công ty; hàng thường chi nhánh trước; quy đổi theo ĐVT tỉ lệ lớn nhất; giá 0 = chưa có giá) tính bằng bigint, 4 số lẻ. Golden G-L05 chạy đủ 10 ca.
 
