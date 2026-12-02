@@ -47,6 +47,8 @@ Lõi `@bizcity/*` ghim **v0.7.7** (`opensilk.lock.json`). Cần sửa lõi ⇒ P
 
 Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qua action riêng.
 
+**Hàng hoá / ĐVT / kho / đối tác:** đã có từ `@bizcity/catalog` (`apps/api/src/catalog.ts`) — **không** tự tạo bảng hàng hoá. Tham chiếu hàng bằng `item_id` (ULID). Trường riêng của cửa hàng (bật bán, thứ tự, min / max) đi vào lớp ghi đè `kiot.*` (việc P2-2b), không sửa bảng catalog. `BIZCITY_INSTANCE` phải cố định cho mỗi bản cài thật (ghi vào `data_authority`).
+
 ### 3.2 Thêm một action ghi (bán, trả, mở ca…)
 
 `defineAction({ id: 'kiot.<thực-thể>.<động-từ>', permission: 'kiot:…', effect: 'write', idempotency: 'required', sideEffects: [...], input: z.object(...), output: …, expose: { http: { method: 'POST', path: '/api/v1/kiot/…' } }, handler })`.

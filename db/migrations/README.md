@@ -5,4 +5,5 @@
 - Tên tệp `02NN_kiot_<mo-ta>.sql`, chỉ thêm, không sửa tệp đã áp.
 - Mọi bảng có `tenant_id` phải `ENABLE` + `FORCE ROW LEVEL SECURITY` + policy `bizcity_tenant_visible(tenant_id)`.
 - Bảng sổ (bán, chuyển động kho) chỉ thêm: trigger chặn UPDATE / DELETE.
-- Chưa có tệp nào ở P1-2: lõi đã có bảng ánh xạ `entity_links`, bảng đầu tiên của Kiot đến ở P1-4.
+- Thứ tự áp: lõi `00xx` → Kiot `02xx` → gói `@bizcity/catalog` `09xx`. Bảng Kiot tham chiếu hàng bằng `item_id` (text ULID), **không** khoá ngoại sang bảng catalog (bản sao / ràng buộc muộn, SPINE R-SPINE-9).
+- Số kế tiếp: `node tools/so-migration.mjs <ten-ngan>`.

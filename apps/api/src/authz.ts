@@ -5,6 +5,7 @@
 //   Thu ngân chỉ bán và mở / đóng ca; sửa giá, giảm tay, huỷ, trả hàng thuộc quản lý cửa hàng (KB-QUYEN-01, G25).
 import { registerModulePermissions, type ModulePermissionDef } from '@bizcity/platform/core/auth';
 import { registerRoles } from '@bizcity/platform/core/roles';
+import { setupCatalog } from './catalog.js';
 
 export const KIOT_MODULE = 'kiot';
 
@@ -24,7 +25,8 @@ export const KIOT_PERMISSIONS: readonly ModulePermissionDef[] = [
   { key: 'kiot:ke-toan-gui', label: 'Gửi lại, tạm dừng, tiếp tục gửi chứng từ kế toán', risk: 'high' },
 ];
 
-const CASHIER = ['kiot:ban-hang-xem', 'kiot:ban-hang-lap', 'kiot:ca-mo', 'kiot:ca-khoa'];
+// [2026-12-02 01:05 AM Johnny Chu - Chu Hoàng Anh] P2-2a — thu ngân xem danh mục (tìm hàng khi bán); quản lý sửa danh mục cục bộ (catalog:write).
+const CASHIER = ['kiot:ban-hang-xem', 'kiot:ban-hang-lap', 'kiot:ca-mo', 'kiot:ca-khoa', 'catalog:read'];
 
 export const KIOT_ROLES = [
   { key: 'kiot_thu_ngan', label: 'Thu ngân', permissions: CASHIER },
@@ -32,7 +34,7 @@ export const KIOT_ROLES = [
     key: 'kiot_quan_ly',
     label: 'Quản lý cửa hàng',
     permissions: [...CASHIER, 'kiot:gia-sua', 'kiot:chiet-khau-sua', 'kiot:don-huy', 'kiot:tra-hang-lap', 'kiot:danh-muc-sua',
-      'kiot:cau-hinh-xem', 'kiot:ke-toan-xem'],
+      'kiot:cau-hinh-xem', 'kiot:ke-toan-xem', 'catalog:write'],
   },
 ] as const;
 
@@ -42,6 +44,7 @@ let registered = false;
 /** Đăng ký một lần cho mỗi tiến trình (lõi báo lỗi khi khai trùng). */
 export function registerKiotAuthz(): void {
   if (registered) return;
+  setupCatalog(); // quyền catalog:* phải có trong sổ trước khi khai vai dùng chúng
   registerModulePermissions(KIOT_MODULE, KIOT_PERMISSIONS);
   registerRoles(KIOT_MODULE, KIOT_ROLES.map((r) => ({ ...r, permissions: [...r.permissions] })));
   registered = true;

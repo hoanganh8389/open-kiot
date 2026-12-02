@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P2-2a — danh mục cục bộ)
+- 2026-12-02 — <!-- [2026-12-02 01:05 AM Johnny Chu - Chu Hoàng Anh] P2-2a --> Nối gói `@bizcity/catalog` v0.7.7 (phân loại, mặt hàng, ĐVT, cây đơn vị, kho, đối tác): migration `09xx` vào chuỗi migrate, action + màn danh mục vào API / web, quyền `catalog:read` cho thu ngân, `catalog:write` cho quản lý. Lần ghi đầu ⇒ `data_authority` = local cho đơn vị (bất biến S-2). `BIZCITY_INSTANCE` trong `.env.example`.
+
 ### Thêm (P2-5 — lược đồ bán)
 - 2026-12-02 — <!-- [2026-12-02 12:45 AM Johnny Chu - Chu Hoàng Anh] P2-5 --> Migration `0202_kiot_ban_hang`: `kiot_sale` (doc_ref `kiot.sale:<ULID>`, hai trục trạng thái bán / kế toán, tổng = trước thuế + thuế), `kiot_sale_line` (chụp giá / thuế / ĐVT; SL quy đổi = SL × tỉ lệ; quà 0 đồng), `kiot_sale_payment`, `kiot_stock_move` (có dấu, không trùng theo chứng từ + dòng + lý do), `kiot_stock_balance`; dòng / thanh toán / chuyển động **chỉ thêm** (trigger); RLS mọi bảng. Module `@open-kiot/module-ban-hang`: loại chứng từ `kiot.sale` phản chiếu + quyền theo loại. Selfcheck SO-1 tính cả `kiot_sale_line`.
 

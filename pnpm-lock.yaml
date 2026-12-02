@@ -23,9 +23,15 @@ importers:
 
   apps/api:
     dependencies:
+      '@bizcity/catalog':
+        specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-catalog-0.7.7.tgz
+        version: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-catalog-0.7.7.tgz
       '@bizcity/contracts':
         specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz
         version: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz
+      '@bizcity/module-sdk':
+        specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz
+        version: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz
       '@bizcity/platform':
         specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
         version: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
@@ -185,8 +191,16 @@ packages:
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
+  '@bizcity/catalog@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-catalog-0.7.7.tgz':
+    resolution: {tarball: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-catalog-0.7.7.tgz}
+    version: 0.7.7
+
   '@bizcity/contracts@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz':
     resolution: {tarball: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz}
+    version: 0.7.7
+
+  '@bizcity/module-sdk@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz':
+    resolution: {tarball: https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz}
     version: 0.7.7
 
   '@bizcity/platform@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz':
@@ -1500,9 +1514,30 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
+  '@bizcity/catalog@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-catalog-0.7.7.tgz':
+    dependencies:
+      '@bizcity/contracts': https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz
+      '@bizcity/module-sdk': https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz
+      '@bizcity/platform': https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
+      kysely: 0.27.4
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - pg-native
+      - supports-color
+
   '@bizcity/contracts@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz':
     dependencies:
       zod: 3.25.76
+
+  '@bizcity/module-sdk@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-module-sdk-0.7.7.tgz':
+    dependencies:
+      '@bizcity/contracts': https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-contracts-0.7.7.tgz
+      '@bizcity/platform': https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz
+      kysely: 0.27.4
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - pg-native
+      - supports-color
 
   '@bizcity/platform@https://github.com/hoanganh8389/open-silk/releases/download/v0.7.7/bizcity-platform-0.7.7.tgz':
     dependencies:
