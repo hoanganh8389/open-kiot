@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Thêm (P2-1 — động cơ tiền)
+- 2026-12-01 — <!-- [2026-12-01 11:05 PM Johnny Chu - Chu Hoàng Anh] P2-1 --> Gói `@open-kiot/retail-kernel` (thuần, không lõi / HTTP / SQL): `priceLine` (giá gồm VAT → gross / net / tax, làm tròn từng dòng), `sumLines`, `sumAmounts`, `cumulativeRefunds` (hoàn luỹ kế), `taxCodeOf`, số thập phân chuỗi ↔ bigint. Test nạp tự động mọi fixture `tests/golden/*` — thêm fixture là thêm test.
+
 ### Thêm (P1-3 — quyền, chính sách nâng lõi)
 - 2026-12-01 — <!-- [2026-12-01 10:40 PM Johnny Chu - Chu Hoàng Anh] P1-3 --> 13 quyền `kiot:*` + vai `kiot_thu_ngan`, `kiot_quan_ly` khai qua sổ của lõi; `bizcity.authz.json` sinh bằng `authzManifest()` của lõi (`pnpm authz:manifest`); action `kiot.system.info` (GET `/api/v1/kiot/system/info`, gác `kiot:cau-hinh-xem`); máy chủ dừng khởi động nếu action khai quyền chưa đăng ký. ADR-0003 §Nâng lõi: không chờ 0.8 / 1.0, zod tương thích 3 ∩ 4 (selfcheck `ZOD-34`), lên 0.8.0-beta.1 cùng open-ketoan, Kiot vào ma trận app của lõi.
 

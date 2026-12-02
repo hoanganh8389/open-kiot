@@ -34,7 +34,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 
 | PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
 |---|---|---|---|---|---|
-| P2-1 | `retail-kernel`: `priceLine`, `cumulativeRefunds`, kiểu tiền bigint, chuyển đổi chuỗi ↔ numeric (ADR-0011) | P1-1 | Mọi `G-L*` + `ketoan/*` chạy bằng Vitest | `pnpm test --filter retail-kernel` | ☐ |
+| P2-1 | `retail-kernel`: `priceLine`, `sumLines`, `cumulativeRefunds`, `taxCodeOf`, số thập phân chuỗi ↔ bigint (ADR-0011) | P1-1 | Mọi `G-L*` + `ketoan/*` chạy bằng Vitest | `pnpm test` | ☑ verified — 12 test (golden tự nạp mọi fixture, biên: KCT/0%, mũ/hex, CK > tiền, 3,5%, trả vượt, > 2^53); G-L05 để `todo` cho P2-3 |
 | P2-2 | Danh mục `local` qua `@bizcity/catalog` (item, mã, ĐVT, kho) + lớp ghi đè `kiot.*` | P1-4 | Bán được không cần Ketoan (dữ liệu mẫu) | `pnpm test` | ☐ |
 | P2-3 | Bộ giải giá DM14 + bảng giá theo shop | P2-1, P2-2 | 10 ca G-L05 | `pnpm test` | ☐ |
 | P2-4 | Chế độ `ketoan`: bản sao bằng `syncReceiver` từ `/api/v1/sync/:axis` + feed giá; cờ `data_authority`; từ chối ghi trường chủ | P2-2 | G17, G18 | `pnpm test` (Ketoan giả có chủ đích + một lần với Ketoan thật) | ☐ |
