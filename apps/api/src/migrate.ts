@@ -8,11 +8,14 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { runMigrations, type MigrationSource } from '@bizcity/platform/db/migrate';
 import { PLATFORM_MIGRATIONS_DIR } from '@bizcity/platform/db/paths';
+import { CATALOG_SOURCES } from './catalog.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const KIOT_MIGRATIONS_DIR = process.env.KIOT_MIGRATIONS_DIR || path.resolve(here, '../../../db/migrations');
 export const MIGRATION_SOURCES: MigrationSource[] = [
   { name: 'platform', dir: PLATFORM_MIGRATIONS_DIR },
+  // [2026-12-02 01:05 AM Johnny Chu - Chu Hoàng Anh] P2-2a — bảng danh mục của @bizcity/catalog (09xx, áp sau 02xx của Kiot theo tên tệp)
+  ...CATALOG_SOURCES,
   { name: 'kiot', dir: KIOT_MIGRATIONS_DIR },
 ];
 

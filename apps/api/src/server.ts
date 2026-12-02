@@ -18,6 +18,7 @@ import { screensMetaAction, menuMetaAction } from '@bizcity/platform/entity/scre
 import { Quay } from '@open-kiot/module-quay';
 import '@open-kiot/module-ban-hang'; // [2026-12-02 12:45 AM Johnny Chu - Chu Hoàng Anh] P2-5 — đăng ký loại chứng từ kiot.sale + quyền theo loại
 import { systemInfoAction } from './actions/system-info.js';
+import { setupCatalog } from './catalog.js';
 
 export const APP_ID = 'open-kiot';
 export const APP_VERSION = '0.0.0';
@@ -28,6 +29,7 @@ export const APP_VERSION = '0.0.0';
 export const ACTIONS: AnyActionDef[] = [
   aboutMetaAction, screensMetaAction, menuMetaAction, systemInfoAction,
   ...Object.values(Quay.actions),
+  ...setupCatalog().module.actions, // [2026-12-02 01:05 AM Johnny Chu - Chu Hoàng Anh] P2-2a — action danh mục của lõi
 ] as AnyActionDef[];
 
 /** Bảng tuyến cho action-client của web-shell: mã action ⇒ method + đường dẫn (chỉ action có HTTP). */

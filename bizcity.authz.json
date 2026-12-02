@@ -17,6 +17,18 @@
   ],
   "permissions": [
     {
+      "key": "catalog:read",
+      "label": "Xem danh mục chung",
+      "risk": "low",
+      "module": "catalog"
+    },
+    {
+      "key": "catalog:write",
+      "label": "Sửa danh mục chung",
+      "risk": "low",
+      "module": "catalog"
+    },
+    {
       "key": "kiot:ban-hang-lap",
       "label": "Bán hàng, thu tiền tại quầy",
       "risk": "low",
@@ -101,6 +113,8 @@
       "label": "Quản lý cửa hàng",
       "admin": false,
       "permissions": [
+        "catalog:read",
+        "catalog:write",
         "kiot:ban-hang-lap",
         "kiot:ban-hang-xem",
         "kiot:ca-khoa",
@@ -119,6 +133,7 @@
       "label": "Thu ngân",
       "admin": false,
       "permissions": [
+        "catalog:read",
         "kiot:ban-hang-lap",
         "kiot:ban-hang-xem",
         "kiot:ca-khoa",

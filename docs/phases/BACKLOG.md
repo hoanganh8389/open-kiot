@@ -10,7 +10,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 
 | Việc | Công thức (HUONG-DAN-DEV) | Đạt khi | Phụ thuộc |
 |---|---|---|---|
-| **P2-2a** Danh mục cục bộ: nối `@bizcity/catalog` (item + mã + ĐVT, kho) vào migrate + server; màn Hàng hoá, ĐVT, Kho hiện ở web | §3.1 (catalog có sẵn module — chỉ nối) | tạo hàng có `item_id` ULID, nhiều ĐVT; RLS 2 cửa hàng; ảnh màn | — |
+| ~~**P2-2a**~~ Danh mục cục bộ qua `@bizcity/catalog` (phân loại, mặt hàng, ĐVT, cây đơn vị, kho, đối tác) — ☑ xong | §3.1 | ☑ 6 test: `item_id` ULID, ĐVT Lốc_6, `data_authority` = local (S-2), thu ngân chỉ xem, cách ly 2 cửa hàng | — |
 | **P2-2b** Lớp ghi đè theo cửa hàng (bật bán, tên hiển thị, thứ tự, min / max) trong `entity_meta "kiot.*"` | §3.1 + ADR-0005 §4 | sửa được khi danh mục do Kế toán làm chủ; không đè trường chủ | P2-2a |
 | ~~**P2-3**~~ Bộ giải giá DM14 trong `retail-kernel` — ☑ xong (bảng giá theo cửa hàng làm cùng P2-2a) | §3.3 | ☑ 10/10 ca G-L05 + 2 ca biên | — |
 | ~~**P2-5**~~ Lược đồ bán `0202` (đơn, dòng, thanh toán, chuyển động kho chỉ thêm, số dư kho) + `kiot.sale` phản chiếu — ☑ xong | §3.1 + ADR-0002 | ☑ 11 test: ràng buộc tiền / SL ở CSDL, chỉ thêm, chống trừ kho hai lần, RLS vai `kiot_app` | — |
@@ -41,6 +41,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | P1-3 | Quyền & vai `kiot:*` (`registerModulePermissions`, `registerRoles`), `bizcity.authz.json` sinh bằng `authzManifest()` của lõi; action `kiot.system.info`; ADR-0003 §Nâng lõi; selfcheck ZOD-34 | P1-2 | Test 401 / 403 / 200; manifest khớp sổ | `pnpm test`; `users-check --repo .` | ☑ verified — nhánh `p1/quyen-zod`; 11/11 test; users-check ĐẠT; ZOD-34 bắt 3/3 mẫu thử |
 | P1-4 | **Mẫu màn quản trị đầu-cuối:** `kiot.quay` (quầy bán, lớp `record`) — migration `0201` có RLS → `modules/quay` (`defineEntity` + `defineScreen`) → `apps/web` (Vite + React 18.3.1 + web-shell `ScreenRenderer`, MVC, token `bizcity_ux@1`); đăng nhập dev `KIOT_DEV_AUTH` (mặc định tắt); `pnpm api:seed` | P1-3 | CRUD trên DB thật, RLS chặn tenant khác, ảnh màn | `pnpm test`; ảnh `docs/evidence/p1-4/` | ☑ verified — 9 test HTTP dưới vai `kiot_app` (tạo, chống gửi lặp, 400 thiếu khoá / sai mã, 403 thu ngân, cách ly 2 cửa hàng, menu theo quyền); chạy thật qua web :5180 → API :8130 |
 | P1-9 | Đăng nhập thật thay khoá dev (SSO / người dùng của lõi theo `BIZCITY-IDENTITY`) | P1-4 | web không cần `VITE_KIOT_DEV_KEY` | `pnpm test` + E2E | ☐ |
+| LOI-2 | Báo open-silk: gói `@bizcity/catalog` dùng tên quyền kiểu cũ `catalog:read` / `catalog:write` (users-check SC-USER-4 ghi chú) | — | issue ở open-silk | — | ☐ |
 | LOI-1 | Báo open-silk: `GET /…/:id` với id không phải số trả **500** (nên 400 / 404); ô bool trong form web-shell bị canh giữa. Test ghi nhận ở `apps/api/test/quay.test.ts` | — | issue / PR ở open-silk | — | ☐ (cần đồng ý mở issue) |
 | P1-7 | Đưa open-kiot vào ma trận app của lõi (`open-silk/tools/ma-tran-app.mjs`) | P1-3 | `pnpm run ma-tran -- --kiot …` ở open-silk chạy được | ở open-silk | ☐ (PR sang open-silk, cần đồng ý) |
 | P1-8 | Lên `0.8.0-beta.1` (zod 4) khi lõi phát hành **và** open-ketoan đã lên (ADR-0003 §Nâng lõi) | lõi phát hành beta.1; open-ketoan #831 merge | chỉ đổi phiên bản + `opensilk.lock.json`, test đủ | `pnpm kiem-loi && pnpm test` | ☐ chờ lõi |
