@@ -5,9 +5,9 @@
 //   KIOT_APP_ROLE ⇒ tạo vai NOLOGIN không siêu người dùng; API đặt DB_SET_ROLE = vai này để RLS có hiệu lực thật.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
 import { runMigrations, type MigrationSource } from '@bizcity/platform/db/migrate';
 import { PLATFORM_MIGRATIONS_DIR } from '@bizcity/platform/db/paths';
+import { ensureRuntimeRole } from '@bizcity/platform/db/runtime-role';
 import { CATALOG_SOURCES } from './catalog.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -19,28 +19,14 @@ export const MIGRATION_SOURCES: MigrationSource[] = [
   { name: 'kiot', dir: KIOT_MIGRATIONS_DIR },
 ];
 
-/** Tạo / cấp lại vai ứng dụng (chạy lại an toàn). Vai không đăng nhập; tài khoản kết nối SET ROLE sang (DB_SET_ROLE). */
-export async function ensureAppRole(connectionString: string, role: string): Promise<void> {
-  if (!/^[a-z_][a-z0-9_]{1,62}$/.test(role)) throw new Error(`Tên vai CSDL không hợp lệ: ${role}`);
-  const c = new pg.Client({ connectionString });
-  await c.connect();
-  try {
-    await c.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN NOSUPERUSER NOBYPASSRLS; END IF; END $$`);
-    await c.query(`GRANT ${role} TO CURRENT_USER`);
-    await c.query(`GRANT USAGE ON SCHEMA public TO ${role}`);
-    await c.query(`GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO ${role}`);
-    await c.query(`GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO ${role}`);
-    await c.query(`GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO ${role}`);
-  } finally {
-    await c.end();
-  }
-}
+// [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 (cll:0001, open-silk ADR-0013) — bỏ bản chép ensureAppRole: lõi (0.8.0-beta.8) cấp vai chạy bằng ensureRuntimeRole
+//   (@bizcity/platform/db/runtime-role — cùng quyền như cũ, kiểm tên trước khi kết nối, dựng câu bằng format('%I'), từ chối vai superuser / BYPASSRLS có sẵn).
 
 /** Áp mọi migration còn thiếu, rồi cấp vai ứng dụng nếu có cấu hình. Trả danh sách tệp vừa áp. */
 export async function migrateInstance(log: (m: string) => void = console.log): Promise<string[]> {
   const applied = await runMigrations(log, { sources: MIGRATION_SOURCES });
   const role = process.env.KIOT_APP_ROLE;
-  if (role) await ensureAppRole(process.env.DATABASE_URL!, role);
+  if (role) await ensureRuntimeRole(process.env.DATABASE_URL!, role);
   return applied;
 }
 

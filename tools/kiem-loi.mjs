@@ -42,7 +42,7 @@ for (const file of manifests(ROOT)) {
     }
   }
 }
-const versions = new Set(Object.values(lock.packages).map((p) => p.url.match(/-(\d+\.\d+\.\d+)\.tgz$/)?.[1]));
+const versions = new Set(Object.values(lock.packages).map((p) => p.url.match(/-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)\.tgz$/)?.[1])); // [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — nhận bản thử (0.8.0-beta.8)
 check(`một phiên bản cho mọi gói lõi (${[...versions].join(', ')})`, versions.size === 1 && versions.has(lock.version));
 
 if (!offline) {
