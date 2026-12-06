@@ -1,0 +1,59 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "open-kiot:obs-0001",
+  "observed_at": "2026-12-06T20:32:00+07:00",
+  "source": {
+    "repo": "open-kiot",
+    "ref": "4345fee480e7b19e18f20d4861ce1b988f0405f7",
+    "work_item": "CLL-05a",
+    "author": "nhóm Lõi — theo chỉ đạo Johnny Chu - Chu Hoàng Anh"
+  },
+  "capability_key": "db.runtime-role",
+  "trigger": "duplicate",
+  "problem": "App tự viết hàm ensureAppRole (apps/api/src/migrate.ts:23) để tạo vai CSDL NOLOGIN NOSUPERUSER NOBYPASSRLS và cấp quyền dữ liệu, cho API chạy dưới DB_SET_ROLE để RLS có hiệu lực. Cùng hàm, gần nguyên văn, có ở app khác — mỗi bản chép là một chỗ có thể lệch về bảo mật.",
+  "context": "Gọi sau runMigrations khi đặt KIOT_APP_ROLE. Dò bằng open-silk tools/ung-vien-loi.mjs (open-silk #428), ứng viên UV-ee5c62267a.",
+  "discovery": {
+    "searched": [
+      "open-silk tools/tim-loi.mjs \"app role\" / \"vai\"",
+      "open-silk packages/platform/src/db/{module-db,site-provisioner,client}.ts",
+      "open-silk packages/server/src/index.ts (/ready, migrate)"
+    ],
+    "existing_assets": [
+      "open-silk module-db.ts: vai mod_<khoá> cho schema module",
+      "open-silk site-provisioner.ts: vai đăng nhập theo site (nhiều site)",
+      "open-silk /ready: UAR_ROLE_PRIVILEGED, UAR_ROLE_DDL (chỉ báo, không cấp)"
+    ],
+    "result": "not_found",
+    "why_not_reuse": "Lõi chặn chạy sai vai nhưng chưa cấp vai chạy cho app một CSDL; hai tài sản có sẵn dành cho module và cho nhiều site."
+  },
+  "classification_proposed": "CAP-3",
+  "core_first_route_proposed": "A",
+  "scope": {
+    "confirmed_apps": [
+      "open-cake",
+      "open-kiot"
+    ],
+    "potential_apps": []
+  },
+  "alternatives": [
+    "Giữ bản ở từng app",
+    "Đưa vào khuôn templates/tarball-app (CAP-7)"
+  ],
+  "impact": {
+    "core_change": "yes",
+    "new_tables": 0,
+    "new_dependencies": 0
+  },
+  "evidence_refs": [
+    {
+      "kind": "other",
+      "ref": "open-silk docs/scoreboard/UNG-VIEN-LOI.md#UV-ee5c62267a",
+      "result": "not_applicable",
+      "note": "bảng sinh của ung-vien-loi; bằng chứng của giải pháp nằm ở ca cll:0001"
+    }
+  ],
+  "failure_refs": [],
+  "status": "triaged",
+  "case_ref": "cll:0001"
+}

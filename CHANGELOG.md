@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tài liệu (CLL-06 — sổ học năng lực)
+
+- 2026-12-06 — **Sổ học năng lực: quan sát đầu tiên `open-kiot:obs-0001`** (db.runtime-role; <!-- [2026-12-06 09:24 PM Johnny Chu - Chu Hoàng Anh] CLL-06 -->): hàm `ensureAppRole` (`apps/api/src/migrate.ts`) trùng gần nguyên văn với open-cake. Chủ dự án duyệt ca `cll:0001` (CAP-3) ở bizcity-platform; hướng xử lý: ADR-0013 của open-silk: `migrate({ runtimeRole })`; khi lên bản lõi có điểm này, xoá `ensureAppRole`. Chép khối "Lõi trước" + ô "Lõi hay app?" bản `bizcity_core_first@1` 1.3 (thêm dòng CLL; tra lõi bằng `open-silk/tools/tim-loi.mjs`). Chỉ tài liệu, không đổi mã.
+
 ### Thêm (P2-2a — danh mục cục bộ)
 - 2026-12-02 — <!-- [2026-12-02 01:05 AM Johnny Chu - Chu Hoàng Anh] P2-2a --> Nối gói `@bizcity/catalog` v0.7.7 (phân loại, mặt hàng, ĐVT, cây đơn vị, kho, đối tác): migration `09xx` vào chuỗi migrate, action + màn danh mục vào API / web, quyền `catalog:read` cho thu ngân, `catalog:write` cho quản lý. Lần ghi đầu ⇒ `data_authority` = local cho đơn vị (bất biến S-2). `BIZCITY_INSTANCE` trong `.env.example`.
 
