@@ -1,67 +1,66 @@
 # Open-Kiot 2.0
 
 <!-- [2026-12-01 09:22 PM Johnny Chu - Chu Hoàng Anh] INIT — repo Open-Kiot bản TypeScript trên OpenSilk; giai đoạn P0 (kiểm kê nguồn, chưa có mã ứng dụng). -->
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — chủ 2026-12-07: viết lại theo chuẩn tám mục (opensilk-growth docs/README-STANDARD.vi.md), giọng anh em dev; "Bất biến" và phần kỹ thuật dời xuống sau mục 7; thêm bản tiếng Anh README.en.md -->
 
-Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **OpenSilk** (`@bizcity/*`), PostgreSQL + Kysely, Fastify, React. Open-Kiot làm chủ giao dịch bán, thanh toán, trả hàng và sổ vận hành của cửa hàng. Chứng từ `sale` / `sale_return` gửi sang **Open-Ketoan** sau khi đã lưu; Open-Ketoan là nơi duy nhất định khoản và ghi sổ.
+**Tiếng Việt** · [English](README.en.md)
 
-> **Trạng thái: P1 — khởi tạo trên OpenSilk.** P0 đã chốt (11 ADR Chấp nhận, [câu hỏi chốt](docs/phases/CAU-HOI-P0.md)). Hướng đi: chạy độc lập trước, sẵn sàng đồng bộ Open-Ketoan theo chuẩn open-silk ([ROADMAP](docs/phases/ROADMAP.md)). Hiện có khung API trên lõi v0.7.7, chưa có nghiệp vụ bán.
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 1: mở đầu nói với anh em dev -->
+**Phần mềm bán hàng (POS) mã nguồn mở cho chuỗi cửa hàng, viết trên Open Silk: kế toán tắt, quầy vẫn bán.**
+
+Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, cái khó là tiền lẻ làm tròn, bấm hai lần ra hai hoá đơn, mất mạng thì quầy đứng, cuối ngày tiền két không khớp sổ. Open-Kiot giải mấy chuyện đó một lần trong lõi chung, để anh em chỉ viết phần riêng của cửa hàng mình. Mã và dữ liệu nằm trên máy của anh em, AI không phải tốn token dựng lại quyền, danh mục, chứng từ, và một shop cài lên là bán được, không cần chờ nối kế toán.
+
+> Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **OpenSilk** (`@bizcity/*`), PostgreSQL + Kysely, Fastify, React. Open-Kiot làm chủ giao dịch bán, thanh toán, trả hàng và sổ vận hành của cửa hàng. Chứng từ `sale` / `sale_return` gửi sang **Open-Ketoan** sau khi đã lưu; Open-Ketoan là nơi duy nhất định khoản và ghi sổ.
+
+**Trạng thái: đang làm nền, chưa bán được.** P0 (kiểm kê nguồn, 11 ADR) đã chốt; đã có khung API trên lõi Open Silk 0.8.0-beta.10, quyền, động cơ tiền, danh mục cục bộ và lược đồ bán. **Chưa có màn thanh toán, chưa gửi chứng từ sang Open-Ketoan.** Lộ trình: [ROADMAP](docs/phases/ROADMAP.md).
 
 <!-- opensilk:value:start -->
 <!-- opensilk:value:end -->
 
-## Bất biến
+## Nỗi đau và vì sao Dual Trust
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: bảng hai trục trích nguyên văn opensilk-growth brand/messaging.json › dualTrust.vi; vai của open-kiot theo docs/phases/ROADMAP.md (S-1…S-6) và ADR-0008, ADR-0011 -->
 
-1. **Kế toán tắt, quầy vẫn bán.** Bán = một transaction PostgreSQL (đơn + dòng + thanh toán + chuyển động kho + outbox); gửi chứng từ sau commit.
-2. **Một giao dịch không mất, không nhân đôi.** Khoá chống trùng theo ý định người bấm; `docKey@version` ổn định; nhận chứng từ (`pending`) khác ghi sổ (`posted`).
-3. **Tiền không dùng float.** `numeric(18,2)` trong DB, bigint / chuỗi thập phân trong mã, làm tròn từng dòng ([ADR-0011](docs/adr/ADR-0011-dong-co-tien.md)).
-4. **Mỗi dữ liệu một chủ.** Không đọc DB chéo; danh mục `local` hoặc `ketoan` theo từng tenant.
-5. **Lõi trước.** Dùng năng lực có sẵn của OpenSilk; thiếu thì đóng góp lên lõi.
+AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận.
 
-## Đọc gì trước
+| Technical Trust · OpenSilk Core | Business Trust · Business Specs + Open-Kế Toán |
+| --- | --- |
+| Bảo mật | Chuẩn nghiệp vụ |
+| Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
+| Phân quyền | Đúng doanh thu, chi phí |
+| An toàn giao dịch | Truy vết chứng từ |
+| Khả năng nâng cấp | Đối soát sổ sách |
+| Khôi phục hệ thống | Kiểm soát kế toán |
+| SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-| Tài liệu | Nội dung |
-|---|---|
-| [docs/brief/](docs/brief/) | Brief nhiệm vụ gốc |
-| [docs/research/00-SOURCE-INDEX.md](docs/research/00-SOURCE-INDEX.md) | Nguồn, commit, giới hạn bằng chứng |
-| [docs/research/01-legacy-source-inventory.md](docs/research/01-legacy-source-inventory.md) | Hệ cũ đang chạy thế nào (khác brief ở điểm nào) |
-| [docs/research/02-retail-business-canon.md](docs/research/02-retail-business-canon.md) | Luật nghiệp vụ bán lẻ, có bằng chứng |
-| [docs/research/03-react-reuse-matrix.md](docs/research/03-react-reuse-matrix.md) | Tái dùng React POS |
-| [docs/research/04-gap-analysis.md](docs/research/04-gap-analysis.md) | OpenSilk / Ketoan / Cake / Setup đáp ứng gì |
-| [docs/research/CONFLICTS.md](docs/research/CONFLICTS.md) | Mâu thuẫn và đề xuất xử lý |
-| [docs/adr/](docs/adr/) | ADR-0001…0011 (Chấp nhận 2026-12-01) |
-| [docs/phases/CAU-HOI-P0.md](docs/phases/CAU-HOI-P0.md) | **15 câu hỏi chốt P0**, mỗi câu có phương án và đề xuất |
-| [docs/phases/ROADMAP.md](docs/phases/ROADMAP.md) · [BACKLOG.md](docs/phases/BACKLOG.md) | Lộ trình P0–P8, từng PR |
-| [tests/golden/](tests/golden/) | Kịch bản G01–G30 và fixture vàng |
+<sub>Bảng nêu phạm vi của mỗi trục, không phải chứng nhận. Niềm tin là bằng chứng, không phải huy hiệu: trạng thái sống của từng phép kiểm nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận).</sub>
 
-## Bắt đầu làm
+POS là chỗ tiền chạm phần mềm nhiều nhất trong ngày, nên Open-Kiot chia việc rõ:
 
-Anh em dev đọc **[docs/HUONG-DAN-DEV.md](docs/HUONG-DAN-DEV.md)** rồi nhận việc ở [BACKLOG §Việc sẵn nhận](docs/phases/BACKLOG.md).
+- **Trục kỹ thuật** lấy từ lõi Open Silk: quyền và vai, tách dữ liệu theo đơn vị bằng RLS, chống gửi lặp theo `Idempotency-Key`, danh mục, chứng từ, ghim bản lõi bằng sha256.
+- **Trục nghiệp vụ:** Kiot giữ giao dịch bán của quầy; **Open-Kế Toán là nơi duy nhất ghi sổ**. Tiền không dùng số thực, làm tròn từng dòng, mã thuế và phương thức thanh toán đúng khuôn của Open-Kế Toán ngay từ đầu, nên nối kế toán sau không phải làm lại bảng.
 
-## Chạy thử (P1)
+**Trạng thái thật:** Open-Kiot chưa có báo cáo Dual Trust riêng; Open-Kế Toán đang ở mức `unverified` ([docs/geo.json của open-ketoan](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/geo.json)). Gửi chứng từ bán sang Open-Kế Toán là việc của P4, chưa làm.
 
-```bash
-corepack enable pnpm && pnpm install
-docker compose up -d db                 # PostgreSQL 16 ở 127.0.0.1:55530 (kiot + kiot_test)
-cp .env.example .env                    # đổi KIOT_DEV_KEY; apps/web/.env.local: VITE_KIOT_DEV_KEY=<cùng khoá>
-set -a; . ./.env; set +a
-env -u DB_SET_ROLE pnpm api:migrate     # migrate + seed chạy bằng chủ CSDL, không SET ROLE
-env -u DB_SET_ROLE pnpm api:seed        # đơn vị giả lập "cua-hang-mau"
-pnpm api:dev                            # API http://127.0.0.1:8130 (vai kiot_app, RLS bật)
-pnpm web:dev                            # web http://127.0.0.1:5180 — màn "Quầy bán"
-pnpm test                               # test trên kiot_test (PostgreSQL thật)
-```
+## Tiết kiệm được bao nhiêu
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: bảng thời gian trích opensilk-growth docs/POSITIONING.vi.md (timeTargets), số đo có ngày + nguồn -->
 
-## Kiểm
+Thời gian tới bản chạy được đầu tiên của quy trình chính (lưu dữ liệu thật, test nghiệm thu qua, chưa phải bản vận hành thật):
 
-```bash
-pnpm typecheck
-pnpm kiem-loi                                                 # ghim lõi open-silk (opensilk.lock.json) + sha256
-pnpm core:link ../open-silk                                   # máy dev: chạy Kiot trên bản open-silk cạnh bên (bizcity dev link-core); trả: pnpm core:unlink
-node tests/conformance/selfcheck.mjs                          # tài liệu bắt buộc + fixture vàng + thuật toán tiền ADR-0011
-node ../bizcity-platform/tools/standard-check.mjs --repo .    # khuôn repo
-node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json
-node ../bizcity-platform/tools/users-check.mjs --repo .       # quyền / vai (bizcity.authz.json)
-```
+| Loại phần mềm | Từ đầu (ước tính) | OpenSilk, chưa dùng skill (mục tiêu) | OpenSilk + skill (mục tiêu) |
+| --- | --- | --- | --- |
+| Kế toán doanh nghiệp | 4–8 tuần | 1–2 tuần | 1–3 ngày |
+| Quản lý kho | 2–4 tuần | 3–5 ngày | 4–8 giờ |
+| Cửa hàng cầm đồ | 3–5 tuần | khoảng 1 tuần | 1–2 ngày |
+| Cửa hàng thời trang, quần áo | 3–6 tuần | khoảng 1 tuần | 1–2 ngày |
+| CRM chăm sóc khách hàng | 2–4 tuần | 3–5 ngày | 4–8 giờ |
+| Một file Excel thành ứng dụng | 1–2 tuần | 1–2 ngày | 1–2 giờ |
+| Một tài liệu nghiệp vụ thành ứng dụng đơn giản | 1–2 tuần | khoảng 1 ngày | 10 phút |
+
+Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợp ngân hàng/thuế/vận chuyển, rà soát của kế toán viên, triển khai máy chủ, kiểm soát an toàn trước khi vận hành thật.
+
+Mục tiêu thiết kế và ước tính tham chiếu, chưa phải kết quả đo, không phải cam kết. Kết quả thật phụ thuộc phạm vi, tài liệu nghiệp vụ và cách triển khai. Bằng chứng sẽ công bố ở [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks). Con số "90%" của Open Silk cũng là mục tiêu, chưa phải kết quả đo.
+
+Số đo thật của repo này (nguồn: [CHANGELOG](CHANGELOG.md), 2026-12-07): **64 / 64 test** chạy trên PostgreSQL thật, `selfcheck` PASS, `kiem-loi` PASS (sha256 của lõi khớp bản phát hành).
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -87,7 +86,119 @@ node ../bizcity-platform/tools/users-check.mjs --repo .       # quyền / vai (b
 <sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
-## Giấy phép
+## Chạy thử nhanh
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: ba lệnh có thật trong package.json / docker-compose.yml; chạy bộ test trên PostgreSQL thật -->
+
+Chưa có màn bán để bấm thử và chưa có bản demo công khai. Hôm nay anh em chạy được bộ test (động cơ tiền, quyền, danh mục, lược đồ bán) trên PostgreSQL thật. Cần Node.js 22.12+ và Docker.
+
+```bash
+corepack enable pnpm && pnpm install
+docker compose up -d db      # PostgreSQL 16 ở 127.0.0.1:55530 (kiot + kiot_test)
+pnpm test                    # test chạy trên kiot_test
+```
+
+Muốn mở API và màn cấu hình quầy trên trình duyệt: xem [Chạy API và web](#chạy-api-và-web) bên dưới.
+
+## Trụ cột đã có
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 5: trạng thái theo CHANGELOG.md và docs/phases/ROADMAP.md; ghi rõ cái dùng lại từ Open Silk / open-ketoan -->
+
+| Trụ cột | Lấy từ | Trạng thái | Ở đâu |
+| --- | --- | --- | --- |
+| Khung API: lỗi chuẩn, đăng nhập, `/health`, `/health/ready`, migrate với vai `kiot_app` không vượt RLS | lõi Open Silk | có | [apps/api](apps/api) |
+| Ghim bản lõi bằng sha256, `pnpm kiem-loi` | Kiot + bản phát hành open-silk | có | [opensilk.lock.json](opensilk.lock.json) · [tools](tools) |
+| 13 quyền `kiot:*`, vai thu ngân / quản lý, `bizcity.authz.json` | lõi Open Silk (`authzManifest`) | có | [bizcity.authz.json](bizcity.authz.json) |
+| Động cơ tiền: bigint, làm tròn từng dòng, hoàn luỹ kế; giá DM14 | Kiot (`retail-kernel`), test theo ví dụ vàng của open-ketoan và hệ cũ | có | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
+| Danh mục cục bộ: hàng, ĐVT, kho, đối tác | lõi Open Silk (`@bizcity/catalog`) | có | [apps/api/src/catalog.ts](apps/api/src/catalog.ts) |
+| Lược đồ bán: đơn, dòng, thanh toán, chuyển động kho chỉ thêm, RLS | Kiot, chứng từ theo chuẩn lõi | có lược đồ, chưa có action bán | [modules/ban-hang](modules/ban-hang) |
+| Màn cấu hình quầy `kiot.quay` | lõi Open Silk (`defineEntity`, `@bizcity/web-shell`) | có | [modules/quay](modules/quay) · [apps/web](apps/web) |
+| Thanh toán một cửa hàng (P3), cổng kế toán gửi chứng từ sang Open-Kế Toán (P4) | Kiot + hợp đồng open-ketoan | dự kiến | [ROADMAP](docs/phases/ROADMAP.md) |
+| Trả hàng, ca, két (P5) · đơn từ Open-Cake (P6) · nhiều shop (P7) · chuyển đổi từ hệ cũ (P8) | | dự kiến | [ROADMAP](docs/phases/ROADMAP.md) |
+| Nghiên cứu nguồn, 11 ADR, kịch bản vàng | | có | [docs/research](docs/research/00-SOURCE-INDEX.md) · [docs/adr](docs/adr) |
+
+## Skill đi kèm và cách dùng
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill công khai, lệnh cài lấy từ README của từng repo -->
+
+Anh em muốn *build a POS system with Claude Code* (hay Cursor, Codex, Gemini CLI) trên nền có sẵn thay vì từ thư mục trống thì dùng các skill này:
+
+| Skill | Dùng khi | Lệnh / prompt mẫu |
+| --- | --- | --- |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | anh em làm bán hàng, kho, mua hàng nối kế toán và muốn AI dùng lại cái đã có | `node tools/opensilk.mjs install-skill --project ../my-pos` rồi hỏi agent: "Lập kế hoạch dùng lại danh mục, chứng từ, quyền của OpenSilk cho POS cửa hàng của tôi" |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | anh em muốn agent biết Open Silk có gì trước khi viết mã | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | bảng hàng hoá, giá, tồn kho đang nằm trong Excel | `npx -y github:hoanganh8389/excel-to-anything extract hang-hoa.xlsx --out .excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em có ảnh chụp phần mềm bán hàng đang dùng và muốn dựng lại màn | `npx skills add hoanganh8389/screenshot-to-anything` rồi: "Dựng lại màn bán hàng theo ảnh chụp này trên OpenSilk" |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | anh em có một trang mô tả quy trình bán của cửa hàng | `npx skills add hoanganh8389/clone-everything` rồi: "Dựng ứng dụng từ tài liệu nghiệp vụ docs/ban-hang.md" |
+
+## Các repo liên quan
+<!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 7: profile core không có khối ecosystem, bảng tay, chỉ repo công khai -->
+
+| Repo | Vai |
+| --- | --- |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | lõi kỹ thuật `@bizcity/*` mà Open-Kiot chạy trên |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | sổ kế toán, nơi duy nhất ghi sổ chứng từ bán / trả |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | CRM web, gửi yêu cầu đặt hàng sang quầy (P6) |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | bộ skill để agent dùng lại phần bán hàng, kho, kế toán |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | bằng chứng đo thời gian và token |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | chuẩn README, thông điệp, từ khoá |
+
+---
+
+## Phần kỹ thuật
+
+### Bất biến
+
+1. **Kế toán tắt, quầy vẫn bán.** Bán = một transaction PostgreSQL (đơn + dòng + thanh toán + chuyển động kho + outbox); gửi chứng từ sau commit.
+2. **Một giao dịch không mất, không nhân đôi.** Khoá chống trùng theo ý định người bấm; `docKey@version` ổn định; nhận chứng từ (`pending`) khác ghi sổ (`posted`).
+3. **Tiền không dùng float.** `numeric(18,2)` trong DB, bigint / chuỗi thập phân trong mã, làm tròn từng dòng ([ADR-0011](docs/adr/ADR-0011-dong-co-tien.md)).
+4. **Mỗi dữ liệu một chủ.** Không đọc DB chéo; danh mục `local` hoặc `ketoan` theo từng tenant.
+5. **Lõi trước.** Dùng năng lực có sẵn của OpenSilk; thiếu thì đóng góp lên lõi.
+
+### Đọc gì trước
+
+| Tài liệu | Nội dung |
+|---|---|
+| [docs/brief/](docs/brief/) | Brief nhiệm vụ gốc |
+| [docs/research/00-SOURCE-INDEX.md](docs/research/00-SOURCE-INDEX.md) | Nguồn, commit, giới hạn bằng chứng |
+| [docs/research/01-legacy-source-inventory.md](docs/research/01-legacy-source-inventory.md) | Hệ cũ đang chạy thế nào (khác brief ở điểm nào) |
+| [docs/research/02-retail-business-canon.md](docs/research/02-retail-business-canon.md) | Luật nghiệp vụ bán lẻ, có bằng chứng |
+| [docs/research/03-react-reuse-matrix.md](docs/research/03-react-reuse-matrix.md) | Tái dùng React POS |
+| [docs/research/04-gap-analysis.md](docs/research/04-gap-analysis.md) | OpenSilk / Ketoan / Cake / Setup đáp ứng gì |
+| [docs/research/CONFLICTS.md](docs/research/CONFLICTS.md) | Mâu thuẫn và đề xuất xử lý |
+| [docs/adr/](docs/adr/) | ADR-0001…0011 (Chấp nhận 2026-12-01) |
+| [docs/phases/CAU-HOI-P0.md](docs/phases/CAU-HOI-P0.md) | **15 câu hỏi chốt P0**, mỗi câu có phương án và đề xuất |
+| [docs/phases/ROADMAP.md](docs/phases/ROADMAP.md) · [BACKLOG.md](docs/phases/BACKLOG.md) | Lộ trình P0–P8, từng PR |
+| [tests/golden/](tests/golden/) | Kịch bản G01–G30 và fixture vàng |
+
+### Bắt đầu làm
+
+Anh em dev đọc **[docs/HUONG-DAN-DEV.md](docs/HUONG-DAN-DEV.md)** rồi nhận việc ở [BACKLOG §Việc sẵn nhận](docs/phases/BACKLOG.md).
+
+### Chạy API và web
+
+```bash
+corepack enable pnpm && pnpm install
+docker compose up -d db                 # PostgreSQL 16 ở 127.0.0.1:55530 (kiot + kiot_test)
+cp .env.example .env                    # đổi KIOT_DEV_KEY; apps/web/.env.local: VITE_KIOT_DEV_KEY=<cùng khoá>
+set -a; . ./.env; set +a
+env -u DB_SET_ROLE pnpm api:migrate     # migrate + seed chạy bằng chủ CSDL, không SET ROLE
+env -u DB_SET_ROLE pnpm api:seed        # đơn vị giả lập "cua-hang-mau"
+pnpm api:dev                            # API http://127.0.0.1:8130 (vai kiot_app, RLS bật)
+pnpm web:dev                            # web http://127.0.0.1:5180 — màn "Quầy bán" (cấu hình quầy)
+pnpm test                               # test trên kiot_test (PostgreSQL thật)
+```
+
+### Kiểm
+
+```bash
+pnpm typecheck
+pnpm kiem-loi                                                 # ghim lõi open-silk (opensilk.lock.json) + sha256
+pnpm core:link ../open-silk                                   # máy dev: chạy Kiot trên bản open-silk cạnh bên (bizcity dev link-core); trả: pnpm core:unlink
+node tests/conformance/selfcheck.mjs                          # tài liệu bắt buộc + fixture vàng + thuật toán tiền ADR-0011
+node ../bizcity-platform/tools/standard-check.mjs --repo .    # khuôn repo
+node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json
+node ../bizcity-platform/tools/users-check.mjs --repo .       # quyền / vai (bizcity.authz.json)
+```
+
+### Giấy phép
 
 GPL-2.0-or-later — xem [LICENSE](LICENSE).
 
