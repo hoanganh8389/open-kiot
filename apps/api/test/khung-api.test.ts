@@ -71,9 +71,9 @@ describe('P1-2 khung API', () => {
     expect(rows[0]!.relrowsecurity).toBe(true);
   });
 
-  it('action lõi core.meta.about qua HTTP trả phiên bản Open Silk 0.8.0-beta.8', async () => {
+  it('action lõi core.meta.about qua HTTP trả phiên bản Open Silk 0.8.0-beta.10', async () => {
     const r = await app.inject({ method: 'GET', url: '/api/v1/meta/about' });
     expect(r.statusCode).toBe(200);
-    expect(JSON.stringify(r.json())).toContain('0.8.0-beta.8'); // [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.0-beta.8
+    expect(JSON.stringify(r.json())).toContain('0.8.0-beta.10'); // [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.0-beta.8 · [2026-12-07 05:26 PM Johnny Chu - Chu Hoàng Anh] CLL-06 (cll:0002) — lõi 0.8.0-beta.10
   });
 });

@@ -1,8 +1,8 @@
 {
   "schema": "opensilk_lock@1",
-  "_note": "[2026-12-01 10:05 PM Johnny Chu - Chu Hoàng Anh] P1-1 — ghim lõi open-silk bằng sha256 từng tgz (pnpm-lock không lưu integrity cho tarball URL). Kiểm: pnpm kiem-loi. Nâng lõi = sửa version + url + sha256 ở đây và trong package.json cùng PR. [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — nâng 0.7.7 → 0.8.0-beta.8 (sha256 từ SHA256SUMS của bản phát hành; bỏ @bizcity/accounting-contracts — lõi đã xoá ở 0.8.0-beta.3, app không dùng; zod / kysely / fastify-type-provider-zod theo bản lõi).",
-  "version": "0.8.0-beta.8",
-  "release": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.8",
+  "_note": "[2026-12-01 10:05 PM Johnny Chu - Chu Hoàng Anh] P1-1 — ghim lõi open-silk bằng sha256 từng tgz (pnpm-lock không lưu integrity cho tarball URL). Kiểm: pnpm kiem-loi. Nâng lõi = sửa version + url + sha256 ở đây và trong package.json cùng PR. [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — nâng 0.7.7 → 0.8.0-beta.8 (sha256 từ SHA256SUMS của bản phát hành; bỏ @bizcity/accounting-contracts — lõi đã xoá ở 0.8.0-beta.3, app không dùng; zod / kysely / fastify-type-provider-zod theo bản lõi). [2026-12-07 05:23 PM Johnny Chu - Chu Hoàng Anh] CLL-06 (cll:0002, open-silk ADR-0014) — nâng 0.8.0-beta.8 → 0.8.0-beta.10 (sha256 từ SHA256SUMS của bản phát hành); thêm @bizcity/cli (dev: bizcity dev link-core / doctor --tim) và @bizcity/server (phụ thuộc của cli, ghim cùng bản).",
+  "version": "0.8.0-beta.10",
+  "release": "https://github.com/hoanganh8389/open-silk/releases/tag/v0.8.0-beta.10",
   "sharedDeps": {
     "zod": "4.6.7",
     "kysely": "0.28.20",
@@ -11,10 +11,12 @@
     "pg": "8.13.1"
   },
   "packages": {
-    "@bizcity/contracts": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-contracts-0.8.0-beta.8.tgz", "sha256": "d99c8d2c31371e99143a514dcd0ecb93870cc983d987e9d3dad74bd4b69816f7" },
-    "@bizcity/platform": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-platform-0.8.0-beta.8.tgz", "sha256": "733796cdce21334082856601cd5e7460274dda49edca787dc880ab1b013ee377" },
-    "@bizcity/module-sdk": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-module-sdk-0.8.0-beta.8.tgz", "sha256": "57f0d8dd7f6864e2842ce0325b96cd15828d1ae015d9eb734c10eb51989c15de" },
-    "@bizcity/catalog": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-catalog-0.8.0-beta.8.tgz", "sha256": "b29d3d2b245ae091d30f219028cbbde29dcc0e0c301d5f3a947eda610b41f8c1" },
-    "@bizcity/web-shell": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-web-shell-0.8.0-beta.8.tgz", "sha256": "1f8e3968ac2526e178512668e01015bd9e13a47f600ba4bfdb69c2de1ca40fc7" }
+    "@bizcity/contracts": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-contracts-0.8.0-beta.10.tgz", "sha256": "a55da4754b54237a7127475ce11f2cdcf9957c2ac720266e2a7133f3fdc0ba78" },
+    "@bizcity/platform": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-platform-0.8.0-beta.10.tgz", "sha256": "43befc94d933d6c042cbbe5890b18b431fb2710e5b2672538ba9dfb827855e78" },
+    "@bizcity/module-sdk": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-module-sdk-0.8.0-beta.10.tgz", "sha256": "86224fb33f9f58e2354dd811ebb57264193006465315b01864781d762125bcc1" },
+    "@bizcity/catalog": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-catalog-0.8.0-beta.10.tgz", "sha256": "f2843d897802116e6a00906c8b9dbc1b4cf0518b531210885de5d8290e3bb6be" },
+    "@bizcity/web-shell": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-web-shell-0.8.0-beta.10.tgz", "sha256": "c89445fe40843c246ab075db4a2e63a97f3d3dd49756b112df9ce9f3ee93cbdc" },
+    "@bizcity/server": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-server-0.8.0-beta.10.tgz", "sha256": "a1af1d9f82628cb0b2c9c9ec5f5eaa2898ea4ce1cb0cee5696341a88e945c821" },
+    "@bizcity/cli": { "url": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-cli-0.8.0-beta.10.tgz", "sha256": "5bc48659e0f98077dab8db073ff96b08a50485e01e5833e668539e5f55c0fa12" }
   }
 }
