@@ -55,7 +55,8 @@ pnpm test                               # test trên kiot_test (PostgreSQL thậ
 
 ```bash
 pnpm typecheck
-pnpm kiem-loi                                                 # ghim lõi open-silk v0.7.7 + sha256
+pnpm kiem-loi                                                 # ghim lõi open-silk (opensilk.lock.json) + sha256
+pnpm core:link ../open-silk                                   # máy dev: chạy Kiot trên bản open-silk cạnh bên (bizcity dev link-core); trả: pnpm core:unlink
 node tests/conformance/selfcheck.mjs                          # tài liệu bắt buộc + fixture vàng + thuật toán tiền ADR-0011
 node ../bizcity-platform/tools/standard-check.mjs --repo .    # khuôn repo
 node ../bizcity-platform/tools/spine-check.mjs --manifest bizcity.app.json

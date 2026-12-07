@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Đổi (lõi Open Silk 0.8.0-beta.10 — dùng CLI của lõi `@bizcity/cli`, ca `cll:0002`)
+
+- 2026-12-07 — <!-- [2026-12-07 05:27 PM Johnny Chu - Chu Hoàng Anh] CLL-06 (cll:0002) --> Gói lõi `@bizcity/*` 0.8.0-beta.8 → **0.8.0-beta.10** (tarball của bản phát hành). `opensilk.lock.json` ghim beta.10 (sha256 từ SHA256SUMS), thêm `@bizcity/cli` và `@bizcity/server` (phụ thuộc của cli, cùng bản). Cây chỉ có một bản lõi, một bản zod / kysely.
+- Thêm `@bizcity/cli` (devDependency): `pnpm core:link <thư mục open-silk>` / `pnpm core:unlink` chạy Kiot trên bản open-silk ở máy dev, qua `bizcity dev link-core` của lõi. `tools/loi-dev.mjs` gọi lệnh đó cho **mọi** gói workspace có lõi (apps/api, apps/web, modules/ban-hang, modules/quay): nối thiếu một gói là app chạy hai bản lõi. Chỉ máy dev, CI ⇒ từ chối; package.json và các tệp khoá không đổi. `pnpm core:tim <từ khoá> --core <thư mục open-silk>` tra lỗi / mã của lõi (`bizcity doctor --tim`).
+- Kiểm: typecheck, 64 / 64 test (Postgres thật, có `apps/api/test/loi-dev.test.ts`), `selfcheck` PASS, `kiem-loi` PASS. Thử thật: nối vào bản open-silk `main` build sẵn ⇒ cả apps/api và modules/quay nạp `@bizcity/platform` của bản đó; test chạy trên lõi nối; `core:unlink` ⇒ về bản ghim, git sạch.
+
 ### Đổi (lõi Open Silk 0.8.0-beta.8 — bỏ bản chép `ensureAppRole`, ca `cll:0001`)
 
 - 2026-12-07 — <!-- [2026-12-07 12:45 AM Johnny Chu - Chu Hoàng Anh] CLL-06 --> Gói lõi `@bizcity/*` 0.7.7 → **0.8.0-beta.8** (tarball của bản phát hành). Hàm tự viết `ensureAppRole` bị xoá: job migrate và `freshDb` của test gọi `ensureRuntimeRole` của lõi (`@bizcity/platform/db/runtime-role`, open-silk ADR-0013), vẫn theo `KIOT_APP_ROLE`. Cùng quyền như cũ; thêm: kiểm tên trước khi kết nối, câu lệnh dựng bằng `format('%I')`, từ chối vai có sẵn là superuser / BYPASSRLS.

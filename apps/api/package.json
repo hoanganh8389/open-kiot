@@ -12,10 +12,10 @@
     "start": "tsx src/main.ts"
   },
   "dependencies": {
-    "@bizcity/catalog": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-catalog-0.8.0-beta.8.tgz",
-    "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-contracts-0.8.0-beta.8.tgz",
-    "@bizcity/module-sdk": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-module-sdk-0.8.0-beta.8.tgz",
-    "@bizcity/platform": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.8/bizcity-platform-0.8.0-beta.8.tgz",
+    "@bizcity/catalog": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-catalog-0.8.0-beta.10.tgz",
+    "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-contracts-0.8.0-beta.10.tgz",
+    "@bizcity/module-sdk": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-module-sdk-0.8.0-beta.10.tgz",
+    "@bizcity/platform": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-platform-0.8.0-beta.10.tgz",
     "@open-kiot/module-ban-hang": "workspace:*",
     "@open-kiot/module-quay": "workspace:*",
     "@open-kiot/retail-kernel": "workspace:*",

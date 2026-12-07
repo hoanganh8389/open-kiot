@@ -51,7 +51,7 @@ describe('P1-3 quyền kiot:*', () => {
     const r = await get(KEYS.quanLy);
     expect(r.statusCode).toBe(200);
     const data = r.json().data;
-    expect(data.openSilk).toBe('0.8.0-beta.8'); // [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.0-beta.8
+    expect(data.openSilk).toBe('0.8.0-beta.10'); // [2026-12-07 12:50 AM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.0-beta.8 · [2026-12-07 05:26 PM Johnny Chu - Chu Hoàng Anh] CLL-06 (cll:0002) — lõi 0.8.0-beta.10
     expect(data.permissions).toHaveLength(13);
     expect(data.permissions.every((p: { key: string }) => /^kiot:[a-z][a-z0-9-]*$/.test(p.key))).toBe(true);
   });
