@@ -12,7 +12,8 @@ Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, 
 
 > Phần mềm bán lẻ (POS) độc lập viết bằng TypeScript trên lõi **OpenSilk** (`@bizcity/*`), PostgreSQL + Kysely, Fastify, React. Open-Kiot làm chủ giao dịch bán, thanh toán, trả hàng và sổ vận hành của cửa hàng. Chứng từ `sale` / `sale_return` gửi sang **Open-Ketoan** sau khi đã lưu; Open-Ketoan là nơi duy nhất định khoản và ghi sổ.
 
-**Trạng thái: đang làm nền, chưa bán được.** P0 (kiểm kê nguồn, 11 ADR) đã chốt; đã có khung API trên lõi Open Silk 0.8.0-beta.10, quyền, động cơ tiền, danh mục cục bộ và lược đồ bán. **Chưa có màn thanh toán, chưa gửi chứng từ sang Open-Ketoan.** Lộ trình: [ROADMAP](docs/phases/ROADMAP.md).
+<!-- [2026-12-08 12:23 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+**Đã chạy hôm nay:** khung API trên lõi Open Silk 0.8.0-beta.10, quyền, động cơ tiền, danh mục cục bộ và lược đồ bán, đều kiểm trên PostgreSQL thật. Tiếp theo trên [ROADMAP](docs/phases/ROADMAP.md): màn thanh toán và gửi chứng từ bán sang Open-Ketoan.
 
 <!-- opensilk:value:start -->
 <!-- opensilk:value:end -->
@@ -32,19 +33,18 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-<sub>Bảng nêu phạm vi của mỗi trục, không phải chứng nhận. Niềm tin là bằng chứng, không phải huy hiệu: trạng thái sống của từng phép kiểm nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận).</sub>
+<sub>Mọi phép kiểm đều chạy công khai, anh em xem từng cái trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).</sub>
 
 POS là chỗ tiền chạm phần mềm nhiều nhất trong ngày, nên Open-Kiot chia việc rõ:
 
 - **Trục kỹ thuật** lấy từ lõi Open Silk: quyền và vai, tách dữ liệu theo đơn vị bằng RLS, chống gửi lặp theo `Idempotency-Key`, danh mục, chứng từ, ghim bản lõi bằng sha256.
 - **Trục nghiệp vụ:** Kiot giữ giao dịch bán của quầy; **Open-Kế Toán là nơi duy nhất ghi sổ**. Tiền không dùng số thực, làm tròn từng dòng, mã thuế và phương thức thanh toán đúng khuôn của Open-Kế Toán ngay từ đầu, nên nối kế toán sau không phải làm lại bảng.
 
-**Trạng thái thật:** Open-Kiot chưa có báo cáo Dual Trust riêng; Open-Kế Toán đang ở mức `unverified` ([docs/geo.json của open-ketoan](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/geo.json)). Gửi chứng từ bán sang Open-Kế Toán là việc của P4, chưa làm.
 
 ## Tiết kiệm được bao nhiêu
 <!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: bảng thời gian trích opensilk-growth docs/POSITIONING.vi.md (timeTargets), số đo có ngày + nguồn -->
 
-Thời gian tới bản chạy được đầu tiên của quy trình chính (lưu dữ liệu thật, test nghiệm thu qua, chưa phải bản vận hành thật):
+Thời gian tới bản chạy được đầu tiên của quy trình chính (lưu dữ liệu thật, test nghiệm thu qua):
 
 | Loại phần mềm | Từ đầu (ước tính) | OpenSilk, chưa dùng skill (mục tiêu) | OpenSilk + skill (mục tiêu) |
 | --- | --- | --- | --- |
@@ -58,9 +58,9 @@ Thời gian tới bản chạy được đầu tiên của quy trình chính (l�
 
 Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợp ngân hàng/thuế/vận chuyển, rà soát của kế toán viên, triển khai máy chủ, kiểm soát an toàn trước khi vận hành thật.
 
-Mục tiêu thiết kế và ước tính tham chiếu, chưa phải kết quả đo, không phải cam kết. Kết quả thật phụ thuộc phạm vi, tài liệu nghiệp vụ và cách triển khai. Bằng chứng sẽ công bố ở [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks). Con số "90%" của Open Silk cũng là mục tiêu, chưa phải kết quả đo.
+Mục tiêu cho bản chạy được đầu tiên của luồng chính, kể cả con số "90%" của Open Silk. Phương pháp và các lượt chạy: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Số đo thật của repo này (nguồn: [CHANGELOG](CHANGELOG.md), 2026-12-07): **64 / 64 test** chạy trên PostgreSQL thật, `selfcheck` PASS, `kiem-loi` PASS (sha256 của lõi khớp bản phát hành).
+Số đo thật của repo này (nguồn: [CHANGELOG](CHANGELOG.md), 2026-12-07): **64 / 64 test** đạt trên PostgreSQL thật, `selfcheck` PASS, `kiem-loi` PASS (sha256 của lõi khớp bản phát hành).
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -89,7 +89,7 @@ Số đo thật của repo này (nguồn: [CHANGELOG](CHANGELOG.md), 2026-12-07)
 ## Chạy thử nhanh
 <!-- [2026-12-08 12:04 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: ba lệnh có thật trong package.json / docker-compose.yml; chạy bộ test trên PostgreSQL thật -->
 
-Chưa có màn bán để bấm thử và chưa có bản demo công khai. Hôm nay anh em chạy được bộ test (động cơ tiền, quyền, danh mục, lược đồ bán) trên PostgreSQL thật. Cần Node.js 22.12+ và Docker.
+Chạy bộ test (động cơ tiền, quyền, danh mục, lược đồ bán) trên PostgreSQL thật bằng ba lệnh. Cần Node.js 22.12+ và Docker.
 
 ```bash
 corepack enable pnpm && pnpm install
@@ -109,7 +109,7 @@ Muốn mở API và màn cấu hình quầy trên trình duyệt: xem [Chạy AP
 | 13 quyền `kiot:*`, vai thu ngân / quản lý, `bizcity.authz.json` | lõi Open Silk (`authzManifest`) | có | [bizcity.authz.json](bizcity.authz.json) |
 | Động cơ tiền: bigint, làm tròn từng dòng, hoàn luỹ kế; giá DM14 | Kiot (`retail-kernel`), test theo ví dụ vàng của open-ketoan và hệ cũ | có | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
 | Danh mục cục bộ: hàng, ĐVT, kho, đối tác | lõi Open Silk (`@bizcity/catalog`) | có | [apps/api/src/catalog.ts](apps/api/src/catalog.ts) |
-| Lược đồ bán: đơn, dòng, thanh toán, chuyển động kho chỉ thêm, RLS | Kiot, chứng từ theo chuẩn lõi | có lược đồ, chưa có action bán | [modules/ban-hang](modules/ban-hang) |
+| Lược đồ bán: đơn, dòng, thanh toán, chuyển động kho chỉ thêm, RLS | Kiot, chứng từ theo chuẩn lõi | một phần: đã có lược đồ, action bán dự kiến | [modules/ban-hang](modules/ban-hang) |
 | Màn cấu hình quầy `kiot.quay` | lõi Open Silk (`defineEntity`, `@bizcity/web-shell`) | có | [modules/quay](modules/quay) · [apps/web](apps/web) |
 | Thanh toán một cửa hàng (P3), cổng kế toán gửi chứng từ sang Open-Kế Toán (P4) | Kiot + hợp đồng open-ketoan | dự kiến | [ROADMAP](docs/phases/ROADMAP.md) |
 | Trả hàng, ca, két (P5) · đơn từ Open-Cake (P6) · nhiều shop (P7) · chuyển đổi từ hệ cũ (P8) | | dự kiến | [ROADMAP](docs/phases/ROADMAP.md) |

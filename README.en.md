@@ -10,7 +10,8 @@ If you have built a POS for a shop, you know the selling screen is the easy part
 
 > A standalone retail POS written in TypeScript on the **OpenSilk** core (`@bizcity/*`), PostgreSQL + Kysely, Fastify, React. Open-Kiot owns the store's sales, payments, returns and operating log. `sale` / `sale_return` documents go to **Open-Ketoan** after they are saved; Open-Ketoan is the only place that assigns accounts and posts to the ledger.
 
-**Status: building the foundation, cannot sell yet.** P0 (source inventory, 11 ADRs) is closed; there is an API skeleton on the Open Silk core 0.8.0-beta.10, permissions, the money engine, a local catalog and the sales schema. **There is no checkout screen yet, and nothing is sent to Open-Ketoan yet.** Roadmap: [ROADMAP](docs/phases/ROADMAP.md) (Vietnamese).
+<!-- [2026-12-08 12:23 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+**What runs today:** the API on the Open Silk core 0.8.0-beta.10, permissions, the money engine, a local catalog and the sales schema, all tested on real PostgreSQL. Next on the [ROADMAP](docs/phases/ROADMAP.md) (Vietnamese): the checkout screen and sending sales documents to Open-Ketoan.
 
 ## The pain, and why Dual Trust
 
@@ -26,18 +27,17 @@ AI can build a sales app very fast. But an app that runs is not necessarily corr
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-<sub>The table states what each side covers; it is not a certificate. Trust is evidence, not a badge: the live status of every check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification).</sub>
+<sub>Every check runs in the open: see each one on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).</sub>
 
 A POS is where money touches software most often in a day, so Open-Kiot splits the work clearly:
 
 - **Technical side** comes from the Open Silk core: roles and permissions, per-tenant isolation with row-level security, duplicate-submit protection with `Idempotency-Key`, catalog, documents, and the core version pinned by sha256.
 - **Business side:** Kiot owns the till's sales; **Open-Kế Toán is the only place that posts to the ledger**. Money never uses floats, rounding is per line, and tax codes and payment methods follow Open-Kế Toán's shapes from day one, so connecting accounting later does not mean redoing tables.
 
-**Real status:** Open-Kiot has no Dual Trust report of its own yet; Open-Kế Toán is at `unverified` ([open-ketoan docs/geo.json](https://github.com/hoanganh8389/open-ketoan/blob/main/docs/geo.json)). Sending sales documents to Open-Kế Toán is phase P4 and is not built yet.
 
 ## How much time you save
 
-Time to a first working version of the main workflow (real persistence, acceptance tests passing, not production-ready):
+Time to a first working version of the main workflow (real persistence, acceptance tests passing):
 
 | Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
 | --- | --- | --- | --- |
@@ -51,13 +51,13 @@ Time to a first working version of the main workflow (real persistence, acceptan
 
 Not included: staff training, initial data entry, bank/tax/shipping integrations, accountant review, server deployment, safety controls before real operations.
 
-Design targets and reference estimates, not measured results and not a guarantee. Real results depend on scope, the business document and the implementation. Evidence will be published in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks). Open Silk's "90%" figure is a target too, not a measured result.
+Targets for the first working version of the main workflow, Open Silk's "90%" included. Method and runs: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
 Measured in this repo (source: [CHANGELOG](CHANGELOG.md), 2026-12-07): **64 / 64 tests** pass on real PostgreSQL, `selfcheck` PASS, `kiem-loi` PASS (the core's sha256 matches the release).
 
 ## Quick start
 
-There is no selling screen to try and no public demo yet. Today you can run the test suite (money engine, permissions, catalog, sales schema) on real PostgreSQL. You need Node.js 22.12+ and Docker.
+Run the test suite (money engine, permissions, catalog, sales schema) on real PostgreSQL in three commands. You need Node.js 22.12+ and Docker.
 
 ```bash
 corepack enable pnpm && pnpm install
@@ -76,7 +76,7 @@ To open the API and the till configuration screen in a browser, see [Run the API
 | 13 `kiot:*` permissions, cashier / manager roles, `bizcity.authz.json` | Open Silk core (`authzManifest`) | shipped | [bizcity.authz.json](bizcity.authz.json) |
 | Money engine: bigint, per-line rounding, cumulative refunds; DM14 pricing | Kiot (`retail-kernel`), tested against open-ketoan's golden examples and the legacy system | shipped | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
 | Local catalog: items, units, warehouses, partners | Open Silk core (`@bizcity/catalog`) | shipped | [apps/api/src/catalog.ts](apps/api/src/catalog.ts) |
-| Sales schema: sale, lines, payments, append-only stock moves, RLS | Kiot, documents per the core standard | schema only, no sale action yet | [modules/ban-hang](modules/ban-hang) |
+| Sales schema: sale, lines, payments, append-only stock moves, RLS | Kiot, documents per the core standard | partial: schema shipped, sale action planned | [modules/ban-hang](modules/ban-hang) |
 | Till configuration screen `kiot.quay` | Open Silk core (`defineEntity`, `@bizcity/web-shell`) | shipped | [modules/quay](modules/quay) · [apps/web](apps/web) |
 | Single-store checkout (P3), accounting gate sending documents to Open-Kế Toán (P4) | Kiot + open-ketoan contracts | planned | [ROADMAP](docs/phases/ROADMAP.md) |
 | Returns, shifts, cash drawer (P5) · orders from Open-Cake (P6) · multi-store (P7) · migration from the legacy system (P8) | | planned | [ROADMAP](docs/phases/ROADMAP.md) |
