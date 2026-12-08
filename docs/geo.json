@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "open-kiot",
+  "derived_from": null,
+  "kind": "business-app",
+  "summary": {
+    "en": "Open-source retail POS for store chains on OpenSilk, posting sales to open-ketoan.",
+    "vi": "POS bán lẻ mã nguồn mở cho chuỗi cửa hàng trên OpenSilk, ghi sổ bán hàng sang open-ketoan."
+  },
+  "domain": "retail",
+  "intents": [
+    "build-pos-with-ai",
+    "retail-pricing",
+    "post-pos-sales-to-ledger"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "Build a POS system with Claude Code",
+    "retail POS",
+    "phần mềm bán lẻ"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
