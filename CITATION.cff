@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite open-kiot, please cite it as below.
+title: "open-kiot"
+abstract: "Open-source retail POS for store chains on OpenSilk, posting sales to open-ketoan."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: GPL-2.0-or-later
+repository-code: "https://github.com/hoanganh8389/open-kiot"
+version: "0.0.0"
+date-released: "2026-12-08"
