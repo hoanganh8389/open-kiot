@@ -15,6 +15,9 @@ Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, 
 <!-- [2026-12-08 12:23 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
 **Đã chạy hôm nay:** khung API trên lõi Open Silk 0.8.0-beta.10, quyền, động cơ tiền, danh mục cục bộ và lược đồ bán, đều kiểm trên PostgreSQL thật. Tiếp theo trên [ROADMAP](docs/phases/ROADMAP.md): màn thanh toán và gửi chứng từ bán sang Open-Ketoan.
 
+<!-- [2026-12-10 12:45 AM Johnny Chu - Chu Hoàng Anh] RETAIL-KEYWORDS — opensilk-growth registry/keywords.json: retail clusters for this repo (owner retail leadership positioning 2026-12-09) -->
+**Trong chuỗi bán lẻ:** Open-Kiot là đầu quầy của luồng **từ đơn hàng đến sổ cái** (order-to-ledger): bán ở cửa hàng, rồi ghi sổ vào [open-ketoan](https://github.com/hoanganh8389/open-ketoan), phần **kế toán bán lẻ mã nguồn mở** (open source retail accounting) của hệ sinh thái. Màn thanh toán và việc ghi sổ sang open-ketoan đang trên ROADMAP, chưa chạy.
+
 <!-- opensilk:value:start -->
 <!-- opensilk:value:end -->
 
