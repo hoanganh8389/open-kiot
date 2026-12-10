@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Thêm (Lean Code — LCQ-06)
+
+- 2026-12-11 — <!-- [2026-12-11 12:01 AM Johnny Chu - Chu Hoàng Anh] LCQ-06 --> Lean Code ở nấc chỉ báo (bizcity-platform PHASE-005 LCQ-06): `bizcity.code-quality.json` + `tools/lean-code/` (ESLint + SonarJS, jscpd, dependency-cruiser, typescript — ghim, chỉ dev, ngoài workspace) + sổ nợ ban đầu **2 mục** (chờ chủ duyệt). Chưa gắn hook / CI. Cách dùng: `tools/lean-code/README.md`.
+
 ### Tài liệu (README-STANDARD)
 
 - 2026-12-08 — <!-- [2026-12-08 12:05 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD --> README viết lại theo chuẩn tám mục của opensilk-growth (mở đầu cho anh em dev, Dual Trust, bảng thời gian mục tiêu, chạy thử 3 lệnh, trụ cột có trạng thái, skill, repo liên quan, liên hệ); trạng thái sửa cho đúng mã (P1 + một phần P2, chưa có màn thanh toán); "Bất biến" và phần kỹ thuật dời xuống dưới. Thêm bản tiếng Anh `README.en.md`. Chỉ tài liệu.

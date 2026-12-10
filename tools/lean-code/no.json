@@ -1,0 +1,23 @@
+{
+  "_note": "Sổ nợ chất lượng mã (bizcity_code_quality@1, tools/code-quality-check.mjs của bizcity-platform): phát hiện đã biết, khớp theo dấu vân. Chỉ được GIẢM (debt --shrink); thêm nợ hay đổi chính sách cần PR có người duyệt. CI không tự ghi tệp này.",
+  "schema": "bizcity_code_quality_debt@1",
+  "policy_hash": "766c1a6ef9864a3c46d7a6cb90ae7d531b020c6913ce4d5b193b6708bf7fce22",
+  "scope_hash": "389a2985a0a5b5bdb51690ccddda060e6a15f2d7eceb8fe2a79d8b9a9d24893d",
+  "sha": "df405152a0f8005f2e182dedc9116f4eb4746953",
+  "known": [
+    {
+      "fp": "2a5fbd311640f770",
+      "rule": "eslint:complexity",
+      "path": "packages/retail-kernel/src/price-list.ts",
+      "anchor": "export function resolveUnitPrices(input: ResolveInput): Record<string, string | null> {",
+      "measure": 12
+    },
+    {
+      "fp": "d6763c7ca879eb1d",
+      "rule": "eslint:sonarjs/cognitive-complexity",
+      "path": "packages/retail-kernel/src/price-list.ts",
+      "anchor": "export function resolveUnitPrices(input: ResolveInput): Record<string, string | null> {",
+      "measure": 20
+    }
+  ]
+}
