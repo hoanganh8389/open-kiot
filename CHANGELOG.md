@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tài liệu (khuôn bizcity:khung@1)
+
+- 2026-12-13 — <!-- [2026-12-13 02:51 AM Johnny Chu - Chu Hoàng Anh] BAS-12 — khuôn tài liệu --> Khuôn tài liệu chung `bizcity:khung@1`: bảng ánh xạ ở `docs/architecture/README.md`, bản đồ năng lực lõi ở `docs/CAPABILITY-MAP.md`; liên kết canon chung trỏ về bizcity-platform. Không đổi mã.
+
 ### Thêm (Lean Code — LCQ-06)
 
 - 2026-12-11 — <!-- [2026-12-11 12:01 AM Johnny Chu - Chu Hoàng Anh] LCQ-06 --> Lean Code ở nấc chỉ báo (bizcity-platform PHASE-005 LCQ-06): `bizcity.code-quality.json` + `tools/lean-code/` (ESLint + SonarJS, jscpd, dependency-cruiser, typescript — ghim, chỉ dev, ngoài workspace) + sổ nợ ban đầu **2 mục** (chờ chủ duyệt). Chưa gắn hook / CI. Cách dùng: `tools/lean-code/README.md`.
