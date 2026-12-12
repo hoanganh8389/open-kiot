@@ -4,7 +4,7 @@
 
 | Tài liệu | Ở đâu |
 |---|---|
-| Canon chung (bản chủ) | [open-hub/docs/canon](https://github.com/hoanganh8389/open-hub/blob/main/docs/canon/README.md) |
+| Canon chung (bản chủ) | [bizcity-platform/docs/canon](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/canon/README.md) |
 | **Xương sống xuyên app `bizcity_spine@1`** | [bizcity-platform/docs/standard/BIZCITY-SPINE-v1.md](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/BIZCITY-SPINE-v1.md) |
 | Bản đồ chuẩn nền | [bizcity-platform/docs/standard/README.md](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/standard/README.md) |
 | Luật của repo này | [docs/00-CANON.md](../00-CANON.md) |
