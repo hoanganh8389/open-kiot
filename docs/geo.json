@@ -12,7 +12,8 @@
   "intents": [
     "build-pos-with-ai",
     "retail-pricing",
-    "post-pos-sales-to-ledger"
+    "post-pos-sales-to-ledger",
+    "less-rediscovery"
   ],
   "foundations": [
     {
