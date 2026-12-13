@@ -19,6 +19,17 @@ Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, 
 **Trong chuỗi bán lẻ:** Open-Kiot là đầu quầy của luồng **từ đơn hàng đến sổ cái** (order-to-ledger): bán ở cửa hàng, rồi ghi sổ vào [open-ketoan](https://github.com/hoanganh8389/open-ketoan), phần **kế toán bán lẻ mã nguồn mở** (open source retail accounting) của hệ sinh thái. Màn thanh toán và việc ghi sổ sang open-ketoan đang trên ROADMAP, chưa chạy.
 
 <!-- opensilk:value:start -->
+> **Agent Less. Build More.** Why pay AI to solve the same problem twice?
+>
+> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rewriting:** reuse capabilities from Open Library.
+> - **Less Rediscovery:** reuse business knowledge through Silk Threads.
+>
+> **This repo — Less Rediscovery:** retail pricing and store selling rules.
+>
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open Library](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+>
+> Start with 90% done. Build with Dual Trust.
 <!-- opensilk:value:end -->
 
 ## Nỗi đau và vì sao Dual Trust
