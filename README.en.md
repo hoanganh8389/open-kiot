@@ -186,3 +186,11 @@ One Business Document. One App. 10 Minutes.
 **Contact · Liên hệ:** Johnny Chu (Chu Hoàng Anh)
 
 📞 0931576886 · ✉️ [hoanganh.itm@gmail.com](mailto:hoanganh.itm@gmail.com) · [x.com/hlvchu](https://x.com/hlvchu) · [x.com/johnnychubiz](https://x.com/johnnychubiz) · [bizcity.vn](https://bizcity.vn)
+
+<!-- bizcity:silk-value:start -->
+## Business capabilities and Silk Threads
+
+No Silk Thread yet and no capability inventory: the number of capabilities is UNKNOWN, not zero.
+
+**Efficiency:** not measured. Thread counts say nothing about token or cost savings.
+<!-- bizcity:silk-value:end -->

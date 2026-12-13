@@ -205,6 +205,14 @@ node ../bizcity-platform/tools/users-check.mjs --repo .       # quyền / vai (b
 
 GPL-2.0-or-later — xem [LICENSE](LICENSE).
 
+<!-- bizcity:silk-value:start -->
+## Nghiệp vụ và Silk Thread
+
+Chưa có Silk Thread nào và chưa kiểm kê nghiệp vụ: số nghiệp vụ là UNKNOWN, không phải 0.
+
+**Hiệu quả:** chưa đo. Không suy ra tiết kiệm token hay chi phí từ số sợi.
+<!-- bizcity:silk-value:end -->
+
 <!-- opensilk:footer:start -->
 ---
 
