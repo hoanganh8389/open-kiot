@@ -8,6 +8,8 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json opensilk
 COPY apps/api/package.json apps/api/
 COPY packages/retail-kernel/package.json packages/retail-kernel/
 COPY modules/quay/package.json modules/quay/
+# [2026-12-14 08:42 PM Johnny Chu - Chu Hoàng Anh] CLL-06 — thiếu package.json của ban-hang thì pnpm không cài phụ thuộc cho module này ⇒ API trong ảnh dừng ngay: ERR_MODULE_NOT_FOUND @bizcity/platform.
+COPY modules/ban-hang/package.json modules/ban-hang/
 RUN pnpm install --frozen-lockfile --filter "@open-kiot/api..."
 COPY apps/api apps/api
 COPY packages packages

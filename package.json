@@ -24,7 +24,7 @@
     "web:dev": "pnpm --filter @open-kiot/web run dev"
   },
   "devDependencies": {
-    "@bizcity/cli": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.10/bizcity-cli-0.8.0-beta.10.tgz",
+    "@bizcity/cli": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-cli-0.8.1.tgz",
     "@types/node": "20.17.6",
     "typescript": "5.6.3",
     "tsx": "4.19.2",

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Đổi (lõi Open Silk 0.8.1 — bản chính thức)
+
+- 2026-12-14 — <!-- [2026-12-14 08:43 PM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.1 --> Gói lõi `@bizcity/*` 0.8.0-beta.10 → **0.8.1** (tarball của bản phát hành). Từ 0.8.0, `fastify` / `kysely` / `zod` / `pg` là peer dependency của lõi; app đã khai sẵn đúng phiên bản nên cây vẫn một bản lõi, một bản mỗi thư viện.
+- **Khi triển khai phải chạy job migrate:** lõi thêm ba migration 0024 (hướng dẫn, mẫu in), 0025 (số serial mặt hàng), 0026 (quyền của phiên cấp ngoài). Chưa chạy ⇒ `/health/ready` trả 503.
+- `opensilk.lock.json` ghim 0.8.1 bằng sha256 của SHA256SUMS bản phát hành. Hai test đổi số phiên bản lõi mong đợi.
+- **Sửa ảnh API:** `docker/api.Dockerfile` thiếu `modules/ban-hang/package.json` ⇒ API trong ảnh dừng ngay với `ERR_MODULE_NOT_FOUND @bizcity/platform` (có từ trước, không do lõi mới).
+- Kiểm: typecheck, 64 / 64 test (Postgres thật), `selfcheck` PASS, `kiem-loi` PASS, build web và ảnh API. Diễn tập nâng cấp: CSDL dựng và nạp dữ liệu mẫu bằng ảnh beta.10, migrate bằng ảnh 0.8.1 ⇒ số dòng các bảng cũ giữ nguyên, API chạy vai `kiot_app`, `health/ready` đạt. LOI-1 (id không phải số trả 500) vẫn còn ở lõi 0.8.1.
+
 <!-- [2026-12-13 07:48 PM Johnny Chu - Chu Hoàng Anh] MAT-11 -->
 - Silk Thread (MAT-11): thêm `docs/silk/` (index rỗng), luật Native Silk trong `AGENTS.md`, khối nghiệp vụ trong README; dấu bản đồ khuôn đổi sang `bizcity:skeleton@1`. Chưa trích sợi nào.
 
