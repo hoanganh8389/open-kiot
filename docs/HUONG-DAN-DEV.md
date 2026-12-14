@@ -14,7 +14,7 @@ docker compose up -d db                       # PostgreSQL 16 ở 127.0.0.1:5553
 cp .env.example .env                          # sửa KIOT_DEV_KEY = kiotdev_ + ≥ 24 chữ / số ngẫu nhiên
 echo "VITE_KIOT_DEV_KEY=<cùng khoá>" > apps/web/.env.local
 set -a; . ./.env; set +a
-env -u DB_SET_ROLE pnpm api:migrate           # migration lõi rồi Kiot + tạo vai kiot_app
+env -u DB_SET_ROLE pnpm api:migrate           # migration lõi rồi Kiot + tạo vai kiot_app + cài module kiot
 env -u DB_SET_ROLE pnpm api:seed              # đơn vị giả lập "cua-hang-mau"
 pnpm api:dev                                  # API http://127.0.0.1:8130
 pnpm web:dev                                  # web http://127.0.0.1:5180
@@ -41,13 +41,15 @@ Lõi `@bizcity/*` ghim **v0.8.1** (`opensilk.lock.json`). <!-- [2026-12-14 08:43
 
 1. `node tools/so-migration.mjs ten-bang` → tạo tệp migration được gợi ý. Bảng có `id`, `tenant_id`, `created_by`, `created_at`, `updated_at`, `archived_at` + **RLS** (`ENABLE` + `FORCE` + policy `bizcity_tenant_visible`) — selfcheck `RLS-1` chặn nếu thiếu.
 2. `modules/<khoá>/`: `package.json` (chép từ `modules/quay`), `module.ts` có một `defineEntity` (lớp `record` hoặc `config`; quyền đọc / ghi là quyền `kiot:*` có sẵn) + một `defineScreen` (`menu.group: 'kiot'`).
-3. `apps/api/package.json` thêm `"@open-kiot/module-<khoá>": "workspace:*"`; `apps/api/src/server.ts` thêm `...Object.values(X.actions)` vào `ACTIONS`.
+3. `apps/api/package.json` thêm `"@open-kiot/module-<khoá>": "workspace:*"`; `docker/api.Dockerfile` thêm dòng `COPY modules/<khoá>/package.json`; `apps/api/src/modules.ts` thêm thực thể vào `entities`, màn vào `screens`, `...Object.values(X.actions)` vào `actions`. <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 -->
 4. Test HTTP như `apps/api/test/quay.test.ts`: chạy **vai `kiot_app`**, có ca 403, ca cách ly hai cửa hàng.
 5. Web **không cần sửa**: menu và màn tự hiện theo quyền.
 
 Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qua action riêng.
 
 **Hàng hoá / ĐVT / kho / đối tác:** đã có từ `@bizcity/catalog` (`apps/api/src/catalog.ts`) — **không** tự tạo bảng hàng hoá. Tham chiếu hàng bằng `item_id` (ULID). Trường riêng của cửa hàng (bật bán, thứ tự, min / max) đi vào lớp ghi đè `kiot.*` (việc P2-2b), không sửa bảng catalog. `BIZCITY_INSTANCE` phải cố định cho mỗi bản cài thật (ghi vào `data_authority`).
+
+**Đổi mã trong `modules/`:** nâng `version` ở `modules/bizcity.module.json`. Bản thật so mã với bản đã cài; cùng phiên bản mà khác mã ⇒ job migrate báo `MODULE_IMMUTABLE` và dừng. Máy dev không bị chặn. <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 -->
 
 ### 3.2 Thêm một action ghi (bán, trả, mở ca…)
 
@@ -79,6 +81,8 @@ Thêm fixture vào `tests/golden/legacy/G-Lxx-*.json` có `source.repo/commit/fi
 | Danh sách trả `{ data: { data, meta } }` | khuôn `bizcity_list@1` | đọc `.data.data`, con trỏ `meta.nextCursor` |
 | 409 khi chạy lại test | trùng `Idempotency-Key` với lần trước | thêm hậu tố theo lần chạy |
 | Tiếng Việt thành `?` khi curl trên Windows | terminal không gửi UTF-8 | gửi thân từ tệp: `--data-binary @tep.json` |
+| API dừng với `UAR_MODULE_NOT_INSTALLED` (bản thật), hoặc `/health/ready` ghi `modules: warn` và thiếu đường `/api/v1/kiot/*` (máy dev) | module kiot chưa vào sổ `module_registry`, hoặc mã khác bản đã cài | chạy `env -u DB_SET_ROLE pnpm api:migrate` rồi khởi động lại API |
+| `/health/ready` ghi `state: DEGRADED`, `role: warn` | vai đăng nhập CSDL là siêu người dùng (như compose mẫu) | chỉ là cảnh báo; bản thật nên đăng nhập bằng vai thường |
 | `GET /…/abc` trả 500 | hành vi lõi từ 0.7.7, vẫn còn ở 0.8.1 (LOI-1) | đã ghi chờ báo open-silk |
 | Test RLS bằng SQL thấy hết dữ liệu | `bizcity_tenant_visible` trả **true khi chưa đặt** `bizcity.tenant_id` (lõi dựa vào request context) | luôn `SET LOCAL ROLE kiot_app` + `set_config('bizcity.tenant_id', …, true)` — xem `apps/api/test/luoc-do-ban.test.ts` |
 | Test SQL để lại rác | ghi thẳng vào `kiot_test` | bọc cả tệp trong `BEGIN … ROLLBACK`, dùng `SAVEPOINT` cho ca lỗi |

@@ -13,8 +13,10 @@ process.env.DB_SET_ROLE = 'kiot_app';
 process.env.BIZCITY_INSTANCE = 'kiot-test';
 process.env.JWT_SECRET ??= 'kiot-test-secret-khong-dung-o-ban-that';
 
-type Built = Awaited<ReturnType<typeof import('../src/server.js').buildApp>>;
-let app: Built;
+// [2026-12-14 09:33 PM Johnny Chu - Chu Hoàng Anh] P1-10 — API lắp bằng runner của lõi (createKiotServer ⇒ createServer)
+type Server = Awaited<ReturnType<typeof import('../src/server.js').createKiotServer>>;
+let server: Server;
+let app: Server['app'];
 const RUN = Date.now().toString(36).toUpperCase();
 const A = 9401, B = 9402;
 const K = { qlA: 'kiotc_ql_a_00000000000000', tnA: 'kiotc_tn_a_00000000000000', qlB: 'kiotc_ql_b_00000000000000' };
@@ -32,8 +34,9 @@ beforeAll(async () => {
   const { migrateInstance } = await import('../src/migrate.js');
   await migrateInstance(() => {});
   for (const id of [A, B]) await superSql('INSERT INTO tenants (id, code, name) VALUES ($1, $2, $2) ON CONFLICT (id) DO NOTHING', [id, `dm-test-${id}`]);
-  const { buildApp } = await import('../src/server.js');
-  app = await buildApp();
+  const { createKiotServer } = await import('../src/server.js');
+  server = await createKiotServer();
+  app = server.app;
   const { registerApiKeyResolver, rolePermissions } = await import('@bizcity/platform/core/auth');
   const who: Record<string, [number, string]> = { [K.qlA]: [A, 'kiot_quan_ly'], [K.tnA]: [A, 'kiot_thu_ngan'], [K.qlB]: [B, 'kiot_quan_ly'] };
   registerApiKeyResolver({ prefix: 'kiotc_', async resolve(_r, k) {
@@ -43,9 +46,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await app?.close();
-  const { closeDb } = await import('@bizcity/platform/db/client');
-  await closeDb();
+  await server?.close(); // đóng HTTP rồi đóng luôn pool CSDL
 });
 
 describe('P2-2a danh mục cục bộ (@bizcity/catalog)', () => {
