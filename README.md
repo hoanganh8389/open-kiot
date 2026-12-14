@@ -29,7 +29,7 @@ Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, 
 >
 > [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open Library](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> Start with 90% done. Build with Dual Trust.
+> An open-source foundation for building accounting-connected business software with AI. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 ## Nỗi đau và vì sao Dual Trust
@@ -229,11 +229,11 @@ Chưa có Silk Thread nào và chưa kiểm kê nghiệp vụ: số nghiệp v�
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Start with 90% done.**
+**Start with 90% done** (design target).
 
-One Business Document. One App. 10 Minutes.
+One Business Document. One App. 10 Minutes (target).
 
-- 90% of the foundation is ready.
+- 90% of the foundation ready (target).
 - Focus on your unique business logic.
 - Build with trust.
 - Connect applications by design.
@@ -247,9 +247,9 @@ One Business Document. One App. 10 Minutes.
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Bắt đầu với 90% đã hoàn tất.**
+**Bắt đầu với 90% đã hoàn tất** (mục tiêu).
 
-Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
+Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút (mục tiêu).
 
 Không cần xây dựng mọi thứ từ đầu. Chỉ cần tập trung vào nghiệp vụ đặc thù của bạn.
 
