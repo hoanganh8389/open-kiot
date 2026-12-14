@@ -4,6 +4,16 @@
 
 [Tiếng Việt](README.md) · **English**
 
+<!-- [2026-12-14 08:36 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE — entry for assistants that only get the repo link -->
+**Where to start:**
+
+| You want to | Open first |
+|---|---|
+| Get a **business specification**, flow or mockup: counter sales, shifts, promotions, returns, store day-end | [AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/](AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/README.md) (required; 20-section template, [English edition](https://github.com/hoanganh8389/open-silk/blob/main/skills/business-specification/TEMPLATE.md)) |
+| Change the code | [AGENTS.md](AGENTS.md) |
+
+No code needed. Paste into ChatGPT or Claude: *"https://github.com/hoanganh8389/open-kiot — research this repo and write a business specification to cash count at shift close, using the repo's 20-section template. Show the flow and mockups, and mark what is missing in red."*
+
 **An open-source point-of-sale (POS) for store chains, built on Open Silk: the till keeps selling when accounting is offline.**
 
 If you have built a POS for a shop, you know the selling screen is the easy part. The hard part is rounding money, a double click that makes two receipts, a till that freezes when the network drops, and a cash drawer that does not match the books at the end of the day. Open-Kiot solves those once, in a shared core, so you write only what is specific to your store. The code and the data stay on your machines, your AI does not burn tokens rebuilding permissions, catalogs and documents, and a shop can install it and sell without waiting for accounting to be connected.
