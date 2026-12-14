@@ -33,7 +33,7 @@ Chạy như bản thật: `COMPOSE_PROFILES=api docker compose up -d --build` �
 | `db/migrations` | — | SQL dải `02xx`, chỉ thêm | sửa tệp đã áp |
 | `tests/golden` | — | Fixture vàng có nguồn | sửa số để test qua |
 
-Lõi `@bizcity/*` ghim **v0.7.7** (`opensilk.lock.json`). Cần sửa lõi ⇒ PR ở open-silk, không vá `node_modules`.
+Lõi `@bizcity/*` ghim **v0.8.1** (`opensilk.lock.json`). <!-- [2026-12-14 08:43 PM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.1 --> Cần sửa lõi ⇒ PR ở open-silk, không vá `node_modules`.
 
 ## 3. Công thức
 
@@ -79,7 +79,7 @@ Thêm fixture vào `tests/golden/legacy/G-Lxx-*.json` có `source.repo/commit/fi
 | Danh sách trả `{ data: { data, meta } }` | khuôn `bizcity_list@1` | đọc `.data.data`, con trỏ `meta.nextCursor` |
 | 409 khi chạy lại test | trùng `Idempotency-Key` với lần trước | thêm hậu tố theo lần chạy |
 | Tiếng Việt thành `?` khi curl trên Windows | terminal không gửi UTF-8 | gửi thân từ tệp: `--data-binary @tep.json` |
-| `GET /…/abc` trả 500 | hành vi lõi 0.7.7 (LOI-1) | đã ghi chờ báo open-silk |
+| `GET /…/abc` trả 500 | hành vi lõi từ 0.7.7, vẫn còn ở 0.8.1 (LOI-1) | đã ghi chờ báo open-silk |
 | Test RLS bằng SQL thấy hết dữ liệu | `bizcity_tenant_visible` trả **true khi chưa đặt** `bizcity.tenant_id` (lõi dựa vào request context) | luôn `SET LOCAL ROLE kiot_app` + `set_config('bizcity.tenant_id', …, true)` — xem `apps/api/test/luoc-do-ban.test.ts` |
 | Test SQL để lại rác | ghi thẳng vào `kiot_test` | bọc cả tệp trong `BEGIN … ROLLBACK`, dùng `SAVEPOINT` cho ca lỗi |
 
