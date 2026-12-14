@@ -1,0 +1,32 @@
+// Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
+// @bizcity-layer app
+// [2026-12-14 09:32 PM Johnny Chu - Chu Hoàng Anh] P1-10 — khai miền Kiot thành MỘT module của runner lõi (Universal App Runner) bằng defineModule.
+//   Vì sao một khoá `kiot`: mã action, thực thể, quyền, loại chứng từ đang là `kiot.*` / `kiot:*` (API đã dùng) và lõi gác bật / tắt theo đoạn đầu của mã.
+//   Tách khoá riêng cho quầy / bán hàng sẽ đổi mã API và quyền — việc khác, cần chủ dự án quyết.
+//   `dir` = cả thư mục modules/ ⇒ băm phủ mọi mã nghiệp vụ; đổi mã trong modules/ thì NÂNG version ở modules/bizcity.module.json,
+//   nếu không job cài ở bản thật từ chối (MODULE_IMMUTABLE).
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineModule, type ModuleManifestLike } from '@bizcity/module-sdk';
+import { KIOT_PERMISSIONS } from './authz.js'; // đứng TRƯỚC module nghiệp vụ: tự đăng ký quyền khi nạp
+import { ManQuay, Quay } from '@open-kiot/module-quay';
+import '@open-kiot/module-ban-hang'; // đăng ký loại chứng từ kiot.sale + quyền theo loại (P2-5)
+import { systemInfoAction } from './actions/system-info.js';
+
+export const MODULES_DIR = process.env.KIOT_MODULES_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../modules');
+const manifest = JSON.parse(readFileSync(path.join(MODULES_DIR, 'bizcity.module.json'), 'utf8')) as ModuleManifestLike & { version: string };
+
+export const KiotModule = {
+  ...defineModule({
+    manifest,
+    entities: [Quay],
+    screens: [ManQuay],
+    permissions: KIOT_PERMISSIONS.map((p) => p.key),
+    actions: [systemInfoAction, ...Object.values(Quay.actions)] as Parameters<typeof defineModule>[0]['actions'],
+  }),
+  dir: MODULES_DIR,
+  required: true, // module gốc của app: không tắt ở cửa hàng, không gỡ khỏi bản cài
+};
+
+export const MODULES = [KiotModule] as const;

@@ -3,6 +3,7 @@
 // [2026-12-01 11:59 PM Johnny Chu - Chu Hoàng Anh] P1-5 — luật tĩnh trên mã + migration (tách khỏi selfcheck.mjs cho dưới 200 dòng). Mỗi luật một mã; vi phạm ⇒ TRƯỢT kèm tệp:dòng.
 //   ZOD-34 (chuyển từ selfcheck) · RLS-1 bảng có tenant_id phải ENABLE + FORCE + policy · SO-1 bảng sổ chỉ thêm (trigger chặn UPDATE / DELETE)
 //   TIEN-1 cấm parseFloat / toFixed / Math.round trong mã nghiệp vụ · HDR-1 tệp mã có bản quyền + @bizcity-layer · DAI-1 tệp mã ≤ 200 dòng
+// [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 — UAR-1: API chạy trên runner của lõi (createServer, @bizcity/server); cấm tự dựng Fastify / tự nghe cổng / setInterval trong apps/api/src.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -21,6 +22,11 @@ const MONEY_FLOAT = [
   [/\.toFixed\(/, 'toFixed — dùng fromScaled() / chuỗi thập phân'],
   [/\bMath\.round\(/, 'Math.round — dùng divRound() (bigint)'],
 ];
+const UAR_BYPASS = [
+  [/from ['"]fastify['"]/, 'nhập fastify — API lắp bằng createServer (@bizcity/server); route ngoài action đi qua `extend`'],
+  [/\bmountActions\(/, 'mountActions — khai action trong modules.ts, runner tự gắn'],
+  [/\bsetInterval\(/, 'setInterval — khai `loops` của createServer'],
+];
 // Bảng sổ (chỉ thêm, R-KIOT-3): tên khớp mẫu này phải có trigger chặn UPDATE / DELETE trong cùng migration.
 const LEDGER_TABLE = /^kiot_(stock_move|cash_move|sale_payment|sale_line|ledger\w*)$/; // [2026-12-02 12:45 AM Johnny Chu - Chu Hoàng Anh] P2-5 — thêm kiot_sale_line
 
@@ -37,7 +43,7 @@ function walk(dir, re, acc = []) {
 export function runCodeRules(ROOT, check) {
   const rel = (f) => f.slice(ROOT.length + 1).replace(/\\/g, '/');
   const fail = (code, where, why) => { check(`${code} ${where}`, false, why); return 1; };
-  const n = { zod: 0, money: 0, hdr: 0, dai: 0, rls: 0, so: 0 };
+  const n = { uar: 0, zod: 0, money: 0, hdr: 0, dai: 0, rls: 0, so: 0 };
 
   const code = ['apps', 'packages', 'modules'].flatMap((d) => walk(join(ROOT, d), /\.(ts|tsx|mts|mjs)$/))
     .filter((f) => !/[\\/]vite\.config\.ts$|\.d\.ts$/.test(f));
@@ -47,6 +53,7 @@ export function runCodeRules(ROOT, check) {
     const business = /^(packages|modules)[\\/]/.test(rel(f)) && !/[\\/]test[\\/]/.test(f);
     lines.forEach((line, i) => {
       for (const [re, why] of ZOD4_BREAKS) if (re.test(line)) n.zod += fail('ZOD-34', `${rel(f)}:${i + 1}`, why);
+      if (/^apps\/api\/src\//.test(rel(f))) for (const [re, why] of UAR_BYPASS) if (re.test(line)) n.uar += fail('UAR-1', `${rel(f)}:${i + 1}`, why);
       if (business) for (const [re, why] of MONEY_FLOAT) if (re.test(line)) n.money += fail('TIEN-1', `${rel(f)}:${i + 1}`, why);
     });
     if (!/\.test\.ts$/.test(f) && !/^\/\/ Copyright \(c\) 2026 Johnny Chu/.test(text) && !/^#!.*\n\/\/ Copyright/.test(text)) n.hdr += fail('HDR-1', rel(f), 'thiếu dòng bản quyền đầu tệp');
@@ -71,6 +78,7 @@ export function runCodeRules(ROOT, check) {
   }
 
   check('ZOD-34 mã zod chỉ dùng phần chung zod 3 ∩ zod 4', n.zod === 0);
+  check('UAR-1 API chạy trên runner của lõi, không tự dựng máy chủ', n.uar === 0);
   check('TIEN-1 mã nghiệp vụ không dùng float cho tiền', n.money === 0);
   check('HDR-1 tệp mã có bản quyền + @bizcity-layer', n.hdr === 0);
   check('DAI-1 tệp mã ≤ 200 dòng', n.dai === 0);

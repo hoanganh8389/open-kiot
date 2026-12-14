@@ -10,8 +10,10 @@ process.env.DATABASE_URL = url; // lõi đọc DATABASE_URL lúc nạp ⇒ đặ
 process.env.KIOT_APP_ROLE ??= 'kiot_app';
 process.env.JWT_SECRET ??= 'kiot-test-secret-khong-dung-o-ban-that';
 
-type Built = Awaited<ReturnType<typeof import('../src/server.js').buildApp>>;
-let app: Built;
+// [2026-12-14 09:33 PM Johnny Chu - Chu Hoàng Anh] P1-10 — API lắp bằng runner của lõi (createKiotServer ⇒ createServer)
+type Server = Awaited<ReturnType<typeof import('../src/server.js').createKiotServer>>;
+let server: Server;
+let app: Server['app'];
 let migrateInstance: typeof import('../src/migrate.js').migrateInstance;
 
 async function sql<T extends pg.QueryResultRow>(text: string): Promise<T[]> {
@@ -24,14 +26,14 @@ beforeAll(async () => {
   // CSDL test trắng mỗi lần chạy (chỉ trên kiot_test — đã chặn ở trên)
   await sql('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
   ({ migrateInstance } = await import('../src/migrate.js'));
-  const { buildApp } = await import('../src/server.js');
-  app = await buildApp();
+  const { createKiotServer } = await import('../src/server.js');
+  server = await createKiotServer();
+  app = server.app;
+  await server.start({ port: 0 });
 });
 
 afterAll(async () => {
-  await app?.close();
-  const { closeDb } = await import('@bizcity/platform/db/client');
-  await closeDb();
+  await server?.close(); // đóng HTTP rồi đóng luôn pool CSDL
 });
 
 describe('P1-2 khung API', () => {
@@ -41,12 +43,13 @@ describe('P1-2 khung API', () => {
     expect(r.json()).toMatchObject({ ok: true, data: { app: 'open-kiot' } });
   });
 
-  it('CSDL chưa migrate ⇒ ready trả 503 SCHEMA_NOT_READY kèm danh sách', async () => {
+  it('CSDL chưa migrate ⇒ ready trả 503 NOT_READY, nêu kiểm schema không đạt', async () => {
     const r = await app.inject({ method: 'GET', url: '/api/v1/system/health/ready' });
     expect(r.statusCode).toBe(503);
     const body = r.json();
-    expect(body.error.code).toBe('SCHEMA_NOT_READY');
-    expect(body.error.details.pending.length).toBeGreaterThan(0);
+    expect(body.error.code).toBe('NOT_READY'); // [2026-12-14 09:33 PM Johnny Chu - Chu Hoàng Anh] P1-10 — mã của lõi (trước: SCHEMA_NOT_READY)
+    expect(body.error.details.checks).toMatchObject({ database: 'pass', schema: 'fail' });
+    expect((await server.readiness()).checks.schema).toContain('UAR_SCHEMA_PENDING');
   });
 
   it('migrate lõi rồi app ⇒ ready 200; chạy lại không áp thêm', async () => {

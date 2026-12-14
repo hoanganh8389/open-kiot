@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Đổi (API chạy trên Universal App Runner của lõi)
+
+- 2026-12-14 — <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 --> API lắp bằng `createServer` của `@bizcity/server` thay cho Fastify tự dựng. Miền Kiot khai thành module `kiot` 0.1.0 (`modules/bizcity.module.json`). Thêm được: đóng êm khi nhận SIGTERM / SIGINT, mã yêu cầu + log chuẩn, màn Phân hệ (`core.module.*`), tự sửa (`core.repair.*`), kiểm module lúc khởi động.
+- **Khi triển khai phải chạy job migrate** (không có migration mới, nhưng job nay cài module). Bỏ qua ⇒ API bản thật không khởi động: `UAR_MODULE_NOT_INSTALLED`. Lùi về ảnh cũ trên cùng CSDL vẫn chạy.
+- **Đổi khuôn trả lời:** `/api/v1/system/health/ready` khi chưa sẵn sàng trả mã `NOT_READY` với `details.checks` (trước: `SCHEMA_NOT_READY` với `details.pending`); khi đạt có thêm `status`, `state`, `checks`, bỏ `schema`. `/health` vẫn có `app`, `version`.
+- `/metrics` chỉ mở khi đặt `METRICS_TOKEN`.
+- Còn nợ: `modules/*` vẫn import `@bizcity/platform` (SC-STD-7, 1 cảnh báo) vì SDK chưa mở `defineEntity` / `defineScreen` / `defineDocumentType`.
+- Kiểm: 69 / 69 test trên Postgres thật; diễn tập ảnh Docker: CSDL từ ảnh cũ ⇒ API mới từ chối chạy trước job, chạy được sau job, dữ liệu giữ nguyên, dừng thoát 0.
+
 <!-- [2026-12-14 08:45 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE -->
 - Tài liệu nghiệp vụ từ một link: trang dẫn `AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU/` và bảng "Mở gì trước" ở README; dùng khuôn 20 mục chung ở open-silk, trang này chỉ khai nguồn riêng của repo.
 

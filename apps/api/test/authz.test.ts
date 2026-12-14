@@ -9,8 +9,10 @@ if (!/test/.test(new URL(url).pathname)) throw new Error(`Từ chối chạy tes
 process.env.DATABASE_URL = url;
 process.env.JWT_SECRET ??= 'kiot-test-secret-khong-dung-o-ban-that';
 
-type Built = Awaited<ReturnType<typeof import('../src/server.js').buildApp>>;
-let app: Built;
+// [2026-12-14 09:33 PM Johnny Chu - Chu Hoàng Anh] P1-10 — API lắp bằng runner của lõi (createKiotServer ⇒ createServer)
+type Server = Awaited<ReturnType<typeof import('../src/server.js').createKiotServer>>;
+let server: Server;
+let app: Server['app'];
 const KEYS = { thuNgan: 'kiottest_thu_ngan_0000000000', quanLy: 'kiottest_quan_ly_00000000000' };
 
 beforeAll(async () => {
@@ -20,8 +22,9 @@ beforeAll(async () => {
   const t = await db.selectFrom('tenants').select('id').where('code', '=', 'kiot-test').executeTakeFirst()
     ?? await db.insertInto('tenants').values({ id: 9001, code: 'kiot-test', name: 'Cửa hàng test' } as never).returning('id').executeTakeFirstOrThrow();
   const { registerApiKeyResolver, rolePermissions } = await import('@bizcity/platform/core/auth');
-  const { buildApp } = await import('../src/server.js'); // đăng ký quyền / vai của Kiot trước khi tính quyền theo vai
-  app = await buildApp();
+  const { createKiotServer } = await import('../src/server.js'); // đăng ký quyền / vai của Kiot trước khi tính quyền theo vai
+  server = await createKiotServer();
+  app = server.app;
   const roleOf: Record<string, string> = { [KEYS.thuNgan]: 'kiot_thu_ngan', [KEYS.quanLy]: 'kiot_quan_ly' };
   registerApiKeyResolver({ prefix: 'kiottest_', async resolve(_req, k) {
     const role = roleOf[k];
@@ -31,9 +34,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await app?.close();
-  const { closeDb } = await import('@bizcity/platform/db/client');
-  await closeDb();
+  await server?.close(); // đóng HTTP rồi đóng luôn pool CSDL
 });
 
 describe('P1-3 quyền kiot:*', () => {

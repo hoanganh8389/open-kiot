@@ -27,6 +27,14 @@
 - Nâng lõi lên 0.8 (zod 4) là một PR riêng, có ma trận tương thích với cake và ketoan.
 - Cần giữ chỗ dải migration ở `open-silk/docs/phases/CLAIMS.md` trước PR P1 đầu tiên.
 
+## Runner của lõi (bổ sung 2026-12-14, chủ dự án đồng ý)
+
+<!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 -->
+
+- API chạy bằng `createServer` của `@bizcity/server`; app không tự dựng Fastify (luật `UAR-1` ở selfcheck). Câu "Chưa có `@bizcity/server`" ở Bối cảnh là trạng thái 2026-12-01.
+- Cả miền Kiot là **một** module khoá `kiot`, bắt buộc. Lý do: mã `kiot.*` / `kiot:*` đã dùng và lõi gác bật / tắt theo đoạn đầu của mã. Muốn bật / tắt riêng từng phần cho mỗi cửa hàng thì phải đổi mã action và quyền: việc riêng, cần quyết định khác.
+- Migrate và cài module là job riêng; API chỉ kiểm lúc khởi động.
+
 ## Nâng lõi (bổ sung 2026-12-01, chủ dự án đồng ý)
 
 <!-- [2026-12-01 10:40 PM Johnny Chu - Chu Hoàng Anh] P1-3 — chính sách nâng lõi: không chờ 0.8 / 1.0; viết zod trong phần chung 3 ∩ 4; lên 0.8.0-beta.1 cùng open-ketoan; Kiot vào ma trận app của lõi. -->
