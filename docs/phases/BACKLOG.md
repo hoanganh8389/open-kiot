@@ -15,7 +15,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | ~~**P2-3**~~ Bộ giải giá DM14 trong `retail-kernel` — ☑ xong (bảng giá theo cửa hàng làm cùng P2-2a) | §3.3 | ☑ 10/10 ca G-L05 + 2 ca biên | — |
 | ~~**P2-5**~~ Lược đồ bán `0202` (đơn, dòng, thanh toán, chuyển động kho chỉ thêm, số dư kho) + `kiot.sale` phản chiếu — ☑ xong | §3.1 + ADR-0002 | ☑ 11 test: ràng buộc tiền / SL ở CSDL, chỉ thêm, chống trừ kho hai lần, RLS vai `kiot_app` | — |
 | **P1-9** Đăng nhập thật (người dùng của lõi / SSO theo `BIZCITY-IDENTITY`), bỏ khoá dev ở web | §3.2 | web đăng nhập bằng tài khoản; test vai | — |
-| **P1-6b** Biên dịch API ra JS trong ảnh Docker (bỏ tsx khi chạy) | — | ảnh chạy `node dist/main.js`; kích thước ảnh giảm | — |
+| **P1-6b** Biên dịch API ra JS trong ảnh Docker (bỏ tsx khi chạy) | — | ảnh chạy `node dist/main.js`; kích thước ảnh giảm | ☑ verified 2026-12-15 — ảnh 440 → 349 MB, không có tsx / typescript; migrate + API chạy từ JS; nâng từ ảnh cũ: module `kiot` 0.1.0 → 0.1.1 <!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b --> |
 | **P0-R2** Đọc module `pos` của open-ketoan (giá / khuyến mại phía máy chủ, ca, cách tắt theo tenant) | — | bổ sung research 01 / 04 + CONFLICTS | — |
 | **P3-1** `kiot.sale.quote` + `kiot.sale.confirm` (một transaction: đơn + dòng + thanh toán + chuyển động + outbox) | §3.2 + ADR-0001 | G01, G06, G08, G09 trên PG thật | P2-2a, P2-5 |
 

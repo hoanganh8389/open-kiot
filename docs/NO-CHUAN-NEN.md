@@ -10,7 +10,7 @@
 |---|---|---|
 | ~~N-1~~ | ~~Chưa có mã ứng dụng~~ — trả ở P1-1…P1-4 | ☑ |
 | ~~N-2~~ | ~~Selfcheck chưa kiểm RLS / sổ chỉ-thêm / float~~ — trả ở P1-5 | ☑ |
-| N-6 | Ảnh Docker API chạy TypeScript bằng tsx, chưa biên dịch JS | P1-6b |
+| ~~N-6~~ | ~~Ảnh Docker API chạy TypeScript bằng tsx, chưa biên dịch JS~~ — trả ở P1-6b <!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b --> | ☑ |
 | N-7 | Đăng nhập dev bằng khoá API; chưa có đăng nhập thật | P1-9 |
 | N-3 | Repo chưa đăng ký ở opensilk-growth; khối README `value` / `ecosystem` chưa sinh | P0-R6 |
 | N-4 | Dải migration chưa giữ chỗ ở open-silk CLAIMS | P0-R7 |

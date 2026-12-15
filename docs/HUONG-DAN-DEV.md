@@ -22,6 +22,10 @@ pnpm web:dev                                  # web http://127.0.0.1:5180
 
 Chạy như bản thật: `COMPOSE_PROFILES=api docker compose up -d --build` → API ở `127.0.0.1:8131` (không đăng nhập dev).
 
+<!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b --> Ảnh chạy JS đã biên dịch: `pnpm build` (biên dịch retail-kernel, module, API theo thứ tự) rồi `node --conditions=kiot-dist dist/main.js` trong `apps/api` (`pnpm --filter @open-kiot/api start`). Điều kiện `kiot-dist` làm gói nội bộ trỏ về `dist/`; thiếu cờ thì Node đọc `.ts` và dừng. Máy dev vẫn dùng `pnpm api:dev` (tsx).
+
+Lõi băm cả thư mục `modules/` (trừ `node_modules`), nên đổi mã module — kể cả đổi từ TS sang JS — phải **nâng `version`** trong `modules/bizcity.module.json`; cùng phiên bản mà mã khác thì job migrate từ chối (`MODULE_IMMUTABLE`).
+
 ## 2. Bản đồ mã
 
 | Thư mục | Lớp (`@bizcity-layer`) | Chứa gì | Không được |
@@ -41,7 +45,7 @@ Lõi `@bizcity/*` ghim **v0.8.1** (`opensilk.lock.json`). <!-- [2026-12-14 08:43
 
 1. `node tools/so-migration.mjs ten-bang` → tạo tệp migration được gợi ý. Bảng có `id`, `tenant_id`, `created_by`, `created_at`, `updated_at`, `archived_at` + **RLS** (`ENABLE` + `FORCE` + policy `bizcity_tenant_visible`) — selfcheck `RLS-1` chặn nếu thiếu.
 2. `modules/<khoá>/`: `package.json` (chép từ `modules/quay`), `module.ts` có một `defineEntity` (lớp `record` hoặc `config`; quyền đọc / ghi là quyền `kiot:*` có sẵn) + một `defineScreen` (`menu.group: 'kiot'`).
-3. `apps/api/package.json` thêm `"@open-kiot/module-<khoá>": "workspace:*"`; `docker/api.Dockerfile` thêm dòng `COPY modules/<khoá>/package.json`; `apps/api/src/modules.ts` thêm thực thể vào `entities`, màn vào `screens`, `...Object.values(X.actions)` vào `actions`. <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 -->
+3. `apps/api/package.json` thêm `"@open-kiot/module-<khoá>": "workspace:*"`; `docker/api.Dockerfile` thêm dòng `COPY modules/<khoá>/package.json` ở cả hai tầng và dòng `COPY --from=build /app/modules/<khoá>/dist modules/<khoá>/dist` ở tầng chạy <!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b -->; `apps/api/src/modules.ts` thêm thực thể vào `entities`, màn vào `screens`, `...Object.values(X.actions)` vào `actions`. <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 -->
 4. Test HTTP như `apps/api/test/quay.test.ts`: chạy **vai `kiot_app`**, có ca 403, ca cách ly hai cửa hàng.
 5. Web **không cần sửa**: menu và màn tự hiện theo quyền.
 

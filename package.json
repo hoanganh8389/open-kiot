@@ -11,6 +11,7 @@
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "typecheck": "tsc -p packages/retail-kernel --noEmit && tsc -p modules/quay --noEmit && tsc -p modules/ban-hang --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
+    "build": "pnpm --filter \"@open-kiot/api...\" run build",
     "test": "vitest run",
     "selfcheck": "node tests/conformance/selfcheck.mjs",
     "kiem-loi": "node tools/kiem-loi.mjs",

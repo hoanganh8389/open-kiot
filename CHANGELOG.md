@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Đổi (ảnh API chạy JS đã biên dịch)
+
+- 2026-12-15 — <!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b --> Ảnh `docker/api.Dockerfile` hai tầng: biên dịch retail-kernel, module, API ra JS rồi chạy `node --conditions=kiot-dist dist/main.js`; tầng chạy chỉ có phụ thuộc production (bỏ tsx, typescript). Ảnh 440 → 349 MB. `tsx` chuyển sang devDependencies; thêm `pnpm build`, `start` = JS, `migrate:dist`. Job `db-migrate` chạy `dist/migrate.js`.
+- Module `kiot` 0.1.0 → **0.1.1**: mã trong `modules/` đổi từ TS sang JS nên mã hash đổi, lõi chỉ nhận khi tăng phiên bản.
+- **Khi triển khai phải chạy job migrate** (nâng module 0.1.0 → 0.1.1). Bỏ qua ⇒ API mới không khởi động: `UAR_MODULE_NOT_INSTALLED`.
+- **Lùi về ảnh cũ:** chạy job migrate của ảnh cũ trước (ghi lại module 0.1.0), rồi mới chạy API cũ. Chạy thẳng API cũ trên CSDL đã nâng ⇒ `UAR_MODULE_NOT_INSTALLED`.
+- Kiểm: 69 / 69 test trên Postgres thật; selfcheck 62 / 62; ảnh mới: migrate hai lần (lần hai không làm gì), health / ready / about 200, `/api/v1/kiot/quay` không khoá 401, CSDL chưa migrate ⇒ từ chối chạy, dừng thoát 0; diễn tập nâng từ ảnh `main` và lùi lại đều chạy.
+
 ### Đổi (API chạy trên Universal App Runner của lõi)
 
 - 2026-12-14 — <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 --> API lắp bằng `createServer` của `@bizcity/server` thay cho Fastify tự dựng. Miền Kiot khai thành module `kiot` 0.1.0 (`modules/bizcity.module.json`). Thêm được: đóng êm khi nhận SIGTERM / SIGINT, mã yêu cầu + log chuẩn, màn Phân hệ (`core.module.*`), tự sửa (`core.repair.*`), kiểm module lúc khởi động.
