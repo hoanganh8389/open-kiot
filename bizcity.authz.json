@@ -101,6 +101,12 @@
       "module": "kiot"
     },
     {
+      "key": "kiot:ton-kho-sua",
+      "label": "Nhập tồn đầu kỳ, điều chỉnh tồn sau kiểm kê",
+      "risk": "high",
+      "module": "kiot"
+    },
+    {
       "key": "kiot:tra-hang-lap",
       "label": "Nhận trả / đổi hàng, hoàn tiền",
       "risk": "high",
@@ -125,6 +131,7 @@
         "kiot:don-huy",
         "kiot:gia-sua",
         "kiot:ke-toan-xem",
+        "kiot:ton-kho-sua",
         "kiot:tra-hang-lap"
       ]
     },
