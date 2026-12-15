@@ -21,6 +21,7 @@
 4. Trường vận hành của shop (bật bán, tên hiển thị, thứ tự, min / max) nằm ở lớp ghi đè `entity_meta "kiot.*"`, luôn sửa được, không đè trường của chủ.
 5. Kế toán mất kết nối **không** tự chuyển sang `local`. Đổi chủ là thao tác có duyệt, có nhật ký và epoch, dùng luồng handover của lõi khi bản pin có hợp đồng ổn định.
 6. Đơn bán chụp lại giá, thuế, ĐVT, tên **trên từng dòng** tại lúc bán.
+7. <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> Trục `price`, `tax` khi chủ là `local`: bảng của Kiot `kiot_gia` (giá gồm VAT theo ĐVT; `kho = ''` là giá công ty, mã kho là giá chi nhánh, giải theo DM14) và `kiot_hang_ban` (mã thuế, cờ hàng chính) — migration 0203. Lý do: `@bizcity/catalog` cố ý không giữ thuế và giá bán (README của gói). Khi đổi chủ sang Kế toán, hai bảng thành bản sao nạp bằng `syncReceiver`, giữ nguyên cột.
 
 ## Hệ quả
 

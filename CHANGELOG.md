@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Thêm (bán hàng ở máy chủ — P3-1)
+
+- 2026-12-15 — <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> `POST /api/v1/kiot/ban-hang/bao-gia` (`kiot.sale.quote`): máy chủ tính tiền từ giá DM14 + thuế, làm tròn từng dòng (ADR-0011). Máy khách không gửi tiền dòng / tổng.
+- `POST /api/v1/kiot/ban-hang` (`kiot.sale.confirm`, bắt buộc `Idempotency-Key`): một giao dịch ghi đơn, dòng, thanh toán, chuyển động kho, đầu phiếu `kiot.sale`, phiên bản chứng từ và sự kiện `kiot.sale.confirmed` vào outbox. Gửi lại cùng khoá ⇒ cùng biên nhận. `expected_total` lệch ⇒ `PRICE_CHANGED`.
+- Kho: chặn bán âm (`STOCK_INSUFFICIENT`), khoá số dư theo thứ tự mã hàng và câu trừ tồn tự kiểm đủ tồn. Chiết khấu / quà cần quyền `kiot:chiet-khau-sua`.
+- Migration **0203** `kiot_hang_ban` (mã thuế, hàng chính) + `kiot_gia` (giá công ty / chi nhánh) — lõi `@bizcity/catalog` không giữ giá bán, thuế. Module `kiot` 0.1.1 → **0.1.2** (manifest khai thêm hai action).
+- **Khi triển khai phải chạy job migrate** (migration 0203 + nâng module). Chưa có màn giá / nhập tồn: khai bằng SQL (P2-6, P3-1c).
+- Kiểm: 84 / 84 test trên Postgres thật (hai lần liên tiếp); đột biến bỏ cả ba lớp chống tranh chấp ⇒ 2 test G09 đỏ.
+
 ### Đổi (ảnh API chạy JS đã biên dịch)
 
 - 2026-12-15 — <!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b --> Ảnh `docker/api.Dockerfile` hai tầng: biên dịch retail-kernel, module, API ra JS rồi chạy `node --conditions=kiot-dist dist/main.js`; tầng chạy chỉ có phụ thuộc production (bỏ tsx, typescript). Ảnh 440 → 349 MB. `tsx` chuyển sang devDependencies; thêm `pnpm build`, `start` = JS, `migrate:dist`. Job `db-migrate` chạy `dist/migrate.js`.

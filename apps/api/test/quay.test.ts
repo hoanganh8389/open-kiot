@@ -28,7 +28,8 @@ async function superSql(text: string, values: unknown[] = []) {
 beforeAll(async () => {
   const { migrateInstance } = await import('../src/migrate.js');
   await migrateInstance(() => {});
-  await superSql('DELETE FROM kiot_quay');
+  // [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 — chỉ xoá quầy của hai cửa hàng test này: quầy đã có đơn bán (test khác) không xoá được (khoá ngoài kiot_sale)
+  await superSql('DELETE FROM kiot_quay WHERE tenant_id IN (9201, 9202)');
   for (const [id, code] of [[9201, 'quay-test-a'], [9202, 'quay-test-b']] as const) {
     await superSql('INSERT INTO tenants (id, code, name) VALUES ($1, $2, $2) ON CONFLICT (id) DO NOTHING', [id, code]);
   }

@@ -26,15 +26,15 @@
 
 | Mã | Kịch bản | Phase | Fixture / nguồn | Trạng thái |
 |---|---|---|---|---|
-| G01 | Một dòng VAT 8% | P2 | KT ban-hang, G-L02 | ✔ P0 (thuật toán) |
+| G01 | Một dòng VAT 8% | P2 | KT ban-hang, G-L02 | ✔ P3-1 (HTTP + PG) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> |
 | G02 | Giá gồm VAT, VAT 10 / 0 / KCT | P2 | bridge `line_money` 4 ca (C G-1…G-4) | fixture |
 | G03 | 2 mặt hàng, giảm dòng / đơn, chia dư | P2 | G-L01, G-L04 | ✔ P0 (một phần: chưa có giảm đầu đơn) |
 | G04 | Quà / 3+1, quà 0đ | P3 | KT ban-hang (dòng quà) | fixture; luật 3+1 **TBD—SOURCE** |
 | G05 | ĐVT thùng / lon | P2 | G-L01 (Lốc_6), G-L05 | ✔ P0 (qtyBase) |
-| G06 | TM 230.000 + QR 200.000 cho 430.000 | P3 / P4 | KT ban-hang | ✔ P0 (tổng) |
+| G06 | TM 230.000 + QR 200.000 cho 430.000 | P3 / P4 | KT ban-hang | ✔ P3-1 (thanh toán, thối tiền); gửi kế toán ở P4 <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> |
 | G07 | Thiếu / thừa / bán nợ | P3 | A G-7, G-8, BR-26 | chưa |
-| G08 | Bấm đôi / trình duyệt gửi lại / timeout | P3 | — | chưa |
-| G09 | 2 thu ngân bán SKU cuối | P3 | A BR-06 | chưa |
+| G08 | Bấm đôi / trình duyệt gửi lại / timeout | P3 | — | ✔ P3-1 (cùng khoá ⇒ một đơn, cùng biên nhận) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> |
+| G09 | 2 thu ngân bán SKU cuối | P3 | A BR-06 | ✔ P3-1 (HTTP + ép chen ở tầng CSDL) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> |
 | G10 | Kế toán tắt trước khi mở ca | P4 | — | chưa |
 | G11 | Kế toán tắt giữa checkout | P4 | — | chưa |
 | G12 | Bật lại sau N đơn: N docKey, 0 thiếu / trùng | P4 | — | chưa |

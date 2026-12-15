@@ -17,7 +17,10 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | **P1-9** Đăng nhập thật (người dùng của lõi / SSO theo `BIZCITY-IDENTITY`), bỏ khoá dev ở web | §3.2 | web đăng nhập bằng tài khoản; test vai | — |
 | **P1-6b** Biên dịch API ra JS trong ảnh Docker (bỏ tsx khi chạy) | — | ảnh chạy `node dist/main.js`; kích thước ảnh giảm | ☑ verified 2026-12-15 — ảnh 440 → 349 MB, không có tsx / typescript; migrate + API chạy từ JS; nâng từ ảnh cũ: module `kiot` 0.1.0 → 0.1.1 <!-- [2026-12-15 01:49 PM Johnny Chu - Chu Hoàng Anh] P1-6b --> |
 | **P0-R2** Đọc module `pos` của open-ketoan (giá / khuyến mại phía máy chủ, ca, cách tắt theo tenant) | — | bổ sung research 01 / 04 + CONFLICTS | — |
-| **P3-1** `kiot.sale.quote` + `kiot.sale.confirm` (một transaction: đơn + dòng + thanh toán + chuyển động + outbox) | §3.2 + ADR-0001 | G01, G06, G08, G09 trên PG thật | P2-2a, P2-5 |
+| ~~**P3-1**~~ `kiot.sale.quote` + `kiot.sale.confirm` (một transaction: đơn + dòng + thanh toán + chuyển động + outbox) — ☑ xong <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §3.2 + ADR-0001 | ☑ G01, G06, G08, G09 trên PG thật | P2-2a, P2-5 |
+| **P2-6** Màn giá bán + thuế suất (`kiot_gia`, `kiot_hang_ban` của 0203) bằng `defineEntity` / `defineScreen` như quầy; hiện chỉ ghi được bằng SQL <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §3.1 + ADR-0005 | quản lý khai thuế + giá công ty / chi nhánh trên web; thu ngân chỉ xem | P3-1 |
+| **P3-1b** Chính sách tồn theo cửa hàng (`block` / `allow_negative`, ADR-0009 §2) bằng cài đặt module của lõi; hiện cố định `block` <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | ADR-0009 | đổi cài đặt ⇒ bán âm được / bị chặn; test cả hai | P3-1 |
+| **P3-1c** Nhập tồn đầu kỳ + điều chỉnh tồn (chuyển động `opening` / `adjust`); chưa có thì chính sách `block` chặn mọi lần bán <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | ADR-0009 §1 | số dư = tổng chuyển động; test dựng lại số dư | P3-1 |
 
 ## P0 — Kiểm kê nguồn & chốt canon
 
@@ -64,7 +67,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 
 | PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
 |---|---|---|---|---|---|
-| P3-1 | Action `kiot.sale.quote` (máy chủ tính tổng) + `kiot.sale.confirm` (một transaction: sale + dòng + thanh toán + chuyển động + chứng từ + outbox) | P2-1, P2-5 | G01, G06, G08, G09 trên PG thật | `pnpm test` | ☐ |
+| P3-1 | Action `kiot.sale.quote` (máy chủ tính tổng) + `kiot.sale.confirm` (một transaction: sale + dòng + thanh toán + chuyển động + chứng từ + outbox) | P2-1, P2-5 | G01, G06, G08, G09 trên PG thật | `pnpm test` | ☑ verified 2026-12-15 — 9 test HTTP + CSDL thật (G01, G06, G08, G09 hai tầng), 6 test thuần; đột biến: bỏ cả 3 lớp chống tranh chấp ⇒ 2 test G09 đỏ <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> |
 | P3-2 | Màn bán React (tái dùng theo ma trận 03): tìm / quét, giỏ nhiều tab IndexedDB, tiền mặt / chia tiền, **khoá ý định** truyền vào `createHttpCall` | P3-1, P0-R5 | E2E: bấm đôi → một đơn; reload giữa chừng → gửi lại cùng khoá | Playwright | ☐ |
 | P3-3 | In hoá đơn 80 mm + trang tra một mã (biên nhận → sale → chuyển động → trạng thái kế toán) | P3-1 | Ảnh + test | Playwright | ☐ |
 | P3-4 | Quyền thu ngân (sửa giá, giảm giá, huỷ) kiểm ở máy chủ | P3-1 | G25 | `pnpm test` | ☐ |

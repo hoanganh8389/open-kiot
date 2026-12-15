@@ -13,6 +13,8 @@ import { KIOT_PERMISSIONS } from './authz.js'; // đứng TRƯỚC module nghi�
 import { ManQuay, Quay } from '@open-kiot/module-quay';
 import '@open-kiot/module-ban-hang'; // đăng ký loại chứng từ kiot.sale + quyền theo loại (P2-5)
 import { systemInfoAction } from './actions/system-info.js';
+// [2026-12-15 01:55 PM Johnny Chu - Chu Hoàng Anh] P3-1 — action bán: báo giá + xác nhận đơn
+import { saleConfirmAction, saleQuoteAction } from './actions/ban-hang.js';
 
 export const MODULES_DIR = process.env.KIOT_MODULES_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../modules');
 const manifest = JSON.parse(readFileSync(path.join(MODULES_DIR, 'bizcity.module.json'), 'utf8')) as ModuleManifestLike & { version: string };
@@ -23,7 +25,7 @@ export const KiotModule = {
     entities: [Quay],
     screens: [ManQuay],
     permissions: KIOT_PERMISSIONS.map((p) => p.key),
-    actions: [systemInfoAction, ...Object.values(Quay.actions)] as Parameters<typeof defineModule>[0]['actions'],
+    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, ...Object.values(Quay.actions)] as Parameters<typeof defineModule>[0]['actions'],
   }),
   dir: MODULES_DIR,
   required: true, // module gốc của app: không tắt ở cửa hàng, không gỡ khỏi bản cài
