@@ -65,7 +65,7 @@ Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qu
 - Web gửi lại sau lỗi mạng **cùng** `Idempotency-Key` (web-shell mặc định sinh khoá mới mỗi lần gọi — truyền `idempotencyKey` gắn với ý định).
 - <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> Mẫu đầy đủ: `apps/api/src/actions/ban-hang.ts` (bán) — luật thuần ở `retail-kernel` (`quoteSale`, `settlePayments`), đọc ở `apps/api/src/ban-hang/nap.ts`, ghi ở `ghi.ts`. Action mới phải khai mã trong `actions` của `modules/bizcity.module.json` (thiếu ⇒ STD-MOD-2) và nâng `version`.
 - Trừ tồn: khoá số dư theo thứ tự `item_id` rồi `UPDATE … WHERE qty_base >= need` (`takeStock`); không tự viết lại.
-- Chưa có màn giá (P2-6): khai thử bằng SQL vào `kiot_hang_ban`, `kiot_gia` như `apps/api/test/ban-hang.test.ts`. Tồn đầu kỳ nhập bằng `POST /api/v1/kiot/ton-kho/kiem-ke` (P3-1c) <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c -->, không ghi thẳng `kiot_stock_balance`.
+- Thuế suất + hàng chính khai ở `POST /api/v1/kiot/hang-ban`, giá ở `POST /api/v1/kiot/gia` (`kho` rỗng = giá công ty, mã kho = giá chi nhánh; ĐVT phải thuộc mặt hàng) <!-- [2026-12-15 02:29 PM Johnny Chu - Chu Hoàng Anh] P2-6 -->, không ghi SQL tay. Tồn đầu kỳ nhập bằng `POST /api/v1/kiot/ton-kho/kiem-ke` (P3-1c) <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c -->, không ghi thẳng `kiot_stock_balance`.
 
 ### 3.3 Thêm / sửa một luật tiền
 

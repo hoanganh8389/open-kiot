@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { defineModule, type ModuleManifestLike } from '@bizcity/module-sdk';
 import { KIOT_PERMISSIONS } from './authz.js'; // đứng TRƯỚC module nghiệp vụ: tự đăng ký quyền khi nạp
 import { ManQuay, Quay } from '@open-kiot/module-quay';
-import '@open-kiot/module-ban-hang'; // đăng ký loại chứng từ kiot.sale + quyền theo loại (P2-5)
+import { Gia, HangBan, ManGia, ManHangBan } from '@open-kiot/module-ban-hang'; // loại chứng từ kiot.sale + quyền theo loại (P2-5); màn thuế / giá (P2-6)
+// [2026-12-15 02:21 PM Johnny Chu - Chu Hoàng Anh] P2-6 — validator máy chủ của màn thuế / giá
+import { registerPriceValidators } from './ban-hang/kiem-gia.js';
 import { systemInfoAction } from './actions/system-info.js';
 // [2026-12-15 01:55 PM Johnny Chu - Chu Hoàng Anh] P3-1 — action bán: báo giá + xác nhận đơn
 import { saleConfirmAction, saleQuoteAction } from './actions/ban-hang.js';
@@ -21,13 +23,15 @@ import { stockCountAction } from './actions/ton-kho.js';
 export const MODULES_DIR = process.env.KIOT_MODULES_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../modules');
 const manifest = JSON.parse(readFileSync(path.join(MODULES_DIR, 'bizcity.module.json'), 'utf8')) as ModuleManifestLike & { version: string };
 
+registerPriceValidators();
+
 export const KiotModule = {
   ...defineModule({
     manifest,
-    entities: [Quay],
-    screens: [ManQuay],
+    entities: [Quay, HangBan, Gia],
+    screens: [ManQuay, ManHangBan, ManGia],
     permissions: KIOT_PERMISSIONS.map((p) => p.key),
-    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, stockCountAction, ...Object.values(Quay.actions)] as Parameters<typeof defineModule>[0]['actions'],
+    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, stockCountAction, ...Object.values(Quay.actions), ...Object.values(HangBan.actions), ...Object.values(Gia.actions)] as Parameters<typeof defineModule>[0]['actions'],
   }),
   dir: MODULES_DIR,
   required: true, // module gốc của app: không tắt ở cửa hàng, không gỡ khỏi bản cài

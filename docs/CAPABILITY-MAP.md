@@ -25,7 +25,7 @@ Chỉ mục thư viện hiện có tới 0.8.0-beta.22, chưa có bản 0.8.1: c
 | Trang giới thiệu hệ thống (about-inspector) | — | "about" | 0.8.1 | INDEX_STALE | `core/about` | REUSE |  | | |
 | Khung giao diện (web-shell) | — | "web shell" | 0.8.1 | INDEX_STALE | `@bizcity/web-shell` (`components`, `model`, `footer`, `action-client`) | REUSE |  | | |
 | Tiền và giá bán lẻ (retail-kernel) | §tiền |  |  | — | [ADR-0011](adr/ADR-0011-dong-co-tien.md), gói retail-kernel | C | nghiệp vụ bán lẻ của app | | |
-| Giá bán, thuế suất của mặt hàng (price-tax) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §danh mục | "price list" / "tax rate" | 0.8.1 | INDEX_STALE | không có ở lõi: `@bizcity/catalog` README "không có thuế, giá bán" ⇒ `kiot_gia`, `kiot_hang_ban` (0203) | C | trục price / tax của ADR-0005 §7 | | |
+| Giá bán, thuế suất của mặt hàng (price-tax) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §danh mục | "price list" / "tax rate" | 0.8.1 | INDEX_STALE | không có ở lõi: `@bizcity/catalog` README "không có thuế, giá bán" ⇒ `kiot_gia`, `kiot_hang_ban` (0203), màn + API `kiot.gia` / `kiot.hang-ban` (0204, P2-6) <!-- [2026-12-15 02:29 PM Johnny Chu - Chu Hoàng Anh] P2-6 --> | C | trục price / tax của ADR-0005 §7 | | |
 | Đơn bán một giao dịch (sale-confirm) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §bán | "document mirror" / "emit event" | 0.8.1 | INDEX_STALE | `documentSpine.mirror`, `ctx.documents.{nextNumber,saveVersion}`, `ctx.events.emit`, chống trùng `idempotency: required` · `core/*`; mã ở `apps/api/src/actions/ban-hang.ts` | REUSE | ADR-0001 | | `apps/api/test/ban-hang.test.ts` |
 
 ## Thêm bằng chứng
