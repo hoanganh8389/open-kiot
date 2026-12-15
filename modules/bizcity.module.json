@@ -3,7 +3,7 @@
   "id": "open-kiot.kiot",
   "key": "kiot",
   "kind": "module",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "label": "Bán lẻ (Kiot)",
   "description": "Miền bán lẻ của Open Kiot: quầy bán, đơn bán kiot.sale và thông tin hệ thống. Gồm mọi thư mục trong modules/.",
   "owners": ["@hoanganh8389"],

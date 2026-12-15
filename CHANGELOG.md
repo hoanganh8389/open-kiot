@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Thêm (màn giá bán + thuế suất — P2-6)
+
+- 2026-12-15 — <!-- [2026-12-15 02:29 PM Johnny Chu - Chu Hoàng Anh] P2-6 --> Hai màn + API sinh từ `defineEntity` / `defineScreen` của lõi: `/api/v1/kiot/hang-ban` (mã thuế KCT / R00 / R05 / R08 / R10, cờ hàng chính) và `/api/v1/kiot/gia` (giá gồm VAT theo ĐVT; `kho` rỗng = giá công ty, mã kho = giá chi nhánh). Quản lý sửa (`kiot:danh-muc-sua`), thu ngân chỉ xem.
+- Máy chủ kiểm: mặt hàng có thật và còn dùng; ĐVT là ĐVT gốc hoặc ĐVT quy đổi còn dùng của mặt hàng; một giá cho mỗi (mặt hàng, ĐVT, phạm vi), một dòng thuế cho mỗi mặt hàng.
+- Migration **0204**: thêm `id`, `created_by` cho `kiot_hang_ban`, `kiot_gia`, khoá chính chuyển sang `id`, khoá cũ thành UNIQUE. Module `kiot` 0.1.3 → **0.1.4**.
+- **Khi triển khai phải chạy job migrate** (migration 0204 + nâng module).
+- Kiểm: 97 / 97 test trên Postgres thật, hai lần liên tiếp; đột biến bỏ kiểm ĐVT ⇒ 2 test đỏ.
+
 ### Thêm (nhập tồn đầu kỳ / kiểm kê — P3-1c)
 
 - 2026-12-15 — <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c --> `POST /api/v1/kiot/ton-kho/kiem-ke` (`kiot.stock.count`, bắt buộc `Idempotency-Key`): nhập **số đếm** từng mặt hàng ở một kho; máy chủ khoá số dư, tính chênh, ghi chuyển động (lần đầu ở kho ⇒ `opening`, sau ⇒ `adjust`), đặt số dư = số đếm, phát `kiot.stock.counted`. Số dư luôn = tổng chuyển động.
