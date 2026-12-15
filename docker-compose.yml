@@ -24,7 +24,8 @@ services:
       DATABASE_URL: postgres://kiot:${DB_PASSWORD:-kiot-dev}@db:5432/kiot
       KIOT_APP_ROLE: kiot_app
       JWT_SECRET: ${JWT_SECRET:?Đặt JWT_SECRET trong .env (≥ 16 ký tự)}
-    command: ["pnpm", "--filter", "@open-kiot/api", "run", "migrate"]
+    # [2026-12-15 01:42 PM Johnny Chu - Chu Hoàng Anh] P1-6b — ảnh chỉ có JS đã biên dịch (không tsx): migrate chạy dist/migrate.js
+    command: ["node", "--conditions=kiot-dist", "dist/migrate.js"]
     depends_on: { db: { condition: service_healthy } }
     restart: "no"
 
