@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Ghi nợ
+
+- 2026-12-15 — <!-- [2026-12-15 02:51 PM Johnny Chu - Chu Hoàng Anh] NO-TEST-1 — ghi nợ theo yêu cầu chủ dự án, làm sau --> BACKLOG thêm **NO-TEST-1**: một test đỏ một lần chưa rõ nguyên nhân khi làm P3-1b; làm sau.
+
 ### Thêm (chính sách tồn theo cửa hàng — P3-1b)
 
 - 2026-12-15 — <!-- [2026-12-15 02:46 PM Johnny Chu - Chu Hoàng Anh] P3-1b --> Khoá cài đặt `bizcity.kiot.stock_policy` (registry cài đặt của lõi, phạm vi đơn vị): `block` (mặc định, chặn bán quá tồn) hoặc `allow_negative` (cho bán âm, ADR-0009 §2). `kiot.sale.confirm` đọc khoá này thay cho hằng cố định.
