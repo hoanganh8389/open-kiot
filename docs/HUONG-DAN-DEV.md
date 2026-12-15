@@ -64,7 +64,7 @@ Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qu
 - Quyền mới ⇒ thêm vào `apps/api/src/authz.ts`, chạy `pnpm authz:manifest`, commit `bizcity.authz.json`.
 - Web gửi lại sau lỗi mạng **cùng** `Idempotency-Key` (web-shell mặc định sinh khoá mới mỗi lần gọi — truyền `idempotencyKey` gắn với ý định).
 - <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> Mẫu đầy đủ: `apps/api/src/actions/ban-hang.ts` (bán) — luật thuần ở `retail-kernel` (`quoteSale`, `settlePayments`), đọc ở `apps/api/src/ban-hang/nap.ts`, ghi ở `ghi.ts`. Action mới phải khai mã trong `actions` của `modules/bizcity.module.json` (thiếu ⇒ STD-MOD-2) và nâng `version`.
-- Trừ tồn: khoá số dư theo thứ tự `item_id` rồi `UPDATE … WHERE qty_base >= need` (`takeStock`); không tự viết lại.
+- Trừ tồn: khoá số dư theo thứ tự `item_id` rồi `UPDATE … WHERE qty_base >= need` (`takeStock`); không tự viết lại. Chính sách `block` / `allow_negative` của cửa hàng đọc từ khoá `bizcity.kiot.stock_policy` <!-- [2026-12-15 02:46 PM Johnny Chu - Chu Hoàng Anh] P3-1b --> (đổi qua `PUT /api/v1/kiot/cai-dat/chinh-sach-ton`). Khoá cài đặt mới: khai trong `apps/api/src/ban-hang/cai-dat.ts` + `defineModule({ settings })`, đọc bằng `ctx.settings.get`, không tự lập bảng cài đặt.
 - Thuế suất + hàng chính khai ở `POST /api/v1/kiot/hang-ban`, giá ở `POST /api/v1/kiot/gia` (`kho` rỗng = giá công ty, mã kho = giá chi nhánh; ĐVT phải thuộc mặt hàng) <!-- [2026-12-15 02:29 PM Johnny Chu - Chu Hoàng Anh] P2-6 -->, không ghi SQL tay. Tồn đầu kỳ nhập bằng `POST /api/v1/kiot/ton-kho/kiem-ke` (P3-1c) <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c -->, không ghi thẳng `kiot_stock_balance`.
 
 ### 3.3 Thêm / sửa một luật tiền

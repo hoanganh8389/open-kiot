@@ -19,19 +19,24 @@ import { systemInfoAction } from './actions/system-info.js';
 import { saleConfirmAction, saleQuoteAction } from './actions/ban-hang.js';
 // [2026-12-15 02:13 PM Johnny Chu - Chu Hoàng Anh] P3-1c — nhập tồn đầu kỳ / kiểm kê
 import { stockCountAction } from './actions/ton-kho.js';
+import { KIOT_SETTINGS, registerKiotSettings } from './ban-hang/cai-dat.js';
+import { stockPolicyGetAction, stockPolicySetAction } from './actions/cai-dat.js';
 
 export const MODULES_DIR = process.env.KIOT_MODULES_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../modules');
 const manifest = JSON.parse(readFileSync(path.join(MODULES_DIR, 'bizcity.module.json'), 'utf8')) as ModuleManifestLike & { version: string };
 
 registerPriceValidators();
+// [2026-12-15 02:31 PM Johnny Chu - Chu Hoàng Anh] P3-1b — khoá cài đặt chính sách tồn, khai cả ở defineModule({ settings })
+registerKiotSettings();
 
 export const KiotModule = {
   ...defineModule({
     manifest,
     entities: [Quay, HangBan, Gia],
     screens: [ManQuay, ManHangBan, ManGia],
+    settings: KIOT_SETTINGS,
     permissions: KIOT_PERMISSIONS.map((p) => p.key),
-    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, stockCountAction, ...Object.values(Quay.actions), ...Object.values(HangBan.actions), ...Object.values(Gia.actions)] as Parameters<typeof defineModule>[0]['actions'],
+    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, stockCountAction, stockPolicyGetAction, stockPolicySetAction, ...Object.values(Quay.actions), ...Object.values(HangBan.actions), ...Object.values(Gia.actions)] as Parameters<typeof defineModule>[0]['actions'],
   }),
   dir: MODULES_DIR,
   required: true, // module gốc của app: không tắt ở cửa hàng, không gỡ khỏi bản cài

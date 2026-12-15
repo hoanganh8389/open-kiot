@@ -27,6 +27,7 @@ Chỉ mục thư viện hiện có tới 0.8.0-beta.22, chưa có bản 0.8.1: c
 | Tiền và giá bán lẻ (retail-kernel) | §tiền |  |  | — | [ADR-0011](adr/ADR-0011-dong-co-tien.md), gói retail-kernel | C | nghiệp vụ bán lẻ của app | | |
 | Giá bán, thuế suất của mặt hàng (price-tax) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §danh mục | "price list" / "tax rate" | 0.8.1 | INDEX_STALE | không có ở lõi: `@bizcity/catalog` README "không có thuế, giá bán" ⇒ `kiot_gia`, `kiot_hang_ban` (0203), màn + API `kiot.gia` / `kiot.hang-ban` (0204, P2-6) <!-- [2026-12-15 02:29 PM Johnny Chu - Chu Hoàng Anh] P2-6 --> | C | trục price / tax của ADR-0005 §7 | | |
 | Đơn bán một giao dịch (sale-confirm) <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §bán | "document mirror" / "emit event" | 0.8.1 | INDEX_STALE | `documentSpine.mirror`, `ctx.documents.{nextNumber,saveVersion}`, `ctx.events.emit`, chống trùng `idempotency: required` · `core/*`; mã ở `apps/api/src/actions/ban-hang.ts` | REUSE | ADR-0001 | | `apps/api/test/ban-hang.test.ts` |
+| Cài đặt theo đơn vị (module-settings) <!-- [2026-12-15 02:46 PM Johnny Chu - Chu Hoàng Anh] P3-1b --> | ADR-0009 §2 | "module settings" | 0.8.1 | INDEX_STALE | `registerModuleSettings`, `getSetting`, `setSetting` · `core/settings`; `ctx.settings.get`; khai ở `apps/api/src/ban-hang/cai-dat.ts` | REUSE | khoá `bizcity.kiot.stock_policy`; action riêng của Kiot gọi `setSetting` để không phải cấp `settings:write` (sửa mọi khoá của lõi) cho quản lý cửa hàng | | |
 
 ## Thêm bằng chứng
 

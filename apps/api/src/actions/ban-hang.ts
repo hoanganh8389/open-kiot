@@ -12,7 +12,9 @@ import { documentSpine } from '@bizcity/platform/core/document-spine';
 import { quoteSale, settlePayments, stockNeeds, SaleRuleError, type Quote, type QuoteLineInput } from '@open-kiot/retail-kernel';
 import { SALE_DOC_TYPE, saleDocRef } from '@open-kiot/module-ban-hang';
 import { loadItems, loadQuay, type Tx } from '../ban-hang/nap.js';
-import { insertSale, takeStock, type StockPolicy } from '../ban-hang/ghi.js';
+import { insertSale, takeStock } from '../ban-hang/ghi.js';
+// [2026-12-15 02:31 PM Johnny Chu - Chu Hoàng Anh] P3-1b — khoá cài đặt chính sách tồn
+import { asStockPolicy, STOCK_POLICY_KEY } from '../ban-hang/cai-dat.js';
 
 const DEC = z.string().regex(/^\d+(\.\d+)?$/, 'Số thập phân dạng chuỗi, không âm');
 const lineIn = z.object({
@@ -44,8 +46,6 @@ const confirmOut = quoteOut.extend({
   paid_total: z.string(), change: z.string(), payment_status: z.string(), accounting_status: z.string(),
   payments: z.array(z.object({ method: z.string(), amount: z.string(), tendered: z.string().nullable() })),
 });
-
-const STOCK_POLICY: StockPolicy = 'block';
 
 type In = z.infer<typeof quoteIn>;
 type Ctx = ActionContext;
@@ -110,7 +110,9 @@ export const saleConfirmAction = defineAction({
       if (e instanceof SaleRuleError) throw Errors.validation(e.message, { code: e.code });
       throw e;
     }
-    await takeStock(tx, ctx.tenant.id, quay.kho, stockNeeds(quote.lines), STOCK_POLICY);
+// [2026-12-15 02:31 PM Johnny Chu - Chu Hoàng Anh] P3-1b — chính sách tồn theo cài đặt của cửa hàng (mặc định block)
+    const policy = asStockPolicy(await ctx.settings.get(STOCK_POLICY_KEY));
+    await takeStock(tx, ctx.tenant.id, quay.kho, stockNeeds(quote.lines), policy);
     const businessDate = today();
     const key = ulidFrom(Date.now(), crypto.getRandomValues(new Uint8Array(10)));
     const docRef = saleDocRef(key);
