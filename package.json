@@ -12,7 +12,8 @@
   "scripts": {
     "typecheck": "tsc -p packages/retail-kernel --noEmit && tsc -p modules/quay --noEmit && tsc -p modules/ban-hang --noEmit && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
     "build": "pnpm --filter \"@open-kiot/api...\" run build",
-    "test": "vitest run",
+    "test": "node tools/kiem-lint.mjs --in-test && vitest run",
+    "lint:opensilk": "node tools/kiem-lint.mjs",
     "selfcheck": "node tests/conformance/selfcheck.mjs",
     "kiem-loi": "node tools/kiem-loi.mjs",
     "core:link": "node tools/loi-dev.mjs link",
