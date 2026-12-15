@@ -3,11 +3,11 @@
   "id": "open-kiot.kiot",
   "key": "kiot",
   "kind": "module",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "label": "Bán lẻ (Kiot)",
   "description": "Miền bán lẻ của Open Kiot: quầy bán, đơn bán kiot.sale và thông tin hệ thống. Gồm mọi thư mục trong modules/.",
   "owners": ["@hoanganh8389"],
   "standard": "^1.0",
   "requires": { "capabilities": [] },
-  "actions": ["kiot.system.info", "kiot.sale.quote", "kiot.sale.confirm", "kiot.stock.count"]
+  "actions": ["kiot.system.info", "kiot.sale.quote", "kiot.sale.confirm", "kiot.stock.count", "kiot.stock-policy.get", "kiot.stock-policy.set"]
 }

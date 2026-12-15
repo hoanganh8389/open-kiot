@@ -62,7 +62,7 @@ afterAll(async () => {
 describe('P1-10 Kiot trên Universal App Runner', () => {
   it('job migrate ghi module kiot vào sổ của lõi: đang dùng, có băm mã', async () => {
     const [row] = await sql("SELECT version, status, build_hash FROM module_registry WHERE key = 'kiot'");
-    expect(row).toMatchObject({ version: '0.1.4', status: 'active' }); // [2026-12-15 02:22 PM Johnny Chu - Chu Hoàng Anh] P2-6 — module 0.1.4: màn thuế / giá
+    expect(row).toMatchObject({ version: '0.1.5', status: 'active' }); // [2026-12-15 02:33 PM Johnny Chu - Chu Hoàng Anh] P3-1b — module 0.1.5: chính sách tồn
     expect(row.build_hash).toMatch(/^sha256:[0-9a-f]{64}$/);
   });
 

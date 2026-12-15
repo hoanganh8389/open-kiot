@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Thêm (chính sách tồn theo cửa hàng — P3-1b)
+
+- 2026-12-15 — <!-- [2026-12-15 02:46 PM Johnny Chu - Chu Hoàng Anh] P3-1b --> Khoá cài đặt `bizcity.kiot.stock_policy` (registry cài đặt của lõi, phạm vi đơn vị): `block` (mặc định, chặn bán quá tồn) hoặc `allow_negative` (cho bán âm, ADR-0009 §2). `kiot.sale.confirm` đọc khoá này thay cho hằng cố định.
+- `GET /api/v1/kiot/cai-dat/chinh-sach-ton` (`kiot.stock-policy.get`) và `PUT` cùng đường (`kiot.stock-policy.set`, quyền `kiot:ton-kho-sua`, bắt buộc lý do + `Idempotency-Key`). Ghi qua `setSetting` của lõi: có phiên bản, lý do, nhật ký. Module `kiot` 0.1.4 → **0.1.5**.
+- **Khi triển khai phải chạy job migrate** (nâng module). Không có migration mới; cửa hàng chưa đặt khoá vẫn là `block` như trước.
+- Kiểm: 101 / 101 test trên Postgres thật, 6 lần liền; một lần chạy trước đó có 1 test đỏ không lặp lại, chưa bắt được tên. Đột biến cố định `block` ⇒ 2 test đỏ.
+
 ### Thêm (màn giá bán + thuế suất — P2-6)
 
 - 2026-12-15 — <!-- [2026-12-15 02:29 PM Johnny Chu - Chu Hoàng Anh] P2-6 --> Hai màn + API sinh từ `defineEntity` / `defineScreen` của lõi: `/api/v1/kiot/hang-ban` (mã thuế KCT / R00 / R05 / R08 / R10, cờ hàng chính) và `/api/v1/kiot/gia` (giá gồm VAT theo ĐVT; `kho` rỗng = giá công ty, mã kho = giá chi nhánh). Quản lý sửa (`kiot:danh-muc-sua`), thu ngân chỉ xem.
