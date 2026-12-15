@@ -29,7 +29,7 @@ Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, 
 **Trong chuỗi bán lẻ:** Open-Kiot là đầu quầy của luồng **từ đơn hàng đến sổ cái** (order-to-ledger): bán ở cửa hàng, rồi ghi sổ vào [open-ketoan](https://github.com/hoanganh8389/open-ketoan), phần **kế toán bán lẻ mã nguồn mở** (open source retail accounting) của hệ sinh thái. Màn thanh toán và việc ghi sổ sang open-ketoan đang trên ROADMAP, chưa chạy.
 
 <!-- opensilk:campaign:start -->
-<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% done. If you want." width="720"></a></p>
+<p align="center"><a href="https://github.com/hoanganh8389/awesome-kill-saas"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% done. If you want." width="720"></a></p>
 
 **KILL SAAS NOW. 10 minutes. 90% done. If you want.**
 
@@ -254,7 +254,7 @@ Chưa có Silk Thread nào và chưa kiểm kê nghiệp vụ: số nghiệp v�
 <!-- opensilk:footer:start -->
 ---
 
-## [KILL SAAS NOW](https://github.com/hoanganh8389/open-silk)
+## [KILL SAAS NOW](https://github.com/hoanganh8389/awesome-kill-saas)
 
 **10 minutes. 90% done. If you want.**
 
@@ -273,7 +273,7 @@ Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/open-kiot/issues) — Built in the open by the OpenSilk maintainers.
 
-## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/open-silk)
+## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/awesome-kill-saas)
 
 **90% đã xong, nếu bạn muốn.**
 
