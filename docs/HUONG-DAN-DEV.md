@@ -63,6 +63,9 @@ Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qu
 - Tiền / số lượng vào là **chuỗi thập phân**, tính bằng `@open-kiot/retail-kernel`; cột DB `numeric(18,2)` / `numeric(18,4)`.
 - Quyền mới ⇒ thêm vào `apps/api/src/authz.ts`, chạy `pnpm authz:manifest`, commit `bizcity.authz.json`.
 - Web gửi lại sau lỗi mạng **cùng** `Idempotency-Key` (web-shell mặc định sinh khoá mới mỗi lần gọi — truyền `idempotencyKey` gắn với ý định).
+- <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> Mẫu đầy đủ: `apps/api/src/actions/ban-hang.ts` (bán) — luật thuần ở `retail-kernel` (`quoteSale`, `settlePayments`), đọc ở `apps/api/src/ban-hang/nap.ts`, ghi ở `ghi.ts`. Action mới phải khai mã trong `actions` của `modules/bizcity.module.json` (thiếu ⇒ STD-MOD-2) và nâng `version`.
+- Trừ tồn: khoá số dư theo thứ tự `item_id` rồi `UPDATE … WHERE qty_base >= need` (`takeStock`); không tự viết lại.
+- Chưa có màn giá / nhập tồn (P2-6, P3-1c): khai thử bằng SQL vào `kiot_hang_ban`, `kiot_gia`, `kiot_stock_balance` như `apps/api/test/ban-hang.test.ts`.
 
 ### 3.3 Thêm / sửa một luật tiền
 
