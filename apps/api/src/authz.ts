@@ -19,6 +19,8 @@ export const KIOT_PERMISSIONS: readonly ModulePermissionDef[] = [
   { key: 'kiot:ca-mo', label: 'Mở ca, khai tiền đầu ca', risk: 'low' },
   { key: 'kiot:ca-khoa', label: 'Đóng ca, đếm tiền', risk: 'low' },
   { key: 'kiot:danh-muc-sua', label: 'Sửa danh mục hàng, bảng giá của cửa hàng', risk: 'high' },
+  // [2026-12-15 02:13 PM Johnny Chu - Chu Hoàng Anh] P3-1c — nhập tồn đầu kỳ / kiểm kê: đổi số tồn ⇒ rủi ro cao, chỉ quản lý
+  { key: 'kiot:ton-kho-sua', label: 'Nhập tồn đầu kỳ, điều chỉnh tồn sau kiểm kê', risk: 'high' },
   { key: 'kiot:cau-hinh-xem', label: 'Xem cấu hình cửa hàng', risk: 'low' },
   { key: 'kiot:cau-hinh-sua', label: 'Sửa cấu hình cửa hàng, quầy, kết nối', risk: 'high' },
   { key: 'kiot:ke-toan-xem', label: 'Xem trạng thái gửi chứng từ kế toán', risk: 'low' },
@@ -33,7 +35,7 @@ export const KIOT_ROLES = [
   {
     key: 'kiot_quan_ly',
     label: 'Quản lý cửa hàng',
-    permissions: [...CASHIER, 'kiot:gia-sua', 'kiot:chiet-khau-sua', 'kiot:don-huy', 'kiot:tra-hang-lap', 'kiot:danh-muc-sua',
+    permissions: [...CASHIER, 'kiot:gia-sua', 'kiot:chiet-khau-sua', 'kiot:don-huy', 'kiot:tra-hang-lap', 'kiot:danh-muc-sua', 'kiot:ton-kho-sua',
       'kiot:cau-hinh-xem', 'kiot:ke-toan-xem', 'catalog:write'],
   },
 ] as const;

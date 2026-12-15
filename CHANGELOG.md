@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Thêm (nhập tồn đầu kỳ / kiểm kê — P3-1c)
+
+- 2026-12-15 — <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c --> `POST /api/v1/kiot/ton-kho/kiem-ke` (`kiot.stock.count`, bắt buộc `Idempotency-Key`): nhập **số đếm** từng mặt hàng ở một kho; máy chủ khoá số dư, tính chênh, ghi chuyển động (lần đầu ở kho ⇒ `opening`, sau ⇒ `adjust`), đặt số dư = số đếm, phát `kiot.stock.counted`. Số dư luôn = tổng chuyển động.
+- Quyền mới `kiot:ton-kho-sua` (rủi ro cao, vai quản lý); `bizcity.authz.json` sinh lại. Module `kiot` 0.1.2 → **0.1.3**.
+- **Khi triển khai phải chạy job migrate** (nâng module). Không có migration mới.
+- Kiểm: 89 / 89 test trên Postgres thật, hai lần liên tiếp; đột biến bỏ bước đặt số dư ⇒ 5 test đỏ.
+
 ### Thêm (bán hàng ở máy chủ — P3-1)
 
 - 2026-12-15 — <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> `POST /api/v1/kiot/ban-hang/bao-gia` (`kiot.sale.quote`): máy chủ tính tiền từ giá DM14 + thuế, làm tròn từng dòng (ADR-0011). Máy khách không gửi tiền dòng / tổng.

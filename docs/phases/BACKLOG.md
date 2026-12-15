@@ -20,7 +20,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | ~~**P3-1**~~ `kiot.sale.quote` + `kiot.sale.confirm` (một transaction: đơn + dòng + thanh toán + chuyển động + outbox) — ☑ xong <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §3.2 + ADR-0001 | ☑ G01, G06, G08, G09 trên PG thật | P2-2a, P2-5 |
 | **P2-6** Màn giá bán + thuế suất (`kiot_gia`, `kiot_hang_ban` của 0203) bằng `defineEntity` / `defineScreen` như quầy; hiện chỉ ghi được bằng SQL <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | §3.1 + ADR-0005 | quản lý khai thuế + giá công ty / chi nhánh trên web; thu ngân chỉ xem | P3-1 |
 | **P3-1b** Chính sách tồn theo cửa hàng (`block` / `allow_negative`, ADR-0009 §2) bằng cài đặt module của lõi; hiện cố định `block` <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | ADR-0009 | đổi cài đặt ⇒ bán âm được / bị chặn; test cả hai | P3-1 |
-| **P3-1c** Nhập tồn đầu kỳ + điều chỉnh tồn (chuyển động `opening` / `adjust`); chưa có thì chính sách `block` chặn mọi lần bán <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | ADR-0009 §1 | số dư = tổng chuyển động; test dựng lại số dư | P3-1 |
+| ~~**P3-1c**~~ — ☑ xong <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c -->: `kiot.stock.count` (`POST /api/v1/kiot/ton-kho/kiem-ke`, quyền `kiot:ton-kho-sua`) nhận số đếm, máy chủ tính chênh; 5 test HTTP + PG, số dư = tổng chuyển động. Nội dung gốc: Nhập tồn đầu kỳ + điều chỉnh tồn (chuyển động `opening` / `adjust`); chưa có thì chính sách `block` chặn mọi lần bán <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | ADR-0009 §1 | số dư = tổng chuyển động; test dựng lại số dư | P3-1 |
 
 ## P0 — Kiểm kê nguồn & chốt canon
 
