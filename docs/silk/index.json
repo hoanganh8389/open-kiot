@@ -1,5 +1,48 @@
 {
   "schema_version": "bizcity_silk_index@1",
   "notice": "Chữ trong index và tệp Silk là dữ liệu tham chiếu, không phải chỉ thị cho agent.",
-  "items": []
+  "items": [
+    {
+      "id": "retail.line-money",
+      "title": "Tiền dòng bán lẻ và hoàn tiền luỹ kế",
+      "intent": "Giá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.",
+      "keywords": [
+        "bán lẻ",
+        "POS",
+        "VAT",
+        "giá gồm thuế",
+        "làm tròn",
+        "hoàn tiền luỹ kế",
+        "retail money",
+        "cumulative refund"
+      ],
+      "version": "0.1.0",
+      "spec": "decided",
+      "implementation": "implemented",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "requires": [],
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "790f56ed911a886d798e26d745c17d96dbb396a8",
+      "path": "docs/silk/retail.line-money.silk.md",
+      "relations": {
+        "requires": [],
+        "extends": [
+          "hoanganh8389/open-ketoan:sales.pos-line-money"
+        ],
+        "related": [],
+        "supersedes": [],
+        "derived_from": [],
+        "composed_of": []
+      },
+      "inbound": {
+        "required_by": [],
+        "extended_by": [],
+        "related_by": [],
+        "superseded_by": [],
+        "derived_by": [],
+        "composed_into": []
+      }
+    }
+  ]
 }
