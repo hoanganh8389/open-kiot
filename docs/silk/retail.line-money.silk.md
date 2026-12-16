@@ -14,16 +14,18 @@ spec: decided
 implementation: implemented
 verification: none
 acceptance: not-recorded
-sharing: repo
+sharing: library
+consent_ref: [docs/silk/CONSENT.md]
 extends: [hoanganh8389/open-ketoan:sales.pos-line-money]
 contributors: [gh:hoanganh8389]
 ---
 
 <!-- [2026-12-16 09:28 AM Johnny Chu - Chu Hoàng Anh] MAT-16e — sợi đầu tiên dẫn sang repo khác (Cross-repo Composition); trích từ retail-kernel và ADR-0011, chưa được người nghiệp vụ duyệt. -->
+<!-- [2026-12-16 09:38 AM Johnny Chu - Chu Hoàng Anh] MAT-16e — chia sẻ vào Open Library theo docs/silk/CONSENT.md -->
 
 # Silk — Tiền dòng bán lẻ và hoàn tiền luỹ kế
 
-> Bản nháp trích từ mã tại commit ghim; đợt trích này không chạy lại test. Chưa đưa vào Open Library: cần chủ dự án ghi đồng ý.
+> Bản nháp trích từ mã tại commit ghim; đợt trích này không chạy lại test.
 
 ## Ý định
 
@@ -63,6 +65,7 @@ Cần chọn một cách làm tròn tiền hoàn cho cả hai repo trước khi 
 ## Lịch sử
 
 - 16/12/2026: 0.1.0, trích từ mã tại `790f56e`.
+- 16/12/2026: chủ dự án đồng ý công bố cả nội dung (tệp CONSENT.md cạnh sợi); quy tắc không đổi.
 
 ## Ghi công
 
