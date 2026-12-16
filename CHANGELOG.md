@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Đổi (lõi 0.9.0)
+
+- 2026-12-16 — <!-- [2026-12-16 12:41 PM Johnny Chu - Chu Hoàng Anh] UIU-08 (open-silk PHASE-009) --> Lên lõi open-silk **0.9.0** (từ 0.8.1): chín ghim `@bizcity/*` ở `package.json`, `apps/api`, `apps/web`, `modules/ban-hang`, `modules/quay` + `pnpm-lock.yaml`, làm bằng `bizcity upgrade plan` → `apply`. Hai test ghim phiên bản lõi (`authz.test.ts`, `khung-api.test.ts`) đổi kỳ vọng 0.8.1 → 0.9.0 như các lần lên lõi trước. Không đổi mã sản phẩm. Test 101/101 trước và sau.
+
 ### Thêm (OpenSilk Lint)
 
 - 2026-12-15 — <!-- [2026-12-15 06:24 PM Johnny Chu - Chu Hoàng Anh] LINT-16 --> open-kiot nhận OpenSilk Lint (`bizcity_lint@1`, bizcity-platform PHASE-010): chính sách `bizcity.lint.json`, sổ nợ `tools/lint/no.json` (rỗng), `tools/kiem-lint.mjs`. `pnpm test` chạy Lint trước vitest; quét riêng: `pnpm lint:opensilk`. Năm luật chỉ cảnh báo, không chặn; thiếu `../bizcity-platform` thì in SKIP (không phải đạt). Khối chỉ dẫn chung trong `AGENTS.md` đồng bộ lại theo mẫu. Không đổi mã sản phẩm.

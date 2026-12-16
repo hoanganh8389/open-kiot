@@ -13,11 +13,11 @@
     "migrate:dist": "node --conditions=kiot-dist dist/migrate.js"
   },
   "dependencies": {
-    "@bizcity/catalog": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-catalog-0.8.1.tgz",
-    "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-contracts-0.8.1.tgz",
-    "@bizcity/module-sdk": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-module-sdk-0.8.1.tgz",
-    "@bizcity/platform": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-platform-0.8.1.tgz",
-    "@bizcity/server": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.1/bizcity-server-0.8.1.tgz",
+    "@bizcity/catalog": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-catalog-0.9.0.tgz",
+    "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-contracts-0.9.0.tgz",
+    "@bizcity/module-sdk": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-module-sdk-0.9.0.tgz",
+    "@bizcity/platform": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-platform-0.9.0.tgz",
+    "@bizcity/server": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.0/bizcity-server-0.9.0.tgz",
     "@open-kiot/module-ban-hang": "workspace:*",
     "@open-kiot/module-quay": "workspace:*",
     "@open-kiot/retail-kernel": "workspace:*",
