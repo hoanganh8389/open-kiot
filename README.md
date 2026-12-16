@@ -246,7 +246,24 @@ GPL-2.0-or-later — xem [LICENSE](LICENSE).
 <!-- bizcity:silk-value:start -->
 ## Nghiệp vụ và Silk Thread
 
-Chưa có Silk Thread nào và chưa kiểm kê nghiệp vụ: số nghiệp vụ là UNKNOWN, không phải 0.
+Tri thức nghiệp vụ của repo được lập chỉ mục theo Silk ID: quy tắc, mã, test, bằng chứng.
+
+| Chỉ số | Số |
+|---|---:|
+| Silk ID đã lập chỉ mục | 1 |
+| Đã hiện thực (khai theo nguồn) | 1 |
+| Hiện thực một phần | 0 |
+| Mới có đặc tả | 0 |
+| Có báo cáo kiểm thử (tài liệu ghi) | 0 |
+| Kiểm chứng bằng run_id | 0 |
+| Đã nghiệm thu | 0 |
+| Đã giải quyết (kiểm chứng + nghiệm thu) | 0 |
+
+| Silk ID | Nghiệp vụ | Mã | Kiểm | Nghiệm thu |
+|---|---|---|---|---|
+| [retail.line-money](docs/silk/retail.line-money.silk.md) | Tiền dòng bán lẻ và hoàn tiền luỹ kế | implemented | none | not-recorded |
+
+[Danh mục đầy đủ](docs/silk/README.md) · [Index cho máy](docs/silk/index.json)
 
 **Hiệu quả:** chưa đo. Không suy ra tiết kiệm token hay chi phí từ số sợi.
 <!-- bizcity:silk-value:end -->
