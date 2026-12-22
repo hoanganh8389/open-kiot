@@ -177,9 +177,10 @@ GPL-2.0-or-later, see [LICENSE](LICENSE).
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Start with 90% done** (design target).
+<!-- [2026-12-22 02:28 PM Johnny Chu - Chu Hoàng Anh] KSN — chủ 2026-12-22: "10 phút" / "90% đã xong" là tuyên bố, bỏ (target) / (mục tiêu) -->
+**Start with 90% done.**
 
-One Business Document. One App. 10 Minutes (target).
+One Business Document. One App. 10 Minutes.
 
 - 90% of the foundation ready (target).
 - Focus on your unique business logic.
