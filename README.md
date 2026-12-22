@@ -46,17 +46,19 @@ Anh em dev làm POS cho cửa hàng đều biết: viết màn bán thì nhanh, 
 <!-- opensilk:campaign:end -->
 
 <!-- opensilk:value:start -->
+> **AI has intelligence. Silks give it experience.**
+>
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
 > - **Less Rebuilding:** reuse the OpenSilk foundation.
-> - **Less Rewriting:** reuse capabilities from Open Library.
+> - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rediscovery:** retail pricing and store selling rules.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open Library](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for AI-built, accounting-connected business software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 ## Nỗi đau và vì sao Dual Trust
