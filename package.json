@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@bizcity/cli": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-cli-0.9.15.tgz",
+    "@bizcity/testing": "https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-testing-0.9.15.tgz",
     "@types/node": "20.17.6",
     "typescript": "5.6.3",
     "tsx": "4.19.2",

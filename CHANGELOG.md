@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Thêm (biên nhận lượt chạy)
+
+- 2026-12-27 — <!-- [2026-12-27 12:05 AM Johnny Chu - Chu Hoàng Anh] VR-KIOT --> Bộ test chạy bằng `bizcity-test` của lõi (`@bizcity/testing` 0.9.15, `bizcity.test.json`): mỗi lượt có CSDL riêng và manifest máy theo `bizcity_verification_run@1`. Lượt đầu `20261226T170407447Z-736f9893e025f490` (183/183, PASS) chép vào `docs/nghiem-thu/runs/`, gắn vào các mục SR-ACCEPTANCE đang partial. Chạy: `TEST_DATABASE_URL=<máy chủ test> npx bizcity-test run --workers 1`.
+
 ### Thêm (SR-K1B — màn đăng nhập web)
 
 - 2026-12-27 — <!-- [2026-12-27 12:01 AM Johnny Chu - Chu Hoàng Anh] SR-K1B --> Web Kiot không còn bắt buộc khoá dev: dùng màn đăng nhập, đổi mật khẩu tạm và nút đăng xuất của lõi (`@bizcity/web-shell/auth-screen`). Vé truy cập chỉ ở bộ nhớ, gặp 401 thì làm mới một lần bằng cookie, tải lại trang khôi phục phiên. Sửa luôn lỗi build có từ trước: `await` ở mức trên cùng trong `main.tsx`.

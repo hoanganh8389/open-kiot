@@ -1,0 +1,9 @@
+{
+  "repo": "open-kiot",
+  "runner": "vitest",
+  "roots": ["apps", "packages"],
+  "suffix": [".test.ts"],
+  "batchSize": 40,
+  "warmup": false,
+  "database": { "env": "TEST_DATABASE_URL", "prefix": "kiot_test" }
+}
