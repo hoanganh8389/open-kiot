@@ -12,13 +12,15 @@ Cần: Node ≥ 22.12, Docker, Git. Thư mục `bizcity-platform` đặt cạnh 
 corepack enable pnpm && pnpm install          # pnpm 9.15.9 theo packageManager
 docker compose up -d db                       # PostgreSQL 16 ở 127.0.0.1:55530 (CSDL kiot + kiot_test)
 cp .env.example .env                          # sửa KIOT_DEV_KEY = kiotdev_ + ≥ 24 chữ / số ngẫu nhiên
-echo "VITE_KIOT_DEV_KEY=<cùng khoá>" > apps/web/.env.local
+echo "VITE_KIOT_DEV_KEY=<cùng khoá>" > apps/web/.env.local   # tuỳ chọn: bỏ dòng này ⇒ web hiện màn đăng nhập của lõi
 set -a; . ./.env; set +a
 env -u DB_SET_ROLE pnpm api:migrate           # migration lõi rồi Kiot + tạo vai kiot_app + cài module kiot
 env -u DB_SET_ROLE pnpm api:seed              # đơn vị giả lập "cua-hang-mau"
 pnpm api:dev                                  # API http://127.0.0.1:8130
 pnpm web:dev                                  # web http://127.0.0.1:5180
 ```
+
+<!-- [2026-12-27 12:01 AM Johnny Chu - Chu Hoàng Anh] SR-K1B --> Không đặt `VITE_KIOT_DEV_KEY` ⇒ web dùng màn đăng nhập của lõi (`SignInScreen`, `ChangePasswordScreen` trong `@bizcity/web-shell/auth-screen`) và đăng nhập bằng người dùng của lõi (`core.auth.*`). Bản cài nhiều cửa hàng: đặt `VITE_KIOT_TENANT` để ẩn ô mã đơn vị. Vé truy cập chỉ giữ trong bộ nhớ; tải lại trang khôi phục phiên bằng cookie làm mới.
 
 Chạy như bản thật: `COMPOSE_PROFILES=api docker compose up -d --build` → API ở `127.0.0.1:8131` (không đăng nhập dev).
 

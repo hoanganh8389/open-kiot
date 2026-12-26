@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Thêm (SR-K1B — màn đăng nhập web)
+
+- 2026-12-27 — <!-- [2026-12-27 12:01 AM Johnny Chu - Chu Hoàng Anh] SR-K1B --> Web Kiot không còn bắt buộc khoá dev: dùng màn đăng nhập, đổi mật khẩu tạm và nút đăng xuất của lõi (`@bizcity/web-shell/auth-screen`). Vé truy cập chỉ ở bộ nhớ, gặp 401 thì làm mới một lần bằng cookie, tải lại trang khôi phục phiên. Sửa luôn lỗi build có từ trước: `await` ở mức trên cùng trong `main.tsx`.
+
 ### Thêm (SR-K1 — đăng nhập thật)
 
 - 2026-12-26 — <!-- [2026-12-26 11:56 PM Johnny Chu - Chu Hoàng Anh] SR-K1 --> API Kiot gắn bộ action đăng nhập, người dùng, vai chuẩn của lõi (`core.auth.*`, `core.users.*`, `core.roles.*`). Khoá dev `KIOT_DEV_AUTH` vẫn chỉ cho máy dev. Chưa có cổng thư nên quên mật khẩu / mời chưa gửi thư.
