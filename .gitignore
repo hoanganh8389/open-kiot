@@ -9,3 +9,4 @@ coverage/
 data/
 output/
 tests/conformance/output/
+.bizcity/

@@ -10,7 +10,10 @@ importers:
     devDependencies:
       '@bizcity/cli':
         specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-cli-0.9.15.tgz
-        version: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-cli-0.9.15.tgz(fastify@5.12.8)(kysely@0.28.20)
+        version: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-cli-0.9.15.tgz(fastify@5.12.8)(kysely@0.28.20)(zod@4.6.7)
+      '@bizcity/testing':
+        specifier: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-testing-0.9.15.tgz
+        version: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-testing-0.9.15.tgz(fastify@5.12.8)(kysely@0.28.20)(zod@4.6.7)
       '@types/node':
         specifier: 20.17.6
         version: 20.17.6
@@ -237,6 +240,11 @@ packages:
     peerDependencies:
       fastify: ^5.12.8
       kysely: ^0.28.20
+
+  '@bizcity/testing@https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-testing-0.9.15.tgz':
+    resolution: {tarball: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-testing-0.9.15.tgz}
+    version: 0.9.15
+    hasBin: true
 
   '@bizcity/web-shell@https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-web-shell-0.9.15.tgz':
     resolution: {tarball: https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-web-shell-0.9.15.tgz}
@@ -1569,7 +1577,7 @@ snapshots:
       - pg
       - supports-color
 
-  '@bizcity/cli@https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-cli-0.9.15.tgz(fastify@5.12.8)(kysely@0.28.20)':
+  '@bizcity/cli@https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-cli-0.9.15.tgz(fastify@5.12.8)(kysely@0.28.20)(zod@4.6.7)':
     dependencies:
       '@bizcity/server': https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-server-0.9.15.tgz(@fastify/swagger@9.9.5)(fastify@5.12.8)(kysely@0.28.20)(openapi-types@12.1.3)(pg@8.13.1)(zod@4.6.7)
       pg: 8.13.1
@@ -1634,6 +1642,20 @@ snapshots:
       - '@fastify/swagger'
       - openapi-types
       - pg
+      - supports-color
+      - zod
+
+  '@bizcity/testing@https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-testing-0.9.15.tgz(fastify@5.12.8)(kysely@0.28.20)(zod@4.6.7)':
+    dependencies:
+      '@bizcity/platform': https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-platform-0.9.15.tgz(@fastify/swagger@9.9.5)(fastify@5.12.8)(kysely@0.28.20)(openapi-types@12.1.3)(pg@8.13.1)(zod@4.6.7)
+      '@bizcity/server': https://github.com/hoanganh8389/open-silk/releases/download/v0.9.15/bizcity-server-0.9.15.tgz(@fastify/swagger@9.9.5)(fastify@5.12.8)(kysely@0.28.20)(openapi-types@12.1.3)(pg@8.13.1)(zod@4.6.7)
+      pg: 8.13.1
+    transitivePeerDependencies:
+      - '@fastify/swagger'
+      - fastify
+      - kysely
+      - openapi-types
+      - pg-native
       - supports-color
       - zod
 
