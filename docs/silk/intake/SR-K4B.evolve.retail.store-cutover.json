@@ -1,0 +1,14 @@
+{
+  "schema_version": "bizcity_silk_evolve@1",
+  "task_id": "SR-K4B",
+  "id": "retail.store-cutover",
+  "tool": "silk.evolve",
+  "base_sha": "e94acf4203756e2550c4c8098da6c2160e198aba",
+  "before_version": "0.1.0",
+  "after_version": "0.2.0",
+  "rules_added": [
+    "R06"
+  ],
+  "origin": "native",
+  "digest": "sha256:081d56e8de33ce2e8046e2e93219ac5e357108d6acc8c680040e2cdeba5473c5"
+}
