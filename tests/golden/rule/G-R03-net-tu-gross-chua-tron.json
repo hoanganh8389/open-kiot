@@ -1,0 +1,43 @@
+{
+  "id": "G-R03",
+  "title": "Tách thuế từ thành tiền chưa làm tròn: 1.104,6 gồm 10% ⇒ gross 1.105, net 1.004, thuế 101",
+  "kind": "price_lines",
+  "evidence": "CODE",
+  "source": {
+    "repo": "hoanganh8389/open-ketoan",
+    "commit": "f17bb61b",
+    "file": "modules/pos/api/domain/order.ts",
+    "lines": "51-58 (lineMoney)"
+  },
+  "input": {
+    "lines": [
+      {
+        "lineKey": "1",
+        "unitPriceGross": "1104.6",
+        "unitQty": "1",
+        "unitRatio": "1",
+        "discountGross": "0",
+        "taxRate": "10"
+      }
+    ]
+  },
+  "expected": {
+    "lines": [
+      {
+        "lineKey": "1",
+        "qtyBase": "1",
+        "gross": "1105",
+        "net": "1004",
+        "tax": "101",
+        "taxCode": "R10"
+      }
+    ],
+    "totals": {
+      "beforeTax": "1004",
+      "tax": "101",
+      "total": "1105"
+    }
+  },
+  "legacy_differs": false,
+  "notes": "Chủ dự án chốt Q-R0-2 (26/12/2026). round(1.104,6 / 1,1) = round(1.004,18) = 1.004; Kiot trước 26/12 tách từ gross đã tròn: round(1.105 / 1,1) = 1.005, thuế 100."
+}

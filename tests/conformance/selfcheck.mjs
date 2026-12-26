@@ -44,25 +44,27 @@ export function priceLine(l) {
   const qty = toScaled(l.unitQty, 4);                  // SL theo ĐVT bán × 10^4
   const ratio = toScaled(l.unitRatio ?? '1', 6);       // tỉ lệ × 10^6
   const disc = toScaled(l.discountGross ?? '0', 2);
-  const grossCents = divRound(unit * qty, 10_000n) - disc;
-  const gross = divRound(grossCents, 100n);
+  // [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — net từ thành tiền chưa làm tròn (cùng open-ketoan lineMoney)
+  const exact = unit * qty - disc * 10_000n;           // xu × 10^4
+  const gross = divRound(exact, 1_000_000n);
   const kct = String(l.taxRate).toUpperCase() === 'KCT';
   const rate = kct ? 0n : toScaled(l.taxRate, 2);      // % × 100
-  const net = rate === 0n ? gross : divRound(gross * 10_000n, 10_000n + rate);
+  const net = rate === 0n ? gross : divRound(exact * 10_000n, (10_000n + rate) * 1_000_000n);
   const qtyBase = divRound(qty * ratio, 1_000_000n);   // × 10^4
   const taxCode = kct ? 'KCT' : `R${str(divRound(rate, 100n)).padStart(2, '0')}`;
   return { qtyBase: str(qtyBase, 4), gross: str(gross), net: str(net), tax: str(gross - net), taxCode };
 }
 
-// ---- hoàn luỹ kế (KB-TRA-02) ----
-export function cumulativeRefunds(lineTotal, qtySold, returns) {
+// ---- hoàn từng phần, luật A (KB-TRA-02 sửa 26/12) ----
+// [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — lần trả nốt nhận phần còn lại (cùng open-ketoan refundFor)
+export function partialRefunds(lineTotal, qtySold, returns) {
   const total = toScaled(lineTotal, 0); const sold = toScaled(qtySold, 4);
-  let done = 0n; let before = 0n; const out = [];
+  let done = 0n; let refunded = 0n; const out = [];
   for (const r of returns) {
-    done += toScaled(r, 4);
-    if (done > sold) throw new Error('trả vượt số đã bán');
-    const after = divRound(total * done, sold);
-    out.push(str(after - before)); before = after;
+    const q = toScaled(r, 4); done += q;
+    if (q <= 0n || done > sold) throw new Error('trả 0 hoặc vượt số đã bán');
+    const refund = done === sold ? total - refunded : divRound(total * q, sold);
+    refunded += refund; out.push(str(refund));
   }
   return out;
 }
@@ -85,7 +87,8 @@ const agents = existsSync(join(ROOT, 'AGENTS.md')) ? readFileSync(join(ROOT, 'AG
 check('SC-STD-4 khối "Lõi trước" trong AGENTS.md', agents.includes('<!-- bizcity:loi-truoc@1'));
 
 // ---- 2. fixture vàng của hệ cũ ----
-const goldenDir = join(ROOT, 'tests/golden/legacy');
+// [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — thêm thư mục rule/ (vector luật open-ketoan)
+for (const goldenDir of ['legacy', 'rule'].map((d) => join(ROOT, 'tests/golden', d)))
 for (const f of readdirSync(goldenDir).filter((x) => x.endsWith('.json'))) {
   const fx = JSON.parse(readFileSync(join(goldenDir, f), 'utf8'));
   const tag = `${fx.id ?? f}`;
@@ -104,10 +107,10 @@ for (const f of readdirSync(goldenDir).filter((x) => x.endsWith('.json'))) {
       const paid = fx.input.payments.reduce((s, p) => s + toScaled(p.amount, 0), 0n);
       check(`${tag} Σ thanh toán = tổng`, str(paid) === t.total && str(paid) === fx.expected.paymentsTotal);
     }
-  } else if (fx.kind === 'refund_cumulative') {
-    const got = cumulativeRefunds(fx.input.lineTotal, fx.input.qtySold, fx.input.returns);
+  } else if (fx.kind === 'refund_partial') {
+    const got = partialRefunds(fx.input.lineTotal, fx.input.qtySold, fx.input.returns);
     const sum = got.reduce((s, x) => s + BigInt(x), 0n);
-    check(`${tag} hoàn luỹ kế`, JSON.stringify(got) === JSON.stringify(fx.expected.refunds) && str(sum) === fx.expected.refundTotal, `ra ${got}`);
+    check(`${tag} hoàn từng phần`, JSON.stringify(got) === JSON.stringify(fx.expected.refunds) && str(sum) === fx.expected.refundTotal, `ra ${got}`);
   } else if (fx.kind === 'price_resolution') {
     check(`${tag} hình dạng (bộ giải giá ở P2)`, Array.isArray(fx.cases) && fx.cases.length > 0 && fx.cases.every((c) => c.expected));
   } else {

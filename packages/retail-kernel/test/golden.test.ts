@@ -4,14 +4,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { cumulativeRefunds, priceLine, resolveUnitPrices, sumAmounts, sumLines, toScaled } from '../src/index.js';
+import { partialRefunds, priceLine, resolveUnitPrices, sumAmounts, sumLines, toScaled } from '../src/index.js';
 
 const GOLDEN = join(__dirname, '..', '..', '..', 'tests', 'golden');
 const load = (dir: string) => readdirSync(join(GOLDEN, dir)).filter((f) => f.endsWith('.json'))
   .map((f) => ({ file: f, data: JSON.parse(readFileSync(join(GOLDEN, dir, f), 'utf8')) }));
 
-describe('golden hệ cũ (tests/golden/legacy)', () => {
-  for (const { file, data: fx } of load('legacy')) {
+// [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — chạy thêm tests/golden/rule (vector luật open-ketoan), fixture hoàn đổi kind thành refund_partial
+describe.each(['legacy', 'rule'])('golden tests/golden/%s', (dir) => {
+  for (const { file, data: fx } of load(dir)) {
     if (fx.kind === 'price_lines') {
       it(`${fx.id} ${fx.title}`, () => {
         const got = fx.input.lines.map(priceLine);
@@ -20,9 +21,9 @@ describe('golden hệ cũ (tests/golden/legacy)', () => {
         expect(sumLines(got)).toEqual(fx.expected.totals);
         if (fx.input.payments) expect(sumAmounts(fx.input.payments.map((p: { amount: string }) => p.amount))).toBe(fx.expected.totals.total);
       });
-    } else if (fx.kind === 'refund_cumulative') {
+    } else if (fx.kind === 'refund_partial') {
       it(`${fx.id} ${fx.title}`, () => {
-        const got = cumulativeRefunds(fx.input.lineTotal, fx.input.qtySold, fx.input.returns);
+        const got = partialRefunds(fx.input.lineTotal, fx.input.qtySold, fx.input.returns);
         expect(got).toEqual(fx.expected.refunds);
         expect(sumAmounts(got)).toBe(fx.expected.refundTotal);
       });
@@ -69,7 +70,10 @@ describe('biên và lỗi', () => {
     expect(() => priceLine({ unitPriceGross: '1000', unitQty: '1', taxRate: '3.5' })).toThrow(/không có mã kế toán/);
   });
   it('trả vượt số đã bán ⇒ lỗi', () => {
-    expect(() => cumulativeRefunds('1000', '2', ['1', '2'])).toThrow(/vượt/);
+    expect(() => partialRefunds('1000', '2', ['1', '2'])).toThrow(/vượt/);
+  });
+  it('trả số lượng 0 ⇒ lỗi', () => {
+    expect(() => partialRefunds('1000', '2', ['0'])).toThrow(/> 0/);
   });
   it('số rất lớn không mất chính xác (vượt 2^53)', () => {
     const r = priceLine({ unitPriceGross: '9999999999999.99', unitQty: '1000', taxRate: '10' });

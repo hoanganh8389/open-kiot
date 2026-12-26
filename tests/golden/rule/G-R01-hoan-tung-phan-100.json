@@ -1,0 +1,31 @@
+{
+  "id": "G-R01",
+  "title": "Hoàn từng phần luật A: dòng 100đ bán 3, trả 1 + 1 + 1 ⇒ 33 · 33 · 34",
+  "kind": "refund_partial",
+  "evidence": "CODE",
+  "source": {
+    "repo": "hoanganh8389/open-ketoan",
+    "commit": "f17bb61b",
+    "file": "modules/pos/api/domain/returns.ts",
+    "lines": "97-100 (refundFor)"
+  },
+  "input": {
+    "lineTotal": "100",
+    "qtySold": "3",
+    "returns": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  "expected": {
+    "refunds": [
+      "33",
+      "33",
+      "34"
+    ],
+    "refundTotal": "100"
+  },
+  "legacy_differs": false,
+  "notes": "Vector tính tay từ refundFor: round(100 × 1/3) = 33 hai lần, lần trả nốt 100 − 66 = 34. Kiot trước 26/12 ra 33 · 34 · 33 (luỹ kế)."
+}

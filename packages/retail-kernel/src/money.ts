@@ -1,7 +1,9 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer kernel
-// [2026-12-01 11:05 PM Johnny Chu - Chu Hoàng Anh] P2-1 — động cơ tiền bán lẻ (ADR-0011): giá niêm yết gồm VAT → gross / net / tax theo đồng, làm tròn TỪNG DÒNG rồi cộng;
-//   hoàn tiền làm tròn LUỸ KẾ (KB-TRA-02). Cùng thuật toán module pos của open-ketoan (khớp ban-hang.json). Mọi số là chuỗi thập phân ở biên, bigint bên trong.
+// [2026-12-01 11:05 PM Johnny Chu - Chu Hoàng Anh] P2-1 — động cơ tiền bán lẻ (ADR-0011): giá niêm yết gồm VAT → gross / net / tax theo đồng, làm tròn TỪNG DÒNG rồi cộng.
+//   Mọi số là chuỗi thập phân ở biên, bigint bên trong.
+// [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — Q-R0-2 / Q-R0-3: cùng luật module pos của open-ketoan (lineMoney order.ts:51-58, refundFor returns.ts:97-100):
+//   net tính từ thành tiền CHƯA làm tròn; hoàn từng phần làm tròn từng lần, lần trả nốt nhận phần còn lại (thay hoàn luỹ kế).
 import { SCALE, DecimalError, divRound, fromScaled, toScaled } from './decimal.js';
 
 export type TaxRate = string; // "8", "10", "0" hoặc "KCT"
@@ -46,18 +48,20 @@ export function taxCodeOf(rate: TaxRate): string {
   return `R${(r / 100n).toString().padStart(2, '0')}`;
 }
 
-/** Một dòng bán: gross = round(giá × SL − CK), net = round(gross / (1 + t)), tax = gross − net. */
+/** Một dòng bán: exact = giá × SL − CK (chưa làm tròn), gross = round(exact), net = round(exact / (1 + t)), tax = gross − net. */
 export function priceLine(l: LineInput): LineResult {
   const unit = toScaled(l.unitPriceGross, SCALE.money);
   const qty = toScaled(l.unitQty, SCALE.qty);
   const ratio = toScaled(l.unitRatio ?? '1', SCALE.ratio);
   const disc = toScaled(l.discountGross ?? '0', SCALE.money);
   if (qty < 0n || unit < 0n || disc < 0n || ratio <= 0n) throw new DecimalError('Giá, số lượng, chiết khấu phải ≥ 0 và tỉ lệ ĐVT > 0');
-  const grossCents = divRound(unit * qty, 10n ** BigInt(SCALE.qty)) - disc;
-  if (grossCents < 0n) throw new DecimalError('Chiết khấu lớn hơn thành tiền của dòng');
-  const gross = divRound(grossCents, 10n ** BigInt(SCALE.money));
+  // [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — exact giữ đủ số lẻ (xu × 10^4) tới khi tách thuế; 1.104,6 gồm 10% ⇒ gross 1.105, net 1.004 (trước: 1.005)
+  const exactScale = 10n ** BigInt(SCALE.money + SCALE.qty);
+  const exact = unit * qty - disc * 10n ** BigInt(SCALE.qty);
+  if (exact < 0n) throw new DecimalError('Chiết khấu lớn hơn thành tiền của dòng');
+  const gross = divRound(exact, exactScale);
   const rate = isKct(l.taxRate) ? 0n : toScaled(l.taxRate, SCALE.rate);
-  const net = rate === 0n ? gross : divRound(gross * 10_000n, 10_000n + rate);
+  const net = rate === 0n ? gross : divRound(exact * 10_000n, (10_000n + rate) * exactScale);
   const qtyBase = divRound(qty * ratio, 10n ** BigInt(SCALE.ratio));
   return { qtyBase: fromScaled(qtyBase, SCALE.qty), gross: gross.toString(), net: net.toString(), tax: (gross - net).toString(), taxCode: taxCodeOf(l.taxRate) };
 }
@@ -75,20 +79,23 @@ export function sumAmounts(amounts: readonly string[]): string {
 }
 
 /**
- * Hoàn tiền nhiều lần cho một dòng: lần k hoàn round(tổng × đã_trả_k / đã_bán) − round(tổng × đã_trả_{k-1} / đã_bán),
- * nên tổng các lần hoàn luôn đúng bằng tiền dòng khi trả hết (KB-TRA-02). Trả vượt số đã bán ⇒ lỗi.
+ * Hoàn tiền nhiều lần cho một dòng (luật A, cùng open-ketoan `refundFor`): lần trả chưa nốt hoàn round(tiền dòng × SL trả lần này / đã bán);
+ * lần trả nốt (cộng dồn = đã bán) nhận phần còn lại, nên tổng hoàn luôn bằng tiền dòng. Dòng 100 bán 3, trả 1 + 1 + 1 ⇒ 33 · 33 · 34.
+ * Trả vượt số đã bán ⇒ lỗi.
  */
-export function cumulativeRefunds(lineTotal: string, qtySold: string, returns: readonly string[]): string[] {
+// [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — thay cumulativeRefunds (luỹ kế 33 · 34 · 33) bằng luật A
+export function partialRefunds(lineTotal: string, qtySold: string, returns: readonly string[]): string[] {
   const total = toScaled(lineTotal, 0);
   const sold = toScaled(qtySold, SCALE.qty);
   if (sold <= 0n) throw new DecimalError('Số lượng đã bán phải > 0');
-  let done = 0n, before = 0n;
+  let done = 0n, refunded = 0n;
   return returns.map((r) => {
-    done += toScaled(r, SCALE.qty);
+    const q = toScaled(r, SCALE.qty);
+    if (q <= 0n) throw new DecimalError('Số lượng trả phải > 0');
+    done += q;
     if (done > sold) throw new DecimalError('Trả vượt số lượng đã bán');
-    const after = divRound(total * done, sold);
-    const refund = after - before;
-    before = after;
+    const refund = done === sold ? total - refunded : divRound(total * q, sold);
+    refunded += refund;
     return refund.toString();
   });
 }
