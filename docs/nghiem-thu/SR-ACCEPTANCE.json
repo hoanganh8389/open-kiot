@@ -151,7 +151,7 @@
     },
     {
       "id": "NI-AT-1",
-      "title": "Một người dùng WP vào Kiot và Kế toán cùng danh tính, không đăng nhập lại",
+      "title": "Tạo người dùng một lần, cấp quyền Kiot, đăng nhập và bán được",
       "status": "missing",
       "evidence": [],
       "blocked_by": [
@@ -167,7 +167,7 @@
     },
     {
       "id": "NI-AT-2",
-      "title": "Đổi vai / chi nhánh ở nguồn thì Kiot thấy ngay",
+      "title": "Đổi phạm vi cửa hàng một lần là có hiệu lực",
       "status": "missing",
       "evidence": [],
       "blocked_by": [
@@ -184,10 +184,13 @@
     },
     {
       "id": "NI-AT-3",
-      "title": "Thu hồi quyền có hiệu lực ở API, không tin phạm vi máy khách gửi",
+      "title": "Thu hồi một lần là bị chặn ở API",
       "status": "missing",
       "evidence": [],
-      "blocked_by": [],
+      "blocked_by": [
+        "SR-K3",
+        "SR-K7"
+      ],
       "run_id": null,
       "cutover_seconds": null,
       "maps_to": [
@@ -197,11 +200,11 @@
     },
     {
       "id": "NI-AT-4",
-      "title": "Danh mục hàng đọc từ nguồn chính, không sửa tại Kiot",
+      "title": "Danh mục hàng lấy từ nguồn chính",
       "status": "missing",
       "evidence": [],
       "blocked_by": [
-        "catalog đọc từ nguồn chính (ADR-0005)"
+        "danh mục đọc từ nguồn chính (ADR-0005)"
       ],
       "run_id": null,
       "cutover_seconds": null,
@@ -209,24 +212,30 @@
     },
     {
       "id": "NI-AT-5",
-      "title": "Tồn kho đọc từ Kế toán; hàng đợi Kiot về 0 sau gửi",
+      "title": "Giao dịch Kiot hiện trong chứng từ và Store Day",
       "status": "missing",
       "evidence": [],
       "blocked_by": [
-        "K5",
-        "K6",
-        "SR-K5"
+        "K1",
+        "K2",
+        "SR-K6"
       ],
       "run_id": null,
       "cutover_seconds": null,
-      "maps_to": []
+      "maps_to": [
+        "SR-AC-6"
+      ]
     },
     {
       "id": "NI-AT-6",
-      "title": "POS và Kiot chạy song song ở cửa hàng khác nhau, đối soát khớp",
+      "title": "Ghi sổ qua Accounting Kernel đúng một lần (idempotency)",
       "status": "missing",
       "evidence": [],
-      "blocked_by": [],
+      "blocked_by": [
+        "K2",
+        "K10",
+        "SR-K6"
+      ],
       "run_id": null,
       "cutover_seconds": null,
       "maps_to": [
@@ -235,14 +244,52 @@
     },
     {
       "id": "NI-AT-7",
-      "title": "Ngắt POS ở một cửa hàng, bán tiếp bằng Kiot",
+      "title": "Tắt Open POS, Kiot thay mà không cấu hình lại",
       "status": "missing",
       "evidence": [],
-      "blocked_by": [],
+      "blocked_by": [
+        "K1",
+        "K5",
+        "K6",
+        "SR-K4 (bậc cửa hàng)"
+      ],
       "run_id": null,
       "cutover_seconds": null,
       "maps_to": [
         "SR-AC-5"
+      ]
+    },
+    {
+      "id": "NI-X-1",
+      "title": "Tồn đọc từ Kế toán; hàng chờ Kiot về 0 sau khi gửi",
+      "status": "missing",
+      "mandatory": false,
+      "evidence": [],
+      "blocked_by": [
+        "K5",
+        "K6",
+        "SR-K5",
+        "SR-K9"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": []
+    },
+    {
+      "id": "NI-X-2",
+      "title": "POS và Kiot chạy song song ở hai cửa hàng, đối soát khớp",
+      "status": "missing",
+      "mandatory": false,
+      "evidence": [],
+      "blocked_by": [
+        "K2",
+        "SR-K4",
+        "SR-K5"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-4"
       ]
     }
   ]
