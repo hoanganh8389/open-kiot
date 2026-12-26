@@ -35,6 +35,11 @@
           "line": 146,
           "sha": "6e5d3e98",
           "note": "cách ly tenant (cửa hàng B không bán hàng/quầy của A); chạy máy dev 105/105 ngày 2026-12-26, chưa có run_id"
+        },
+        {
+          "path": "apps/api/test/quay-pham-vi.test.ts",
+          "sha": "35a3cf9",
+          "note": "phía Kiot: phạm vi CN1 bị 403 BRANCH_OUT_OF_SCOPE ở quầy CN2; quầy đã gán người chặn người khác (QUAY_NOT_ASSIGNED); branchScope đặt thẳng trong khoá test vì lõi chưa điền từ gán vai (C-SR-4); máy dev 6/6, cả bộ 168/168 ngày 2026-12-26, chưa có run_id"
         }
       ],
       "blocked_by": [
@@ -54,6 +59,11 @@
           "path": "apps/api/test/authz.test.ts",
           "sha": "6e5d3e98",
           "note": "401/403 phía máy chủ; vượt quyền theo cửa hàng/quầy chưa kiểm"
+        },
+        {
+          "path": "apps/api/test/quay-pham-vi.test.ts",
+          "sha": "35a3cf9",
+          "note": "phía Kiot: phạm vi CN1 bị 403 BRANCH_OUT_OF_SCOPE ở quầy CN2; quầy đã gán người chặn người khác (QUAY_NOT_ASSIGNED); branchScope đặt thẳng trong khoá test vì lõi chưa điền từ gán vai (C-SR-4); máy dev 6/6, cả bộ 168/168 ngày 2026-12-26, chưa có run_id"
         }
       ],
       "blocked_by": [
