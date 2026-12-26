@@ -8,7 +8,7 @@ Nguồn: [sources/B](sources/B-open-pos-react.md). Đường dẫn tính từ `o
 
 | # | Điều kiện | Trạng thái |
 |---|---|---|
-| L-1 | **Giấy phép:** repo `open-pos` không có LICENSE, header plugin không có dòng `License:`, `react/package.json` không khai `license` (B §1) | ☐ **Chờ chủ dự án xác nhận** cho phép chép sang open-kiot (GPL-2.0-or-later). Chưa xác nhận thì chỉ dùng làm đặc tả |
+| L-1 | **Giấy phép:** repo `open-pos` không có LICENSE, header plugin không có dòng `License:`, `react/package.json` không khai `license` (B §1) | ☑ Chủ dự án cho phép chép theo GPL-2.0-or-later (CAU-HOI-P0 câu 11, 01/12); open-pos thêm `LICENSE` + `NOTICE.md` (Q-R0-1, open-pos PR #304, 26/12). Cách chép: ADR-0006 mục 5 <!-- [2026-12-26 10:55 PM Johnny Chu - Chu Hoàng Anh] R0 Q-R0-1 --> |
 | L-2 | Phiên bản: nguồn chạy React **19.2** / RR 7 / Vite 8 / TS 6 / zod 4; `@bizcity/web-shell` v0.7.7 đòi React **18.3.1** + zod 3 (D §1) | Hạ về React 18: thay `useEffectEvent` (`SaleScreen.tsx:228`) bằng ref; zod 4 → 3 |
 | L-3 | Thư viện bên thứ ba đều MIT / Apache-2.0 / ISC. `xlsx@0.18.5` từ npm không còn cập nhật | Không mang `xlsx`; xuất Excel đi qua `bizcity_list@1` của lõi |
 | L-4 | Chuẩn WEB (Chấp nhận): React Query + router; **không Zustand**, không Redux (E §2.5) | Thay `zustand` của giỏ hàng bằng reducer + context. Reducer `cartLogic.ts` vốn thuần nên đổi rẻ |

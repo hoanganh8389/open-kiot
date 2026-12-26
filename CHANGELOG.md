@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tài liệu (giấy phép open-pos)
+
+- 2026-12-26 — <!-- [2026-12-26 10:55 PM Johnny Chu - Chu Hoàng Anh] R0 Q-R0-1 --> Ghi quyết định giấy phép (câu 11 CAU-HOI-P0, 01/12) vào ADR-0006 mục 5, 03 L-1, BACKLOG P0-R5 — trước đây chỉ có ở bảng câu hỏi. open-pos thêm `LICENSE` GPL-2.0-or-later (PR #304). P3-2 không còn bị chặn bởi giấy phép.
+
 ### Đổi (tiền — cùng số với Kế toán)
 
 - 2026-12-26 — <!-- [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — Q-R0-2 / Q-R0-3, chủ dự án duyệt 26/12 --> `priceLine` tách thuế từ thành tiền **chưa làm tròn** như `lineMoney` của open-ketoan (1.104,6 gồm 10% ⇒ net 1.004, trước 1.005). `cumulativeRefunds` (luỹ kế) thay bằng `partialRefunds` — luật A của `refundFor`: lần trả nốt nhận phần còn lại (100đ bán 3 ⇒ 33 · 33 · 34). Số lượng trả 0 nay là lỗi. Golden thêm `tests/golden/rule/` (G-R01…G-R03); G-L03 mang `legacy_differs: true`, giữ số hệ cũ ở khoá `legacy`; kind `refund_cumulative` đổi tên `refund_partial`. ADR-0011 có Bổ sung 26/12. Biên nhận intake `docs/silk/intake/R0-MONEY.json` (EVOLVE `retail.line-money`).

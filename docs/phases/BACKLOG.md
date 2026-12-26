@@ -32,7 +32,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | P0-R2 | Đọc module `pos` của open-ketoan (`/api/v1/m/pos/*`): máy chủ có tính lại giá / khuyến mại / đối trừ không, có ca không, tắt theo tenant được không | — | Bổ sung 01 / 04 + CONFLICTS | — | ☐ |
 | P0-R3 | Trích thêm golden: A G-7, G-8, G-11, G-12, G-13; C G-9, G-11, G-18; vector `@tgs/pos-core` `*.legacy.test.ts` | P0-1 | Fixture có nguồn; selfcheck PASS | selfcheck | ☐ |
 | P0-R4 | Chụp màn React POS chạy với API giả (`VITE_API_MODE=fake`) cho ma trận tái dùng | — | Ảnh trong `docs/evidence/p0/` | — | ☐ |
-| P0-R5 | Xác nhận giấy phép tái dùng mã open-pos (L-1) | — | Ghi quyết định vào ADR-0006 | — | ☐ |
+| P0-R5 | Xác nhận giấy phép tái dùng mã open-pos (L-1) | — | Ghi quyết định vào ADR-0006 | — | ☑ 26/12 — ADR-0006 mục 5; open-pos PR #304 (LICENSE) <!-- [2026-12-26 10:55 PM Johnny Chu - Chu Hoàng Anh] R0 Q-R0-1 --> |
 | P0-R6 | Đăng ký repo ở opensilk-growth (`registry/repositories.json`), sinh khối README, `opensilk-seo.yml`, `npm run audit` 0 lỗi | tạo repo GitHub | audit 0 lỗi | `npm run audit` (ở opensilk-growth) | ☐ |
 | P0-R7 | Giữ chỗ dải migration `02xx` ở `open-silk/docs/phases/CLAIMS.md` | — | PR chỉ tài liệu merged | — | ☐ |
 

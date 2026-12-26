@@ -15,7 +15,9 @@
 3. Đích kỹ thuật: React 18.3.1, zod 3, React Query, không Zustand (theo lõi đã pin và chuẩn WEB).
 4. `@tgs/pos-core` chỉ dùng làm **xem trước** ở trình duyệt; tổng chuẩn do máy chủ tính (`kiot.sale.quote`).
 5. **Cổng giấy phép:** chưa có xác nhận của chủ dự án thì không chép mã từ open-pos; chỉ dùng làm đặc tả.
+   - <!-- [2026-12-26 10:55 PM Johnny Chu - Chu Hoàng Anh] R0 Q-R0-1 --> **Đã mở.** Chủ dự án cho phép chép mã open-pos sang open-kiot theo GPL-2.0-or-later ([CAU-HOI-P0](../phases/CAU-HOI-P0.md) câu 11, chọn A, 01/12/2026). Ngày 26/12/2026 duyệt thêm `LICENSE` GPL-2.0-or-later và `NOTICE.md` vào open-pos (Q-R0-1, open-pos PR #304).
+   - Khi chép: giữ dòng bản quyền và SPDX của tệp gốc, ghi `nguồn: open-pos@<commit>:<tệp>` ở đầu tệp; chỉ chép phần React (`react/`), không chép mã PHP thuộc đường bán. Phụ thuộc bên thứ ba chưa kiểm bằng SBOM: gói nào mang sang phải kiểm giấy phép riêng.
 
 ## Phải xác minh
 
-- L-1 giấy phép; ảnh màn hình đối chiếu UX (P0-R4).
+- ~~L-1 giấy phép~~ (xong 26/12, xem mục 5); ảnh màn hình đối chiếu UX (P0-R4).
