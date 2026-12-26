@@ -5,16 +5,21 @@
 import { createRoot } from 'react-dom/client';
 import { createHttpCall } from '@bizcity/web-shell/action-client';
 import { App } from './view/App';
-import { vi } from './i18n/vi';
+import { AuthGate } from './view/AuthGate';
 import './app.css';
 
 const el = document.getElementById('app')!;
 const devKey = import.meta.env.VITE_KIOT_DEV_KEY as string | undefined;
 
-if (!devKey) {
-  el.textContent = vi.noDevKey;
-} else {
+// [2026-12-26 11:59 PM Johnny Chu - Chu Hoàng Anh] SR-K1B — không có khoá dev ⇒ đăng nhập thật bằng màn của lõi (core.auth.*). Khoá dev chỉ cho máy dev (API cấm KIOT_DEV_AUTH khi production).
+//   Không dùng await ở mức trên cùng: đích build (es2020) không hỗ trợ — bản trước build hỏng vì đúng chỗ này.
+async function start() {
   const routes = await fetch('/api/v1/system/core-routes').then((r) => r.json());
-  const call = createHttpCall(routes, { headers: () => ({ 'x-api-key': devKey }) });
-  createRoot(el).render(<App call={call} />);
+  if (devKey) {
+    const call = createHttpCall(routes, { headers: () => ({ 'x-api-key': devKey }) });
+    createRoot(el).render(<App call={call} />);
+  } else {
+    createRoot(el).render(<AuthGate routes={routes} tenantCode={import.meta.env.VITE_KIOT_TENANT as string | undefined} />);
+  }
 }
+void start();

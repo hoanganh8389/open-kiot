@@ -8,5 +8,4 @@ export const vi = {
   loading: 'Đang tải…',
   loadingScreen: 'Đang tải màn…',
   forbidden: 'Bạn chưa có quyền xem màn này.',
-  noDevKey: 'Chưa cấu hình đăng nhập. Máy dev: đặt VITE_KIOT_DEV_KEY trong apps/web/.env.local (xem docs/HUONG-DAN-DEV.md).',
 } as const;
