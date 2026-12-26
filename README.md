@@ -257,14 +257,14 @@ Tri thức nghiệp vụ của repo được lập chỉ mục theo Silk ID: quy
 | Đã hiện thực (khai theo nguồn) | 1 |
 | Hiện thực một phần | 0 |
 | Mới có đặc tả | 0 |
-| Có báo cáo kiểm thử (tài liệu ghi) | 0 |
+| Có báo cáo kiểm thử (tài liệu ghi) | 1 |
 | Kiểm chứng bằng run_id | 0 |
 | Đã nghiệm thu | 0 |
 | Đã giải quyết (kiểm chứng + nghiệm thu) | 0 |
 
 | Silk ID | Nghiệp vụ | Mã | Kiểm | Nghiệm thu |
 |---|---|---|---|---|
-| [retail.line-money](docs/silk/retail.line-money.silk.md) | Tiền dòng bán lẻ và hoàn tiền luỹ kế | implemented | none | not-recorded |
+| [retail.line-money](docs/silk/retail.line-money.silk.md) | Tiền dòng bán lẻ và hoàn tiền từng phần | implemented | reported | not-recorded |
 
 [Danh mục đầy đủ](docs/silk/README.md) · [Index cho máy](docs/silk/index.json)
 

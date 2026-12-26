@@ -4,26 +4,26 @@
   "items": [
     {
       "id": "retail.line-money",
-      "title": "Tiền dòng bán lẻ và hoàn tiền luỹ kế",
-      "intent": "Giá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn tiền làm tròn luỹ kế để tổng hoàn bằng tiền dòng.",
+      "title": "Tiền dòng bán lẻ và hoàn tiền từng phần",
+      "intent": "Giá niêm yết gồm VAT tách thành chưa thuế / thuế theo đồng cho từng dòng, tổng đơn cộng các dòng, hoàn từng phần làm tròn từng lần và lần trả nốt nhận phần còn lại để tổng hoàn bằng tiền dòng — cùng số với module pos của open-ketoan.",
       "keywords": [
         "bán lẻ",
         "POS",
         "VAT",
         "giá gồm thuế",
         "làm tròn",
-        "hoàn tiền luỹ kế",
+        "hoàn tiền từng phần",
         "retail money",
-        "cumulative refund"
+        "partial refund"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec": "decided",
       "implementation": "implemented",
-      "verification": "none",
+      "verification": "reported",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "790f56ed911a886d798e26d745c17d96dbb396a8",
+      "commit": "1807e1d73c5f029bf145563e4efe89649f62580c",
       "path": "docs/silk/retail.line-money.silk.md",
       "relations": {
         "requires": [],
