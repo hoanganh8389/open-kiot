@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Thêm (SR-K1 — đăng nhập thật)
+
+- 2026-12-26 — <!-- [2026-12-26 11:56 PM Johnny Chu - Chu Hoàng Anh] SR-K1 --> API Kiot gắn bộ action đăng nhập, người dùng, vai chuẩn của lõi (`core.auth.*`, `core.users.*`, `core.roles.*`). Khoá dev `KIOT_DEV_AUTH` vẫn chỉ cho máy dev. Chưa có cổng thư nên quên mật khẩu / mời chưa gửi thư.
+
 ### Thêm (SR-K4B — cắt chuyển theo quầy)
 
 - 2026-12-26 — <!-- [2026-12-26 11:52 PM Johnny Chu - Chu Hoàng Anh] SR-K4B --> Trạng thái chuyển đổi Open POS → Kiot đặt được riêng từng quầy: Kiot khai bậc cài đặt `kiot_quay` với lõi; `kiot.cutover.get/set` nhận `quay` và trả `scope`; đơn bán đọc ở quầy của đơn. Sợi `retail.store-cutover` 0.2.0 (R06).
