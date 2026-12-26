@@ -94,17 +94,19 @@ K1 khoá `retired_shops` ở module `pos` · K2 cổng nguồn theo chi nhánh c
 
 ## 5. Câu hỏi cho chủ dự án (SR-Q)
 
-| Mã | Câu hỏi | Đề xuất |
-|---|---|---|
-| SR-Q1 | Cửa WP-SSO: chờ lõi (C-SR-1) hay cho Kiot dùng tạm bản của Kế toán? | chờ lõi; Kiot chỉ gắn |
-| SR-Q2 | Nguồn vai / chi nhánh của người dùng: Kế toán (đã có giới hạn chi nhánh) hay WP (`perms[]` trên vé)? | Kế toán là nguồn; vé WP là trần |
-| SR-Q3 | Công tắc một người ghi đặt ở K1 (module `pos`), K2 (cửa nạp) hay cả hai? | cả hai; K2 có ngày hiệu lực để rollback không phát lại |
-| SR-Q4 | Tồn kho khi Kiot thay POS: Kiot giữ sổ tồn riêng (ADR-0009) hay đọc tồn Kế toán trừ hàng chờ như module `pos`? | đọc tồn Kế toán; sổ Kiot chỉ là hàng chờ, có đối soát |
-| SR-Q5 | Ngày chuyển: bắt buộc chốt ngày POS (hàng chờ `cho_ghi_so` = 0) trước khi bật Kiot? | bắt buộc |
-| SR-Q6 | Trả / đổi hàng của đơn bán ở app kia sau chuyển hoặc rollback: cho phép ở đâu? | chỉ app đang ghi; đơn app kia chỉ đọc |
-| SR-Q7 | "Quầy" thành thực thể gán người ↔ quầy ↔ kho, hay giữ `deviceId`? | thực thể (`kiot_quay` đã có) |
-| SR-Q8 | Siết `current_user_can_use_pos()` ở Open POS (chạm I-0)? | có, PR riêng ở open-pos |
-| SR-Q9 | Khung một người ghi: lõi (C-SR-7) hay riêng Kiot? | riêng Kiot trước; đưa lên lõi khi app thứ hai cần |
-| SR-Q10 | Ai duyệt rubric `stability-properties.json` để DI-02 / TS-03 làm tiêu chí PASS? | — |
+<!-- [2026-12-26 11:28 PM Johnny Chu - Chu Hoàng Anh] SR-0 — chủ dự án chốt SR-Q1…Q9 ngày 26/12 -->
+
+| Mã | Câu hỏi | Đề xuất | Chủ chốt 26/12 |
+|---|---|---|---|
+| SR-Q1 | Cửa WP-SSO: chờ lõi (C-SR-1) hay cho Kiot dùng tạm bản của Kế toán? | chờ lõi; Kiot chỉ gắn | **chờ lõi, ưu tiên làm sớm** — yêu cầu gửi lane R: [open-silk #1007](https://github.com/hoanganh8389/open-silk/issues/1007) |
+| SR-Q2 | Nguồn vai / chi nhánh của người dùng: Kế toán (đã có giới hạn chi nhánh) hay WP (`perms[]` trên vé)? | Kế toán là nguồn; vé WP là trần | đồng ý đề xuất |
+| SR-Q3 | Công tắc một người ghi đặt ở K1 (module `pos`), K2 (cửa nạp) hay cả hai? | cả hai; K2 có ngày hiệu lực để rollback không phát lại | đồng ý đề xuất |
+| SR-Q4 | Tồn kho khi Kiot thay POS: Kiot giữ sổ tồn riêng (ADR-0009) hay đọc tồn Kế toán trừ hàng chờ như module `pos`? | đọc tồn Kế toán; sổ Kiot chỉ là hàng chờ, có đối soát | đồng ý đề xuất |
+| SR-Q5 | Ngày chuyển: bắt buộc chốt ngày POS (hàng chờ `cho_ghi_so` = 0) trước khi bật Kiot? | bắt buộc | đồng ý đề xuất |
+| SR-Q6 | Trả / đổi hàng của đơn bán ở app kia sau chuyển hoặc rollback: cho phép ở đâu? | chỉ app đang ghi; đơn app kia chỉ đọc | đồng ý đề xuất |
+| SR-Q7 | "Quầy" thành thực thể gán người ↔ quầy ↔ kho, hay giữ `deviceId`? | thực thể (`kiot_quay` đã có) | đồng ý đề xuất |
+| SR-Q8 | Siết `current_user_can_use_pos()` ở Open POS (chạm I-0)? | có, PR riêng ở open-pos | đồng ý đề xuất |
+| SR-Q9 | Khung một người ghi: lõi (C-SR-7) hay riêng Kiot? | riêng Kiot trước; đưa lên lõi khi app thứ hai cần | đồng ý đề xuất |
+| SR-Q10 | Ai duyệt rubric `stability-properties.json` để DI-02 / TS-03 làm tiêu chí PASS? | — | chưa chốt |
 
 Câu Q-R0-5…13 của lượt R0 vẫn mở ([06](06-blocker-disposition.md)); SR-Q3 trùng Q-R0-10, SR-Q4 nối Q-R0-6.

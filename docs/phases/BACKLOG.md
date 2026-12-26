@@ -134,7 +134,7 @@ Nguồn chung: tổng hợp R0 (mốc open-pos `4fe8adb`, open-kiot `49cdb73`, o
 
 <!-- [2026-12-26 11:23 PM Johnny Chu - Chu Hoàng Anh] SR-0 — khối việc từ [11-seamless-replacement](../research/11-seamless-replacement.md); nghiệm thu máy đọc ở docs/nghiem-thu/SR-ACCEPTANCE.json -->
 
-Không mục nào đã xong. Việc ở lane khác (lõi C-SR-*, open-ketoan K*, open-pos) chỉ ghi để biết chặn; Kiot không sửa repo đó.
+Chủ dự án chốt SR-Q1…Q9 ngày 26/12 (SR-Q1: chờ lõi làm cửa WP-SSO dùng chung, ưu tiên sớm). Không mục nào đã xong. Việc ở lane khác (lõi C-SR-*, open-ketoan K*, open-pos) chỉ ghi để biết chặn; Kiot không sửa repo đó.
 
 | Mục | Nội dung | Chờ | Đạt khi | Trạng thái |
 |---|---|---|---|---|
@@ -147,5 +147,6 @@ Không mục nào đã xong. Việc ở lane khác (lõi C-SR-*, open-ketoan K*,
 | SR-K6 | Đối soát ngày × cửa hàng (doanh thu, thu theo phương thức, trả, công nợ, tồn) trước / sau cắt chuyển | K7, K8 | bảng PASS/FAIL có `run_id` | ☐ |
 | SR-K7 | So quyền POS ↔ Kiot trên người dùng thật bằng `authz.shadow` | SR-K2 | báo cáo lệch = 0 hoặc được duyệt | ☐ |
 | SR-K8 | Test thuộc tính SI-01 / SI-02 / DI-02 / TS-03 gắn vào nghiệm thu | SR-Q10 | test chạy, mã thuộc tính trong tên | ☐ |
+| SR-K9 | Tồn bán được = tồn Kế toán (`inventory/items`, `asOf`) − chuyển động Kiot chưa ghi sổ; `kiot_stock_balance` thành bộ đệm (ADR-0009 Bổ sung 26/12) <!-- [2026-12-26 11:28 PM Johnny Chu - Chu Hoàng Anh] SR-0 — chủ dự án chốt SR-Q1…Q9 ngày 26/12 --> | SR-K5 | test: tồn hiển thị = tồn Kế toán − hàng chờ; đối soát ngày PASS | ☐ |
 
 **Chặn ở lane khác:** lõi C-SR-1…C-SR-7 · open-ketoan K1, K2, K3, K5–K11 · open-silk K4 (C-04) · open-pos `tgs_pos_source_mode` lên main, siết `current_user_can_use_pos()` (SR-Q8, chạm I-0).
