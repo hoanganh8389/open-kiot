@@ -87,3 +87,5 @@ Chiến lược: **REUSE** (chép mẫu / hàm thuần, sửa nhẹ) · **ADAPT*
 | Số lẻ theo ĐVT (NT-DM-033) | `packages/pos-core/src/units.ts`, `money.ts` (`formatQty`) | Có: làm tròn SL 3 số lẻ | `retail-kernel` SL 4 số lẻ (ADR-0011) | SPEC-ONLY (đối chiếu vector) | `units.legacy.test.ts` | Thấp |
 
 Thứ tự §4 giữ nguyên; thêm: P3 lấy **checkoutAttempt** + header / thử lại cùng khoá trước tiên; P3-3 lấy luật bill gom bộ thành vector; P5 nhận ca / két, hạn mức, bán nợ; P6 nhận đơn online.
+
+Đo React 18.3.1 (R0-2, 26/12/2026): `pos-core` 512/512 test không sửa mã; UI còn 3 lỗi typecheck (`useEffectEvent`, ref làm prop ở `components/ui/*`, `useRef` chỉ đọc) và 3 test hỏng. Chi tiết: [10-r0-2-react18-spike](10-r0-2-react18-spike.md). <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 -->

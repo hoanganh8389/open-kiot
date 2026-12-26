@@ -75,7 +75,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 
 <!-- [2026-12-26 09:45 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — cổng chặn từ lượt nghiên cứu R0 (26/12/2026); không đổi trạng thái hàng nào -->
 
-**Cổng (R0, 26/12/2026):** P3-2 ← B01 (React 18.3.1 / peer web-shell), B02 (Q-R0-4), B03 (Q-R0-1) · P3-3 ← B02, B04 (dòng thuế trên bill, Q-R0-2) · P3-4 ← B02. Chi tiết: mục "R0 — làm mới nghiên cứu 26/12/2026" cuối tệp.
+**Cổng (R0, 26/12/2026):** P3-2 ← B01 (React 18.3.1 / peer web-shell), B02 (Q-R0-4), B03 (Q-R0-1) — B02, B03 đã mở 26/12; B01 đã đo (3 chỗ phải sửa, [10](../research/10-r0-2-react18-spike.md)) <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> · P3-3 ← B02, B04 (dòng thuế trên bill, Q-R0-2) · P3-4 ← B02. Chi tiết: mục "R0 — làm mới nghiên cứu 26/12/2026" cuối tệp.
 
 ## P4 — Cổng kế toán (nửa sau lát dọc)
 
@@ -112,15 +112,15 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 
 <!-- [2026-12-26 09:45 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — cổng chặn từ lượt nghiên cứu R0 (26/12/2026); không đổi trạng thái hàng nào -->
 
-Nguồn chung: tổng hợp R0 (mốc open-pos `4fe8adb`, open-kiot `49cdb73`, open-ketoan `f17bb61`, open-silk `1fd75d9` / v0.9.15). Không mục nào dưới đây đã xong; ☐ tới khi có commit + lệnh + exit code.
+Nguồn chung: tổng hợp R0 (mốc open-pos `4fe8adb`, open-kiot `49cdb73`, open-ketoan `f17bb61`, open-silk `1fd75d9` / v0.9.15). Không mục nào dưới đây đã xong; ☐ tới khi có commit + lệnh + exit code. Ngày 26/12 xong R0-1…R0-5 và P1-R (cột trạng thái ghi PR + commit). <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 -->
 
 | Mục | Nội dung | Chờ | Đạt khi | Trạng thái |
 |---|---|---|---|---|
-| R0-1 | Làm mới tài liệu nghiên cứu (nhánh `docs/r0-open-pos-inheritance`): research 00–08, CONFLICTS, CAPABILITY-MAP, `docs/contracts/`, `docs/dac-ta-nghiep-vu/`, catalog 07 | chủ duyệt PR | PR merge | ☐ nháp trên nhánh |
-| R0-2 | Cổng B01 React: spike `tsc` trên bản chép model `@tgs/pos-core` với React 18.3.1; thay `useEffectEvent` (`SaleScreen.tsx:1,256`) | Q-R0-1 (chép mã) | `tsc` exit 0, ghi số lỗi | ☐ |
-| R0-3 | Cổng B02 ghim lõi: xem P1-R | Q-R0-4 | `pnpm kiem-loi` PASS | ☐ |
-| R0-4 | Cổng B03 giấy phép: ghi CAU-HOI-P0 Q11 = A vào ADR-0006; LICENSE + NOTICE ở open-pos (thay P0-R5) | Q-R0-1 | ADR-0006 sửa; LICENSE có ở open-pos | ☐ |
-| R0-5 | Cổng B04 tiền: vector vàng hai ca (1.104,6 @10%; hoàn 100 / 3) ghi `ketoan_differs`; sửa ADR-0011 §2 + `money.ts:4` | Q-R0-2, Q-R0-3 | fixture + test có, kỳ vọng theo quyết định | ☐ |
+| R0-1 | Làm mới tài liệu nghiên cứu (nhánh `docs/r0-open-pos-inheritance`): research 00–08, CONFLICTS, CAPABILITY-MAP, `docs/contracts/`, `docs/dac-ta-nghiep-vu/`, catalog 07 | chủ duyệt PR | PR merge | ☑ merge #52 (c16a9b8) <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
+| R0-2 | Cổng B01 React: spike `tsc` trên bản chép model `@tgs/pos-core` với React 18.3.1; thay `useEffectEvent` (`SaleScreen.tsx:1,256`) | Q-R0-1 (chép mã) | `tsc` exit 0, ghi số lỗi | ☑ đo 26/12: pos-core 512/512 test, typecheck 0 lỗi khi có lib DOM; UI trên React 18.3.1 còn 3 lỗi typecheck + 3 test hỏng — [10-r0-2-react18-spike](../research/10-r0-2-react18-spike.md). Cổng mở khi P3-2 sửa 3 chỗ <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
+| R0-3 | Cổng B02 ghim lõi: xem P1-R | Q-R0-4 | `pnpm kiem-loi` PASS | ☑ xem P1-R <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
+| R0-4 | Cổng B03 giấy phép: ghi CAU-HOI-P0 Q11 = A vào ADR-0006; LICENSE + NOTICE ở open-pos (thay P0-R5) | Q-R0-1 | ADR-0006 sửa; LICENSE có ở open-pos | ☑ ADR-0006 mục 5 (#55, 92c8ccd); open-pos LICENSE (open-pos #304, f02cc3a) <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
+| R0-5 | Cổng B04 tiền: vector vàng hai ca (1.104,6 @10%; hoàn 100 / 3) ghi `ketoan_differs`; sửa ADR-0011 §2 + `money.ts:4` | Q-R0-2, Q-R0-3 | fixture + test có, kỳ vọng theo quyết định | ☑ #54 (91359f4): G-R01…G-R03, G-L03 legacy_differs, ADR-0011 Bổ sung; Kiot theo hẳn Kế toán nên không cần nhãn ketoan_differs <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
 | R0-6 | Cổng B05 thanh toán: thiết kế cột mã lần thu `collection_id` cho `kiot_sale_payment` | Q-R0-6 | migration nháp + ADR-0008 ghi | ☐ |
 | R0-7 | Cổng B06 Store Day: resolver gộp `pos:` + `kiot.sale:` ở open-ketoan (Lane 1) | Q-R0-5, L1-H4 | test KI-09 qua ở Kế toán | ☐ |
 | R0-8 | Cổng B07 một người ghi: công tắc shop đã chuyển sang Kiot ở Kế toán | Q-R0-10 | có cờ + test ở open-ketoan | ☐ |
@@ -128,4 +128,4 @@ Nguồn chung: tổng hợp R0 (mốc open-pos `4fe8adb`, open-kiot `49cdb73`, o
 | R0-10 | Route tra trạng thái theo danh sách docKey ở open-ketoan (hoặc đối soát theo ngày) | Q-R0-7 | route + test ở Kế toán, hoặc ADR-0008 ghi phương án B | ☐ |
 | R0-11 | NT-BH-144 (combo) → Kiot: chỉ vector, hoãn tới P3-3 (bill) + P5 (khuyến mại) | — | vector LUẬT I-0 có ở `tests/golden/` | ☐ |
 | R0-12 | Ca native đầu tiên (phiếu kế tiếp, dự kiến NT-BH-150) + một ca đối chứng NO-OP | chủ / Lane 2 mở phiếu | intake receipt + PASS run | ☐ |
-| P1-R | Nâng lõi **0.9.15** bằng `upgrade plan` / `apply` của CLI + **đồng bộ `opensilk.lock.json`** (hiện 0.8.1 ≠ package 0.9.0) cùng PR; sửa AGENTS.md / ADR-0003 / CAPABILITY-MAP ghi phiên bản cũ | Q-R0-4 | `pnpm kiem-loi` + `pnpm test` + selfcheck PASS (lệnh + exit) | ☐ |
+| P1-R | Nâng lõi **0.9.15** bằng `upgrade plan` / `apply` của CLI + **đồng bộ `opensilk.lock.json`** (hiện 0.8.1 ≠ package 0.9.0) cùng PR; sửa AGENTS.md / ADR-0003 / CAPABILITY-MAP ghi phiên bản cũ | Q-R0-4 | `pnpm kiem-loi` + `pnpm test` + selfcheck PASS (lệnh + exit) | ☑ #53 (3a3ef12): kiem-loi PASS, test 101/101, selfcheck PASS <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
