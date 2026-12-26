@@ -16,7 +16,7 @@ import { insertSale, takeStock } from '../ban-hang/ghi.js';
 // [2026-12-15 02:31 PM Johnny Chu - Chu Hoàng Anh] P3-1b — khoá cài đặt chính sách tồn
 import { asStockPolicy, STOCK_POLICY_KEY } from '../ban-hang/cai-dat.js';
 // [2026-12-26 11:31 PM Johnny Chu - Chu Hoàng Anh] SR-K4 — cổng một người ghi theo cửa hàng
-import { asCutoverState, CUTOVER_KEY } from '../ban-hang/cai-dat.js';
+import { cutoverAt } from '../ban-hang/cai-dat.js';
 import { capabilitiesOf } from '@open-kiot/retail-kernel';
 
 const DEC = z.string().regex(/^\d+(\.\d+)?$/, 'Số thập phân dạng chuỗi, không âm');
@@ -110,14 +110,15 @@ export const saleConfirmAction = defineAction({
   evidence: { objectType: SALE_DOC_TYPE, objectId: (_i, o) => o.sale_id },
   async handler(ctx, input) {
     const tx = ctx.data.tx as unknown as Tx;
+    const { quay, quote } = await price(ctx, input);
     // [2026-12-26 11:31 PM Johnny Chu - Chu Hoàng Anh] SR-K4 — cửa hàng đang để Open POS ghi (legacy / frozen / rollback) ⇒ Kiot không bán thật; shadow bán nhưng không gửi sổ
-    const cutover = asCutoverState(await ctx.settings.get(CUTOVER_KEY));
+    // [2026-12-26 11:48 PM Johnny Chu - Chu Hoàng Anh] SR-K4B — đọc ở bậc quầy (quầy đặt riêng thắng, không thì cửa hàng); báo giá chỉ đọc nên chạy trước để biết quầy
+    const cutover = (await cutoverAt(tx as never, ctx.tenant.id, quay.id)).state;
     const cap = capabilitiesOf(cutover);
     if (!cap.sell) {
-      throw Errors.conflict(`Cửa hàng đang ở trạng thái chuyển đổi "${cutover}": Kiot chưa được bán`,
-        { code: 'CUTOVER_NO_SELL', state: cutover, hint: 'Bán bằng Open POS, hoặc nhờ quản trị chuyển trạng thái ở Cài đặt › Chuyển đổi' });
+      throw Errors.conflict(`Quầy ${quay.code} đang ở trạng thái chuyển đổi "${cutover}": Kiot chưa được bán`,
+        { code: 'CUTOVER_NO_SELL', state: cutover, quay: quay.code, hint: 'Bán bằng Open POS, hoặc nhờ quản trị chuyển trạng thái ở Cài đặt › Chuyển đổi' });
     }
-    const { quay, quote } = await price(ctx, input);
     if (input.expected_total !== undefined && input.expected_total !== quote.totals.total) {
       throw Errors.conflict('Giá đã đổi so với màn hình — báo giá lại', { code: 'PRICE_CHANGED', expected: input.expected_total, total: quote.totals.total });
     }
