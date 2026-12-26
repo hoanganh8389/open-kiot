@@ -6,7 +6,7 @@
 
 ## open-kiot trong ba vai nền
 
-**open-platform** (`bizcity-platform`: chuẩn `BIZCITY-*`, bộ kiểm) quy định → **open-silk / open-core** (mã lõi `@bizcity/*`, pin **v0.8.1** (`opensilk.lock.json`) theo [ADR-0003](docs/adr/ADR-0003-loi-va-ung-dung.md)) hiện thực → **open-kiot = lõi + nghiệp vụ bán lẻ** → **open-setup** cấp instance.
+**open-platform** (`bizcity-platform`: chuẩn `BIZCITY-*`, bộ kiểm) quy định → **open-silk / open-core** (mã lõi `@bizcity/*`, pin **v0.9.15** (`opensilk.lock.json`) <!-- [2026-12-26 10:44 PM Johnny Chu - Chu Hoàng Anh] P1-R — lõi 0.9.15 --> theo [ADR-0003](docs/adr/ADR-0003-loi-va-ung-dung.md)) hiện thực → **open-kiot = lõi + nghiệp vụ bán lẻ** → **open-setup** cấp instance.
 
 - Cần sửa lõi ⇒ PR vào open-silk; kiot nhận qua bản phát hành. **Không** vá `node_modules/@bizcity/*`, không chép mã lõi vào repo.
 - Đổi chuẩn ⇒ PR ở bizcity-platform trước.
