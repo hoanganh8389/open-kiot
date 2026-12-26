@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineModule, type ModuleManifestLike } from '@bizcity/module-sdk';
 import { KIOT_PERMISSIONS } from './authz.js'; // đứng TRƯỚC module nghiệp vụ: tự đăng ký quyền khi nạp
-import { ManQuay, Quay } from '@open-kiot/module-quay';
+import { ManQuay, ManQuayNguoi, Quay, QuayNguoi } from '@open-kiot/module-quay';
 import { Gia, HangBan, ManGia, ManHangBan } from '@open-kiot/module-ban-hang'; // loại chứng từ kiot.sale + quyền theo loại (P2-5); màn thuế / giá (P2-6)
 // [2026-12-15 02:21 PM Johnny Chu - Chu Hoàng Anh] P2-6 — validator máy chủ của màn thuế / giá
 import { registerPriceValidators } from './ban-hang/kiem-gia.js';
@@ -34,11 +34,11 @@ registerKiotSettings();
 export const KiotModule = {
   ...defineModule({
     manifest,
-    entities: [Quay, HangBan, Gia],
-    screens: [ManQuay, ManHangBan, ManGia],
+    entities: [Quay, QuayNguoi, HangBan, Gia],
+    screens: [ManQuay, ManQuayNguoi, ManHangBan, ManGia],
     settings: KIOT_SETTINGS,
     permissions: KIOT_PERMISSIONS.map((p) => p.key),
-    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, stockCountAction, stockPolicyGetAction, stockPolicySetAction, cutoverGetAction, cutoverSetAction, ...Object.values(Quay.actions), ...Object.values(HangBan.actions), ...Object.values(Gia.actions)] as Parameters<typeof defineModule>[0]['actions'],
+    actions: [systemInfoAction, saleQuoteAction, saleConfirmAction, stockCountAction, stockPolicyGetAction, stockPolicySetAction, cutoverGetAction, cutoverSetAction, ...Object.values(Quay.actions), ...Object.values(QuayNguoi.actions), ...Object.values(HangBan.actions), ...Object.values(Gia.actions)] as Parameters<typeof defineModule>[0]['actions'],
   }),
   dir: MODULES_DIR,
   required: true, // module gốc của app: không tắt ở cửa hàng, không gỡ khỏi bản cài

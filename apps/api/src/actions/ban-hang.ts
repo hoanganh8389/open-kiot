@@ -11,7 +11,7 @@ import { Errors } from '@bizcity/platform/core/errors';
 import { documentSpine } from '@bizcity/platform/core/document-spine';
 import { quoteSale, settlePayments, stockNeeds, SaleRuleError, type Quote, type QuoteLineInput } from '@open-kiot/retail-kernel';
 import { SALE_DOC_TYPE, saleDocRef } from '@open-kiot/module-ban-hang';
-import { loadItems, loadQuay, type Tx } from '../ban-hang/nap.js';
+import { assertCounterStaff, loadItems, loadQuay, quayBranch, type Tx } from '../ban-hang/nap.js';
 import { insertSale, takeStock } from '../ban-hang/ghi.js';
 // [2026-12-15 02:31 PM Johnny Chu - Chu Hoàng Anh] P3-1b — khoá cài đặt chính sách tồn
 import { asStockPolicy, STOCK_POLICY_KEY } from '../ban-hang/cai-dat.js';
@@ -59,6 +59,8 @@ async function price(ctx: Ctx, input: In): Promise<{ quay: Awaited<ReturnType<ty
   const discounted = input.lines.some((l) => l.is_gift || (l.discount_gross !== undefined && /[1-9]/.test(l.discount_gross)));
   if (discounted && !ctx.can('kiot:chiet-khau-sua')) throw Errors.forbidden('Chiết khấu / quà tặng cần quyền kiot:chiet-khau-sua');
   const quay = await loadQuay(tx, ctx.tenant.id, input.quay);
+  // [2026-12-26 11:45 PM Johnny Chu - Chu Hoàng Anh] SR-K3 — chỉ người được gán đứng quầy (khi quầy có danh sách)
+  await assertCounterStaff(tx, ctx.tenant.id, quay.code, ctx.actor.id);
   const items = await loadItems(tx, ctx.tenant.id, input.lines.map((l) => l.item_id), quay.kho);
   const lines: QuoteLineInput[] = input.lines.map((l) => ({ lineKey: l.line_key, itemId: l.item_id, unit: l.unit, qty: l.qty, discountGross: l.discount_gross, isGift: l.is_gift }));
   try {
@@ -85,6 +87,8 @@ export const saleQuoteAction = defineAction({
   input: quoteIn,
   output: quoteOut,
   expose: { http: { method: 'POST', path: '/api/v1/kiot/ban-hang/bao-gia' }, mcp: true, ai: 'read' },
+  // [2026-12-26 11:45 PM Johnny Chu - Chu Hoàng Anh] SR-K3 — chi nhánh của quầy: lõi so với auth.branchScope, ngoài phạm vi ⇒ 403 BRANCH_OUT_OF_SCOPE
+  branchOf: (ctx, input) => quayBranch(ctx.data.tx as unknown as Tx, ctx.tenant.id, input.quay),
   async handler(ctx, input) {
     const { quay, quote } = await price(ctx, input);
     return { quay: quay.code, lines: viewLines(quote), totals: viewTotals(quote) };
@@ -101,6 +105,8 @@ export const saleConfirmAction = defineAction({
   input: confirmIn,
   output: confirmOut,
   expose: { http: { method: 'POST', path: '/api/v1/kiot/ban-hang', status: 201 }, mcp: false, ai: 'deny' },
+  // [2026-12-26 11:45 PM Johnny Chu - Chu Hoàng Anh] SR-K3 — chi nhánh của quầy: lõi so với auth.branchScope, ngoài phạm vi ⇒ 403 BRANCH_OUT_OF_SCOPE
+  branchOf: (ctx, input) => quayBranch(ctx.data.tx as unknown as Tx, ctx.tenant.id, input.quay),
   evidence: { objectType: SALE_DOC_TYPE, objectId: (_i, o) => o.sale_id },
   async handler(ctx, input) {
     const tx = ctx.data.tx as unknown as Tx;
