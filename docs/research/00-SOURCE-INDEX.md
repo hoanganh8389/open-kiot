@@ -30,6 +30,9 @@ Năm báo cáo kiểm kê nằm nguyên văn trong [sources/](sources/). Viết 
 | C | open-pos-backend (lược đồ, danh mục, giá) + open-ketoan-bridge (mapper, hàng đợi, SC) | [sources/C-open-pos-backend-bridge.md](sources/C-open-pos-backend-bridge.md) |
 | D | open-silk: gói, release, khung app, view framework, document spine, outbox, master data | [sources/D-open-silk.md](sources/D-open-silk.md) |
 | E | open-ketoan API, chuẩn bizcity-platform, chương trình OKT, Open-Cake order_request | [sources/E-ketoan-platform-okt-cake.md](sources/E-ketoan-platform-okt-cake.md) |
+| F | SR: open-pos định danh, quyền, phạm vi shop / kho / quầy, docKey (`9a56b453`) <!-- [2026-12-26 11:23 PM Johnny Chu - Chu Hoàng Anh] SR-0 --> | [sources/F-sr-open-pos-identity-scope.md](sources/F-sr-open-pos-identity-scope.md) |
+| G | SR: khung lõi OpenSilk (Identity, Authz, Org, Workspace, Sync, Document, Trust, chế độ) và Kiot dùng tới đâu (`c61220d3`) | [sources/G-sr-opensilk-frameworks.md](sources/G-sr-opensilk-frameworks.md) |
+| H | SR: Kế toán giữ dữ liệu gốc, Store Day, chống trùng, đối soát, cắt chuyển (`9af5221d`) | [sources/H-sr-ketoan-cutover.md](sources/H-sr-ketoan-cutover.md) |
 
 Quy ước trích dẫn: `A:<file>:<dòng>` nghĩa là file trong repo của báo cáo A, tại commit ở bảng trên.
 

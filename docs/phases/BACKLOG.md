@@ -129,3 +129,24 @@ Nguồn chung: tổng hợp R0 (mốc open-pos `4fe8adb`, open-kiot `49cdb73`, o
 | R0-11 | NT-BH-144 (combo) → Kiot: chỉ vector, hoãn tới P3-3 (bill) + P5 (khuyến mại) | — | vector LUẬT I-0 có ở `tests/golden/` | ☐ |
 | R0-12 | Ca native đầu tiên (phiếu kế tiếp, dự kiến NT-BH-150) + một ca đối chứng NO-OP | chủ / Lane 2 mở phiếu | intake receipt + PASS run | ☐ |
 | P1-R | Nâng lõi **0.9.15** bằng `upgrade plan` / `apply` của CLI + **đồng bộ `opensilk.lock.json`** (hiện 0.8.1 ≠ package 0.9.0) cùng PR; sửa AGENTS.md / ADR-0003 / CAPABILITY-MAP ghi phiên bản cũ | Q-R0-4 | `pnpm kiem-loi` + `pnpm test` + selfcheck PASS (lệnh + exit) | ☑ #53 (3a3ef12): kiem-loi PASS, test 101/101, selfcheck PASS <!-- [2026-12-26 11:11 PM Johnny Chu - Chu Hoàng Anh] R0 --> |
+
+## SR — Thay Open POS liền mạch, chạy song song (brief 26/12/2026)
+
+<!-- [2026-12-26 11:23 PM Johnny Chu - Chu Hoàng Anh] SR-0 — khối việc từ [11-seamless-replacement](../research/11-seamless-replacement.md); nghiệm thu máy đọc ở docs/nghiem-thu/SR-ACCEPTANCE.json -->
+
+Chủ dự án chốt SR-Q1…Q9 ngày 26/12 (SR-Q1: chờ lõi làm cửa WP-SSO dùng chung, ưu tiên sớm). Không mục nào đã xong. Việc ở lane khác (lõi C-SR-*, open-ketoan K*, open-pos) chỉ ghi để biết chặn; Kiot không sửa repo đó.
+
+| Mục | Nội dung | Chờ | Đạt khi | Trạng thái |
+|---|---|---|---|---|
+| SR-0 | Rà hiện trạng, ma trận ánh xạ, gap analysis, nghiệm thu máy đọc | — | PR merge | ☐ PR này |
+| SR-K1 | Gắn `AUTH_ACTIONS` / `USER_ACTIONS` / `ROLE_ACTIONS`, bỏ `KIOT_DEV_AUTH` ở production (gộp P1-9) | — | test đăng nhập / 401 / đổi mật khẩu | ☐ |
+| SR-K2 | Lô nhập người dùng Open POS: `users.external_sub = wp:<id>` + gán vai theo bảng ánh xạ được duyệt, có bằng chứng | SR-Q2, C-SR-1 | lô chạy lại không tạo trùng; người dùng đăng nhập không cần tài khoản mới | ☐ |
+| SR-K3 | `kiot_quay` có chi nhánh + kho + người được đứng quầy; `branchOf` + kiểm quầy trên `kiot.sale.*` | C-SR-3, C-SR-4, SR-Q7 | test: thu ngân cửa hàng / quầy khác bị 403 | ☐ |
+| SR-K4 | `kiot_cutover(shop, state, writer, effective_from)` theo ADR-0010; outbox không gửi khi cửa hàng chưa ở `kiot` | SR-Q3, SR-Q9 | test: shadow không gửi; rollback dừng gửi, không phát lại | ☐ |
+| SR-K5 | Khoá API Kế toán chỉ chi nhánh đã chuyển; preflight; `collectionId` cho thu QR / ngân hàng | K4 (C-04) | cửa nạp từ chối chi nhánh chưa chuyển; preflight PASS | ☐ |
+| SR-K6 | Đối soát ngày × cửa hàng (doanh thu, thu theo phương thức, trả, công nợ, tồn) trước / sau cắt chuyển | K7, K8 | bảng PASS/FAIL có `run_id` | ☐ |
+| SR-K7 | So quyền POS ↔ Kiot trên người dùng thật bằng `authz.shadow` | SR-K2 | báo cáo lệch = 0 hoặc được duyệt | ☐ |
+| SR-K8 | Test thuộc tính SI-01 / SI-02 / DI-02 / TS-03 gắn vào nghiệm thu | SR-Q10 | test chạy, mã thuộc tính trong tên | ☐ |
+| SR-K9 | Tồn bán được = tồn Kế toán (`inventory/items`, `asOf`) − chuyển động Kiot chưa ghi sổ; `kiot_stock_balance` thành bộ đệm (ADR-0009 Bổ sung 26/12) <!-- [2026-12-26 11:28 PM Johnny Chu - Chu Hoàng Anh] SR-0 — chủ dự án chốt SR-Q1…Q9 ngày 26/12 --> | SR-K5 | test: tồn hiển thị = tồn Kế toán − hàng chờ; đối soát ngày PASS | ☐ |
+
+**Chặn ở lane khác:** lõi C-SR-1…C-SR-7 · open-ketoan K1, K2, K3, K5–K11 · open-silk K4 (C-04) · open-pos `tgs_pos_source_mode` lên main, siết `current_user_can_use_pos()` (SR-Q8, chạm I-0).

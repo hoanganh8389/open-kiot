@@ -1,0 +1,135 @@
+{
+  "schema": "open_kiot_sr_acceptance@1",
+  "notice": "Trạng thái do người làm ghi theo bằng chứng; partial/verified phải có evidence. Không tính verified khi chỉ có bằng chứng máy dev.",
+  "brief": "OPEN KIOT — SEAMLESS POS REPLACEMENT & PARALLEL OPERATION (chủ dự án, 2026-12-26)",
+  "analysis": "docs/research/11-seamless-replacement.md",
+  "updated": "2026-12-26",
+  "statuses": [
+    "verified",
+    "partial",
+    "missing",
+    "blocked"
+  ],
+  "items": [
+    {
+      "id": "SR-AC-1",
+      "title": "Đăng nhập Open Kiot bằng định danh đã xác thực, không tạo lại tài khoản nghiệp vụ",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "C-SR-1",
+        "C-SR-5",
+        "SR-K1",
+        "SR-K2"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-2",
+      "title": "Thấy đúng dữ liệu theo tenant, chi nhánh, cửa hàng, kho, workspace",
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/ban-hang.test.ts",
+          "line": 146,
+          "sha": "6e5d3e98",
+          "note": "cách ly tenant (cửa hàng B không bán hàng/quầy của A); chạy máy dev 105/105 ngày 2026-12-26, chưa có run_id"
+        }
+      ],
+      "blocked_by": [
+        "C-SR-3",
+        "C-SR-4",
+        "SR-K3"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-3",
+      "title": "Không rò dữ liệu xuyên tenant hoặc vượt quyền",
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/authz.test.ts",
+          "sha": "6e5d3e98",
+          "note": "401/403 phía máy chủ; vượt quyền theo cửa hàng/quầy chưa kiểm"
+        }
+      ],
+      "blocked_by": [
+        "SR-K3",
+        "SR-K7",
+        "SR-K8"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-4",
+      "title": "Open POS và Open Kiot vận hành đồng thời tại các cửa hàng khác nhau",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K2",
+        "SR-K4",
+        "SR-K5"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-5",
+      "title": "Ngắt Open POS tại một cửa hàng và tiếp tục bán bằng Open Kiot",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K1",
+        "K5",
+        "K6",
+        "SR-K4",
+        "P3"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-6",
+      "title": "Không mất hoặc trùng doanh thu, chứng từ, công nợ, tồn kho, bút toán",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K2",
+        "K10",
+        "SR-K5",
+        "SR-K6"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-7",
+      "title": "Đối soát trước và sau chuyển đổi đạt PASS",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K7",
+        "K8",
+        "SR-K6"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    },
+    {
+      "id": "SR-AC-8",
+      "title": "Rollback an toàn, không phát lại giao dịch đã ghi nhận",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K2",
+        "SR-K4"
+      ],
+      "run_id": null,
+      "cutover_seconds": null
+    }
+  ]
+}

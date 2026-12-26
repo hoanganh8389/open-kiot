@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tài liệu (SR — thay Open POS liền mạch)
+
+- 2026-12-26 — <!-- [2026-12-26 11:23 PM Johnny Chu - Chu Hoàng Anh] SR-0 --> Rà hiện trạng theo brief "Seamless POS Replacement & Parallel Operation": `docs/research/11-seamless-replacement.md` (ma trận ánh xạ 10 khái niệm, bốn chế độ theo cửa hàng, gap analysis theo lane, 8 tiêu chí), báo cáo nguồn F/G/H, nghiệm thu máy đọc `docs/nghiem-thu/SR-ACCEPTANCE.json`, khối BACKLOG SR. ADR-0006 ghi quyết định một động cơ tiền (chủ dự án 26/12). Chưa code.
+
 ### Tài liệu (giấy phép open-pos)
 
 - 2026-12-26 — <!-- [2026-12-26 10:55 PM Johnny Chu - Chu Hoàng Anh] R0 Q-R0-1 --> Ghi quyết định giấy phép (câu 11 CAU-HOI-P0, 01/12) vào ADR-0006 mục 5, 03 L-1, BACKLOG P0-R5 — trước đây chỉ có ở bảng câu hỏi. open-pos thêm `LICENSE` GPL-2.0-or-later (PR #304). P3-2 không còn bị chặn bởi giấy phép.

@@ -18,3 +18,14 @@
 ## Phải xác minh
 
 - Chuyển kho giữa shop, nhập mua: ngoài MVP; chủ là Ketoan hay Kiot cần ADR riêng.
+
+## Bổ sung 26/12/2026 — Kế toán là nguồn tồn khi Kiot thay Open POS (SR-Q4)
+
+<!-- [2026-12-26 11:28 PM Johnny Chu - Chu Hoàng Anh] SR-0 — chủ dự án chốt SR-Q1…Q9 ngày 26/12 -->
+
+Chủ dự án chọn đề xuất SR-Q4 ([11-seamless-replacement](../research/11-seamless-replacement.md) §5): khi Kiot thay Open POS ở một cửa hàng, **tồn có thẩm quyền là tồn sổ của Kế toán**, như module `pos` đang làm.
+
+- Tồn bán được ở Kiot = tồn Kế toán (đọc `GET /api/v1/inventory/items`, có `asOf`) − chuyển động Kiot chưa được Kế toán ghi sổ.
+- `kiot_stock_move` giữ vai **hàng chờ** chuyển động của shop (mục 1 vẫn đúng cho cách ghi: chỉ thêm, cùng transaction); `kiot_stock_balance` thành bộ đệm, không còn là số tồn có thẩm quyền.
+- Mục 4 nâng lên: đối soát tồn Kiot ↔ Kế toán theo ngày × cửa hàng là một tiêu chí nghiệm thu cắt chuyển (SR-AC-6, SR-AC-7), không chỉ cảnh báo.
+- Chưa làm: việc SR-K9 trong BACKLOG.

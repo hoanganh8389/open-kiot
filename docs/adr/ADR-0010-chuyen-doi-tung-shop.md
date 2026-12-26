@@ -22,3 +22,15 @@ Hiện có **hai người ghi tiềm năng** vào sổ Kế toán cho một shop
 ## Phải xác minh
 
 - Cách tắt module `pos` của Ketoan theo từng tenant (cờ / quyền); chưa thấy trong nguồn → **TBD—SOURCE**, việc ở open-ketoan.
+
+## Bổ sung 26/12/2026 — bốn chế độ và luật cắt chuyển (SR-Q3, Q5, Q6, Q9)
+
+<!-- [2026-12-26 11:28 PM Johnny Chu - Chu Hoàng Anh] SR-0 — chủ dự án chốt SR-Q1…Q9 ngày 26/12 -->
+
+Theo brief "Seamless POS Replacement" và [11-seamless-replacement](../research/11-seamless-replacement.md) §2; chủ dự án đồng ý đề xuất:
+
+1. **Bốn chế độ** gắn vào trạng thái: Shadow = `shadow`; Parallel = nhiều cửa hàng ở trạng thái khác nhau cùng lúc, mỗi cửa hàng một người ghi; Replacement = `frozen → kiot`; Rollback = `rollback`. Một cửa hàng không bao giờ có hai app cùng bán thật.
+2. **Công tắc một người ghi đặt ở cả hai phía Kế toán (SR-Q3):** module `pos` từ chối ghi cho cửa hàng đã chuyển (K1) **và** cửa nạp chỉ nhận nguồn được gán cho chi nhánh, có ngày hiệu lực (K2), để chứng từ gửi muộn sau rollback bị giữ chờ, không ghi. Hai việc này ở open-ketoan; Kiot không sửa.
+3. **Điều kiện bật Kiot (SR-Q5):** ca Open POS đóng và hàng chờ `cho_ghi_so` của cửa hàng = 0 (đã chốt ngày) — bắt buộc.
+4. **Trả / đổi hàng chéo app (SR-Q6):** chỉ app đang ghi được trả / đổi; đơn của app kia chỉ đọc.
+5. **Khung một người ghi ở Kiot trước (SR-Q9):** bảng `kiot_cutover` của Kiot; đưa lên lõi khi có app thứ hai cần (C-SR-7).
