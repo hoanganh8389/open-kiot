@@ -78,3 +78,33 @@ Pin: **open-silk v0.7.7** (release mới nhất, dòng 0.7, zod 3). `main` (zod 
 6. Màn bán chuyên dụng (tái dùng React POS theo [03](03-react-reuse-matrix.md)).
 
 Ứng viên lõi (đường B, `src/core-candidate/`): bộ máy trạng thái giao chứng từ có biên nhận nhiều trạng thái; khoá chống trùng gắn với ý định người dùng cho web-shell.
+
+## 7. Làm mới 26/12/2026 — lõi 0.9.15 và Open-Kế toán f17bb61b
+
+<!-- [2026-12-26 09:40 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — làm mới khoảng trống theo lõi v0.9.15 và open-ketoan@f17bb61b; §1–§6 giữ nguyên làm mốc 01/12 (pin 0.7.7 ở §1 đã lỗi thời) -->
+
+Mốc: [00 §5](00-SOURCE-INDEX.md). Kiot hôm nay ghim 0.9.0 ở `package.json` nhưng 0.8.1 ở `opensilk.lock.json` ([CONFLICTS](CONFLICTS.md) C-21); đích đề xuất **0.9.15**. Trạng thái giữ nhãn của §1 (IT / IU / DC / P / —); "RV" = có lệnh chạy ở lượt này ([00 §5](00-SOURCE-INDEX.md)).
+
+### 7.1 Lõi open-silk v0.9.15
+
+| Nhu cầu | Lõi (v0.9.15) | Trạng thái | Open-Kiot làm gì |
+|---|---|---|---|
+| Nâng ghim lõi | `bizcity upgrade plan` / `apply` / `rollback` (`open-silk@1fd75d9f:packages/cli/src/cli.mjs:54`); **không có `verify`** dù ADR-0019 D1 ghi; apply chỉ sửa chuỗi ghim trong `package.json` / catalog `pnpm-workspace.yaml` (`packages/cli/src/upgrade.mjs:349-356`), **không biết `opensilk.lock.json`**; migration DB ngoài apply (D7) | IT + RV (30/30 test CLI) | Nâng 0.9.15 bằng `upgrade plan/apply`, sửa lock tay cùng PR, chạy migration lõi tới `0035` riêng; kiểm bằng `pnpm kiem-loi` thay cho `verify` ([06](06-blocker-disposition.md) B02, Q-R0-4) |
+| Khung web | `@bizcity/web-shell` 0.9.15 peer `react: 18.3.1` **cứng**, không peer react-dom / zod (`packages/web-shell/package.json:22-24`) | IT | Giữ React 18.3.1 cho cả màn bán; không mang React 19 ([06](06-blocker-disposition.md) B01) |
+| Chống ghi tiền hai lần | `collectionId` trong `payments[]` của `sale` / `sale_return` và đầu `customer_payment` — có trong `@bizcity/contracts` 0.9.15 (RV trên tarball); "The core does not check uniqueness" — kiểm trùng do kernel Ketoan | IU ở lõi (chỉ schema) | Mapper P4-1 gắn `collectionId` = id `kiot_sale_payment`; thu sau dùng lại đúng id ([CONFLICTS](CONFLICTS.md) C-22) |
+| Gửi / nhận xuyên app | `peer-delivery.ts` (`event_deliveries`, `registerOutboundChannel`, `registerPeer`, `dispatchPeersOnce`), `sync-inbound.ts` (`receiveDelivery`, `POST /api/v1/sync/inbound`), `sync-inbox.ts` (`registerInboxHandler`), `sync-mailbox.ts` (hộp thư, tạm dừng peer), `sync-wire.ts` (`deliveryEnvelopeSchema`, ký HMAC); chuẩn platform `BIZCITY-SYNC-v1` | IU / DC (CODE; test chưa đối chiếu ở lượt này) | **Ứng viên thay worker riêng của Kiot**: hàng đợi giao dùng `event_deliveries` + kênh ra đăng ký bằng `registerOutboundChannel`, transport vẫn là HTTP intake của Ketoan (ADR-0008). Đề xuất xét ở P4-2 trước khi viết bảng `kiot_accounting_delivery` riêng. PROPOSED |
+| Không gian làm việc (Workspace) | ADR-0024, `createServer({ workspace: true })` (lõi ≥ 0.9.9), `core/workspace/{bind,calendar,guard,registry,seats}.ts` | IU | Chưa cần cho MVP; cân nhắc cho quầy / ca / chỗ ngồi thu ngân khi tới P5. PROPOSED |
+| Migration lõi | Tới `0035_platform_khoa_thuc_the_gach_ngang.sql` (release-manifest 0.9.15) | IT | Dải `02xx` của Kiot không đụng; chạy migration lõi trước test sau khi nâng |
+| Hồ sơ kế thừa / tooling Platform | `tested_core` 0.9.0..<0.10.0; tooling ghim `bizcity-platform@70f8f376`; `silk loop` (LL1–LL7) mới hơn pin | IT + RV (`tool list` AVAILABLE) | Dùng `bizcity tool run` với `silk.find` · `silk.gate` · `intake.start`; không gọi được `silk loop` ở 0.9.15 |
+
+### 7.2 Open-Kế toán @f17bb61b
+
+| Nhu cầu của Open-Kiot | Ketoan có | Trạng thái | Khoảng trống |
+|---|---|---|---|
+| Trạng thái trả về khi nộp | `IngestResult.status`: chỉ `posted` · `unchanged` · `error` · `pending` (`packages/accounting-contracts/src/ingest-result.ts:5-20`); danh sách lưu `pending` · `posted` · `error` · `cancelled` | IT (CODE) | Từ vựng `queued / sending / accepted_error / rejected_* / unknown_timeout` của ADR-0008 §6 là **phía adapter**, Ketoan không có ⇒ máy trạng thái giao là của Kiot (đường B / C) |
+| Nộp theo lô | `POST /api/v1/documents/batch` ≤ **200** (`open-silk` contracts `documents.ts` `ingestBatchSchema`; `document.routes.ts:102-110`) | IT | ADR-0008 lấy 100 — khớp, bridge cũng 100 |
+| Gửi lại an toàn | docKey@version + băm nội dung chuẩn tắc phía máy chủ; cùng version khác nội dung ⇒ **409 `IN-BIZ-005`** (`packages/kernel/src/modules/documents/document.service.ts:507-516`); version cũ hơn ⇒ 409 | IT (CODE) | Kiot phải tăng `version` mỗi khi nội dung đổi trước ghi sổ; Kiot chưa có `content_hash` tường minh (`apps/api/src/actions/ban-hang.ts:131-132` chỉ có `version` + `dedupeKey`) — thêm băm phía Kiot để biết khi nào phải tăng version (S-4 ROADMAP) |
+| Tra trạng thái theo docKey | **Không có**: `GET /api/v1/documents` không lọc docKey (`document.routes.ts:113-130`); chỉ `receipt-confirmations` (cash_transfer) và `GET /api/v1/intake?docKey=` (kho bị từ chối) | — | `AccountingPort.status(docKeys[])` (ADR-0008 §1) chưa có đường thật ⇒ Q-R0-7: thêm route hay đối soát theo ngày + `sourceSystem` (C-18) |
+| Cổng Store Day | `gate.ts` lọc tiền tố docKey, một khe resolver, resolver `['pos:']` **chưa đăng ký** ở mã chạy thật | IU (test có, chạy thật tắt) | Kiot `kiot.sale:` cần resolver gộp theo app (C-19, Q-R0-5); `pending` + `SD-HOLD` phải hiện là bình thường |
+| Ghi ngay ngoài Store Day | mọi `customer_payment`; `sale` có Σ payments < tổng (nợ); `sale` trả bằng phương thức phải thu (QR) (`gate.ts:54-64`) | IT (CODE) | Mapper Kiot tách đúng loại để không bị giữ nhầm; ghi vào ADR-0008 |
+| Kiot được Ketoan biết tới | 0 dòng TS nhắc Kiot; không `sourceSystem`, không tiền tố, không phạm vi Store Day; skill `build-pos-with-open-ketoan` còn ghi Kiot "chưa có mã" | — | Báo lane 1 khi P4 bắt đầu; không phải chặn P3 |

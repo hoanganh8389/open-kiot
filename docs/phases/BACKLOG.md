@@ -73,6 +73,10 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | P3-3 | In hoá đơn 80 mm + trang tra một mã (biên nhận → sale → chuyển động → trạng thái kế toán) | P3-1 | Ảnh + test | Playwright | ☐ |
 | P3-4 | Quyền thu ngân (sửa giá, giảm giá, huỷ) kiểm ở máy chủ | P3-1 | G25 | `pnpm test` | ☐ |
 
+<!-- [2026-12-26 09:45 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — cổng chặn từ lượt nghiên cứu R0 (26/12/2026); không đổi trạng thái hàng nào -->
+
+**Cổng (R0, 26/12/2026):** P3-2 ← B01 (React 18.3.1 / peer web-shell), B02 (Q-R0-4), B03 (Q-R0-1) · P3-3 ← B02, B04 (dòng thuế trên bill, Q-R0-2) · P3-4 ← B02. Chi tiết: mục "R0 — làm mới nghiên cứu 26/12/2026" cuối tệp.
+
 ## P4 — Cổng kế toán (nửa sau lát dọc)
 
 | PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |
@@ -81,6 +85,10 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | P4-2 | `KetoanApiAdapter` (`/documents/batch`, preflight, status, tenant) + worker subscriber, lùi luỹ thừa + ngắt mạch theo shop | P4-1 | G10–G14 với Ketoan thật cục bộ (docker) | `pnpm test:it` | ☐ |
 | P4-3 | Màn hàng đợi gửi (`defineScreen`): lọc theo trạng thái, gửi lại, tạm dừng shop | P4-2 | Ảnh + test | Playwright | ☐ |
 | P4-4 | Selfcheck kết nối (cấu hình, `/tenant`, quyền khoá, ánh xạ, preflight 5 đơn, tuổi hàng đợi, lệch giờ) | P4-2 | G15, G16, G29 | `pnpm kiot:selfcheck` | ☐ |
+
+<!-- [2026-12-26 09:45 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — cổng chặn từ lượt nghiên cứu R0 (26/12/2026); không đổi trạng thái hàng nào -->
+
+**Cổng (R0, 26/12/2026):** P4-1 ← B04 (Q-R0-2, Q-R0-3), B05 (Q-R0-6), C-04, B02 · P4-2 ← Q-R0-7 (tra trạng thái theo docKey), B06 (Q-R0-5, chỉ để hiểu `SD-HOLD`), B02 · P4-3 ← P4-2, B02 · P4-4 ← Q-R0-7, C-04. Hợp đồng nháp: [docs/contracts/ACCOUNTING-PORT-v0-DRAFT.md](../contracts/ACCOUNTING-PORT-v0-DRAFT.md).
 
 ## P5–P8 (chia PR khi tới lượt)
 
@@ -92,6 +100,32 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | P8 | Trích dữ liệu cũ, bóng, đối soát, chuyển từng shop, rollback, thí điểm 10 ngày | P5 + ADR-0010 Chấp nhận + cách tắt module `pos` theo tenant |
 | P-OFF | Máy bán ngoại tuyến | Số đo nhu cầu (ADR-0007) |
 
+<!-- [2026-12-26 09:45 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — cổng chặn từ lượt nghiên cứu R0 (26/12/2026); không đổi trạng thái hàng nào -->
+
+**Cổng (R0):** P8 ← B07 (Q-R0-10: công tắc "shop đã chuyển sang Kiot" ở Kế toán).
+
 ## Tài liệu thiết kế còn nợ (brief §13 "Nhóm thiết kế")
 
 `docs/architecture/10…60`, `docs/contracts/` (Zod / JSON schema `kiot.sale`, `kiot.sale_return`, biên nhận kế toán): viết trong P1-1 / P2-5 / P4-1, khi ADR đã Chấp nhận. Không viết trước để tránh tài liệu lệch mã.
+
+## R0 — làm mới nghiên cứu 26/12/2026
+
+<!-- [2026-12-26 09:45 PM Johnny Chu - Chu Hoàng Anh] R0-OPEN-POS — cổng chặn từ lượt nghiên cứu R0 (26/12/2026); không đổi trạng thái hàng nào -->
+
+Nguồn chung: tổng hợp R0 (mốc open-pos `4fe8adb`, open-kiot `49cdb73`, open-ketoan `f17bb61`, open-silk `1fd75d9` / v0.9.15). Không mục nào dưới đây đã xong; ☐ tới khi có commit + lệnh + exit code.
+
+| Mục | Nội dung | Chờ | Đạt khi | Trạng thái |
+|---|---|---|---|---|
+| R0-1 | Làm mới tài liệu nghiên cứu (nhánh `docs/r0-open-pos-inheritance`): research 00–08, CONFLICTS, CAPABILITY-MAP, `docs/contracts/`, `docs/dac-ta-nghiep-vu/`, catalog 07 | chủ duyệt PR | PR merge | ☐ nháp trên nhánh |
+| R0-2 | Cổng B01 React: spike `tsc` trên bản chép model `@tgs/pos-core` với React 18.3.1; thay `useEffectEvent` (`SaleScreen.tsx:1,256`) | Q-R0-1 (chép mã) | `tsc` exit 0, ghi số lỗi | ☐ |
+| R0-3 | Cổng B02 ghim lõi: xem P1-R | Q-R0-4 | `pnpm kiem-loi` PASS | ☐ |
+| R0-4 | Cổng B03 giấy phép: ghi CAU-HOI-P0 Q11 = A vào ADR-0006; LICENSE + NOTICE ở open-pos (thay P0-R5) | Q-R0-1 | ADR-0006 sửa; LICENSE có ở open-pos | ☐ |
+| R0-5 | Cổng B04 tiền: vector vàng hai ca (1.104,6 @10%; hoàn 100 / 3) ghi `ketoan_differs`; sửa ADR-0011 §2 + `money.ts:4` | Q-R0-2, Q-R0-3 | fixture + test có, kỳ vọng theo quyết định | ☐ |
+| R0-6 | Cổng B05 thanh toán: thiết kế cột mã lần thu `collection_id` cho `kiot_sale_payment` | Q-R0-6 | migration nháp + ADR-0008 ghi | ☐ |
+| R0-7 | Cổng B06 Store Day: resolver gộp `pos:` + `kiot.sale:` ở open-ketoan (Lane 1) | Q-R0-5, L1-H4 | test KI-09 qua ở Kế toán | ☐ |
+| R0-8 | Cổng B07 một người ghi: công tắc shop đã chuyển sang Kiot ở Kế toán | Q-R0-10 | có cờ + test ở open-ketoan | ☐ |
+| R0-9 | Cổng B08 khung tri thức open-pos: vào Open BA (`library/repos.json`, SOURCE_REPOS, daily-scoreboard), retrofit `.github/`, `AGENTS.md`, `docs/silk/` chế độ shadow | Q-R0-8, Q-R0-9 | open-pos có trong Open BA | ☐ |
+| R0-10 | Route tra trạng thái theo danh sách docKey ở open-ketoan (hoặc đối soát theo ngày) | Q-R0-7 | route + test ở Kế toán, hoặc ADR-0008 ghi phương án B | ☐ |
+| R0-11 | NT-BH-144 (combo) → Kiot: chỉ vector, hoãn tới P3-3 (bill) + P5 (khuyến mại) | — | vector LUẬT I-0 có ở `tests/golden/` | ☐ |
+| R0-12 | Ca native đầu tiên (phiếu kế tiếp, dự kiến NT-BH-150) + một ca đối chứng NO-OP | chủ / Lane 2 mở phiếu | intake receipt + PASS run | ☐ |
+| P1-R | Nâng lõi **0.9.15** bằng `upgrade plan` / `apply` của CLI + **đồng bộ `opensilk.lock.json`** (hiện 0.8.1 ≠ package 0.9.0) cùng PR; sửa AGENTS.md / ADR-0003 / CAPABILITY-MAP ghi phiên bản cũ | Q-R0-4 | `pnpm kiem-loi` + `pnpm test` + selfcheck PASS (lệnh + exit) | ☐ |
