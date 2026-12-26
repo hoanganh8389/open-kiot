@@ -9,5 +9,5 @@
   "owners": ["@hoanganh8389"],
   "standard": "^1.0",
   "requires": { "capabilities": [] },
-  "actions": ["kiot.system.info", "kiot.sale.quote", "kiot.sale.confirm", "kiot.stock.count", "kiot.stock-policy.get", "kiot.stock-policy.set"]
+  "actions": ["kiot.system.info", "kiot.sale.quote", "kiot.sale.confirm", "kiot.stock.count", "kiot.stock-policy.get", "kiot.stock-policy.set", "kiot.cutover.get", "kiot.cutover.set"]
 }
