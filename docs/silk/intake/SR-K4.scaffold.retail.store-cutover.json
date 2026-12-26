@@ -1,0 +1,9 @@
+{
+  "schema_version": "bizcity_silk_scaffold@1",
+  "task_id": "SR-K4",
+  "id": "retail.store-cutover",
+  "tool": "silk.new",
+  "base_sha": "e89023d8309bec87251455afacde52e35deeecb6",
+  "rules": 5,
+  "digest": "sha256:39667664ecae34d80874941952187bf7266c91966fd2fce65e08254502ba54ca"
+}
