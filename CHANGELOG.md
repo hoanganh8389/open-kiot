@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Đổi (lõi 0.9.15)
+
+- 2026-12-26 — <!-- [2026-12-26 10:44 PM Johnny Chu - Chu Hoàng Anh] P1-R — R0 Q-R0-4, chủ dự án duyệt 26/12 --> Lên lõi open-silk **0.9.15** (từ 0.9.0) bằng `bizcity upgrade plan/apply` của CLI 0.9.15: chín ghim `@bizcity/*` ở năm workspace; đồng bộ `opensilk.lock.json` (còn ghi 0.8.1 từ trước UIU-08) với sha256 của `SHA256SUMS`; `pnpm-lock.yaml` theo `pnpm install`. Phụ thuộc chung (zod 4.6.7, kysely 0.28.20, fastify 5.12.8, fastify-type-provider-zod 7.0.0, pg 8.13.1) không đổi. Hai test kỳ vọng chuỗi phiên bản lõi sửa sang 0.9.15. Từ bản này `bizcity tool run` (intake, silk.gate…) chạy được ở repo.
+- Nợ **NO-TEST-1** đã có tên: `apps/api/test/ton-kho.test.ts` làm worker vitest thoát bất thường ở lần chạy cả bộ trên lõi 0.9.0 (100/101, 1 lỗi "Worker exited unexpectedly"); chạy riêng tệp này 3 lần đều 5/5. Chưa sửa.
+
 ### Đổi (lõi 0.9.0)
 
 - 2026-12-16 — <!-- [2026-12-16 12:41 PM Johnny Chu - Chu Hoàng Anh] UIU-08 (open-silk PHASE-009) --> Lên lõi open-silk **0.9.0** (từ 0.8.1): chín ghim `@bizcity/*` ở `package.json`, `apps/api`, `apps/web`, `modules/ban-hang`, `modules/quay` + `pnpm-lock.yaml`, làm bằng `bizcity upgrade plan` → `apply`. Hai test ghim phiên bản lõi (`authz.test.ts`, `khung-api.test.ts`) đổi kỳ vọng 0.8.1 → 0.9.0 như các lần lên lõi trước. Không đổi mã sản phẩm. Test 101/101 trước và sau.

@@ -56,3 +56,9 @@ Chính sách:
 ## Phải xác minh trước P1
 
 - Tải và kiểm tgz v0.7.7 (sha256), chạy `examples` của lõi với Postgres thật.
+
+## Bổ sung 26/12/2026 — lõi 0.9.15 (P1-R, R0 Q-R0-4)
+<!-- [2026-12-26 10:44 PM Johnny Chu - Chu Hoàng Anh] P1-R — ghi nhận nâng lõi 0.9.15 và cách nâng; tiêu đề giữ nguyên làm lịch sử -->
+
+- Bản ghim hiện hành: **v0.9.15** (tag v0.9.15 → 3483497a, release ký bởi hoanganh8389). Tiêu đề ADR còn ghi v0.7.7 là mốc lúc chấp nhận.
+- Cách nâng chuẩn: `bizcity upgrade plan --to <ver> --release <thư mục tài sản> --core <checkout open-silk có tag>` → `upgrade apply --plan <tệp ngoài app>` (ADR-0019 open-silk). CLI chỉ sửa chuỗi ghim trong `package.json`; **`opensilk.lock.json` phải sửa tay cùng PR** (sha256 từ `SHA256SUMS`), rồi `pnpm install` và `pnpm kiem-loi`. UIU-08 (0.9.0) quên bước này nên lock còn 0.8.1 tới 26/12.
