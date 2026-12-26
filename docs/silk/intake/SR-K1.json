@@ -1,0 +1,29 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "SR-K1",
+  "ref": "SR-K1,P1-9",
+  "target_branch": "main",
+  "base_sha": "b6ed59cbfcfd7c1f4f215d4a571a3522ad96561e",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "Gắn bộ đăng nhập, người dùng, vai chuẩn của lõi vào API Kiot; khoá dev chỉ cho máy dev",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:53:32.121Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "Gắn bộ đăng nhập, người dùng, vai chuẩn của lõi vào API Kiot; khoá dev chỉ cho máy dev",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:53:32.121Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "NO-OP",
+    "ids": []
+  }
+}

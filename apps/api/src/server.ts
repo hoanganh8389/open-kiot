@@ -10,6 +10,13 @@ import { registerKiotAuthz } from './authz.js'; // đứng TRƯỚC module: tự
 import { APP_MIGRATIONS } from './migrate.js';
 import { MODULES } from './modules.js';
 import { setupCatalog } from './catalog.js';
+// [2026-12-26 11:53 PM Johnny Chu - Chu Hoàng Anh] SR-K1 — đăng nhập / người dùng / vai là bộ action chuẩn của lõi (bizcity_users@1): Kiot chỉ gắn, không tự làm bảng / route đăng nhập.
+//   KIOT_DEV_AUTH (khoá dev) vẫn chỉ cho máy dev và bị cấm khi NODE_ENV=production (dev-auth.ts).
+import { AUTH_ACTIONS, USER_ACTIONS } from '@bizcity/platform/core/auth-actions';
+import { ROLE_ACTIONS } from '@bizcity/platform/core/role-actions';
+
+/** Bộ action danh tính của lõi mà Kiot gắn. */
+export const IDENTITY_ACTIONS = [...AUTH_ACTIONS, ...USER_ACTIONS, ...ROLE_ACTIONS];
 
 export const APP_ID = 'open-kiot';
 export const APP_VERSION = '0.0.0';
@@ -23,7 +30,7 @@ export async function createKiotServer(opts: { logger?: boolean } = {}): Promise
   registerKiotAuthz();
   const server = await createServer({
     service: APP_ID, version: APP_VERSION, logger: opts.logger ?? false,
-    modules: MODULES, actions: setupCatalog().module.actions, migrations: APP_MIGRATIONS,
+    modules: MODULES, actions: [...setupCatalog().module.actions, ...IDENTITY_ACTIONS], migrations: APP_MIGRATIONS,
     healthInfo: () => ({ app: APP_ID, version: APP_VERSION }),
     observability: { metricsRoute: Boolean(process.env.METRICS_TOKEN) }, // /metrics chỉ mở khi có khoá — trước đây Kiot không có đường này
     extend: (app) => { app.get('/api/v1/system/core-routes', { config: { public: true } }, async () => routeTable()); },

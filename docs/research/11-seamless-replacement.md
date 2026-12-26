@@ -81,7 +81,7 @@ K1 khoá `retired_shops` ở module `pos` · K2 cổng nguồn theo chi nhánh c
 
 | Mã | Tiêu chí (brief) | Trạng thái | Chặn bởi |
 |---|---|---|---|
-| SR-AC-1 | Đăng nhập Kiot bằng định danh đã xác thực, không tạo lại tài khoản nghiệp vụ | missing | C-SR-1, C-SR-5, SR-K1, SR-K2 |
+| SR-AC-1 | Đăng nhập Kiot bằng định danh đã xác thực, không tạo lại tài khoản nghiệp vụ | partial (đăng nhập lõi, SR-K1) | C-SR-1, C-SR-5, SR-K1, SR-K2 |
 | SR-AC-2 | Thấy đúng dữ liệu theo tenant, chi nhánh, cửa hàng, kho, workspace | partial — tenant: RLS + test Kiot (`ban-hang.test.ts:146` TEST-EXISTS, chạy 105/105 ngày 26/12); chi nhánh / kho / quầy: chưa | C-SR-3, C-SR-4, SR-K3 |
 | SR-AC-3 | Không rò xuyên tenant hoặc vượt quyền | partial — xuyên tenant có test; vượt quyền theo cửa hàng / quầy chưa kiểm | SR-K3, SR-K7, SR-K8 |
 | SR-AC-4 | POS và Kiot chạy đồng thời ở cửa hàng khác nhau | partial (Kiot, e89023d) | K2, SR-K4, SR-K5 |

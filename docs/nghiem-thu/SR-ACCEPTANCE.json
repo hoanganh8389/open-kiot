@@ -14,8 +14,14 @@
     {
       "id": "SR-AC-1",
       "title": "Đăng nhập Open Kiot bằng định danh đã xác thực, không tạo lại tài khoản nghiệp vụ",
-      "status": "missing",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/dang-nhap.test.ts",
+          "sha": "d11c4e0",
+          "note": "Kiot gắn bộ đăng nhập của lõi: đăng nhập bằng email + mật khẩu, me, quyền Kiot theo vai, đổi mật khẩu; máy dev 5/5, cả bộ 177/177 ngày 2026-12-26, chưa có run_id. Chưa có SSO từ WordPress (C-SR-1) nên chưa đạt \"không tạo lại tài khoản\""
+        }
+      ],
       "blocked_by": [
         "C-SR-1",
         "C-SR-5",
@@ -172,8 +178,14 @@
     {
       "id": "NI-AT-1",
       "title": "Tạo người dùng một lần, cấp quyền Kiot, đăng nhập và bán được",
-      "status": "missing",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/dang-nhap.test.ts",
+          "sha": "d11c4e0",
+          "note": "Kiot gắn bộ đăng nhập của lõi: đăng nhập bằng email + mật khẩu, me, quyền Kiot theo vai, đổi mật khẩu; máy dev 5/5, cả bộ 177/177 ngày 2026-12-26, chưa có run_id. Chưa có SSO từ WordPress (C-SR-1) nên chưa đạt \"không tạo lại tài khoản\""
+        }
+      ],
       "blocked_by": [
         "C-SR-1",
         "SR-K1",
