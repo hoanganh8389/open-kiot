@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Thêm (SR-K4 — một người ghi theo cửa hàng)
+
+- 2026-12-26 — <!-- [2026-12-26 11:38 PM Johnny Chu - Chu Hoàng Anh] SR-K4 --> Trạng thái chuyển đổi native · legacy · shadow · frozen · kiot · rollback trong `retail-kernel` (`checkTransition`, `capabilitiesOf`); vào `kiot` phải khai ca Open POS đã đóng, 0 đơn chờ ghi sổ và mã lượt đối soát (SR-Q5). Cài đặt `bizcity.kiot.cutover` dùng `setSetting` của lõi (phiên bản + lý do). Action `kiot.cutover.get` / `kiot.cutover.set`; `kiot.sale.confirm` từ chối `CUTOVER_NO_SELL` và gắn `ledger: post|hold` vào sự kiện. Sợi Silk `retail.store-cutover` 0.1.0 (tạo bằng `silk.new`). Còn bậc tenant, chưa theo cửa hàng.
+
 ### Tài liệu (SR — thay Open POS liền mạch)
 
 - 2026-12-26 — <!-- [2026-12-26 11:23 PM Johnny Chu - Chu Hoàng Anh] SR-0 --> Rà hiện trạng theo brief "Seamless POS Replacement & Parallel Operation": `docs/research/11-seamless-replacement.md` (ma trận ánh xạ 10 khái niệm, bốn chế độ theo cửa hàng, gap analysis theo lane, 8 tiêu chí), báo cáo nguồn F/G/H, nghiệm thu máy đọc `docs/nghiem-thu/SR-ACCEPTANCE.json`, khối BACKLOG SR. ADR-0006 ghi quyết định một động cơ tiền (chủ dự án 26/12). Chưa code.

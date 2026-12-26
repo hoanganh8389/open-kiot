@@ -253,9 +253,9 @@ Tri thức nghiệp vụ của repo được lập chỉ mục theo Silk ID: quy
 
 | Chỉ số | Số |
 |---|---:|
-| Silk ID đã lập chỉ mục | 1 |
+| Silk ID đã lập chỉ mục | 2 |
 | Đã hiện thực (khai theo nguồn) | 1 |
-| Hiện thực một phần | 0 |
+| Hiện thực một phần | 1 |
 | Mới có đặc tả | 0 |
 | Có báo cáo kiểm thử (tài liệu ghi) | 1 |
 | Kiểm chứng bằng run_id | 0 |
@@ -265,6 +265,7 @@ Tri thức nghiệp vụ của repo được lập chỉ mục theo Silk ID: quy
 | Silk ID | Nghiệp vụ | Mã | Kiểm | Nghiệm thu |
 |---|---|---|---|---|
 | [retail.line-money](docs/silk/retail.line-money.silk.md) | Tiền dòng bán lẻ và hoàn tiền từng phần | implemented | reported | not-recorded |
+| [retail.store-cutover](docs/silk/retail.store-cutover.silk.md) | Một người ghi theo cửa hàng khi chuyển từ Open POS | partial | none | not-recorded |
 
 [Danh mục đầy đủ](docs/silk/README.md) · [Index cho máy](docs/silk/index.json)
 
