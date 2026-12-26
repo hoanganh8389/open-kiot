@@ -67,8 +67,14 @@
     {
       "id": "SR-AC-4",
       "title": "Open POS và Open Kiot vận hành đồng thời tại các cửa hàng khác nhau",
-      "status": "missing",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/cat-chuyen.test.ts",
+          "sha": "e89023d",
+          "note": "phía Kiot, bậc tenant: legacy/frozen/rollback chặn bán (CUTOVER_NO_SELL), shadow bán với ledger hold, vào kiot cần 3 điều kiện; máy dev 7/7 và cả bộ 162/162 ngày 2026-12-26, chưa có run_id. Chưa có phía Kế toán (K1/K2) nên chưa đạt"
+        }
+      ],
       "blocked_by": [
         "K2",
         "SR-K4",
@@ -80,8 +86,14 @@
     {
       "id": "SR-AC-5",
       "title": "Ngắt Open POS tại một cửa hàng và tiếp tục bán bằng Open Kiot",
-      "status": "missing",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/cat-chuyen.test.ts",
+          "sha": "e89023d",
+          "note": "phía Kiot, bậc tenant: legacy/frozen/rollback chặn bán (CUTOVER_NO_SELL), shadow bán với ledger hold, vào kiot cần 3 điều kiện; máy dev 7/7 và cả bộ 162/162 ngày 2026-12-26, chưa có run_id. Chưa có phía Kế toán (K1/K2) nên chưa đạt"
+        }
+      ],
       "blocked_by": [
         "K1",
         "K5",
@@ -122,14 +134,163 @@
     {
       "id": "SR-AC-8",
       "title": "Rollback an toàn, không phát lại giao dịch đã ghi nhận",
-      "status": "missing",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "apps/api/test/cat-chuyen.test.ts",
+          "sha": "e89023d",
+          "note": "phía Kiot, bậc tenant: legacy/frozen/rollback chặn bán (CUTOVER_NO_SELL), shadow bán với ledger hold, vào kiot cần 3 điều kiện; máy dev 7/7 và cả bộ 162/162 ngày 2026-12-26, chưa có run_id. Chưa có phía Kế toán (K1/K2) nên chưa đạt"
+        }
+      ],
       "blocked_by": [
         "K2",
         "SR-K4"
       ],
       "run_id": null,
       "cutover_seconds": null
+    },
+    {
+      "id": "NI-AT-1",
+      "title": "Tạo người dùng một lần, cấp quyền Kiot, đăng nhập và bán được",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "C-SR-1",
+        "SR-K1",
+        "SR-K2"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-1"
+      ]
+    },
+    {
+      "id": "NI-AT-2",
+      "title": "Đổi phạm vi cửa hàng một lần là có hiệu lực",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "C-SR-3",
+        "C-SR-4",
+        "SR-K3"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-2"
+      ],
+      "propagation_seconds": null
+    },
+    {
+      "id": "NI-AT-3",
+      "title": "Thu hồi một lần là bị chặn ở API",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "SR-K3",
+        "SR-K7"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-3"
+      ],
+      "propagation_seconds": null
+    },
+    {
+      "id": "NI-AT-4",
+      "title": "Danh mục hàng lấy từ nguồn chính",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "danh mục đọc từ nguồn chính (ADR-0005)"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": []
+    },
+    {
+      "id": "NI-AT-5",
+      "title": "Giao dịch Kiot hiện trong chứng từ và Store Day",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K1",
+        "K2",
+        "SR-K6"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-6"
+      ]
+    },
+    {
+      "id": "NI-AT-6",
+      "title": "Ghi sổ qua Accounting Kernel đúng một lần (idempotency)",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K2",
+        "K10",
+        "SR-K6"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-6"
+      ]
+    },
+    {
+      "id": "NI-AT-7",
+      "title": "Tắt Open POS, Kiot thay mà không cấu hình lại",
+      "status": "missing",
+      "evidence": [],
+      "blocked_by": [
+        "K1",
+        "K5",
+        "K6",
+        "SR-K4 (bậc cửa hàng)"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-5"
+      ]
+    },
+    {
+      "id": "NI-X-1",
+      "title": "Tồn đọc từ Kế toán; hàng chờ Kiot về 0 sau khi gửi",
+      "status": "missing",
+      "mandatory": false,
+      "evidence": [],
+      "blocked_by": [
+        "K5",
+        "K6",
+        "SR-K5",
+        "SR-K9"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": []
+    },
+    {
+      "id": "NI-X-2",
+      "title": "POS và Kiot chạy song song ở hai cửa hàng, đối soát khớp",
+      "status": "missing",
+      "mandatory": false,
+      "evidence": [],
+      "blocked_by": [
+        "K2",
+        "SR-K4",
+        "SR-K5"
+      ],
+      "run_id": null,
+      "cutover_seconds": null,
+      "maps_to": [
+        "SR-AC-4"
+      ]
     }
   ]
 }

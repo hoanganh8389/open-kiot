@@ -1,0 +1,35 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "SR-K4",
+  "ref": "SR-K4,SR-Q3,SR-Q5,SR-Q9",
+  "target_branch": "main",
+  "base_sha": "119d425fefb31a319a694b081fb569b888647cad",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "Một người ghi theo cửa hàng khi Open Kiot thay Open POS: trạng thái cắt chuyển native/legacy/shadow/frozen/kiot/rollback quyết định được bán và được gửi sổ",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:31:15.513Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "Một người ghi theo cửa hàng khi Open Kiot thay Open POS: trạng thái cắt chuyển native/legacy/shadow/frozen/kiot/rollback quyết định được bán và được gửi sổ",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:31:15.513Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": []
+  },
+  "asset_decisions": [
+    {
+      "id": "retail.store-cutover",
+      "decision": "CREATE"
+    }
+  ]
+}
