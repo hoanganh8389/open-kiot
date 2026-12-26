@@ -1,0 +1,29 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "SR-K1B",
+  "ref": "SR-K1",
+  "target_branch": "main",
+  "base_sha": "c1e3a50a9b85a077c9591537b38b24172fffe62d",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "Màn đăng nhập web Kiot dùng SignInScreen và ChangePasswordScreen của lõi, giữ phiên bằng vé làm mới",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T17:00:56.542Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "Màn đăng nhập web Kiot dùng SignInScreen và ChangePasswordScreen của lõi, giữ phiên bằng vé làm mới",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T17:00:56.542Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "NO-OP",
+    "ids": []
+  }
+}
