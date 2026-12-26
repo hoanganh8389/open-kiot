@@ -1,0 +1,35 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "SR-K3",
+  "ref": "SR-K3,SR-Q7",
+  "target_branch": "main",
+  "base_sha": "3a66953996bee26a3f6cb9d5c4518fbad943d0ce",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "Quầy bán gắn chi nhánh và người được đứng quầy; đơn bán kiểm phạm vi chi nhánh bằng branchOf của lõi và kiểm người đứng quầy",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:43:12.391Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "Quầy bán gắn chi nhánh và người được đứng quầy; đơn bán kiểm phạm vi chi nhánh bằng branchOf của lõi và kiểm người đứng quầy",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:43:12.391Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": []
+  },
+  "asset_decisions": [
+    {
+      "id": "retail.counter-scope",
+      "decision": "CREATE"
+    }
+  ]
+}

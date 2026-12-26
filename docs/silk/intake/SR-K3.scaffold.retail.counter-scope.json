@@ -1,0 +1,9 @@
+{
+  "schema_version": "bizcity_silk_scaffold@1",
+  "task_id": "SR-K3",
+  "id": "retail.counter-scope",
+  "tool": "silk.new",
+  "base_sha": "35a3cf92ead8bf52c48c4971831f6d0323c5c0ba",
+  "rules": 3,
+  "digest": "sha256:6e3f03f35047d4b261a3576368ebffef825981614881296f5f340cf099d1778c"
+}

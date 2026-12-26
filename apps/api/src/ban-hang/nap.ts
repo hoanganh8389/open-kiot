@@ -9,18 +9,34 @@ import { Errors } from '@bizcity/platform/core/errors';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- kiểu Database của lõi không biết bảng kiot_* / cc_*
 export type Tx = Transaction<any>;
 
-export interface QuayBan { id: string; code: string; kho: string }
+export interface QuayBan { id: string; code: string; kho: string; chiNhanh: string }
 
 /** Quầy đang bán được, có kho xuất. */
 export async function loadQuay(tx: Tx, tenantId: string, code: string): Promise<QuayBan> {
-  const { rows } = await sql<{ id: string; code: string; kho: string; cho_phep_ban: boolean }>`
-    SELECT id::text, code, kho, cho_phep_ban FROM kiot_quay
+  const { rows } = await sql<{ id: string; code: string; kho: string; cho_phep_ban: boolean; chi_nhanh: string }>`
+    SELECT id::text, code, kho, cho_phep_ban, chi_nhanh FROM kiot_quay
      WHERE tenant_id = ${tenantId}::bigint AND code = ${code} AND archived_at IS NULL`.execute(tx);
   const q = rows[0];
   if (!q) throw Errors.notFound(`quầy ${code}`);
   if (!q.cho_phep_ban) throw Errors.validation(`Quầy ${code} đang tắt bán`, { code: 'QUAY_OFF' });
   if (!q.kho) throw Errors.validation(`Quầy ${code} chưa khai kho xuất`, { code: 'QUAY_NO_KHO' });
-  return { id: q.id, code: q.code, kho: q.kho };
+  return { id: q.id, code: q.code, kho: q.kho, chiNhanh: q.chi_nhanh };
+}
+
+// [2026-12-26 11:45 PM Johnny Chu - Chu Hoàng Anh] SR-K3 — chi nhánh của quầy cho branchOf (đọc trước handler). Quầy không có / chưa khai chi nhánh ⇒ null: lõi không so, handler báo lỗi quầy như cũ.
+export async function quayBranch(tx: Tx, tenantId: string, code: string): Promise<string | null> {
+  const { rows } = await sql<{ chi_nhanh: string }>`
+    SELECT chi_nhanh FROM kiot_quay WHERE tenant_id = ${tenantId}::bigint AND code = ${code} AND archived_at IS NULL`.execute(tx);
+  return rows[0]?.chi_nhanh || null;
+}
+
+// ${S} — người đứng quầy: quầy đã gán người mà người gọi không trong danh sách ⇒ 403 QUAY_NOT_ASSIGNED.
+export async function assertCounterStaff(tx: Tx, tenantId: string, code: string, actor: string): Promise<void> {
+  const { rows } = await sql<{ n: string; me: boolean }>`
+    SELECT count(*)::text AS n, coalesce(bool_or(nguoi = ${actor}), false) AS me FROM kiot_quay_nguoi
+     WHERE tenant_id = ${tenantId}::bigint AND quay = ${code} AND archived_at IS NULL`.execute(tx);
+  const r = rows[0];
+  if (r && r.n !== '0' && !r.me) throw Errors.forbidden(`Bạn không được đứng quầy ${code} (QUAY_NOT_ASSIGNED)`);
 }
 
 /** Mặt hàng bán được tại kho: còn dùng, có mã thuế. Thiếu thì không có trong Map (báo đúng dòng ở quoteSale). */

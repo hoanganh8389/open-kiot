@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Thêm (SR-K3 — quầy theo chi nhánh và người đứng quầy)
+
+- 2026-12-26 — <!-- [2026-12-26 11:46 PM Johnny Chu - Chu Hoàng Anh] SR-K3 --> `kiot_quay` có chi nhánh; bảng `kiot_quay_nguoi` (màn "Người đứng quầy"). `kiot.sale.quote` / `confirm` khai `branchOf` để lõi so với phạm vi chi nhánh của người gọi (403 `BRANCH_OUT_OF_SCOPE`); quầy đã gán người thì người khác bị 403 `QUAY_NOT_ASSIGNED`. Sợi Silk `retail.counter-scope` 0.1.0. Phạm vi chi nhánh do lõi điền từ gán vai chưa có (C-SR-4).
+
 ### Thêm (SR-K4 — một người ghi theo cửa hàng)
 
 - 2026-12-26 — <!-- [2026-12-26 11:38 PM Johnny Chu - Chu Hoàng Anh] SR-K4 --> Trạng thái chuyển đổi native · legacy · shadow · frozen · kiot · rollback trong `retail-kernel` (`checkTransition`, `capabilitiesOf`); vào `kiot` phải khai ca Open POS đã đóng, 0 đơn chờ ghi sổ và mã lượt đối soát (SR-Q5). Cài đặt `bizcity.kiot.cutover` dùng `setSetting` của lõi (phiên bản + lý do). Action `kiot.cutover.get` / `kiot.cutover.set`; `kiot.sale.confirm` từ chối `CUTOVER_NO_SELL` và gắn `ledger: post|hold` vào sự kiện. Sợi Silk `retail.store-cutover` 0.1.0 (tạo bằng lệnh tạo sợi của Platform). Còn bậc tenant, chưa theo cửa hàng.

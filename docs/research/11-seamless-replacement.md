@@ -70,7 +70,7 @@ K1 khoá `retired_shops` ở module `pos` · K2 cổng nguồn theo chi nhánh c
 |---|---|---|
 | SR-K1 | Gắn `AUTH_ACTIONS` (+ `USER_ACTIONS`, `ROLE_ACTIONS`), bỏ `KIOT_DEV_AUTH` ở production (P1-9) | `createServer({ actions })` |
 | SR-K2 | Lô nhập người dùng POS hiện hữu: dòng `users` + `external_sub = wp:<id>` + gán vai theo bảng ánh xạ, có bằng chứng; không tạo tài khoản nghiệp vụ mới | `users`, `user_role_assignments`, evidence |
-| SR-K3 | `kiot_quay` có chi nhánh + kho (nối mã kho Kế toán / `cc_warehouses`) + danh sách người được đứng quầy; `branchOf` + kiểm quầy trên `kiot.sale.quote/confirm` | `branchOf`, `requireScope` (sau C-SR-3) |
+| SR-K3 | `kiot_quay` có chi nhánh + kho (nối mã kho Kế toán / `cc_warehouses`) + danh sách người được đứng quầy; `branchOf` + kiểm quầy trên `kiot.sale.quote/confirm` | `branchOf`, `requireScope` (sau C-SR-3)  <!-- [2026-12-26 11:46 PM Johnny Chu - Chu Hoàng Anh] SR-K3 --> Đã làm phía Kiot ở 35a3cf9; chờ C-SR-4. |
 | SR-K4 | `kiot_cutover(shop, state, writer, effective_from)` theo ADR-0010 + cổng gửi: outbox không gửi khi cửa hàng chưa ở `kiot` | `setting_values` bậc branch hoặc bảng Kiot  <!-- [2026-12-26 11:38 PM Johnny Chu - Chu Hoàng Anh] SR-K4 --> Đã làm phần Kiot ở e89023d, bậc tenant (xem BACKLOG). |
 | SR-K5 | Khoá API Kế toán **chỉ các chi nhánh đã chuyển**; preflight trước khi gửi; gắn `collectionId` cho thu QR / ngân hàng | cửa nạp Kế toán, `@bizcity/contracts` |
 | SR-K6 | Đối soát trước / sau cắt chuyển theo ngày × cửa hàng: doanh thu, thu theo phương thức, trả hàng, công nợ, tồn — ra bảng PASS/FAIL | `GET /api/v1/documents?from&to&branchCode&sourceSystem`, báo cáo lõi; `registerDigestSource` |
