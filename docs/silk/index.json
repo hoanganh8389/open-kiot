@@ -92,14 +92,14 @@
         "single-writer",
         "chuyen-doi"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec": "proposed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "e89023d8309bec87251455afacde52e35deeecb6",
+      "commit": "e94acf4203756e2550c4c8098da6c2160e198aba",
       "path": "docs/silk/retail.store-cutover.silk.md",
       "relations": {
         "requires": [],

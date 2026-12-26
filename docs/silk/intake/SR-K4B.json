@@ -1,0 +1,37 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "SR-K4B",
+  "ref": "SR-K4,SR-Q3",
+  "target_branch": "main",
+  "base_sha": "7c4c4749dcd9dc0f2b5d6c69b30063a943a3ed4a",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "Trạng thái chuyển đổi Open POS sang Kiot đặt riêng cho từng quầy, quầy không đặt thì theo cửa hàng",
+      "status": "OK",
+      "ids": [
+        "retail.store-cutover"
+      ],
+      "result_digest": "sha256:0bc74a6a202b3fa7d8bee8ce965fb9aa0c9ce094502ae1ede871f139aef084aa",
+      "at": "2026-12-26T16:48:12.470Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "Trạng thái chuyển đổi Open POS sang Kiot đặt riêng cho từng quầy, quầy không đặt thì theo cửa hàng",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T16:48:12.470Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  },
+  "asset_decisions": [
+    {
+      "id": "retail.store-cutover",
+      "decision": "EVOLVE"
+    }
+  ]
+}

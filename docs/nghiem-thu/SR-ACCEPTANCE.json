@@ -83,6 +83,11 @@
           "path": "apps/api/test/cat-chuyen.test.ts",
           "sha": "e89023d",
           "note": "phía Kiot, bậc tenant: legacy/frozen/rollback chặn bán (CUTOVER_NO_SELL), shadow bán với ledger hold, vào kiot cần 3 điều kiện; máy dev 7/7 và cả bộ 162/162 ngày 2026-12-26, chưa có run_id. Chưa có phía Kế toán (K1/K2) nên chưa đạt"
+        },
+        {
+          "path": "apps/api/test/cat-chuyen.test.ts",
+          "sha": "e94acf4",
+          "note": "SR-K4B: một quầy legacy không bán trong khi quầy kia của cùng cửa hàng bán; cửa hàng legacy nhưng quầy đặt riêng chạy shadow (ledger hold); máy dev 11/11, cả bộ 172/172 ngày 2026-12-26, chưa có run_id"
         }
       ],
       "blocked_by": [
@@ -102,6 +107,11 @@
           "path": "apps/api/test/cat-chuyen.test.ts",
           "sha": "e89023d",
           "note": "phía Kiot, bậc tenant: legacy/frozen/rollback chặn bán (CUTOVER_NO_SELL), shadow bán với ledger hold, vào kiot cần 3 điều kiện; máy dev 7/7 và cả bộ 162/162 ngày 2026-12-26, chưa có run_id. Chưa có phía Kế toán (K1/K2) nên chưa đạt"
+        },
+        {
+          "path": "apps/api/test/cat-chuyen.test.ts",
+          "sha": "e94acf4",
+          "note": "SR-K4B: một quầy legacy không bán trong khi quầy kia của cùng cửa hàng bán; cửa hàng legacy nhưng quầy đặt riêng chạy shadow (ledger hold); máy dev 11/11, cả bộ 172/172 ngày 2026-12-26, chưa có run_id"
         }
       ],
       "blocked_by": [
@@ -290,7 +300,13 @@
       "title": "POS và Kiot chạy song song ở hai cửa hàng, đối soát khớp",
       "status": "missing",
       "mandatory": false,
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "apps/api/test/cat-chuyen.test.ts",
+          "sha": "e94acf4",
+          "note": "SR-K4B: một quầy legacy không bán trong khi quầy kia của cùng cửa hàng bán; cửa hàng legacy nhưng quầy đặt riêng chạy shadow (ledger hold); máy dev 11/11, cả bộ 172/172 ngày 2026-12-26, chưa có run_id"
+        }
+      ],
       "blocked_by": [
         "K2",
         "SR-K4",
