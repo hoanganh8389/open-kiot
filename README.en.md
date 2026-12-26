@@ -88,7 +88,7 @@ To open the API and the till configuration screen in a browser, see [Run the API
 | API skeleton: standard errors, sign-in, `/health`, `/health/ready`, migrations with a `kiot_app` role that cannot bypass RLS | Open Silk core | shipped | [apps/api](apps/api) |
 | Core version pinned by sha256, `pnpm kiem-loi` | Kiot + open-silk releases | shipped | [opensilk.lock.json](opensilk.lock.json) · [tools](tools) |
 | 13 `kiot:*` permissions, cashier / manager roles, `bizcity.authz.json` | Open Silk core (`authzManifest`) | shipped | [bizcity.authz.json](bizcity.authz.json) |
-| Money engine: bigint, per-line rounding, cumulative refunds; DM14 pricing | Kiot (`retail-kernel`), tested against open-ketoan's golden examples and the legacy system | shipped | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
+| Money engine: bigint, per-line rounding, partial refunds (accounting rule); DM14 pricing | Kiot (`retail-kernel`), tested against open-ketoan's golden examples and the legacy system | shipped | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
 | Local catalog: items, units, warehouses, partners | Open Silk core (`@bizcity/catalog`) | shipped | [apps/api/src/catalog.ts](apps/api/src/catalog.ts) |
 | Sales schema: sale, lines, payments, append-only stock moves, RLS | Kiot, documents per the core standard | partial: schema shipped, sale action planned | [modules/ban-hang](modules/ban-hang) |
 | Till configuration screen `kiot.quay` | Open Silk core (`defineEntity`, `@bizcity/web-shell`) | shipped | [modules/quay](modules/quay) · [apps/web](apps/web) |

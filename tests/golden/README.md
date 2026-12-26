@@ -4,6 +4,7 @@
 
 - `ketoan/` — ví dụ vàng của open-ketoan **chép nguyên văn** (`docs/api/vi-du/`, commit `bc8fa950`). Không được sửa số để test qua.
 - `legacy/G-L*.json` — số liệu trích từ test / chú thích có số của hệ cũ; mỗi tệp ghi `source.repo/commit/file/lines`.
+- `rule/G-R*.json` — vector tính tay từ luật của module `pos` open-ketoan (ADR-0011 Bổ sung 26/12): G-R01 / G-R02 hoàn từng phần luật A, G-R03 tách thuế từ số chưa làm tròn. <!-- [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY -->
 - Bộ chạy: `node tests/conformance/selfcheck.mjs` (P0: kiểm thuật toán ADR-0011 bằng bigint). Từ P2, cùng vector chạy với `packages/retail-kernel` qua Vitest.
 
 ## Fixture đã có (P0)
@@ -12,7 +13,7 @@
 |---|---|---|---|
 | G-L01 | Đơn 193.920 = 179.555 + 14.365 (2 dòng, Lốc_6, chiết khấu) | bridge `tests/source-pos-test.php` | selfcheck ✔ |
 | G-L02 | Đơn 205.200 = 190.000 + 15.200, chia tiền TM 100.000 + QR 105.200 | open-pos `tests/test-fallback-mapper.php` | selfcheck ✔ |
-| G-L03 | Hoàn luỹ kế 443.333 / 443.334 / 443.333 | open-pos `return-service.php` | selfcheck ✔ |
+| G-L03 | Hoàn từng phần 443.333 / 443.333 / 443.334 (luật A); hệ cũ luỹ kế 443.333 / 443.334 / 443.333 — `legacy_differs` <!-- [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY --> | open-pos `return-service.php` | selfcheck ✔ |
 | G-L04 | Làm tròn từng dòng 182.000 (không ra 182.001) | open-pos `class-tgs-pos-money.php` | selfcheck ✔ |
 | G-L05 | 10 ca giá DM14 | open-pos `tests/test-price-rules.php` | hình dạng ✔; chạy ở P2 |
 | KT ban-hang | 430.000 = 398.148 + 31.852; TM 230.000 + QR 200.000; dòng quà 0đ | open-ketoan `docs/api/vi-du/ban-hang.json` | selfcheck ✔ |
@@ -45,7 +46,7 @@
 | G17 | Đổi danh mục `local → ketoan` | P2 | C R-A05b | chưa |
 | G18 | `ketoan` mất kết nối, sửa trường chủ | P2 | C R-A05 | chưa |
 | G19 | Hai nguồn khách cùng SĐT khác `contact_id` | P6 | SPINE §2 | chưa |
-| G20 | Trả sau bán, hoàn thật / đổi trừ | P5 | G-L03, KT tra-hang-ban | ✔ P0 (hoàn luỹ kế) |
+| G20 | Trả sau bán, hoàn thật / đổi trừ | P5 | G-L03, G-R01, G-R02, KT tra-hang-ban | ✔ P0 (hoàn từng phần, luật A từ 26/12) |
 | G21 | Trả vào kỳ đã khoá sổ | P5 | Ketoan `PERIOD_LOCKED` | chưa |
 | G22 | Cake gửi trùng 10 lần | P6 | ORDER-FLOW R-STD-ORD | chưa |
 | G23 | Đơn Cake chưa xác nhận không sinh `sale` | P6 | ORDER-FLOW §4 | chưa |

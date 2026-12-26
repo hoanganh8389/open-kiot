@@ -151,7 +151,7 @@ Muốn mở API và màn cấu hình quầy trên trình duyệt: xem [Chạy AP
 | Khung API: lỗi chuẩn, đăng nhập, `/health`, `/health/ready`, migrate với vai `kiot_app` không vượt RLS | lõi Open Silk | có | [apps/api](apps/api) |
 | Ghim bản lõi bằng sha256, `pnpm kiem-loi` | Kiot + bản phát hành open-silk | có | [opensilk.lock.json](opensilk.lock.json) · [tools](tools) |
 | 13 quyền `kiot:*`, vai thu ngân / quản lý, `bizcity.authz.json` | lõi Open Silk (`authzManifest`) | có | [bizcity.authz.json](bizcity.authz.json) |
-| Động cơ tiền: bigint, làm tròn từng dòng, hoàn luỹ kế; giá DM14 | Kiot (`retail-kernel`), test theo ví dụ vàng của open-ketoan và hệ cũ | có | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
+| Động cơ tiền: bigint, làm tròn từng dòng, hoàn từng phần (luật Kế toán); giá DM14 | Kiot (`retail-kernel`), test theo ví dụ vàng của open-ketoan và hệ cũ | có | [packages/retail-kernel](packages/retail-kernel) · [ADR-0011](docs/adr/ADR-0011-dong-co-tien.md) · [tests/golden](tests/golden) |
 | Danh mục cục bộ: hàng, ĐVT, kho, đối tác | lõi Open Silk (`@bizcity/catalog`) | có | [apps/api/src/catalog.ts](apps/api/src/catalog.ts) |
 | Lược đồ bán: đơn, dòng, thanh toán, chuyển động kho chỉ thêm, RLS | Kiot, chứng từ theo chuẩn lõi | một phần: đã có lược đồ, action bán dự kiến | [modules/ban-hang](modules/ban-hang) |
 | Màn cấu hình quầy `kiot.quay` | lõi Open Silk (`defineEntity`, `@bizcity/web-shell`) | có | [modules/quay](modules/quay) · [apps/web](apps/web) |
@@ -257,14 +257,14 @@ Tri thức nghiệp vụ của repo được lập chỉ mục theo Silk ID: quy
 | Đã hiện thực (khai theo nguồn) | 1 |
 | Hiện thực một phần | 0 |
 | Mới có đặc tả | 0 |
-| Có báo cáo kiểm thử (tài liệu ghi) | 0 |
+| Có báo cáo kiểm thử (tài liệu ghi) | 1 |
 | Kiểm chứng bằng run_id | 0 |
 | Đã nghiệm thu | 0 |
 | Đã giải quyết (kiểm chứng + nghiệm thu) | 0 |
 
 | Silk ID | Nghiệp vụ | Mã | Kiểm | Nghiệm thu |
 |---|---|---|---|---|
-| [retail.line-money](docs/silk/retail.line-money.silk.md) | Tiền dòng bán lẻ và hoàn tiền luỹ kế | implemented | none | not-recorded |
+| [retail.line-money](docs/silk/retail.line-money.silk.md) | Tiền dòng bán lẻ và hoàn tiền từng phần | implemented | reported | not-recorded |
 
 [Danh mục đầy đủ](docs/silk/README.md) · [Index cho máy](docs/silk/index.json)
 

@@ -1,0 +1,35 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "R0-MONEY",
+  "ref": "Q-R0-2,Q-R0-3",
+  "target_branch": "chore/p1-r-core-0915",
+  "base_sha": "f03acaff2387191a3696b6313cb9d2df50dd3354",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "Tách thuế theo R01 Kế toán (net từ gross chưa làm tròn) và hoàn từng phần theo luật A (lần cuối lấy phần dư)",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T15:49:20.900Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "Tách thuế theo R01 Kế toán (net từ gross chưa làm tròn) và hoàn từng phần theo luật A (lần cuối lấy phần dư)",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-26T15:49:20.900Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  },
+  "asset_decisions": [
+    {
+      "id": "retail.line-money",
+      "decision": "EVOLVE"
+    }
+  ]
+}

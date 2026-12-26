@@ -64,7 +64,7 @@ Mỗi luật có mã `KB-<nhóm>-<số>`. Cột **Gốc** trỏ về mã luật 
 | Mã | Luật | Gốc | Open-Kiot |
 |---|---|---|---|
 | KB-TRA-01 | Trả hàng tham chiếu dòng gốc; **giá lấy từ dòng gốc, không lấy từ máy khách**; trả vượt phần còn lại thì chặn; trùng dòng nguồn thì chặn | A BR-37 | giữ |
-| KB-TRA-02 | Hoàn tiền **làm tròn luỹ kế**: lần trả cuối gánh phần dư (1.330.000 trả 1+1+1 → 443.333 / 443.334 / 443.333) | A §5 F-7, G-5 | giữ; golden [G-L03](../../tests/golden/legacy/G-L03-hoan-luy-ke.json) |
+| KB-TRA-02 | Hệ cũ: hoàn tiền **làm tròn luỹ kế** (1.330.000 trả 1+1+1 → 443.333 / 443.334 / 443.333) | A §5 F-7, G-5 | **đổi 26/12** sang luật A của Kế toán (443.333 / 443.333 / 443.334), ADR-0011 Bổ sung; golden [G-L03](../../tests/golden/legacy/G-L03-hoan-luy-ke.json) `legacy_differs` <!-- [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY --> |
 | KB-TRA-03 | Thuế khi trả = thuế đã lưu × tỉ lệ (không tính lại) | A BR-37 | giữ |
 | KB-TRA-04 | Hạn trả 3 ngày làm việc (đến 23:59:59); đổi hàng qua `save_order` **không** kiểm lại hạn (lỗ hổng) | A BR-38, §7.11 | giữ hạn, kiểm ở mọi đường |
 | KB-TRA-05 | Trả hàng thường bị chặn với nhân viên vị trí "staff" (chỉ kế toán) | A BR-39 | đổi thành quyền `kiot:return-create` |

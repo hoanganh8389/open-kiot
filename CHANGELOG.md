@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Đổi (tiền — cùng số với Kế toán)
+
+- 2026-12-26 — <!-- [2026-12-26 10:50 PM Johnny Chu - Chu Hoàng Anh] R0-MONEY — Q-R0-2 / Q-R0-3, chủ dự án duyệt 26/12 --> `priceLine` tách thuế từ thành tiền **chưa làm tròn** như `lineMoney` của open-ketoan (1.104,6 gồm 10% ⇒ net 1.004, trước 1.005). `cumulativeRefunds` (luỹ kế) thay bằng `partialRefunds` — luật A của `refundFor`: lần trả nốt nhận phần còn lại (100đ bán 3 ⇒ 33 · 33 · 34). Số lượng trả 0 nay là lỗi. Golden thêm `tests/golden/rule/` (G-R01…G-R03); G-L03 mang `legacy_differs: true`, giữ số hệ cũ ở khoá `legacy`; kind `refund_cumulative` đổi tên `refund_partial`. ADR-0011 có Bổ sung 26/12. Biên nhận intake `docs/silk/intake/R0-MONEY.json` (EVOLVE `retail.line-money`).
+
 ### Đổi (lõi 0.9.15)
 
 - 2026-12-26 — <!-- [2026-12-26 10:44 PM Johnny Chu - Chu Hoàng Anh] P1-R — R0 Q-R0-4, chủ dự án duyệt 26/12 --> Lên lõi open-silk **0.9.15** (từ 0.9.0) bằng `bizcity upgrade plan/apply` của CLI 0.9.15: chín ghim `@bizcity/*` ở năm workspace; đồng bộ `opensilk.lock.json` (còn ghi 0.8.1 từ trước UIU-08) với sha256 của `SHA256SUMS`; `pnpm-lock.yaml` theo `pnpm install`. Phụ thuộc chung (zod 4.6.7, kysely 0.28.20, fastify 5.12.8, fastify-type-provider-zod 7.0.0, pg 8.13.1) không đổi. Hai test kỳ vọng chuỗi phiên bản lõi sửa sang 0.9.15. Từ bản này `bizcity tool run` (intake, silk.gate…) chạy được ở repo.
