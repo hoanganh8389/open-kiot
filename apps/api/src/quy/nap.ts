@@ -65,7 +65,7 @@ export async function loadKhoan(tx: Tx, t: string, cn: string): Promise<Khoan[]>
 }
 export const asManual = (ks: readonly Khoan[]): ManualEntry[] => ks.map((k) => ({ date: k.entry_date, type: k.entry_type as ManualEntry['type'], amount: k.amount }));
 
-/** Tiền mặt bán (gồm thu nợ khách) và hoàn theo ngày lập (giờ Việt Nam), từ ngày `from`, của các quầy thuộc chi nhánh. */
+/** Tiền mặt bán (gồm thu nợ khách, tiền ship thu hộ) và hoàn theo ngày lập (giờ Việt Nam), từ ngày `from`, của các quầy thuộc chi nhánh. */
 export async function cashDaily(tx: Tx, t: string, cn: string, from: string): Promise<{ sales: Record<string, string>; refunds: Record<string, string> }> {
   const start = sql`(${from}::date::timestamp AT TIME ZONE 'Asia/Ho_Chi_Minh')`;
   const sales = await sql<{ d: string; a: string }>`
@@ -73,7 +73,10 @@ export async function cashDaily(tx: Tx, t: string, cn: string, from: string): Pr
       SELECT p.created_at AS luc, p.amount, s.quay_id FROM kiot_sale_payment_hl p JOIN kiot_sale s ON s.id = p.sale_id AND s.tenant_id = p.tenant_id
        WHERE p.tenant_id = ${t}::bigint AND s.sale_status <> 'voided' AND p.method_code = 'TM' AND p.created_at >= ${start}
       UNION ALL
-      SELECT n.created_at, n.amount, n.quay_id FROM kiot_debt_receipt_hl n WHERE n.tenant_id = ${t}::bigint AND n.method_code = 'TM' AND n.created_at >= ${start}) x
+      SELECT n.created_at, n.amount, n.quay_id FROM kiot_debt_receipt_hl n WHERE n.tenant_id = ${t}::bigint AND n.method_code = 'TM' AND n.created_at >= ${start}
+      UNION ALL
+      SELECT h.created_at, h.amount, s.quay_id FROM kiot_sale_ship h JOIN kiot_sale s ON s.id = h.sale_id AND s.tenant_id = h.tenant_id
+       WHERE h.tenant_id = ${t}::bigint AND s.sale_status <> 'voided' AND h.method_code = 'TM' AND h.created_at >= ${start}) x
       JOIN kiot_quay q ON q.id = x.quay_id AND q.tenant_id = ${t}::bigint WHERE q.chi_nhanh = ${cn} GROUP BY 1`.execute(tx);
   const refunds = await sql<{ d: string; a: string }>`
     SELECT to_char(r.created_at AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS d, sum(r.total)::text AS a
