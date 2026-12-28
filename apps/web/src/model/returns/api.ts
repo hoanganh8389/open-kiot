@@ -15,22 +15,16 @@ export interface ReturnDoc extends Omit<ReturnRow, 'goods'> { note: string; appr
 export interface ReturnBody { quay: string; sale_no: string; lines: { line_key: string; qty: string; condition: Condition }[]; reason: string; note?: string; refund_method: 'TM' | 'CK'; approval_id?: string }
 export interface ReturnDone { return_no: string; total: string; refund_method: string; sale_status: string }
 
-interface Prepared { sale_no: string; sale_status: string; deadline: string; late: boolean; blocks: Block[]; bad_kho: string; requests: ReturnRequest[];
+interface Prepared { /** Trống = đơn của quầy không thuộc người này. */ sale_id: string; sale_no: string; sale_status: string; deadline: string; late: boolean; blocks: Block[]; bad_kho: string; requests: ReturnRequest[];
   lines: { line_key: string; item_id: string; sku: string; name: string; unit: string; is_gift: boolean; sold_qty: string; returned_qty: string; returnable_qty: string; line_total: string; refunded_amount: string; unit_ratio: string; gift: { program_id: string; program_name: string; main_items: string[] } | null; point_gift: boolean }[] }
 const READ = { timeoutMs: 10_000 };
 
 export const returnsApi = (call: KeyedCall) => {
   const orders = ordersApi(call);
-  /** Đơn gõ tay: tìm ở quầy đang đứng trước, rồi các quầy khác của người này. */
-  async function saleIdOf(saleNo: string, quays: readonly string[]): Promise<string | null> {
-    const at = (quay: string) => orders.find(quay, saleNo).catch(() => null);
-    const here = quays[0] ? await at(quays[0]) : null;
-    return here ?? (await Promise.all(quays.slice(1).map(at))).find((x) => x !== null) ?? null;
-  }
   return {
-    async load(saleNo: string, saleId: string | null, quays: readonly string[]): Promise<Returnable> {
-      const p = (await call('kiot.return.prepare', { sale_no: saleNo, ...(quays[0] ? { quay: quays[0] } : {}) }, READ)) as Prepared;
-      const id = saleId ?? (await saleIdOf(p.sale_no, quays));
+    async load(saleNo: string, saleId: string | null, quay: string): Promise<Returnable> {
+      const p = (await call('kiot.return.prepare', { sale_no: saleNo, ...(quay ? { quay } : {}) }, READ)) as Prepared;
+      const id = saleId ?? (p.sale_id || null);
       const order = id ? await orders.detail(id) : null;
       return { saleNo: p.sale_no, status: p.sale_status, deadline: p.deadline, late: p.late, order, blocks: p.blocks, badKho: p.bad_kho, requests: p.requests, lines: p.lines.map((l) => ({
         key: l.line_key, itemId: l.item_id, name: l.name, sku: l.sku, unit: l.unit,

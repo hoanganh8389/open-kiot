@@ -6,10 +6,11 @@ import { Errors } from '@bizcity/platform/core/errors';
 import { rateOfTaxCode, type ReturnedSoFar, type SoldLine } from '@open-kiot/retail-kernel';
 import type { Tx } from './nap.js';
 
-export interface SaleRow { id: string; doc_ref: string; sale_no: string; sale_status: string; business_date: string; partner_code: string; partner_name: string; partner_phone: string; /** Chi nhánh đã bán. */ branch: string }
+export interface SaleRow { id: string; doc_ref: string; sale_no: string; sale_status: string; business_date: string; partner_code: string; partner_name: string; partner_phone: string; /** Chi nhánh đã bán. */ branch: string; /** Quầy đã bán. */ quay: string }
 export async function loadSale(tx: Tx, tenantId: string, saleNo: string, lock: boolean): Promise<SaleRow> {
   const r = await sql<SaleRow>`SELECT id::text, doc_ref, sale_no, sale_status, to_char(business_date, 'YYYY-MM-DD') AS business_date, partner_code, partner_name, partner_phone,
-      (SELECT q.chi_nhanh FROM kiot_quay q WHERE q.tenant_id = kiot_sale.tenant_id AND q.id = kiot_sale.quay_id) AS branch
+      (SELECT q.chi_nhanh FROM kiot_quay q WHERE q.tenant_id = kiot_sale.tenant_id AND q.id = kiot_sale.quay_id) AS branch,
+      (SELECT q.code FROM kiot_quay q WHERE q.tenant_id = kiot_sale.tenant_id AND q.id = kiot_sale.quay_id) AS quay
     FROM kiot_sale WHERE tenant_id = ${tenantId}::bigint AND sale_no = ${saleNo} ${lock ? sql`FOR UPDATE` : sql``}`.execute(tx);
   if (!r.rows[0]) throw Errors.notFound(`đơn bán ${saleNo}`);
   return r.rows[0];

@@ -26,9 +26,9 @@ export type Returns = ReturnType<typeof useReturns>;
 export interface SentReturn { body: ReturnBody; rows: Record<string, { qty: string; refund: string }>; total: string }
 
 export function useReturnForm(r: Returns, quay: string, saleNo: string, saleId: string | null) {
-  const { api, counters } = r;
+  const { api } = r;
   const [done, setDone] = useState<ReturnDone | null>(null), [seen, setSeen] = useState(0);
-  const got = useLoaded<Returnable>(JSON.stringify([saleNo, saleId, seen]), () => api.load(saleNo, saleId, [quay, ...(counters ?? []).map((c) => c.code).filter((c) => c !== quay)])).got;
+  const got = useLoaded<Returnable>(JSON.stringify([saleNo, saleId, seen]), () => api.load(saleNo, saleId, quay)).got;
   const send = useSend<SentReturn, ReturnDone>(`${r.scope}:hoan:${saleNo.toUpperCase()}`, (b, key) => api.create(b.body, key), (x) => { setDone(x); r.refresh(); });
   // [2026-12-28 12:26 AM Johnny Chu - Chu Hoàng Anh] L2-TRA-DUYET-MAN — gửi yêu cầu duyệt xong thì đọc lại đơn: hộp sang bước chờ duyệt
   const again = () => setSeen((n) => n + 1), ask = useSend<RequestBody, ReturnRequest>(`${r.scope}:xin-tra:${saleNo.toUpperCase()}`, (b, key) => approvalApi(r.call).send(b, key), again);
