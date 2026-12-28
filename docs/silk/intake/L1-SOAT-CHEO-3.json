@@ -1,0 +1,40 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-SOAT-CHEO-3",
+  "ref": "L1-SOAT-CHEO-3",
+  "target_branch": "main",
+  "base_sha": "70f047cd44eba09ae4d84dbe289042a709c641e3",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "kiểm chia tiền thanh toán ở máy chủ",
+      "status": "OK",
+      "ids": [
+        "retail.bank-transfer-match",
+        "retail.sale-receipt"
+      ],
+      "result_digest": "sha256:95c14c3ffd25be80542c3944404579eea60f553cfe9be6a92de52d8828c6b7b3",
+      "at": "2026-12-28T12:46:08.645Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "kiểm chia tiền thanh toán ở máy chủ",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:46:08.645Z"
+    },
+    {
+      "op": "library.search",
+      "query": "kiểm chia tiền thanh toán ở máy chủ",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:46:08.645Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  }
+}
