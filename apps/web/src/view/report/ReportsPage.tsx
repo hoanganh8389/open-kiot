@@ -11,10 +11,10 @@ import type { Got } from '../../model/report/api';
 import { CARE_COLS, collectCols, DAY_COLS, DISPLAYS, DOC_COLS, groupCols, lineCols, type Display } from '../../model/report/columns';
 import { EXPORT_MAX, show, type Col, type Words } from '../../model/report/grid';
 import { quickRange, type ReportRange } from '../../model/report/range';
-import { queryHash, reportHash, reportOf, REPORTS, type ReportId, type ReportQuery } from '../../model/report/route';
-import { CUSTOMERS_HASH, EINVOICES_HASH, orderHash, STOCK_MOVE_HASH } from '../../model/route';
+import { REPORT_MENU } from '../../model/header-menu';
+import { queryHash, reportHash, reportOf, type ReportId, type ReportQuery } from '../../model/report/route';
+import { orderHash } from '../../model/route';
 import type { Identity } from '../../model/sale/api';
-import { stockHash } from '../../model/stock/route';
 import type { Filters } from '../../model/stock/rows';
 import { BranchPick, BranchSelect } from '../fund/FundPage';
 import { saveFile } from '../save-file';
@@ -26,13 +26,6 @@ import { Pager, ReportGrid } from './ReportGrid';
 import { PoliciesTab } from './PoliciesTab';
 import './report.css';
 
-/** Mỗi mục của cột Báo cáo: thêm báo cáo thì thêm một dòng vào đúng cột. */
-const MENU: readonly (readonly [string, readonly (readonly [string, string])[]])[] = [
-  ['rp_menu_stock', [[stockHash('ton'), 'st_tab_ton'], [stockHash('so'), 'st_tab_so'], [stockHash('the'), 'st_tab_the'], [STOCK_MOVE_HASH, 'ck_title']]],
-  ['rp_menu_sales', REPORTS.filter((x) => x !== 'cskh').map((x) => [reportHash(x), `rp_tab_${x}`] as const)],
-  ['rp_menu_customers', [[reportHash('cskh'), 'rp_tab_cskh'], [CUSTOMERS_HASH, 'customer_label']]],
-  ['rp_menu_tax', [[EINVOICES_HASH, 'einvoices']]],
-];
 const startOf = (id: ReportId): ReportRange => quickRange(id === 'ngay' ? 'this_month' : 'today', vnToday());
 interface TabProps { v: ReportsView; x: ReportQuery; set: (p: Partial<ReportQuery>) => void; w: Words }
 
@@ -45,7 +38,7 @@ export function ReportsPage({ call, identity, hash, onSignedOut }: CounterPagePr
       {() => (
         <main className="ks-orders st">
           <FilterKitStyles />
-          <nav className="bc-menu" aria-label={t('rp_menu')}>{MENU.map(([title, items]) => <div key={title} role="group" aria-label={t(title)}><b>{t(title)}</b>{items.map(([href, label]) => <a key={href} href={href} aria-current={href === reportHash(id) ? 'page' : undefined}>{t(label)}</a>)}</div>)}</nav>
+          <nav className="bc-menu" aria-label={t('rp_menu')}>{REPORT_MENU.map(([title, items]) => <div key={title} role="group" aria-label={t(title)}><b>{t(title)}</b>{items.map(([href, label]) => <a key={href} href={href} aria-current={href === reportHash(id) ? 'page' : undefined}>{t(label)}</a>)}</div>)}</nav>
           {id === 'phieu' ? <Docs key={id} {...p} /> : id === 'thu' ? <Collections key={id} {...p} /> : id === 'nhom' ? <Groups key={id} {...p} /> : id === 'ngay' ? <Days key={id} {...p} /> : id === 'cskh' ? <Care key={id} {...p} /> : id === 'cs' ? <PoliciesTab key={id} v={v} w={w} /> : <Lines key="dong" {...p} />}
         </main>
       )}

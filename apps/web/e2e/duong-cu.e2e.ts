@@ -11,9 +11,9 @@ const con = (p: Page) => p.locator('main nav a[aria-current="page"]');
 const MAN: readonly (readonly [cu: string, moi: string, menu: string, con?: string])[] = [
   ['orders', '#/don-hang', 'Đơn hàng'], ['returns', '#/hoan-hang', 'Hoàn hàng'], ['customers', '#/khach', 'Khách hàng'], ['customer-lookup', '#/tra-cuu', 'Tra cứu lịch sử toàn quốc'],
   ['overview', '#/tong-quan', 'Tổng quan'], ['shift', '#/ca', 'Ca bán'], ['payments', '#/giao-dich', 'Giao dịch thanh toán'], ['einvoice-status', '#/gui-thue', 'Gửi thuế'], ['qr-config', '#/cau-hinh-qr', 'Cấu hình QR'], ['training', '#/dao-tao', 'Đào tạo'],
-  ['sales-report', '#/bao-cao/dong', 'Báo cáo', 'Báo cáo bán hàng'], ['sales-summary', '#/bao-cao/phieu', 'Báo cáo', 'Tổng hợp bán hàng'], ['sales-collection', '#/bao-cao/thu', 'Báo cáo', 'Báo cáo thu tiền bán hàng'],
-  ['category-sales', '#/bao-cao/nhom', 'Báo cáo', 'Bán hàng theo danh mục'], ['daily-sales', '#/bao-cao/ngay', 'Báo cáo', 'Doanh số theo ngày'],
-  ['selling-policies', '#/bao-cao/cs', 'Báo cáo', 'Chính sách bán hàng'], ['cskh-log', '#/bao-cao/cskh', 'Báo cáo', 'Sổ chăm sóc khách hàng'],
+  ['sales-report', '#/bao-cao/dong', 'Báo cáo bán hàng', 'Báo cáo bán hàng'], ['sales-summary', '#/bao-cao/phieu', 'Tổng hợp bán hàng', 'Tổng hợp bán hàng'], ['sales-collection', '#/bao-cao/thu', 'Báo cáo thu tiền bán hàng', 'Báo cáo thu tiền bán hàng'],
+  ['category-sales', '#/bao-cao/nhom', 'Bán hàng theo danh mục', 'Bán hàng theo danh mục'], ['daily-sales', '#/bao-cao/ngay', 'Doanh số theo ngày', 'Doanh số theo ngày'],
+  ['selling-policies', '#/bao-cao/cs', 'Chính sách bán hàng', 'Chính sách bán hàng'], ['cskh-log', '#/bao-cao/cskh', 'Sổ chăm sóc khách hàng', 'Sổ chăm sóc khách hàng'],
   ['settings', '#/thiet-lap', 'Thiết lập', 'Mã phiếu'], ['activity-log', '#/thiet-lap/nhat-ky', 'Thiết lập', 'Nhật ký hoạt động'], ['shop-theme', '#/thiet-lap/giao-dien', 'Thiết lập', 'Giao diện máy bán'],
   ['cash-fund', '#/quy', 'Quản lý quỹ'], ['money-transfer', '#/chuyen-tien', 'Phiếu chuyển tiền'],
   ['internal-transfers', '#/chuyen-kho', 'Phiếu chuyển kho', 'Các lần chuyển'], ['transfer-requests', '#/chuyen-kho', 'Phiếu chuyển kho', 'Các lần chuyển'],

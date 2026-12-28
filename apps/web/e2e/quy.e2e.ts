@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { HANG, client, dialog, itemId, open } from './mau';
+import { HANG, client, dialog, itemId, open, vaoNhom } from './mau';
 
 const card = (p: Page, name: string) => p.getByRole('region', { name });
 const stat = (p: Page, name: string) => p.getByRole('group', { name });
@@ -15,7 +15,7 @@ const back = (n: number) => new Date(Date.parse(`${TODAY}T00:00:00Z`) - n * 86_4
 const vn = (d: string) => d.split('-').reverse().join('/');
 async function fund(page: Page, email?: string) {
   await open(page, 'QUYA', email);
-  await page.getByRole('link', { name: 'Quản lý quỹ' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   const pick = page.getByRole('button', { name: 'CNQ', exact: true });
   await expect(pick.or(balance(page))).toBeVisible();
   if (await pick.isVisible()) await pick.click();

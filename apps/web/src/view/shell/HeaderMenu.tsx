@@ -5,7 +5,7 @@ import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react
 
 const EDGE = 8;
 
-export function HeaderMenu({ label, title, fresh, open, onOpen, children }: { label: ReactNode; title?: string; /** Có mục mới bên trong: nút đeo chấm, chữ này là lời giải thích. */ fresh?: string; open: boolean; onOpen: (open: boolean) => void; children: ReactNode }) {
+export function HeaderMenu({ label, title, fresh, current, open, onOpen, children }: { label: ReactNode; title?: string; /** Có mục mới bên trong: nút đeo chấm, chữ này là lời giải thích. */ fresh?: string; /** Màn đang mở nằm trong menu này. */ current?: boolean; open: boolean; onOpen: (open: boolean) => void; children: ReactNode }) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -32,7 +32,7 @@ export function HeaderMenu({ label, title, fresh, open, onOpen, children }: { la
   }, [open]);
   return (
     <div className="ks-menu" ref={root}>
-      <button ref={button} type="button" className="ks-menu-btn" title={fresh ?? title} data-new={fresh ? true : undefined} aria-expanded={open} aria-controls={id} onClick={() => onOpen(!open)}>{label}</button>
+      <button ref={button} type="button" className="ks-menu-btn" title={fresh ?? title} data-new={fresh ? true : undefined} data-here={current || undefined} aria-expanded={open} aria-controls={id} onClick={() => onOpen(!open)}>{label}</button>
       <div id={id} ref={panel} className="ks-menu-panel" hidden={!open}>{children}</div>
     </div>
   );

@@ -6,6 +6,7 @@ import { Btn, State } from '@bizcity/web-shell/ui-kit';
 import { shopInfo, useShopInfo } from '../../controller/print/shop-info';
 import { useLoaded } from '../../controller/useLoaded';
 import { shopInfoApi } from '../../model/print/shop';
+import { FUND_HASH, TRANSFER_HASH } from '../../model/route';
 import { cashierError } from '../../model/sale/errors';
 import { saleSwitchApi, type SaleSwitch } from '../../model/settings/sale-switch';
 import type { SectionProps } from './SettingsPage';
@@ -24,6 +25,13 @@ export function OnlineSection(p: SectionProps) {
     </>
   );
 }
+// [2026-12-28 08:05 PM Johnny Chu - Chu Hoàng Anh] L4-MENU-QUY — nhóm Quỹ - Ngân hàng trên menu quầy; menu trên máy này đổi ngay. Nhóm tắt rồi thì đây là chỗ vào lại màn quỹ.
+export const MoneySection = (p: SectionProps) => (
+  <>
+    <SwitchSection {...p} field="money_section" done={(on) => { const now = shopInfo.now(); if (now) shopInfo.set({ ...now, money_section: on }); }} word={{ title: 'mq_title', intro: 'mq_intro', off: 'mq_off', on: 'mq_on', saved: 'gt_saved' }} />
+    <p><a href={FUND_HASH}>{p.t('fund')}</a> · <a href={TRANSFER_HASH}>{p.t('transfer')}</a></p>
+  </>
+);
 interface Words { title: string; intro: string; off: string; on: string; saved: string }
 
 function SwitchSection({ call, canEdit, t, f, field, word, done }: SectionProps & { field: SaleSwitch; word: Words; done?: (on: boolean) => void }) {

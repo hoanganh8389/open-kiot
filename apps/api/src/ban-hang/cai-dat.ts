@@ -37,6 +37,8 @@ export const DECIMAL_QTY_KEY = 'bizcity.kiot.decimal_qty';
 export const ONLINE_ORDERS_KEY = 'bizcity.kiot.online_orders';
 // [2026-12-28 08:53 AM Johnny Chu - Chu Hoàng Anh] L3-LECH-KET — chốt ca lệch két thì lập phiếu kế toán, mặc định bật (open-ketoan modules/pos/api/settings.ts:76 cashDiffJournal)
 export const CASH_DIFF_KEY = 'bizcity.kiot.cash_diff_journal';
+// [2026-12-28 08:05 PM Johnny Chu - Chu Hoàng Anh] L4-MENU-QUY — nhóm Quỹ - Ngân hàng trên menu quầy, mặc định bật như Open POS đang chạy (open-pos@104b3075:include/class-tmdpos-init.php:199)
+export const MONEY_SECTION_KEY = 'bizcity.kiot.money_section';
 type Db = Parameters<typeof getSetting>[0];
 
 const ENTRIES: SettingEntry[] = [{
@@ -86,6 +88,11 @@ const ENTRIES: SettingEntry[] = [{
   key: ONLINE_ORDERS_KEY, label: 'Đơn online', owner: 'kiot', scopes: ['tenant'],
   storage: 'tenants.settings.kiot.online_orders', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
   valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.online.create' }, { kind: 'action', ref: 'kiot.online-bot.create' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
+},
+{
+  key: MONEY_SECTION_KEY, label: 'Nhóm Quỹ - Ngân hàng trên menu quầy', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.money_section', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
 },
 {
   key: EINVOICE_ISSUER_KEY, label: 'Nơi phát hành hoá đơn điện tử', owner: 'kiot', scopes: ['tenant'],

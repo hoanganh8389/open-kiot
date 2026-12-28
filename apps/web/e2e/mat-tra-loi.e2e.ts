@@ -3,7 +3,7 @@
 // [2026-12-27 05:38 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-TRA-LOI — E2E: máy chủ đã ghi mà trả lời không về, người dùng đóng hộp (hoặc tải lại trang) rồi làm lại ⇒ CSDL vẫn đúng một bản ghi. Từng loại: khoản quỹ, phiếu chuyển tiền, hoàn hàng, đổi hàng, nhận hàng chuyển kho.
 import { expect, test, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { HANG, client, confirm, dialog, itemId, open, receipt, scan, vaoChiNhanh } from './mau';
+import { HANG, client, confirm, dialog, itemId, open, receipt, scan, vaoChiNhanh, vaoNhom } from './mau';
 
 const QL = 'quan-ly@vi-du.test';
 const hop = (p: Page) => dialog(p).last();
@@ -25,7 +25,7 @@ const mauQuy = () => query(`SELECT amount::int AS amount, note FROM kiot_quy_kho
 const phieuTien = () => query(`SELECT to_code AS nhan, amount::int AS amount, description AS note FROM kiot_quy_chuyen WHERE from_code = 'CNM' ORDER BY id`);
 
 async function manQuy(page: Page) {
-  await page.getByRole('link', { name: 'Quản lý quỹ' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   await vaoChiNhanh(page, 'CNM', page.getByTestId('fund-balance'));
 }
 
@@ -67,7 +67,7 @@ test('phiếu chuyển tiền: đóng form rồi lập lại vẫn đúng một 
     await query(`INSERT INTO kiot_ke_toan_danh_muc (tenant_id, kind, code, name, updated_by) VALUES (9001, $1, $2, $3, 'e2e') ON CONFLICT DO NOTHING`, [kind, code, name]);
   }
   await open(page, 'MATQUY', QL);
-  await page.getByRole('link', { name: 'Phiếu chuyển tiền' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Phiếu chuyển tiền');
   await vaoChiNhanh(page, 'CNM', page.getByRole('button', { name: 'Tạo phiếu mới' }));
   const mang = await matTraLoi(page, '/api/v1/kiot/quy/chuyen-tien');
   await page.getByRole('button', { name: 'Tạo phiếu mới' }).click();

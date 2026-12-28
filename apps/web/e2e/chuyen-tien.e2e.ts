@@ -3,7 +3,7 @@
 // [2026-12-27 03:10 PM Johnny Chu - Chu Hoàng Anh] L1-CHUYEN-TIEN — E2E màn Phiếu chuyển tiền trên API + PostgreSQL thật: chưa nối Kế toán, lập từ màn quỹ, sửa, mất trả lời, Kế toán xác nhận thì khoá.
 import { expect, test, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { HANG, client, dialog, itemId, open, spyPrint, vaoChiNhanh } from './mau';
+import { HANG, client, dialog, itemId, open, spyPrint, vaoChiNhanh, vaoNhom } from './mau';
 
 const slips = () => query(`SELECT transfer_no AS no, transfer_ref AS ref, version AS v, from_code AS cn_gui, to_code AS cn_nhan, from_bank AS nh_gui, to_bank AS nh_nhan, amount::int AS amount, shift, reason_code AS chi, recv_reason_code AS thu, description AS note,
   to_char(transfer_date, 'YYYY-MM-DD') AS day FROM kiot_quy_chuyen WHERE from_code = 'CNC' ORDER BY id`);
@@ -13,7 +13,7 @@ const save = (p: Page) => dialog(p).getByRole('button', { name: 'Lưu phiếu (C
 const row = (p: Page, no: string) => p.locator('tr').filter({ hasText: no });
 async function slipPage(page: Page, email?: string) {
   await open(page, 'CTA', email);
-  await page.getByRole('link', { name: 'Phiếu chuyển tiền' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Phiếu chuyển tiền');
   await vaoChiNhanh(page, 'CNC', page.getByRole('button', { name: 'Tạo phiếu mới' }));
 }
 
@@ -38,7 +38,7 @@ test('nộp ngân hàng từ màn quỹ: form điền sẵn, kiểm từng ô, l
   }
   await (await client(request))('/api/v1/kiot/ban-hang', { quay: 'CTA', lines: [{ line_key: 'a', item_id: await itemId(HANG.khan.sku), unit: 'Gói', qty: '20' }], payments: [{ method: 'TM', amount: '700000' }] });
   await open(page, 'CTA');
-  await page.getByRole('link', { name: 'Quản lý quỹ' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   await vaoChiNhanh(page, 'CNC', page.getByTestId('fund-balance'));
   await expect(page.getByTestId('fund-balance')).toHaveText('700.000đ');
   await expect(page.getByTestId('fund-today')).toHaveText('700.000đ');
@@ -76,7 +76,7 @@ test('nộp ngân hàng từ màn quỹ: form điền sẵn, kiểm từng ô, l
   expect(p).toMatchObject({ v: 1, cn_gui: 'CNC', cn_nhan: 'HO', nh_gui: '', nh_nhan: 'VCB', amount: 500500, shift: 'Ca 1', chi: 'CPNH', thu: 'TPNH', note: `CNC Cửa hàng Chợ nộp tiền doanh số ngày ${NGAY}`, day: TODAY });
   await expect(page.getByRole('status')).toContainText(`Đã lập phiếu ${p!.no}, chờ kế toán xác nhận.`);
   await expect(row(page, String(p!.no)).locator('td')).toHaveText([String(p!.no), 'CNC — Cửa hàng Chợ', 'HO — Văn phòng', 'Tiền mặt két', 'VCB — Vietcombank', '500.500', 'Chờ kế toán xác nhận', NGAY, 'Sửa']);
-  await page.getByRole('link', { name: 'Quản lý quỹ' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   await expect(page.getByTestId('fund-balance')).toHaveText('199.500đ');
   const card = page.getByRole('region', { name: 'Phiếu chuyển quỹ đi ngân hàng' });
   await expect(card).toContainText(String(p!.no));
@@ -136,7 +136,7 @@ test('nộp ngân hàng trong ca: chọn quầy có két bị rút, két phải 
   const post = await client(request), printed = await spyPrint(page);
   for (const quay of ['CTKA', 'CTKB']) await post('/api/v1/kiot/ca/mo', { quay, opening_cash: '2000000' });
   await open(page, 'CTKA');
-  await page.getByRole('link', { name: 'Phiếu chuyển tiền' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Phiếu chuyển tiền');
   await vaoChiNhanh(page, 'CNTK', page.getByRole('button', { name: 'Tạo phiếu mới' }));
   await page.getByRole('button', { name: 'Tạo phiếu mới' }).click();
   const box = dialog(page), till = box.getByLabel('Rút từ két quầy');

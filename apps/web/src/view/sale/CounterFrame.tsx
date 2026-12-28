@@ -30,6 +30,9 @@ import { TabStrip } from '../shell/TabStrip';
 import { PageNewsContext } from '../../controller/shell/usePageNews'; // L4-MENU-MOI
 import { isNewPage } from '../../model/page-news';
 import { AdminMenu } from '../shell/AdminMenu';
+import { HeaderGroups } from '../shell/HeaderGroups'; // L4-MENU-QUY
+import { headerGroups, IN_GROUP } from '../../model/header-menu';
+import { ShopLogo } from '../shell/ShopLogo';
 import { CounterBell } from '../CounterBell'; // P5-NHAC
 import './sale.css';
 
@@ -61,15 +64,18 @@ interface Props extends CounterPageProps { c: CounterState; here: Screen; lockCo
 
 export function CounterFrame({ c, here, lockCounter, shift, call, onSignedOut, t, f, overlay, anyCounter, children }: Props) {
   const shop = useShopInfo(), theme = themeAt(shop, c.quay);
-  const menu = MENU.filter(([key]) => key !== 'einvoices' || shop?.einvoice_issuer !== 'accounting').filter(([key]) => key !== 'online' || onlineShown(shop) !== false); // P5-HDDT-CT
+  const menu = MENU.filter(([key]) => key !== 'einvoices' || shop?.einvoice_issuer !== 'accounting').filter(([key]) => key !== 'online' || onlineShown(shop) !== false).filter(([key]) => !(key in IN_GROUP)); // P5-HDDT-CT
+  const at = MENU.find(([key]) => key === here)![1], page = here === 'reports' ? location.hash.split('?')[0]! : at;
   const tabs = useContext(PageTabsContext), shown = useTabShown(), seen = useContext(PageNewsContext);
   const fresh = (href: string) => (isNewPage(href, seen) ? { 'data-new': true, title: t('menu_new') } : {});
   return (
     <div className="ks" data-giao-dien={theme}>
       <style>{TOKENS_CSS}{UI_KIT_CSS}{themeCss(theme)}{accentCss(accentAt(shop, c.quay))}</style>
       <header className="ks-top">
+        <ShopLogo info={shop} quay={c.quay ?? undefined} t={t} />
         <b>{c.who?.tenantName ?? 'Open-Kiot'}</b>
-        <nav aria-label={t('screens')}>{menu.map(([key, href, label]) => <a key={key} href={tabs?.hrefOf(href) ?? href} aria-current={here === key ? 'page' : undefined} {...fresh(href)}>{t(label)}</a>)}</nav>
+        <nav aria-label={t('screens')}>{menu.map(([key, href, label]) => <a key={key} href={tabs?.hrefOf(href) ?? href} aria-current={here === key ? 'page' : undefined} {...fresh(href)}>{t(label)}</a>)}
+          <HeaderGroups groups={headerGroups(shop, c.quay ?? undefined)} here={IN_GROUP[here]} page={page} hrefOf={(href) => tabs?.hrefOf(href) ?? href} t={t} /></nav>
         {c.counters && c.counters.length > 0 ? (
           <label className="ks-counter">{t('counter')}
             <select value={c.quay ?? ''} disabled={lockCounter} onChange={(e) => c.chooseCounter(e.target.value)}>

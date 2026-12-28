@@ -3,7 +3,7 @@
 // [2026-12-27 10:45 PM Johnny Chu - Chu Hoàng Anh] P5-QUATHUE — MODEL công tắc của máy chủ bán hàng: chặn tặng mã có gửi thuế (L2-Z), thu hộ tiền ship (L2-SHIP); luật nằm ở máy chủ. PORT open-pos@104b3075:functions/class-tgs-pos-gift-tax-guard.php:22-30 (chỉ nhắc là mặc định).
 import { newId, type KeyedCall } from '../http';
 
-export type SaleSwitch = 'gift_tax_block' | 'ship_collect' | 'online_orders';
+export type SaleSwitch = 'gift_tax_block' | 'ship_collect' | 'online_orders' | 'money_section';
 export const saleSwitchApi = (call: KeyedCall, field: SaleSwitch) => ({
   get: async (): Promise<boolean> => ((await call('kiot.sale-rule.get', {}, { timeoutMs: 10_000 })) as Record<SaleSwitch, boolean>)[field],
   save: async (on: boolean, reason: string): Promise<boolean> => ((await call('kiot.sale-rule.set', { [field]: on, reason }, { key: newId(), timeoutMs: 20_000 })) as Record<SaleSwitch, boolean>)[field],

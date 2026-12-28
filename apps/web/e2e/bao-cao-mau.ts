@@ -4,7 +4,7 @@
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 import { query } from './csdl';
 import { TODAY } from './kho-mau';
-import { client, open, vaoChiNhanh } from './mau';
+import { client, open, vaoChiNhanh, vaoNhom } from './mau';
 
 export const NGAY = (lui: number) => new Date(Date.parse(TODAY) - lui * 86_400_000).toISOString().slice(0, 10), vn = (d: string) => d.split('-').reverse().join('/');
 export interface Phieu { s1: string; s2: string; s3: string; s1Id: string; tra: string; no: string }
@@ -33,7 +33,7 @@ export const chan = (p: Page) => p.locator('.st-table tfoot td');
 /** Mở màn Báo cáo của chi nhánh CNBC, rồi sang báo cáo `tab`. */
 export async function baoCao(page: Page, tab?: string) {
   await open(page, 'BCA');
-  await page.getByRole('link', { name: 'Báo cáo', exact: true }).click();
+  await vaoNhom(page, 'Báo cáo', 'Báo cáo bán hàng');
   await vaoChiNhanh(page, 'CNBC', page.getByRole('table', { name: 'Báo cáo bán hàng' }));
   if (!tab) return;
   await page.getByRole('link', { name: tab, exact: true }).click();

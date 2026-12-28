@@ -2,7 +2,7 @@
 // @bizcity-layer web
 // [2026-12-27 07:58 PM Johnny Chu - Chu Hoàng Anh] L1-TAB — E2E tab trang trên API thật: giữ bộ lọc, lấy số mới khi mở lại, đóng, kéo thả, hỏi khi chưa lưu, tab ghim Phiếu chuyển kho nháy số.
 import { expect, test, type Page, type Request } from '@playwright/test';
-import { HANG, client, dialog, itemId, open, search } from './mau';
+import { HANG, client, dialog, itemId, open, search, vaoNhom } from './mau';
 import { kho } from './kho-mau';
 
 const thanh = (p: Page) => p.getByRole('tablist', { name: 'Trang đang mở' });
@@ -146,7 +146,7 @@ test('trang tự tải lại theo giờ thì dừng khi tab ẩn', async ({ page
   await page.clock.install();
   await open(page, 'QUYA');
   const quy = dem(page, '/api/v1/kiot/quy');
-  await menu(page, 'Quản lý quỹ').click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   const chon = nut(page, 'CNQ'), so = page.getByTestId('fund-today');
   await expect(chon.or(so)).toBeVisible();
   if (await chon.isVisible()) await chon.click();

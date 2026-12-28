@@ -3,7 +3,7 @@
 // [2026-12-28 02:38 AM Johnny Chu - Chu Hoàng Anh] L4-QUY-BAT — E2E tắt, bật sổ quỹ: chủ tắt, thu ngân thấy câu báo và sang được Chuyển tiền, chủ bật lại thì đủ số cũ.
 import { expect, test, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { client, open } from './mau';
+import { client, open, vaoNhom } from './mau';
 
 const CHU = 'chu-so-quy@vi-du.test', QBA = 'QBA' as never; // quầy, chi nhánh riêng của ca này
 test.beforeAll(async () => {
@@ -14,7 +14,7 @@ test.afterAll(async () => { await query("UPDATE kiot_quay SET archived_at = now(
 
 async function fund(page: Page, email?: string) {
   await open(page, QBA, email);
-  await page.getByRole('link', { name: 'Quản lý quỹ' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   await page.getByRole('button', { name: 'CNQB', exact: true }).click();
 }
 const ask = (p: Page) => p.getByRole('alertdialog');

@@ -3,7 +3,7 @@
 // [2026-12-27 07:43 PM Johnny Chu - Chu Hoàng Anh] L1-KHUNG — E2E khung ứng dụng và đầu trang trên API thật: mở từng màn bằng địa chỉ và bằng menu, trang không có, màn hỏng, thẻ nhân viên, đổi mật khẩu.
 import { expect, test, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { HANG, MAT_KHAU, client, dialog, itemId, open, search, signIn } from './mau';
+import { HANG, MAT_KHAU, client, dialog, itemId, open, search, signIn, vaoNhom } from './mau';
 
 const btn = (p: Page, name: string) => p.getByRole('button', { name, exact: true });
 const card = (p: Page) => p.getByRole('button', { name: 'Nhân viên phụ trách' });
@@ -25,7 +25,7 @@ test('địa chỉ trống mở màn bán; mỗi màn mở được bằng menu 
   await page.goto('/');
   await expect(search(page)).toBeFocused();
   for (const [ten, dia, dau] of MAN) {
-    await page.getByRole('navigation').getByRole('link', { name: ten, exact: true }).click();
+    if (ten === 'Quản lý quỹ' || ten === 'Phiếu chuyển tiền') await vaoNhom(page, 'Quỹ - Ngân hàng', ten); else await page.getByRole('navigation').getByRole('link', { name: ten, exact: true }).click();
     await dangO(page, ten, dau);
     expect(new URL(page.url()).hash).toBe(dia);
   }

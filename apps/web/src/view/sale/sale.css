@@ -326,3 +326,10 @@
 .ks [data-new]::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: var(--space-1); border-radius: 50%; background: var(--destructive); vertical-align: middle; animation: ks-new 1.2s ease-in-out infinite alternate; }
 @keyframes ks-new { to { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { .ks [data-new]::after { animation: none; } }
+/* [2026-12-28 08:05 PM Johnny Chu - Chu Hoàng Anh] L4-MENU-QUY — logo và nhóm menu chia cột */
+.ks-logo { height: 32px; max-width: 120px; object-fit: contain; }
+.ks-top nav { align-items: center; flex-wrap: wrap; }
+.ks-menu-btn[data-here] { color: inherit; font-weight: 700; border-color: var(--border-strong); }
+.ks-mega { display: grid; grid-template-columns: repeat(var(--mega-cols), minmax(150px, auto)); gap: var(--space-4); }
+.ks-mega section { display: grid; align-content: start; gap: var(--space-1); }
+@media (max-width: 719px) { .ks-mega { grid-template-columns: 1fr; } }

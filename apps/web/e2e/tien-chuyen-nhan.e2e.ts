@@ -3,7 +3,7 @@
 // [2026-12-27 09:05 PM Johnny Chu - Chu Hoàng Anh] L4-QUY-R — E2E phần còn lại của Phiếu chuyển tiền: quầy chưa khai chi nhánh, chi nhánh nhận chỉ xem, phiếu ngày trước không sửa, lưu xong form dựng trống.
 import { expect, test, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { dialog, open, vaoChiNhanh } from './mau';
+import { dialog, open, vaoChiNhanh, vaoNhom } from './mau';
 
 const slips = () => query(`SELECT transfer_no AS no, amount::int AS amount, to_bank AS bank, description AS note FROM kiot_quy_chuyen WHERE from_code = 'CNE' ORDER BY id`);
 const save = (p: Page) => dialog(p).getByRole('button', { name: 'Lưu phiếu (Chờ kế toán xác nhận)' });
@@ -11,7 +11,7 @@ const row = (p: Page, no: unknown) => p.locator('tr').filter({ hasText: String(n
 const add = (p: Page) => p.getByRole('button', { name: 'Tạo phiếu mới' });
 async function slipPage(page: Page, quay: 'CTC' | 'CTD', branch: string) {
   await open(page, quay);
-  await page.getByRole('link', { name: 'Phiếu chuyển tiền' }).click();
+  await vaoNhom(page, 'Quỹ - Ngân hàng', 'Phiếu chuyển tiền');
   await vaoChiNhanh(page, branch, add(page));
 }
 
