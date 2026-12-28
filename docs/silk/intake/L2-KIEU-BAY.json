@@ -1,0 +1,37 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-KIEU-BAY",
+  "ref": "BA-LANE-L2",
+  "target_branch": "main",
+  "base_sha": "5313419dfda18f7501b272f3977b4fa401a46408",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "kiểu bày màn bán đơn giản nhiều thông tin, hỏi một lần cho cả cửa hàng, công tắc màn có hình trên máy bàn",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T13:06:33.558Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "kiểu bày màn bán đơn giản nhiều thông tin, hỏi một lần cho cả cửa hàng, công tắc màn có hình trên máy bàn",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T13:06:33.558Z"
+    },
+    {
+      "op": "library.search",
+      "query": "kiểu bày màn bán đơn giản nhiều thông tin, hỏi một lần cho cả cửa hàng, công tắc màn có hình trên máy bàn",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T13:06:33.558Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": []
+  }
+}
