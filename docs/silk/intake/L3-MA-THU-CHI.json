@@ -1,0 +1,45 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L3-MA-THU-CHI",
+  "ref": "POS-SRV-351",
+  "target_branch": "main",
+  "base_sha": "70f047cd44eba09ae4d84dbe289042a709c641e3",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "dãy mã phiếu thu, phiếu chi, phiếu trả bill Z theo cửa hàng, nối tiếp số cũ",
+      "status": "OK",
+      "ids": [
+        "retail.document-number",
+        "retail.return-approval",
+        "retail.sales-report",
+        "retail.shop-profile",
+        "retail.sale-receipt"
+      ],
+      "result_digest": "sha256:8eaa1db7169beb47d0b36c5c953faabbbaf3460d1b78e82184278f2895d222a3",
+      "at": "2026-12-28T12:45:19.069Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "dãy mã phiếu thu, phiếu chi, phiếu trả bill Z theo cửa hàng, nối tiếp số cũ",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:45:19.069Z"
+    },
+    {
+      "op": "library.search",
+      "query": "dãy mã phiếu thu, phiếu chi, phiếu trả bill Z theo cửa hàng, nối tiếp số cũ",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:45:19.069Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.document-number"
+    ]
+  }
+}
