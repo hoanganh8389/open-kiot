@@ -38,6 +38,7 @@ import { minTotalGetAction, minTotalSetAction } from './khung-gio/tong-toi-thieu
 import { branchMinListAction, branchMinSetAction, saleMinTotalAction } from './khung-gio/toi-thieu-chi-nhanh.js';
 import { activityReportAction, activityTrackAction } from './nhat-ky/actions.js';
 import { accentSetAction, themeReportAction, themeSetAction } from './cua-hang/giao-dien.js';
+import { layoutAskSetAction, layoutChooseAction, layoutGetAction } from './cua-hang/kieu-bay.js';
 import { shopInfoGetAction, shopInfoSetAction } from './cua-hang/thong-tin-in.js';
 import { notificationListAction, notificationReadAction } from './cua-hang/thong-bao.js'; // P5-NHAC
 import { zaloListAction, zaloSetAction } from './bao-zalo/actions.js';
@@ -146,6 +147,7 @@ export const KiotModule = {
       returnRequestCreateAction, returnRequestDecideAction, returnRequestListAction, returnRuleListAction, returnRuleSetAction, // [2026-12-28 12:11 AM Johnny Chu - Chu Hoàng Anh] L2-TRA-DUYET — duyệt trả, luật nhận trả
       returnPrepareAction, returnCreateAction, returnListAction, returnGetAction, exchangeCreateAction, // trả hàng, đổi hàng
       customerSearchAction, customerCheckAction, customerOrdersAction, customerLookupAction, customerCreateAction, customerUpdateAction, customerDebtAction, debtCollectAction, paymentFixAction, // khách tại quầy
+      layoutGetAction, layoutChooseAction, layoutAskSetAction, // kiểu bày màn bán
       ledgerSaleListAction, ledgerSaleGetAction, // phiếu bán kế toán lập (chỉ xem)
       quySoAction, quyGhiAction, quyXoaAction, quyCaiDatAction, quyBatTatAction, // sổ quỹ
       chuyenTienListAction, chuyenTienFormAction, chuyenTienLapAction, chuyenTienSuaAction, danhMucAction, chuyenTienXacNhanAction, // phiếu chuyển tiền

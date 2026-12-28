@@ -37,6 +37,8 @@ export const DECIMAL_QTY_KEY = 'bizcity.kiot.decimal_qty';
 export const ONLINE_ORDERS_KEY = 'bizcity.kiot.online_orders';
 // [2026-12-28 08:53 AM Johnny Chu - Chu Hoàng Anh] L3-LECH-KET — chốt ca lệch két thì lập phiếu kế toán, mặc định bật (open-ketoan modules/pos/api/settings.ts:76 cashDiffJournal)
 export const CASH_DIFF_KEY = 'bizcity.kiot.cash_diff_journal';
+// [2026-12-28 08:07 PM Johnny Chu - Chu Hoàng Anh] L2-KIEU-BAY — máy bàn dùng màn có hình (tgs_pos_touch_on_pc), và có hỏi cửa hàng chọn kiểu bày không (tgs_pos_pc_ux_choice_ask); đều mặc định tắt như Open POS từ 28/09/2026
+export const TOUCH_ON_PC_KEY = 'bizcity.kiot.touch_on_pc', ASK_LAYOUT_KEY = 'bizcity.kiot.ask_sale_layout';
 type Db = Parameters<typeof getSetting>[0];
 
 const ENTRIES: SettingEntry[] = [{
@@ -106,6 +108,16 @@ const ENTRIES: SettingEntry[] = [{
   key: CASH_DIFF_KEY, label: 'Gửi chênh lệch két khi chốt ca sang Kế toán', owner: 'kiot', scopes: ['tenant'],
   storage: 'tenants.settings.kiot.cash_diff_journal', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
   valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.ca.close' }, { kind: 'action', ref: 'kiot.ke-toan.lech-ket.set' }],
+},
+{
+  key: TOUCH_ON_PC_KEY, label: 'Màn bán có hình trên máy bàn', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.touch_on_pc', default: '"off"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-layout.choose' }],
+},
+{
+  key: ASK_LAYOUT_KEY, label: 'Hỏi cửa hàng chọn kiểu bày màn bán', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.ask_sale_layout', default: '"off"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-layout.ask' }],
 },
 ...AXES.map((axis): SettingEntry => ({
   key: AUTHORITY_KEY(axis), label: axis === 'users' ? 'Ai quản tài khoản người dùng' : 'Ai gán vai cho người dùng', owner: 'kiot', scopes: ['tenant'],

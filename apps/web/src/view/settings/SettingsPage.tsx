@@ -19,6 +19,7 @@ import { DecimalQtySection } from './DecimalQtySection';
 import { DocCodeSection } from './DocCodeSection';
 import { EinvoiceSection } from './EinvoiceSection';
 import { ZaloBillSection } from '../zalo/ZaloBillSection';
+import { LayoutSection } from './LayoutSection';
 import { ManualStaffSection } from './ManualStaffSection';
 import { MinTotalSection } from './MinTotalSection';
 import { GiftTaxSection, OnlineSection, ShipSection } from './SaleSwitchSection';
@@ -59,6 +60,7 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['khoa-so', 'ks_title', BookCloseSection],
   ['lech-ton', 'ld_title', StockDiffSection, true], // người đứng quầy phải tự giải trình được để bán tiếp
   ['giao-dien', 'th_title', ThemeSection, true], // ai bán hàng cũng chọn được, như OpenPOS
+  ['kieu-bay', 'lo_title', LayoutSection],
   ['nhat-ky', 'ac_title', ActivitySection, true], // ai đứng quầy cũng xem được số của chi nhánh mình
 ];
 

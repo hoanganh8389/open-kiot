@@ -20,6 +20,7 @@ import type { KeyedCall } from '../../model/http';
 import { ClockWarning } from '../ClockWarning';
 import { BrowseSheet } from './BrowseSheet';
 import { CashSheet } from './CashSheet';
+import { LayoutAsk } from './LayoutAsk'; // L2-KIEU-BAY
 import { CounterFrame, type CounterPageProps } from './CounterFrame';
 import { LinesTable } from './LinesTable';
 import { PayPanel } from './PayPanel';
@@ -45,6 +46,7 @@ export function SalePage({ call, identity, hash, onSignedOut }: CounterPageProps
       {(quay) => (
         <>
           <PrintNotice t={t} />
+          <LayoutAsk call={call} t={t} f={f} />
           <BillNote x={online} tab={s.tab} shipShown={s.shipShown} t={t} f={f} />
           <Body call={call} quay={quay} s={s} t={t} f={f} />
           {s.shiftOpen ? <ShiftSheet key={quay} call={call} quay={quay} who={s.who} counter={s.counterName ?? quay} onChange={s.refreshShift} onClose={s.closeShift} t={t} f={f} /> : null}
