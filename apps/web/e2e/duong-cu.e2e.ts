@@ -77,7 +77,7 @@ test('đường lập phiếu mở sẵn form; đóng form thì về danh sách;
 test('menu đầu trang mở màn tra cứu khách và Giao dịch thanh toán', async ({ page }) => {
   await open(page, 'KHUNG', 'quan-ly@vi-du.test');
   for (const [ten, dia] of [['Tra cứu lịch sử toàn quốc', '#/tra-cuu'], ['Giao dịch thanh toán', '#/giao-dich']] as const) {
-    await page.locator('.ks-top nav').getByRole('link', { name: ten, exact: true }).click();
+    if (dia === '#/giao-dich') await vaoNhom(page, 'Báo cáo', ten); else await page.locator('.ks-top nav').getByRole('link', { name: ten, exact: true }).click();
     await expect(muc(page)).toHaveText(ten);
     expect(new URL(page.url()).hash).toBe(dia);
   }

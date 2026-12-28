@@ -41,7 +41,7 @@ test('sổ quỹ của chi nhánh tắt thì mục Quản lý quỹ biến mất
   await vaoNhom(page, 'Quỹ - Ngân hàng', 'Quản lý quỹ');
   await vaoChiNhanh(page, CN2, page.getByRole('button', { name: 'Tắt sổ quỹ' }));
   await page.getByRole('button', { name: 'Tắt sổ quỹ' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: /tắt/i }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Tắt', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bật sổ quỹ' })).toBeVisible();
   await nhom(page, 'Quỹ - Ngân hàng').click();
   expect(await muc(page)).toEqual({ 'Ngân hàng': ['Phiếu chuyển tiền'] }); // đổi ngay, không phải tải lại
