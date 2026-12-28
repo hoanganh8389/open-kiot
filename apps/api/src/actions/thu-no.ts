@@ -16,6 +16,7 @@ import { money } from '../ban-hang/doc.js';
 import { findCustomers } from '../ban-hang/khach.js';
 import { assertCounterStaff, loadQuay, quayBranch, type Tx } from '../ban-hang/nap.js';
 import { assertBookOpen } from '../khoa-so/chan.js';
+import { nextCashNos } from '../ma-phieu/cap-so.js';
 import { CODE } from './khach.js';
 
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
@@ -66,9 +67,10 @@ export const debtCollectAction = defineAction({
     }
     await assertBookOpen(tx, t, { sales: plan.flatMap((p) => p.allocations.map((a) => byRef.get(a.ref)!.id)) }); // P5-KSO
     const date = today(), cutover = (await cutoverAt(tx as never, t, quay.id)).state, receipts = [];
+    const nos = await nextCashNos(ctx, quay, 'receipt', plan.length); // L3-MA-THU-CHI — chi nhánh đánh số theo năm thì vẫn TN
     for (const [n, p] of plan.entries()) {
       const key = ulidFrom(Date.now(), crypto.getRandomValues(new Uint8Array(10))), docRef = debtReceiptDocRef(key), collectionId = `kiot:${key}:1`, { reference } = i.payments[n]!;
-      const no = await ctx.documents.nextNumber('TN', { date });
+      const no = nos[n] ?? await ctx.documents.nextNumber('TN', { date });
       const id = (await sql<{ id: string }>`INSERT INTO kiot_debt_receipt (tenant_id, doc_ref, receipt_no, collection_id, quay_id, business_date, partner_code, partner_name, partner_phone, method_code, amount, reference, note, created_by, created_by_name)
         VALUES (${t}::bigint, ${docRef}, ${no}, ${collectionId}, ${quay.id}::bigint, ${date}::date, ${i.partner_code}, ${d.name}, ${d.phone}, ${p.method}, ${p.amount}::numeric, ${reference}, ${i.note}, ${ctx.actor.id}, ${ctx.actor.name.slice(0, 200)})
         RETURNING id::text`.execute(tx)).rows[0]!.id;

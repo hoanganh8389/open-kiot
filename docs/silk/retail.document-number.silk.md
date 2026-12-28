@@ -1,14 +1,14 @@
 ---
 silk: bizcity_silk_thread@1
 id: retail.document-number
-title: Mã phiếu bán, phiếu trả theo cửa hàng
+title: Mã phiếu bán, phiếu trả, phiếu thu, phiếu chi theo cửa hàng
 intent: Cửa hàng chuyển phần mềm mà mã phiếu vẫn chạy tiếp, nhìn mã biết cửa hàng nào; mã không trùng, không thủng dù nhiều quầy bán cùng lúc.
-keywords: [mã phiếu, số phiếu, đánh số, nối tiếp số cũ, document-number]
-version: 0.1.0
+keywords: [mã phiếu, phiếu thu, phiếu chi, số phiếu, đánh số, nối tiếp số cũ, document-number]
+version: 0.2.0
 language: vi
 repo: hoanganh8389/open-kiot
 commit: 08a290d6728d1af44a8b81394142c5a6df36b242
-updated: 2026-12-27
+updated: 2026-12-28
 origin: retrospective
 spec: proposed
 implementation: partial
@@ -21,7 +21,7 @@ contributors: [gh:Thuy2k]
 
 <!-- sinh bằng silk.mjs new (việc P5-MP); trạng thái để mức thấp nhất, nâng khi có bằng chứng -->
 
-# Silk — Mã phiếu bán, phiếu trả theo cửa hàng
+# Silk — Mã phiếu bán, phiếu trả, phiếu thu, phiếu chi theo cửa hàng
 
 ## Ý định
 
@@ -38,6 +38,9 @@ Cửa hàng chuyển phần mềm mà mã phiếu vẫn chạy tiếp, nhìn mã
 | R05 | Nối tiếp phần mềm cũ thì chạy từ số người quản trị đặt cộng 1; không đặt thấp hơn số sổ đã có; mỗi kiểu nhớ số riêng nên đổi qua lại vẫn chạy tiếp | `apps/api/src/ma-phieu/actions.ts` · `db/migrations/0238_kiot_ma_phieu.sql` |
 | R06 | Mỗi mã cửa hàng chỉ thuộc một chi nhánh; chỉ người có quyền sửa cấu hình mới đổi được | `apps/api/src/ma-phieu/actions.ts` |
 | R07 | Mã phiếu là mã người dùng thấy ở mọi nơi: bill Z thêm chữ Z, Kế toán nhận đúng mã đó, tìm đơn theo mã đó | `apps/api/src/ma-phieu/cap-so.ts#nextSaleNo` · `packages/retail-kernel/src/bill-z.ts#billZCode` |
+| R08 | Mã phiếu thu là mã cửa hàng, chữ T, còn phiếu chi là chữ C, rồi dãy số có một chữ chen, tròn 12 ký tự; hết 100000 số thì sang chữ kế, hết 20 chữ thì dài thêm chứ không chặn bán | `packages/retail-kernel/src/ma-phieu.ts#cashCode` · `packages/retail-kernel/src/ma-phieu.ts#cashSeqOf` |
+| R09 | Mỗi khoản thu lúc bán, mỗi phiếu thu nợ, mỗi lần tiền chuyển khoản về lấy một mã phiếu thu của cùng một dãy; mỗi lần trả tiền khách lấy một mã phiếu chi; đối trừ khi đổi hàng và phiếu trả 0đ thì không. Chi nhánh đánh số theo năm thì không cấp, thu nợ vẫn là TN | `apps/api/src/ma-phieu/cap-so.ts#nextCashNos` · `db/migrations/0307_kiot_ma_thu_chi.sql` |
+| R10 | Nối tiếp phần mềm cũ thì gõ nguyên mã phiếu thu, phiếu chi cuối cùng; mã của cửa hàng khác hoặc thấp hơn mã đã có trong sổ thì từ chối | `apps/api/src/ma-phieu/actions.ts#docCodeSetAction` |
 
 ## Ghi công
 
@@ -46,6 +49,7 @@ Cửa hàng chuyển phần mềm mà mã phiếu vẫn chạy tiếp, nhìn mã
 ## Lịch sử
 
 - 2026-12-27: hồi cứu (origin retrospective) từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586; không tính là bằng chứng native (UIU-05b).
+- 2026-12-28: 0.2.0, thêm R08, R09, R10 và ca bill Z cho R02 — hồi cứu từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586 (`includes/class-tgs-pos-sale-code.php:1318-1340`, `functions/class-tgs-pos-order-handler.php:2182-2189`); không tính là bằng chứng native (UIU-05b).
 
 ## Nguồn
 
@@ -61,6 +65,9 @@ Cửa hàng chuyển phần mềm mà mã phiếu vẫn chạy tiếp, nhìn mã
 - OpenPOS mặc định dùng mã riêng cho cửa hàng chưa khai. Kiot mặc định giữ số theo năm đang chạy; cửa hàng nào muốn mã OpenPOS thì chọn.
 - OpenPOS hiện số tham khảo trên tab hoá đơn rồi mới chốt lúc lưu. Kiot chỉ cấp số lúc lưu nên tab không hiện số, và không có việc trả lại số khi lưu lỗi: giao dịch hỏng thì số tự lùi.
 - Chưa có: dải số giữ sẵn trên máy cho lúc mất mạng, mã phiếu 12 ký tự của bản rất cũ.
+- OpenPOS chen chữ ở chỗ ngẫu nhiên trong mã thu, chi. Kiot luôn chen sau hai chữ số; đọc mã cũ thì chữ ở đâu cũng nhận.
+- OpenPOS còn khai dãy số riêng cho phiếu trả của bill Z (`tgs_pos_return_z_seq`) nhưng đã thôi dùng từ 10/2026 (`docs/ma-phieu-hai-che-do.md:34-37`, `includes/class-tgs-pos-sale-code.php:1356-1362`). Kiot theo bản đang chạy: chung một dãy, nên không có ô cài đặt cho dãy đó.
+- Hai khoá `tgs_pos_sale_code_seq`, `tgs_pos_return_code_seq` của OpenPOS chỉ còn khai báo; việc của chúng do R05 làm.
 
 ## Kiểm chứng
 
@@ -77,3 +84,12 @@ Cửa hàng chuyển phần mềm mà mã phiếu vẫn chạy tiếp, nhìn mã
 | R06 | negative | `apps/api/test/ma-phieu.test.ts` | mã cửa hàng không dùng chung giữa hai chi nhánh; thu ngân không đổi được; chi nhánh lạ thì báo |
 | R06 | negative | `apps/web/e2e/thiet-lap.e2e.ts` | quản lý xem được mà không đổi được |
 | R07 | positive | `apps/api/test/ma-phieu.test.ts` | bill Z là mã phiếu thêm Z; Kế toán nhận đúng mã phiếu bán và phiếu trả; tìm đơn theo mã mới |
+| R02 | negative | `apps/api/test/ma-thu-chi.test.ts` | trả quà của bill Z: số phiếu trả chạy chung một dãy với phiếu trả thường, không có đuôi Z, không có phiếu chi |
+| R08 | positive | `packages/retail-kernel/test/ma-phieu.test.ts` | mã phiếu thu, phiếu chi tròn 12 ký tự; hết 100000 số thì sang chữ kế, hết 20 chữ thì dài thêm chứ không chặn |
+| R08 | negative | `packages/retail-kernel/test/ma-phieu.test.ts` | mã phiếu thu, phiếu chi đọc ngược ra đúng số dù OpenPOS đặt chữ ở chỗ nào; cửa hàng khác, loại khác, chữ lạ thì không nhận |
+| R09 | positive | `apps/api/test/ma-thu-chi.test.ts` | mỗi khoản thu lúc bán, thu nợ và chuyển khoản về sau lấy số kế tiếp của một dãy; mỗi lần trả tiền khách một mã phiếu chi; báo cáo thu tiền và chi tiết phiếu trả hiện mã đó |
+| R09 | positive | `apps/api/test/ma-thu-chi.test.ts` | hai mươi đơn cùng lúc: mã phiếu thu không trùng, không thủng |
+| R09 | negative | `apps/api/test/ma-thu-chi.test.ts` | đổi hàng: đối trừ thì không có phiếu chi, phần khách bù có phiếu thu; đơn hỏng không tốn mã |
+| R09 | negative | `apps/api/test/ma-thu-chi.test.ts` | chi nhánh đánh số theo năm: khoản thu và phiếu trả không có mã riêng, thu nợ vẫn là TN |
+| R10 | negative | `apps/api/test/ma-thu-chi.test.ts` | nối tiếp phần mềm cũ: gõ mã phiếu thu, phiếu chi cuối cùng thì chạy tiếp; mã sai cửa hàng, mã thấp hơn sổ thì báo; mất cài đặt thì lấy lại theo sổ |
+| R10 | positive | `apps/web/e2e/thiet-lap.e2e.ts` | mã phiếu thu, phiếu chi: chủ gõ mã cuối của phần mềm cũ, khoản thu và lần trả tiền kế tiếp mang mã nối tiếp ở báo cáo thu tiền và phiếu hoàn |

@@ -37,3 +37,23 @@ export function returnSeqOf(code: string, shop: string, style: CodeStyle): numbe
   const m = code.startsWith(`${shop}.`) ? /^([AB])(\d{5,})$/.exec(code.slice(shop.length + 1)) : null;
   return m && m[1] === (style === 'bt' ? 'B' : 'A') ? Number(m[2]) : 0;
 }
+
+// [2026-12-28 07:46 PM Johnny Chu - Chu Hoàng Anh] L3-MA-THU-CHI — mã phiếu thu, phiếu chi: {mã cửa hàng}T01K234, {mã cửa hàng}C01K234, tròn 12 ký tự (open-pos@104b3075:includes/class-tgs-pos-sale-code.php:1919-1990).
+//   Cặp (chữ, dãy số) suy thẳng từ số chạy. OpenPOS đặt chữ ở chỗ ngẫu nhiên; Kiot luôn đặt sau hai chữ số nên cùng số chạy chỉ có một cách viết.
+export type CashKind = 'receipt' | 'payment';
+const CASH_MARK: Record<CashKind, string> = { receipt: 'T', payment: 'C' }, CASH_LETTERS = 'ADEFGHJKLMNPQRSUVWXY', CASH_LENGTH = 12;
+const cashDigits = (shop: string) => CASH_LENGTH - shop.length - 2;
+export function cashCode(shop: string, kind: CashKind, seq: number): string {
+  const n = whole(seq) - 1, digits = cashDigits(shop), per = 10 ** digits, band = Math.floor(n / per);
+  // hết 20 chữ thì số dài thêm một chữ số, không chặn bán
+  const [letter, num] = band < CASH_LETTERS.length ? [CASH_LETTERS[band]!, String(n % per).padStart(digits, '0')] : ['A', String(n)];
+  return `${shop}${CASH_MARK[kind]}${num.slice(0, 2)}${letter}${num.slice(2)}`;
+}
+/** Số chạy của một mã thu, chi thuộc đúng cửa hàng; chữ nằm ở đâu cũng đọc được (mã OpenPOS). Không thuộc ⇒ 0. */
+export function cashSeqOf(code: string, shop: string, kind: CashKind): number {
+  const head = `${shop}${CASH_MARK[kind]}`, m = code.startsWith(head) ? /^(\d+)([A-Z])(\d+)$/.exec(code.slice(head.length)) : null;
+  if (!m) return 0;
+  const num = m[1]! + m[3]!, digits = cashDigits(shop), band = CASH_LETTERS.indexOf(m[2]!);
+  if (band < 0 || num.length < digits || num.length > 15) return 0;
+  return num.length > digits ? Number(num) + 1 : band * 10 ** digits + Number(num) + 1;
+}

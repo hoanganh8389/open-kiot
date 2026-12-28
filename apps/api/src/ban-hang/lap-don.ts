@@ -28,7 +28,7 @@ import { assertCounterStaff, loadItems, loadQuay, type Tx } from './nap.js';
 import { recordPaper, takePaper, viewPaper, type PaidIn } from '../voucher/giay.js';
 import { recordShip, takeShip, viewShip } from './tien-ship.js'; // L2-SHIP
 import { assertQtyDecimals } from './so-le.js';
-import { nextSaleNo } from '../ma-phieu/cap-so.js';
+import { nextCashNos, nextSaleNo } from '../ma-phieu/cap-so.js';
 import { claimOnline, finishOnline } from '../don-online/noi-don.js';
 import { assertSaleWindow } from '../khung-gio/luat.js';
 import { assertMinTotal } from '../khung-gio/tong-toi-thieu.js';
@@ -136,7 +136,8 @@ export async function confirmSale(ctx: Ctx, input: z.infer<typeof confirmIn>, ex
   const key = ex?.key ?? newSaleKey();
   const docRef = saleDocRef(key);
   const saleNo = await nextSaleNo(ctx, quay, businessDate); // P5-MP — kiểu mã theo chi nhánh
-  await insertSale(tx, { tenantId: ctx.tenant.id, docRef, saleNo, quay, businessDate, buyer, actor: ctx.actor.id, actorName: ctx.actor.name, note, source,
+  const receiptNos = await nextCashNos(ctx, quay, 'receipt', payments.length - (qr ? 1 : 0)); // L3-MA-THU-CHI — mỗi khoản thu một mã; phần QR chờ thì lấy mã lúc tiền về
+  await insertSale(tx, { tenantId: ctx.tenant.id, docRef, saleNo, quay, businessDate, buyer, actor: ctx.actor.id, actorName: ctx.actor.name, note, source, receiptNos,
     reasons: new Map(input.lines.map((l) => [l.line_key, l.manual_reason ?? ''])), rewards: new Map((redeem?.gifts ?? []).map((g) => [g.lineKey, g.key])), ...(promo?.lots.size ? { lots: lotsToTake(promo.lots) } : {}) },
     quote, pay, payments, ex?.returnId, qr);
   if (promo?.lots.size) await assertLots(tx, ctx.tenant.id, docRef, promo.lots);

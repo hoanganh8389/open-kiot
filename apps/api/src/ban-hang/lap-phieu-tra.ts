@@ -20,7 +20,7 @@ import { lockStock } from './ghi.js';
 import { assertCounterStaff, loadQuay, type Tx } from './nap.js';
 import { revokeForReturn } from '../voucher/tren-don.js';
 import { loadLines, loadSale } from './tra-hang-nap.js';
-import { nextReturnNo } from '../ma-phieu/cap-so.js';
+import { nextCashNos, nextReturnNo } from '../ma-phieu/cap-so.js';
 import { assertReturnHere, PERM_TAX_RETURN, ruleOf } from '../tra-hang/luat.js';
 import { assertReturnable, conditionLines, today, weighReturn } from '../tra-hang/tinh.js';
 import { markUsed, requestForReturn } from '../tra-hang/yeu-cau.js';
@@ -57,10 +57,12 @@ export async function createReturn(ctx: ActionContext, input: ReturnIn, ex?: Ret
   const key = ulidFrom(Date.now(), crypto.getRandomValues(new Uint8Array(10)));
   const docRef = returnDocRef(key);
   const returnNo = await nextReturnNo(ctx, quay, businessDate); // P5-MP — kiểu mã theo chi nhánh
+  // L3-MA-THU-CHI — có tiền trả khách thì có mã phiếu chi; đối trừ khi đổi hàng và phiếu 0đ thì không
+  const [paymentNo] = input.refund_method !== 'DOI_TRU' && !/^0(\.0+)?$/.test(r.refund) ? await nextCashNos(ctx, quay, 'payment', 1) : [];
   const ins = await sql<{ id: string; collection_id: string | null }>`
-    INSERT INTO kiot_return (tenant_id, doc_ref, return_no, sale_id, quay_id, business_date, reason, note, refund_method, before_tax, tax, total, late,
+    INSERT INTO kiot_return (tenant_id, doc_ref, return_no, payment_no, sale_id, quay_id, business_date, reason, note, refund_method, before_tax, tax, total, late,
                              approved_by, approval_note, created_by, created_by_name)
-    VALUES (${t}::bigint, ${docRef}, ${returnNo}, ${s.id}::bigint, ${quay.id}::bigint, ${businessDate}::date, ${input.reason.trim()}, ${input.note ?? ''},
+    VALUES (${t}::bigint, ${docRef}, ${returnNo}, ${paymentNo ?? null}, ${s.id}::bigint, ${quay.id}::bigint, ${businessDate}::date, ${input.reason.trim()}, ${input.note ?? ''},
             ${input.refund_method}, ${r.net}::numeric, ${r.tax}::numeric, ${r.refund}::numeric, ${late},
             ${asked?.approvedBy ?? null}, ${asked?.note ?? null}, ${ctx.actor.id}, ${ctx.actor.name.slice(0, 200)})
     RETURNING id::text, collection_id`.execute(tx);
