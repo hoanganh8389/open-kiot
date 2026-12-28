@@ -7,6 +7,7 @@ import { Btn, Confirm } from '@bizcity/web-shell/ui-kit';
 import { PageTabsContext } from '../../controller/shell/usePageTabs';
 import { SALE_TAB, tabKey, type PageTab } from '../../model/page-tabs';
 import { STOCK_MOVE_HASH } from '../../model/route';
+import { PendingReviewLink } from '../offline-review/PendingReviewLink'; // P-OFF-DUYET-MAN
 import { ONLINE_HASH } from '../../model/online/api';
 
 export function TabStrip({ labelOf, t }: { labelOf: (key: string) => string; t: ShellT }) {
@@ -34,6 +35,7 @@ export function TabStrip({ labelOf, t }: { labelOf: (key: string) => string; t: 
     <>
     <div className="ks-pages">
       <div role="tablist" aria-label={t('tabs_title')}>{Tab({ key: SALE_TAB, pinned: true })}{tabs.tabs.map(Tab)}</div>
+      <PendingReviewLink t={t} />
       {tabs.tabs.some((x) => !x.pinned) ? <Btn size="sm" title={t('tabs_close_all_title')} onClick={closeAll}>{t('tabs_close_all')}</Btn> : null}
       <Confirm open={asking !== null} title={one ? t('tabs_ask_one', { name: labelOf(one) }) : t('tabs_ask_all')} consequence={one ? t('tabs_lose_one') : t('tabs_lose_all', { n: asking && 'all' in asking ? asking.all : 0 })}
         confirmLabel={t('tabs_lose_yes')} onCancel={() => setAsking(null)} onConfirm={() => { setAsking(null); if (one) tabs.close(one); else tabs.closeAll(); }} />

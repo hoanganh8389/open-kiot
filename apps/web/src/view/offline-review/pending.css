@@ -1,0 +1,3 @@
+/* Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE. */
+/* [2026-12-28 11:31 PM Johnny Chu - Chu Hoàng Anh] P-OFF-DUYET-MAN — dấu nhắc đơn mất mạng chờ duyệt ở hàng tab. */
+.ks-pending-review { flex: none; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); background: var(--warning-soft); color: var(--foreground); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }

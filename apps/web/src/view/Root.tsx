@@ -7,6 +7,7 @@ import type { KeyedCall } from '../model/http';
 import type { Identity } from '../model/sale/api';
 import { isAdminHash, isCustomersHash, isEinvoicesHash, isFundHash, isHomeHash, isLookupHash, isOrdersHash, isReturnsHash, isSaleHash, isShiftHash, isStockMoveHash, isTransferHash } from '../model/route';
 import { isOnlineHash } from '../model/online/api';
+import { isOfflineReviewHash } from '../model/offline-review/api';
 import { isBankTxnHash } from '../model/bank-txn/api';
 import { isQrSetupHash } from '../model/qr-config/api';
 import { SalePage } from './sale/SalePage';
@@ -31,6 +32,7 @@ const FundPage = lazy(() => import('./fund/FundPage').then((m) => ({ default: m.
 const TransferPage = lazy(() => import('./fund/TransferPage').then((m) => ({ default: m.TransferPage })));
 const LookupPage = lazy(() => import('./customers/LookupPage').then((m) => ({ default: m.LookupPage })));
 const OrdersPage = lazy(() => import('./orders/OrdersPage').then((m) => ({ default: m.OrdersPage })));
+const OfflineReviewPage = lazy(() => import('./offline-review/OfflineReviewPage').then((m) => ({ default: m.OfflineReviewPage })));
 const ReturnsPage = lazy(() => import('./returns/ReturnsPage').then((m) => ({ default: m.ReturnsPage })));
 const ShiftPage = lazy(() => import('./shift/ShiftPage').then((m) => ({ default: m.ShiftPage })));
 const StockPage = lazy(() => import('./stock/StockPage').then((m) => ({ default: m.StockPage })));
@@ -48,6 +50,7 @@ export interface ScreenProps { call: KeyedCall; identity?: Identity; hash: strin
 /** Mỗi màn quầy một dòng; thêm màn thì thêm dòng ở đây, ở route.ts và ở MENU của CounterFrame. */
 const SCREENS: readonly (readonly [(hash: string) => boolean, ComponentType<ScreenProps>])[] = [
   [(hash) => isSaleHash(hash) || isHomeHash(hash), SalePage],
+  [isOfflineReviewHash, OfflineReviewPage], // đứng trước Đơn hàng: cùng đầu địa chỉ #/don-hang
   [isOrdersHash, OrdersPage],
   [isCustomersHash, CustomersPage],
   [isLookupHash, LookupPage],

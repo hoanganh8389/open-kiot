@@ -11,6 +11,7 @@ import { saleApi, type Identity } from '../../model/sale/api';
 import type { Fmt } from '../../model/sale/money';
 import { SETTINGS_HASH, SETTINGS_READ, SETTINGS_WRITE } from '../../model/settings/doc-code';
 import { CounterFrame, type CounterPageProps } from '../sale/CounterFrame';
+import { OfflineSwitchSection } from '../offline-review/OfflineSwitchSection';
 import { ReturnRuleSection } from '../return-approval/ReturnRuleSection';
 import { ActivitySection } from './ActivitySection';
 import { BookCloseSection } from './BookCloseSection';
@@ -52,6 +53,7 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['hoi-hinh-thuc', 'ma_title', MethodAskSection],
   ['tien-ship', 'sh_title', ShipSection],
   ['don-online', 'oo_title', OnlineSection],
+  ['ban-mat-mang', 'mm_title', OfflineSwitchSection], // P-OFF-DUYET-MAN
   ['khung-gio', 'sw_title', SaleWindowSection],
   ['nhom-hang', 'sg_title', ShownGroupsSection],
   ['don-toi-thieu', 'mt_title', MinTotalSection],

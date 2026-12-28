@@ -19,6 +19,7 @@ import { showMoney, showQty, sign, type Fmt } from '../../model/sale/money';
 import { writeBook, XLSX } from '../../model/xlsx';
 import { CounterFrame, type CounterPageProps } from '../sale/CounterFrame';
 import { saveFile } from '../save-file';
+import { OrderViews } from '../offline-review/OrderViews'; // P-OFF-DUYET-MAN
 import { PrintNotice } from '../print/PrintNotice';
 import { LedgerSheet } from './LedgerSheet';
 import { OrderSheet } from './OrderSheet';
@@ -46,6 +47,7 @@ export function OrdersPage({ call, identity, hash, onSignedOut }: CounterPagePro
       {() => (
         <main className="ks-orders">
           <DataGridStyles /><FilterKitStyles /><PrintNotice t={t} />
+          <OrderViews here="all" t={t} />
           <div className="ks-filters">
             <DateRange from={o.range.from} to={o.range.to} remember={false} onChange={o.setRange} />
             <label className="bz-field">{t('o_state')}<select value={o.state} onChange={(e) => o.setState(e.target.value as OrderState | '')}><option value="">{t('o_status_all')}</option>{ORDER_STATES.map((x) => <option key={x} value={x}>{t(`state.${x}`)}</option>)}</select></label>

@@ -10,10 +10,10 @@ import { cashierError } from '../../model/sale/errors';
 import { saleSwitchApi, type SaleSwitch } from '../../model/settings/sale-switch';
 import type { SectionProps } from './SettingsPage';
 
-export const GiftTaxSection = (p: SectionProps) => <SwitchSection {...p} field="gift_tax_block" word={{ title: 'gt_title', intro: 'gt_intro', off: 'gt_warn', on: 'gt_block', saved: 'gt_saved' }} />;
-export const ShipSection = (p: SectionProps) => <SwitchSection {...p} field="ship_collect" word={{ title: 'sh_title', intro: 'sh_intro', off: 'sh_off', on: 'sh_on', saved: 'gt_saved' }} />;
+export const GiftTaxSection = (p: SectionProps) => <SaleRuleSwitch {...p} field="gift_tax_block" word={{ title: 'gt_title', intro: 'gt_intro', off: 'gt_warn', on: 'gt_block', saved: 'gt_saved' }} />;
+export const ShipSection = (p: SectionProps) => <SaleRuleSwitch {...p} field="ship_collect" word={{ title: 'sh_title', intro: 'sh_intro', off: 'sh_off', on: 'sh_on', saved: 'gt_saved' }} />;
 // [2026-12-28 07:45 PM Johnny Chu - Chu Hoàng Anh] L2-GIAM-TAY
-export const ManualAllSwitch = (p: SectionProps) => <SwitchSection {...p} field="manual_promo_all" word={{ title: 'ms_title', intro: 'ms_intro', off: 'ms_off', on: 'ms_on', saved: 'gt_saved' }} />;
+export const ManualAllSwitch = (p: SectionProps) => <SaleRuleSwitch {...p} field="manual_promo_all" word={{ title: 'ms_title', intro: 'ms_intro', off: 'ms_off', on: 'ms_on', saved: 'gt_saved' }} />;
 // [2026-12-28 05:58 PM Johnny Chu - Chu Hoàng Anh] L2-ONLINE-TAB — công tắc Đơn online; lưu xong thì menu và tab đổi ngay trên máy này
 // [2026-12-28 07:00 PM Johnny Chu - Chu Hoàng Anh] L2-ONLINE-CON-DO — đang tắt mà còn đơn dở thì báo số đơn; đọc lại từ máy chủ sau khi lưu và khi mở mục này để số không cũ
 export function OnlineSection(p: SectionProps) {
@@ -21,21 +21,24 @@ export function OnlineSection(p: SectionProps) {
   useEffect(() => { void reread().catch(() => { /* nuot-loi: giữ số đang có, mục cài đặt vẫn dùng được */ }); }, [reread]);
   return (
     <>
-      <SwitchSection {...p} field="online_orders" done={(on) => { const now = shopInfo.now(); if (now) shopInfo.set({ ...now, online_orders: on }); void reread().catch(() => { /* nuot-loi: công tắc đã lưu, máy này đã đổi theo ở dòng trên */ }); }} word={{ title: 'oo_title', intro: 'oo_intro', off: 'oo_off', on: 'oo_on', saved: 'gt_saved' }} />
+      <SaleRuleSwitch {...p} field="online_orders" done={(on) => { const now = shopInfo.now(); if (now) shopInfo.set({ ...now, online_orders: on }); void reread().catch(() => { /* nuot-loi: công tắc đã lưu, máy này đã đổi theo ở dòng trên */ }); }} word={{ title: 'oo_title', intro: 'oo_intro', off: 'oo_off', on: 'oo_on', saved: 'gt_saved' }} />
       {left > 0 ? <p role="note">{t(shop?.online_orders === false ? 'oo_left_off' : 'oo_left', { n: left })}</p> : null}
     </>
   );
 }
-interface Words { title: string; intro: string; off: string; on: string; saved: string }
+export interface Words { title: string; intro: string; off: string; on: string; saved: string }
 
-function SwitchSection({ call, canEdit, t, f, field, word, done }: SectionProps & { field: SaleSwitch; word: Words; done?: (on: boolean) => void }) {
-  const api = useMemo(() => saleSwitchApi(call, field), [call, field]), [turn, setTurn] = useState(0), { got } = useLoaded<boolean>(`${field}:${turn}`, api.get);
+interface SwitchApi { get: () => Promise<boolean>; save: (on: boolean, reason: string) => Promise<boolean> }
+const SaleRuleSwitch = ({ field, ...p }: SectionProps & { field: SaleSwitch; word: Words; done?: (on: boolean) => void }) => <SwitchSection {...p} name={field} api={useMemo(() => saleSwitchApi(p.call, field), [p.call, field])} />;
+/** Một công tắc tắt / bật kèm lý do; `name` khác nhau thì là công tắc khác nhau. */
+export function SwitchSection({ canEdit, t, f, name, api, word, done }: SectionProps & { name: string; api: SwitchApi; word: Words; done?: (on: boolean) => void }) {
+  const [turn, setTurn] = useState(0), { got } = useLoaded<boolean>(`${name}:${turn}`, api.get);
   if (!got) return <State kind="loading" />;
   if ('error' in got) { const e = cashierError(got.error, [], t, f); return <State kind="error" error={{ message: e.title, hint: e.hint, code: e.code }} action={<Btn tone="primary" onClick={() => setTurn((n) => n + 1)}>{t('retry')}</Btn>} />; }
   return (
     <section aria-label={t(word.title)}>
       <p>{t(word.intro)}</p>
-      <Editor first={got.data} save={async (on, reason) => { const got = await api.save(on, reason); done?.(got); return got; }} canEdit={canEdit} name={field} word={word} t={t} f={f} />
+      <Editor first={got.data} save={async (on, reason) => { const got = await api.save(on, reason); done?.(got); return got; }} canEdit={canEdit} name={name} word={word} t={t} f={f} />
       {canEdit ? null : <p><small>{t('st_read_only')}</small></p>}
     </section>
   );
