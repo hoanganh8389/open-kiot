@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-CA-DON-ONLINE",
+  "ref": "BA-LANE-L2",
+  "target_branch": "main",
+  "base_sha": "70f047cd44eba09ae4d84dbe289042a709c641e3",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "đơn online màn cửa hàng: số việc, tự tải lại, thẻ khách, khiếu nại, huỷ theo loại, lập tay không giữ tồn",
+      "status": "OK",
+      "ids": [
+        "retail.online-order"
+      ],
+      "result_digest": "sha256:7661a7d97cae9cc91c22c2982deecd360ee1eab8bd05c69a005cc8a3284e9a34",
+      "at": "2026-12-28T12:46:20.060Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "đơn online màn cửa hàng: số việc, tự tải lại, thẻ khách, khiếu nại, huỷ theo loại, lập tay không giữ tồn",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:46:20.060Z"
+    },
+    {
+      "op": "library.search",
+      "query": "đơn online màn cửa hàng: số việc, tự tải lại, thẻ khách, khiếu nại, huỷ theo loại, lập tay không giữ tồn",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:46:20.060Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "REUSE",
+    "ids": []
+  }
+}

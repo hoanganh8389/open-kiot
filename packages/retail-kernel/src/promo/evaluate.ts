@@ -10,8 +10,8 @@ import { matchedQty, type LotFilter } from './lots.js';
 import type { BundleRule, BuyGetRule, FixedPriceRule, GiftRef, MemberTierRule, PercentRule, PoolComboRule, PromoInput, PromoLine, PromoLookups, PromoProgram, VoucherRule } from './types.js';
 
 export interface GiftOption { sku: string; unit: string; ratio: string; qty: bigint }
-/** Một lần đủ điều kiện quà. Một lựa chọn = quà cố định; nhiều lựa chọn = chọn 1 trong. */
-export interface GiftGroup { id: string; times: bigint; buySku: string; required: bigint; options: GiftOption[] }
+/** Một lần đủ điều kiện quà. Một lựa chọn = quà cố định; nhiều lựa chọn = khách chọn `choose` món. */
+export interface GiftGroup { id: string; times: bigint; buySku: string; required: bigint; options: GiftOption[]; choose: number }
 export interface FreeItem { line: PromoLine; qty: bigint }
 export interface Evaluated {
   program: PromoProgram;
@@ -114,7 +114,7 @@ function buyGet(p: PromoProgram, r: BuyGetRule, index: number, cart: Map<string,
     seen.add(b.sku);
     const ratio = lk.unitRatio(b.sku, b.unit), required = ratio === null ? 0n : baseQty(b.qty, ratio);
     const times = required > 0n ? (cart.get(b.sku)?.base ?? 0n) / required : 0n;
-    return times > 0n ? [{ id: `${p.id}.${index}.${b.sku}`, times, buySku: b.sku, required, options: opts }] : [];
+    return times > 0n ? [{ id: `${p.id}.${index}.${b.sku}`, times, buySku: b.sku, required, options: opts, choose: r.choose ?? 1 }] : [];
   });
 }
 
@@ -176,7 +176,7 @@ export function evaluateProgram(p: PromoProgram, input: PromoInput, lines: reado
     else if (r.type === 'order_gift' && groups.length === 0) {
       const opts = options(r.gifts, lk), floor = amt(p.conditions?.minOrderTotal ?? '0');
       const counted = r.lots ? [...cartOf(r).values()].reduce((t, c) => t + c.total, 0n) : cartTotal, times = floor > 0n && counted / floor > 1n ? counted / floor : 1n;
-      if (opts.length > 0 && (!r.lots || (counted > 0n && counted >= floor))) groups.push({ id: `${p.id}.${i}`, times, buySku: '', required: 0n, options: opts });
+      if (opts.length > 0 && (!r.lots || (counted > 0n && counted >= floor))) groups.push({ id: `${p.id}.${i}`, times, buySku: '', required: 0n, options: opts, choose: r.choose ?? 1 });
     }
   });
   for (const [sku, rules] of percents) {

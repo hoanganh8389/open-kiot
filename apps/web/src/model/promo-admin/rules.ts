@@ -14,7 +14,7 @@ export interface Gift { item_id: string; unit?: string; qty: number }
 export type Rule =
   | { type: 'fixed_price'; item_id: string; unit?: string; price: string; min_qty?: number; lots?: Lots }
   | { type: 'percent'; item_id: string; unit?: string; pct?: string; amount?: string; min_qty?: number; max_discount?: string; max_mode?: 'line' | 'unit'; lots?: Lots }
-  | { type: 'buy_get'; buy: Part[]; gifts: Gift[]; lots?: Lots } | { type: 'order_gift'; gifts: Gift[]; lots?: Lots }
+  | { type: 'buy_get'; buy: Part[]; gifts: Gift[]; choose?: number; lots?: Lots } | { type: 'order_gift'; gifts: Gift[]; choose?: number; lots?: Lots }
   | { type: 'cheapest_free'; items: string[]; required: number; gift_qty: number }
   | { type: 'pool_combo'; items: string[]; tiers: { min_qty: number; pct: string }[]; combo_pct?: string; min_distinct?: number }
   | { type: 'bundle'; code: string; name: string; items: Part[]; price: string; max_times?: number }
@@ -29,10 +29,10 @@ export interface RowForm { item_id: string; unit: string; qty: string }
 /** Một khuôn cho mọi loại luật: ô nào loại đó không dùng thì để trống. Số để nguyên chữ người dùng gõ. */
 export interface RuleForm {
   id: string; type: RuleType; item: string[]; unit: string; by: 'pct' | 'amount'; value: string; min_qty: string; max_discount: string; max_mode: '' | 'line' | 'unit';
-  buy: RowForm[]; gifts: RowForm[]; items: string[]; required: string; gift_qty: string; tiers: { id: string; min_qty: string; pct: string }[]; combo_pct: string; min_distinct: string;
+  buy: RowForm[]; gifts: RowForm[]; choose: string; items: string[]; required: string; gift_qty: string; tiers: { id: string; min_qty: string; pct: string }[]; combo_pct: string; min_distinct: string;
   code: string; name: string; max_times: string; min_order: string; total_qty: string; per_customer: string; days: string; month: string; year: string; nos: string;
 }
-export const newRule = (type: RuleType): RuleForm => ({ id: newId(), type, item: [], unit: '', by: 'pct', value: '', min_qty: '', max_discount: '', max_mode: '', buy: [], gifts: [], items: [], required: type === 'cheapest_free' ? '3' : '', gift_qty: type === 'cheapest_free' ? '1' : '',
+export const newRule = (type: RuleType): RuleForm => ({ id: newId(), type, item: [], unit: '', by: 'pct', value: '', min_qty: '', max_discount: '', max_mode: '', buy: [], gifts: [], choose: '', items: [], required: type === 'cheapest_free' ? '3' : '', gift_qty: type === 'cheapest_free' ? '1' : '',
   tiers: [], combo_pct: '', min_distinct: '', code: '', name: '', max_times: '', min_order: '', total_qty: '', per_customer: '', days: '', month: '', year: '', nos: '' });
 export const newTier = () => ({ id: newId(), min_qty: '', pct: '' });
 
@@ -49,8 +49,8 @@ export function ruleForm(r: Rule, f: Fmt): RuleForm {
   switch (r.type) {
     case 'fixed_price': return { ...x, ...lot, item: [r.item_id], unit: r.unit ?? '', value: S(r.price, f), min_qty: I(r.min_qty, f) };
     case 'percent': return { ...x, ...lot, item: [r.item_id], unit: r.unit ?? '', by: r.pct === undefined ? 'amount' : 'pct', value: r.pct === undefined ? S(r.amount, f) : Q(r.pct, f), min_qty: I(r.min_qty, f), max_discount: S(r.max_discount, f), max_mode: r.max_mode ?? '' };
-    case 'buy_get': return { ...x, ...lot, buy: rows(r.buy, f), gifts: rows(r.gifts, f) };
-    case 'order_gift': return { ...x, ...lot, gifts: rows(r.gifts, f) };
+    case 'buy_get': return { ...x, ...lot, buy: rows(r.buy, f), gifts: rows(r.gifts, f), choose: I(r.choose, f) };
+    case 'order_gift': return { ...x, ...lot, gifts: rows(r.gifts, f), choose: I(r.choose, f) };
     case 'cheapest_free': return { ...x, items: r.items, required: I(r.required, f), gift_qty: I(r.gift_qty, f) };
     case 'pool_combo': return { ...x, items: r.items, tiers: r.tiers.map((t) => ({ id: newId(), min_qty: I(t.min_qty, f), pct: Q(t.pct, f) })), combo_pct: Q(r.combo_pct, f), min_distinct: I(r.min_distinct, f) };
     case 'bundle': return { ...x, code: r.code, name: r.name, buy: rows(r.items, f), value: S(r.price, f), max_times: I(r.max_times, f) };
@@ -69,6 +69,7 @@ export function ruleBody(x: RuleForm, f: Fmt): { bad: string } | { rule: Rule } 
   const pct = (v: string, name: string) => plus(dec4(v, f), name, 100), unit = (u: string) => (u ? { unit: u } : {}), item = () => need(x.item[0], 'item');
   const parts = (xs: RowForm[], name: string): Part[] => { if (!xs.length) throw new Field(name); return xs.map((r) => ({ item_id: r.item_id, ...unit(r.unit), qty: plus(dec4(r.qty, f), 'qty') })); };
   const gifts = (): Gift[] => { if (!x.gifts.length) throw new Field('gifts'); return x.gifts.map((r) => ({ item_id: r.item_id, ...unit(r.unit), qty: need(int(r.qty, 'gift_qty'), 'gift_qty') })); };
+  const choose = () => { const n = int(x.choose, 'choose'); if (n !== undefined && n > 1 && n >= x.gifts.length) throw new Field('choose'); return n; };
   const set = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
   const lots = (): { lots?: Lots } => {
     const nos = [...new Set(x.nos.split(/[\n\r,;]+/).map((v) => v.trim()).filter(Boolean))], year = x.year.trim();
@@ -80,8 +81,8 @@ export function ruleBody(x: RuleForm, f: Fmt): { bad: string } | { rule: Rule } 
     switch (x.type) {
       case 'fixed_price': return { type: x.type, item_id: item(), ...unit(x.unit), price: plus(money(x.value, 'price'), 'price'), min_qty: int(x.min_qty, 'min_qty'), ...lots() };
       case 'percent': return { type: x.type, item_id: item(), ...unit(x.unit), ...(x.by === 'pct' ? { pct: pct(x.value, 'value') } : { amount: plus(money(x.value, 'value'), 'value') }), min_qty: int(x.min_qty, 'min_qty'), max_discount: money(x.max_discount, 'max'), max_mode: x.max_mode || undefined, ...lots() };
-      case 'buy_get': return { type: x.type, buy: parts(x.buy, 'buy'), gifts: gifts(), ...lots() };
-      case 'order_gift': return { type: x.type, gifts: gifts(), ...lots() };
+      case 'buy_get': return { type: x.type, buy: parts(x.buy, 'buy'), gifts: gifts(), choose: choose(), ...lots() };
+      case 'order_gift': return { type: x.type, gifts: gifts(), choose: choose(), ...lots() };
       case 'cheapest_free': if (!x.items.length) throw new Field('items'); return { type: x.type, items: x.items, required: need(int(x.required, 'required'), 'required'), gift_qty: need(int(x.gift_qty, 'gift_qty'), 'gift_qty') };
       case 'pool_combo': {
         if (!x.items.length) throw new Field('items');

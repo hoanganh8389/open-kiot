@@ -48,13 +48,28 @@ import { ordersEn } from '../src/i18n/orders-en';
 import { ordersVi } from '../src/i18n/orders-vi';
 import { KNOWN, cashierError } from '../src/model/sale/errors';
 import { minus, quickCash, readMoney, readQty, showMoney, sum } from '../src/model/sale/money';
+import { askChanges, askForm } from '../src/model/settings/method-ask';
 import { commandOf } from '../src/model/sale/shortcut';
-import { balanceOf, cashParts, chosenPay, initialSplit, payKeyOf, payLocked, payMethods, remaining, splitMethods, transferChoice, setAmount, splitIssue, splitParts, toggleRow, type SplitRow } from '../src/model/sale/split';
+import { askFirst, balanceOf, cashParts, chosenPay, initialSplit, payKeyOf, payLocked, payMethods, remaining, splitMethods, transferChoice, setAmount, splitIssue, splitParts, toggleRow, type SplitRow } from '../src/model/sale/split';
 
 const saleVi = { ...vn.saleVi, ...browseVi, ...ordersVi, ...manualVi, ...qrVi, ...shiftVi, ...shellVi, ...lookupVi, ...decimalVi, ...promoVi, ...returnsVi, ...exchangeVi, ...fundVi, ...transferVi, ...stockMoveVi, ...extrasVi, ...billZVi, ...customerVi, ...verifyVi, ...pointsVi, ...voucherVi };
 const saleEn = { ...en.saleEn, ...browseEn, ...ordersEn, ...manualEn, ...qrEn, ...shiftEn, ...shellEn, ...lookupEn, ...decimalEn, ...promoEn, ...returnsEn, ...exchangeEn, ...fundEn, ...transferEn, ...stockMoveEn, ...extrasEn, ...billZEn, ...customerEn, ...verifyEn, ...pointsEn, ...voucherEn };
 const vi = { locale: 'vi' };
 const VND = '430000';
+
+describe('L1-HOI-HINH-THUC hỏi lại trước khi chọn hình thức', () => {
+  const ck = (r: SplitRow) => r.method === 'CK';
+  it('hộp mở thẳng vào hình thức có câu hỏi thì chưa tick, chờ trả lời; đồng ý thì nhận cả tổng; hình thức khác thì mở như cũ', () => {
+    const o = askFirst(initialSplit(VND, 'CK'), ck);
+    expect([o.asking, o.rows.some((r) => r.active)]).toEqual([1, false]);
+    expect(toggleRow(o.rows, 1, VND, 'CK')).toEqual(initialSplit(VND, 'CK'));
+    expect(askFirst(initialSplit(VND, 'POS'), ck)).toEqual({ rows: initialSplit(VND, 'POS'), asking: null });
+  });
+  it('màn thiết lập chỉ gửi câu vừa đổi, bỏ trống là xoá câu', () => {
+    const now = askForm({ CK: 'Công ty tổng?' });
+    expect([askChanges(now, now), askChanges(now, { ...now, POS: ' Thẻ ai? ' }), askChanges(now, { ...now, CK: ' ' })]).toEqual([null, { POS: 'Thẻ ai?' }, { CK: '' }]);
+  });
+});
 
 describe('P3-2 tiền trên màn', () => {
   it('đọc số người dùng gõ; chữ và số âm không đọc', () => {

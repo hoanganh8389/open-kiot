@@ -4,10 +4,10 @@ id: retail.promotion
 title: Khuyến mại, combo và mã giảm giá tại quầy
 intent: Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, giảm bao nhiêu ở từng dòng, tặng mấy món; hai chương trình không giảm chồng lên nhau và quà không vượt mức hay vượt tồn.
 keywords: [khuyến mại, promotion, combo, mã giảm giá, voucher, quà tặng, mua X tặng Y]
-version: 0.10.0
+version: 0.11.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: c0ee75ba91167aec21cb69df4c7270ded4a7cdf1
+commit: 3b620646c9ebf199bdc92ee322fd0f672d6ff325
 updated: 2026-12-28
 origin: retrospective
 spec: proposed
@@ -41,6 +41,12 @@ contributors: [gh:H-Joyy]
 <!-- [2026-12-28 05:04 PM Johnny Chu - Chu Hoàng Anh] L1-LUOT-KM — đọc lại và ghim 56c0e2d5e: gộp nhánh tích hợp, luật không đổi -->
 
 <!-- [2026-12-28 05:47 PM Johnny Chu - Chu Hoàng Anh] L1-TIEN-SHIP — đọc lại và ghim 79c6fecaf: gộp hai nhánh cùng ghim, luật hai bên đủ -->
+
+<!-- [2026-12-28 07:22 PM Johnny Chu - Chu Hoàng Anh] L1-CHON-QUA — đọc lại và ghim fe7c163ef: thêm R33 số món khách chọn; luật cũ không đổi, chương trình không khai thì như trước -->
+
+<!-- [2026-12-28 07:26 PM Johnny Chu - Chu Hoàng Anh] L1-CHON-QUA — đọc lại và ghim 555155a85: gộp nền lô 4: luật không đổi -->
+
+<!-- [2026-12-28 07:43 PM Johnny Chu - Chu Hoàng Anh] L1-HOI-HINH-THUC — đọc lại và ghim 57b50d4fa: chỉ đổi chữ nút Mã giảm giá · điểm -->
 
 # Silk — Khuyến mại, combo và mã giảm giá tại quầy
 
@@ -84,6 +90,7 @@ Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, gi�
 | R30 | Báo giá nêu mọi chương trình đang chạy ở cửa hàng, đúng kênh, mà giỏ không áp được, kèm một lý do; chương trình của cửa hàng hay kênh khác và mã phải nhập thì không nêu. Màn bán ẩn sẵn phần này, bấm mới hiện | `packages/retail-kernel/src/promo/skipped.ts#skippedPrograms` · `apps/web/src/view/sale/PromoSheet.tsx#PromoSheet` |
 | R31 | Quà thu ngân đang chọn mà vừa hết tồn thì chưa thu tiền được cho tới khi thu ngân tự bỏ dòng đó | `apps/web/src/model/sale/promo.ts#goneGifts` |
 | R32 | Chương trình có thể khai hạn mức lượt cho mỗi cửa hàng, riêng từng cửa hàng và mỗi khách; một lượt là một đơn có áp, đơn chờ tiền có tính, đơn huỷ hoặc trả hết thì trả lại lượt; hết lượt thì báo giá nêu rõ đã dùng bao nhiêu và máy chủ không nhận đơn còn áp chương trình đó | `apps/api/src/khuyen-mai/luot.ts#quotasAt` · `apps/api/src/khuyen-mai/luot.ts#assertQuota` |
+| R33 | Nhóm quà khai "khách chọn N món" chỉ cho quà khi đã chọn đủ N; chưa đủ thì chưa có dòng quà và chưa thu tiền được; chọn thêm thì thay món chọn sớm nhất. Món còn tồn ít hơn N thì chọn hết món còn tồn là đủ. Cả nhóm là một lần quyền lợi của kho quà chung. Chương trình không khai N thì tính như 1, kết quả không đổi | `packages/retail-kernel/src/promo/select.ts#giftsNeeded` · `packages/retail-kernel/src/promo/gifts.ts#buildGifts` · `apps/web/src/model/sale/promo.ts#toggled` |
 
 ## Khác biệt đã biết
 
@@ -102,6 +109,8 @@ Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, gi�
 - Ưu đãi theo hạng: POS cộng các dòng khai trùng một hạng, Kiot không cho khai trùng. Số điểm chỉ để hiện, không vào sổ điểm; ở POS số này cũng không được ghi vào đâu.
 <!-- [2026-12-28 01:58 AM Johnny Chu - Chu Hoàng Anh] L3-BAN-CHUONG-TRINH -->
 - Bản chương trình: POS gửi tham chiếu sang Kế toán và chỉ cảnh báo khi lệch; Kiot tính lại ở máy chủ, lệch thì từ chối và báo giá lại, bản đã áp ghi trên đơn. Không gửi sang Kế toán vì chương trình của Kiot chưa có trong sổ chính sách bên đó: mọi đơn sẽ bị IN-POL-001, bật kiểm chặt thì bị giữ chờ duyệt (open-ketoan@e387cf7f4:packages/kernel/src/modules/intake/policy-check.ts).
+<!-- [2026-12-28 07:19 PM Johnny Chu - Chu Hoàng Anh] L1-CHON-QUA -->
+- Quà lựa chọn: ở POS nhóm đủ món mới hiện dòng quà và Kế toán tính; Kiot tính ở máy chủ của mình. Khi quà gần hết, POS để nhóm treo; Kiot hạ số phải chọn về số món còn tồn.
 
 ## Ghi công
 
@@ -117,6 +126,7 @@ Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, gi�
 
 ## Lịch sử
 
+- 2026-12-28: 0.11.0, thêm R33 (L1-CHON-QUA) từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586.
 - 2026-12-28: 0.10.0, thêm R32 (L1-LUOT-KM).
 - 2026-12-28: 0.9.0, gộp R29–R31 (L1-LY-DO-QUA, L1-BANG-KM) từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586 lên trên R26–R28.
 - 2026-12-28: 0.8.0, thêm R28 — hồi cứu (retrospective) từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586:react/packages/pos-core/src/promo/policyRefs.ts:21-60; không tính là bằng chứng native (UIU-05b). Ghim lại `084ea8c67`.
@@ -223,6 +233,12 @@ Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, gi�
 | R32 | positive | `apps/api/test/luot-km.test.ts` | mỗi khách một lần ở mọi cửa hàng; khách khác và khách lẻ không bị giới hạn |
 | R32 | check | `apps/web/e2e/han-muc.e2e.ts` | chương trình hết lượt ở cửa hàng: báo rõ đã dùng bao nhiêu, F7 không mở hộp tiền; lượt cuối vừa bị quầy khác lấy lúc hộp tiền đang mở thì đơn không tạo; bỏ chương trình rồi bán được |
 | R27 | check | `packages/retail-kernel/test/promo-bang.test.ts` | chương trình dành cho hạng thành viên: khách ngoài hạng hoặc khách lẻ thì không áp và nêu lý do; đúng hạng thì áp, không nêu |
+| R33 | positive | `packages/retail-kernel/test/promo-qua.test.ts` | chưa đủ món thì chưa có quà nào; đủ thì tặng cả; chọn quá thì chỉ lấy đủ số |
+| R33 | limit | `packages/retail-kernel/test/promo-qua.test.ts` | còn ít món có tồn hơn số phải chọn thì chọn hết món còn tồn là đủ |
+| R33 | limit | `packages/retail-kernel/test/promo-qua.test.ts` | kho quà chung: cả nhóm N món chỉ tiêu một lần quyền lợi |
+| R33 | negative | `packages/retail-kernel/test/promo-qua.test.ts` | chương trình cũ không khai choose: kết quả y như trước, và y như khai 1 |
+| R33 | detects | `apps/web/e2e/chon-qua.e2e.ts` | khách chọn 2 trong 3 quà: chưa đủ thì chưa thu tiền được và chưa có dòng quà; chọn món thứ ba thì thay món chọn sớm nhất; đơn lưu đúng hai quà |
+| R33 | positive | `apps/api/test/khuyen-mai-chon.test.ts` | khách chọn 2 trong 3 quà: chưa đủ thì chưa có quà, đủ thì cả hai trừ tồn; khai số chọn sai thì không lưu; chương trình không khai thì câu trả lời không thêm trường |
 
 ## Nguồn
 

@@ -48,4 +48,23 @@ describe('L4-MAN-NKCK báo cáo chuyển kho nội bộ', () => {
     expect((await bc('ql1', { page: '2' }))).toMatchObject({ total: 51, page: 2, totals: { lines: 1, amount: '100000' } }); expect((await bc('ql1', { page: '9' })).page).toBe(1);
     expect((await k.goi('tn3', 'GET', `${P}/bao-cao?chi_nhanh=CN1`)).statusCode).toBe(403); expect((await bc('tn3', { from: day(-9) }, 'CN3')).rows).toEqual([]);
   });
+
+  it('chi tiết phiếu: giá trị theo giá bán ở kho gửi, khớp báo cáo; chứng từ là đề nghị, phiếu gốc hoặc lập trực tiếp; có dòng chưa có giá thì không báo tổng', async () => {
+    const xem = async (ref: string, ten = 'ql1') => { const p = await k.ok(k.goi(ten, 'GET', `${P}/phieu/${ref}`)); return [p.total_amount, p.source]; };
+    const Z = await k.hang('ql', `Z${k.RUN}`, K1, '10'); await k.ok(k.goi('ql', 'POST', '/kiot/gia', { item_id: Z, unit: 'Chai', kho: K2, gia: '70000' }));
+    const di = await lap({ lines: [{ line_key: 'a', item_id: X, qty: '1.5' }, { line_key: 'b', item_id: Z, qty: '3' }] }), no = (await k.ok(k.goi('ql1', 'GET', `${P}/phieu/${di}`))).transfer_no;
+    expect(await xem(di)).toEqual(['450000', { kind: 'direct', no: '' }]); expect(await xem(di, 'tn2')).toEqual(['450000', { kind: 'direct', no: '' }]);
+    expect((await bc('ql1')).rows.filter((r) => r.transfer_ref === di).reduce((a, r) => a + Number(r.amount), 0)).toBe(450000);
+    await buoc('tn2', 'nhan', di);
+    // phiếu trả đi từ kho nhận nên lấy giá của kho nhận
+    const tra = await k.ok(k.goi('tn2', 'POST', `${P}/tra`, { transfer_ref: di, lines: [{ line_key: 'b', qty: '1' }], note: 'sai mẫu' }));
+    expect(await xem(tra.transfer_ref, 'ql')).toEqual(['70000', { kind: 'return', no }]);
+    const dn = await k.ok(k.goi('ql1', 'POST', '/kiot/de-nghi-chuyen', { to_chi_nhanh: 'CN2', lines: [{ line_key: 'a', item_id: X, qty: '2' }] }));
+    const duyet = await k.ok(k.goi('ql', 'POST', '/kiot/de-nghi-chuyen/duyet', { request_ref: dn.request_ref }));
+    expect(await xem(duyet.transfer.transfer_ref)).toEqual(['200000', { kind: 'request', no: dn.request_no }]);
+    const g = await k.ok(k.goi('ql', 'POST', '/catalog/item', { code: `G${k.RUN}`, name: 'Hàng chưa có giá', uom: 'Chai' })), G = String(g.item_id ?? g.id);
+    await k.ok(k.goi('ql', 'POST', '/kiot/hang-ban', { item_id: G, tax_code: 'R08' }));
+    const chua = await lap({ mode: 'draft', lines: [{ line_key: 'a', item_id: X, qty: '1' }, { line_key: 'b', item_id: G, qty: '1' }] }); expect((await xem(chua))[0]).toBeNull();
+    await buoc('ql1', 'huy', chua); await buoc('ql', 'huy', tra.transfer_ref); await buoc('ql', 'huy', duyet.transfer.transfer_ref); await buoc('ql1', 'huy', di);
+  });
 });

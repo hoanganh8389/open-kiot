@@ -4,10 +4,11 @@
 import { sql } from 'kysely';
 import { z } from 'zod';
 import { defineAction } from '@bizcity/platform/core/actions';
-import { fromScaled, SCALE, toScaled, transferLabel, unitPriceOf, wholeDong, type TransferStatus } from '@open-kiot/retail-kernel';
+import { fromScaled, SCALE, toScaled, transferLabel, type TransferStatus } from '@open-kiot/retail-kernel';
 import { loadItemHeads, type Tx } from '../ban-hang/nap.js';
 import { fundBranch, today } from '../quy/nap.js';
 import { loRa } from '../ton-kho/lo-dong.js';
+import { tienDong } from './gia-tri.js';
 import { qty } from './nap.js';
 
 const DAY = z.string().regex(/^\d{4}-\d{2}-\d{2}$/), PAGE = 50;
@@ -40,7 +41,7 @@ export const chuyenKhoBaoCaoAction = defineAction({
     for (const kho of new Set(phieu.map((p) => p.from_kho))) { const o = new Set(phieu.filter((p) => p.from_kho === kho).map((p) => p.id)); gia.set(kho, await loadItemHeads(tx, t, dong.filter((d) => o.has(d.transfer_id)).map((d) => d.item_id), kho)); }
     let q = 0n, a = 0n;
     const rows = phieu.flatMap((p) => dong.filter((d) => d.transfer_id === p.id).map((d) => {
-      const h = gia.get(p.from_kho)!.get(d.item_id), price = wholeDong(h ? unitPriceOf(h, d.unit) : null), n = toScaled(d.qty_base, SCALE.qty), tien = (n * BigInt(price) + 5_000n) / 10_000n, l = transferLabel(p.status, p.direction);
+      const { price, tien } = tienDong(gia.get(p.from_kho)!.get(d.item_id), d.unit, d.qty_base), n = toScaled(d.qty_base, SCALE.qty), l = transferLabel(p.status, p.direction);
       q += n; a += tien;
       return { transfer_ref: p.transfer_ref, transfer_no: p.transfer_no, request_no: p.request_no, doc_date: p.doc_date, direction: p.direction, partner_branch: p.direction === 'in' ? p.from_branch : p.to_branch, partner_kho: p.direction === 'in' ? p.from_kho : p.to_kho,
         item_id: d.item_id, sku: d.sku, name: d.name, unit: d.unit, qty_base: qty(d.qty_base), price, amount: String(tien), ...(d.lot_no ? { lot_no: d.lot_no, exp_date: d.exp_date } : {}), doc_note: p.note, note: d.note, status: p.status, status_label: l.label, tone: l.tone };

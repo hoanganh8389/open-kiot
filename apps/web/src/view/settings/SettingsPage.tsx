@@ -25,6 +25,7 @@ import { GiftTaxSection, OnlineSection, ShipSection } from './SaleSwitchSection'
 import { VoucherSection } from '../voucher/VoucherSection';
 import { PaperSection } from '../voucher/PaperSection';
 import { LoyaltySection } from '../loyalty/LoyaltySection';
+import { MethodAskSection } from './MethodAskSection';
 import { PromoSection } from '../promo-admin/PromoSection';
 import { SaleSourceSection } from '../sale-source/SaleSourceSection';
 import { SaleWindowSection } from './SaleWindowSection';
@@ -47,6 +48,7 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['voucher-giay', 'vg_title', PaperSection],
   ['tich-diem', 'la_title', LoyaltySection],
   ['nguon-ban', 'nb_title', SaleSourceSection],
+  ['hoi-hinh-thuc', 'ma_title', MethodAskSection],
   ['tien-ship', 'sh_title', ShipSection],
   ['don-online', 'oo_title', OnlineSection],
   ['khung-gio', 'sw_title', SaleWindowSection],

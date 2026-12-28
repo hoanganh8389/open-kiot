@@ -113,7 +113,7 @@ export function computePromotions(input: PromoInput): PromoOutcome {
   return {
     rows: rows.map((r) => ({ key: r.key, programId: r.programId, code: r.code, name: r.name, type: r.type, sku: r.sku, unit: r.unit, giftQty: r.giftQty, ...(r.stock === null ? {} : { giftStock: r.stock.toString() }),
       ...(r.type === 'discount' ? rowPrice(r.sku, evaluated[r.order]!.bySku.get(r.sku) ?? 0n, lines) : {}),
-      ...(r.choiceGroup !== undefined ? { choiceGroup: r.choiceGroup } : {}), selected: selected.has(r.key), blocked: blockedReason(r, selected, rows) })),
+      ...(r.choiceGroup !== undefined ? { choiceGroup: r.choiceGroup, ...(r.choose ? { choose: r.choose } : {}) } : {}), selected: selected.has(r.key), blocked: blockedReason(r, selected, rows) })),
     selected: rows.filter((r) => selected.has(r.key)).map((r) => r.key),
     applied: applied.map((e) => ({ programId: e.program.id, code: e.program.code, name: e.program.name, viaCoupon: e.viaCoupon, discount: roundDong(e.discount).toString(), ...(e.points ? { points: e.points } : {}) })),
     couponErrors,

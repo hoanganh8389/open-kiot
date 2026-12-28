@@ -24,8 +24,8 @@ export interface PercentRule extends UnitRef, LotRule {
 }
 export interface BuyRef extends UnitRef { qty: string }
 export interface GiftRef extends UnitRef { qty: number }
-export interface BuyGetRule extends LotRule { type: 'buy_get'; buy: readonly BuyRef[]; gifts: readonly GiftRef[] }
-export interface OrderGiftRule extends LotRule { type: 'order_gift'; gifts: readonly GiftRef[] }
+export interface BuyGetRule extends LotRule { type: 'buy_get'; buy: readonly BuyRef[]; gifts: readonly GiftRef[]; /** Khách chọn mấy món trong các quà; không khai = 1. */ choose?: number }
+export interface OrderGiftRule extends LotRule { type: 'order_gift'; gifts: readonly GiftRef[]; choose?: number }
 export interface CheapestFreeRule { type: 'cheapest_free'; skus: readonly string[]; required: number; giftQty: number }
 export interface PoolComboRule { type: 'pool_combo'; skus: readonly string[]; tiers: readonly { minQty: number; pct: string }[]; comboPct?: string; minDistinct?: number }
 // [2026-12-27 02:28 PM Johnny Chu - Chu Hoàng Anh] L2-KM3 — một bộ = các mã + số lượng + giá trọn bộ (gồm VAT); một chương trình có nhiều bộ, xét theo thứ tự khai
@@ -122,8 +122,10 @@ export interface PromoRow {
   sku: string;
   unit: string;
   giftQty: string;
-  /** Nhóm "chọn 1 trong": các dòng cùng khoá chỉ chọn được một. */
+  /** Nhóm quà phải chọn: các dòng cùng khoá chọn đúng `choose` dòng. */
   choiceGroup?: string;
+  /** Nhóm phải chọn đủ mấy món mới có quà; không có = 1. */
+  choose?: number;
   selected: boolean;
   blocked: '' | 'out_of_stock' | 'conflict';
   /** Dòng quà: tồn theo ĐVT của quà; không biết tồn thì không có. */

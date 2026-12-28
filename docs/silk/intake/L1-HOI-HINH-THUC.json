@@ -1,0 +1,40 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-HOI-HINH-THUC",
+  "ref": "L1-HOI-HINH-THUC",
+  "target_branch": "main",
+  "base_sha": "f2428c7f32999b49f1b0f5c90936f94b343d0758",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "chia tiền nhiều hình thức thanh toán ở quầy",
+      "status": "OK",
+      "ids": [
+        "retail.sell-on-credit",
+        "retail.book-close"
+      ],
+      "result_digest": "sha256:876e0912be601979525f290a5902222e5990822ec8e2f5e7d7dd30b41e71e523",
+      "at": "2026-12-28T12:24:45.458Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "chia tiền nhiều hình thức thanh toán ở quầy",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:24:45.458Z"
+    },
+    {
+      "op": "library.search",
+      "query": "chia tiền nhiều hình thức thanh toán ở quầy",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:24:45.458Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  }
+}

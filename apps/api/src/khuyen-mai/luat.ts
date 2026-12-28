@@ -14,6 +14,9 @@ const N = z.number().int().min(1).max(100000);
 const unit = z.string().min(1).max(20).optional();
 const items = z.array(ITEM).min(1).max(500), gifts = z.array(z.object({ item_id: ITEM, unit, qty: N })).min(1).max(50);
 
+// [2026-12-28 07:05 PM Johnny Chu - Chu Hoàng Anh] L1-CHON-QUA — quà lựa chọn: khách chọn mấy món trong các quà; không khai = 1
+const choose = z.number().int().min(1).max(49).optional();
+
 // [2026-12-27 06:22 PM Johnny Chu - Chu Hoàng Anh] L2-KM5 — chỉ phần hàng thuộc lô khớp được đếm và được giảm: hạn còn tối đa N ngày, tháng / năm hạn dùng, số lô; khai nhiều thì phải khớp cả
 const lots = z.object({ exp_within_days: z.number().int().min(0).max(3650).optional(), exp_month: z.string().regex(/^(19\d{2}|20\d{2}|2100)-(0[1-9]|1[0-2])$/, 'Tháng hạn dùng dạng YYYY-MM').optional(), exp_year: z.string().regex(/^(19\d{2}|20\d{2}|2100)$/, 'Năm hạn dùng dạng YYYY').optional(),
   lot_nos: z.array(z.string().trim().min(1).max(64)).min(1).max(50).optional() }).refine((f) => Object.values(f).some((v) => v !== undefined), 'Lọc lô phải có ít nhất một tiêu chí').optional();
@@ -21,8 +24,8 @@ const lots = z.object({ exp_within_days: z.number().int().min(0).max(3650).optio
 const fixedPrice = z.object({ type: z.literal('fixed_price'), item_id: ITEM, unit, price: POS_MONEY, min_qty: N.optional(), lots });
 const percent = z.object({ type: z.literal('percent'), item_id: ITEM, unit, pct: PCT.optional(), amount: POS_MONEY.optional(), min_qty: N.optional(), max_discount: MONEY.optional(), max_mode: z.enum(['line', 'unit']).optional(), lots })
   .refine((r) => (r.pct === undefined) !== (r.amount === undefined), 'Khai đúng một trong hai: pct hoặc amount');
-const buyGet = z.object({ type: z.literal('buy_get'), buy: z.array(z.object({ item_id: ITEM, unit, qty: QTY })).min(1).max(100), gifts, lots });
-const orderGift = z.object({ type: z.literal('order_gift'), gifts, lots });
+const buyGet = z.object({ type: z.literal('buy_get'), buy: z.array(z.object({ item_id: ITEM, unit, qty: QTY })).min(1).max(100), gifts, choose, lots });
+const orderGift = z.object({ type: z.literal('order_gift'), gifts, choose, lots });
 const cheapest = z.object({ type: z.literal('cheapest_free'), items, required: N, gift_qty: N });
 const pool = z.object({ type: z.literal('pool_combo'), items, tiers: z.array(z.object({ min_qty: N, pct: PCT })).max(20), combo_pct: PCT.optional(), min_distinct: N.optional() })
   .refine((r) => r.tiers.length > 0 || r.combo_pct !== undefined, 'Khai bậc giảm hoặc combo_pct');
@@ -67,6 +70,7 @@ const RULES_OF: Record<PromoKind, readonly RuleIn['type'][]> = {
 export function ruleMismatch(kind: PromoKind, rules: readonly RuleIn[]): string | null {
   const odd = rules.find((r) => !RULES_OF[kind].includes(r.type));
   if (odd) return `Chương trình loại ${kind} không nhận luật ${odd.type}`;
+  if (rules.some((r) => 'gifts' in r && r.choose !== undefined && r.choose > 1 && r.choose >= r.gifts.length)) return 'Số món khách chọn phải ít hơn số quà đã khai';
   const codes = rules.flatMap((r) => (r.type === 'bundle' ? [r.code] : []));
   if (new Set(codes).size !== codes.length) return 'Mã bộ bị trùng trong chương trình';
   const byItem = new Map<string, Set<string>>();

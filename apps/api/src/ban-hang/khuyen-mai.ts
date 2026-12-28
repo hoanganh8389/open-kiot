@@ -36,7 +36,7 @@ const part = z.object({ line_key: z.string(), qty: z.string(), gross: z.string()
 export const bundlesOut = z.object({ groups: z.array(z.object({ program_id: z.string(), code: z.string(), name: z.string(), times: z.number(), parts: z.array(part) })), rest: z.array(part) });
 export const promoOut = z.object({
   rows: z.array(z.object({ key: z.string(), program_id: z.string(), code: z.string(), name: z.string(), type: z.enum(['discount', 'gift', 'cheapest', 'bundle']), sku: z.string(), item_name: z.string(), unit: z.string(), gift_qty: z.string(),
-    choice_group: z.string().nullable(), selected: z.boolean(), blocked: z.enum(['', 'out_of_stock', 'conflict']),
+    choice_group: z.string().nullable(), /** Nhóm phải chọn đủ mấy món; không có = 1. */ choose: z.number().optional(), selected: z.boolean(), blocked: z.enum(['', 'out_of_stock', 'conflict']),
     /** Tồn của quà theo ĐVT quà; giá đang bán và giá sau khuyến mại của dòng giảm giá (L1-BANG-KM). */ gift_stock: z.string().nullable(), list_price: z.string().nullable(), promo_price: z.string().nullable(),
     /** Mặt hàng của dòng và ĐVT quà bằng mấy ĐVT nhỏ nhất, để chuyển hàng sang kho quà (L2-KHO-QUA-BAN). */ item_id: z.string(), gift_ratio: z.string() })),
   selected: z.array(z.string()),
@@ -132,7 +132,7 @@ export const quoteBundles = (q: Quote, p: PromoResult | null) => viewBundles(q.l
 export function viewPromo(p: PromoResult): z.infer<typeof promoOut> {
   const name = new Map([...p.items.values()].map((i) => [i.sku, i.name])), goc = new Map([...p.items.values()].map((i) => [i.sku, i.units[0]?.unit ?? ''])), o = p.outcome, bySku = new Map([...p.items.values()].map((i) => [i.sku, i])), lineOf = new Map(p.uses.filter((u) => u.giftKey !== '').map((u) => [u.giftKey, u.lineKey]));
   return {
-    rows: o.rows.map((r) => ({ key: r.key, program_id: r.programId, code: r.code, name: r.name, type: r.type, sku: r.sku, item_name: name.get(r.sku) ?? '', unit: r.unit || (goc.get(r.sku) ?? ''), gift_qty: r.giftQty, choice_group: r.choiceGroup ?? null, selected: r.selected, blocked: r.blocked, gift_stock: r.giftStock ?? null, list_price: r.listPrice ?? null, promo_price: r.promoPrice ?? null,
+    rows: o.rows.map((r) => ({ key: r.key, program_id: r.programId, code: r.code, name: r.name, type: r.type, sku: r.sku, item_name: name.get(r.sku) ?? '', unit: r.unit || (goc.get(r.sku) ?? ''), gift_qty: r.giftQty, choice_group: r.choiceGroup ?? null, ...(r.choose ? { choose: r.choose } : {}), selected: r.selected, blocked: r.blocked, gift_stock: r.giftStock ?? null, list_price: r.listPrice ?? null, promo_price: r.promoPrice ?? null,
       item_id: bySku.get(r.sku)?.itemId ?? '', gift_ratio: bySku.get(r.sku)?.units.find((u) => u.unit === r.unit)?.ratio ?? '1' })),
     selected: o.selected, applied: o.applied.map((a) => ({ program_id: a.programId, code: a.code, name: a.name, via_coupon: a.viaCoupon, discount: a.discount, ...(a.points === undefined ? {} : { points: a.points }) })),
     coupon_errors: Object.entries({ ...o.couponErrors, ...p.voucherErrors }).map(([coupon, e]) => ({ coupon, code: e.code, message: e.message })),

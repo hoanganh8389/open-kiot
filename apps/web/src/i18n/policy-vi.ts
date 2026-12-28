@@ -38,7 +38,7 @@ export const policyVi = {
   cs_n_lines: '{n} mức',
   cs_buy: 'Mua {what}',
   cs_give: 'Tặng {what}',
-  cs_give_one: 'Tặng chọn 1 trong: {what}',
+  cs_give_one: 'Tặng chọn {n} trong: {what}',
   cs_no_end: 'Không thời hạn',
   cs_open_end: 'không hạn',
   cs_ends: 'đến {day} · còn {n} ngày',

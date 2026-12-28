@@ -70,3 +70,38 @@ describe('số quà cuối cùng', () => {
     expect(gifts(run(two.map((p) => ({ ...p, giftPool: { shared: false, key: p.id } })), big))).toEqual([['LY', '3', ''], ['QUA', '3', '']]);
   });
 });
+
+// [2026-12-28 07:09 PM Johnny Chu - Chu Hoàng Anh] L1-CHON-QUA — khách chọn N món trong một nhóm quà (open-pos@104b3075:react/src/features/promotions/PromotionPanel.tsx:67)
+describe('quà khách chọn N món', () => {
+  const BA = [{ sku: 'QUA', qty: 1 }, { sku: 'LY', qty: 2 }, { sku: 'BUT', qty: 1 }], lines = [ln('a', 'SUA', '3', '100000')], K = { QUA: 'gift:1.0.SUA:0:QUA', LY: 'gift:1.0.SUA:1:LY', BUT: 'gift:1.0.SUA:2:BUT' };
+  const mua = (choose?: number, over: Partial<PromoProgram> = {}) => pg('1', 'buy_get', [{ type: 'buy_get', buy: [{ sku: 'SUA', qty: '1' }], gifts: BA, ...(choose === undefined ? {} : { choose }) }], over);
+  const don = (choose?: number, over: Partial<PromoProgram> = {}) => pg('1', 'order_gift', [{ type: 'order_gift', gifts: BA, ...(choose === undefined ? {} : { choose }) }], { conditions: { minOrderTotal: '100000' }, ...over });
+  it('chưa đủ món thì chưa có quà nào; đủ thì tặng cả; chọn quá thì chỉ lấy đủ số', () => {
+    const at = (...selected: string[]) => run([mua(2)], lines, { selected });
+    expect([gifts(at(K.LY)), at(K.LY).selected, at(K.LY).rows.map((r) => r.choose)]).toEqual([[], [K.LY], [2, 2, 2]]);
+    expect(gifts(at(K.QUA, K.BUT))).toEqual([['QUA', '3', ''], ['BUT', '3', '']]);
+    expect(at(K.QUA, K.LY, K.BUT).selected).toHaveLength(2);
+  });
+  it('còn ít món có tồn hơn số phải chọn thì chọn hết món còn tồn là đủ', () => {
+    const o = run([mua(2)], lines, { selected: [K.LY] }, { QUA: '0', BUT: '0' });
+    expect([gifts(o), o.rows.map((r) => r.choose)]).toEqual([[['LY', '6', '']], [undefined, undefined, undefined]]);
+  });
+  it('kho quà chung: cả nhóm N món chỉ tiêu một lần quyền lợi', () => {
+    const o = (p: PromoProgram, keys: string[]) => gifts(run([p], lines, { selected: keys }));
+    expect(o(don(2), ['gift:1.0:0:QUA', 'gift:1.0:2:BUT'])).toEqual([['QUA', '3', ''], ['BUT', '3', '']]);
+    expect(o(mua(2, { giftPool: { shared: true, key: 'k' } }), [K.QUA, K.LY])).toEqual([['QUA', '3', ''], ['LY', '6', '']]);
+  });
+  it('chương trình cũ không khai choose: kết quả y như trước, và y như khai 1', () => {
+    const cu = (p: PromoProgram, keys: string[]) => run([p], lines, { selected: keys }, { QUA: '2', LY: '50', BUT: '0' });
+    const dong = (key: string, sku: string, giftQty: string, group: string, giftStock: string, selected: boolean, blocked: string) => ({ key, programId: '1', code: 'KM-1', name: 'KM 1', type: 'gift', sku, unit: '', giftQty, giftStock, choiceGroup: group, selected, blocked });
+    for (const c of [undefined, 1]) {
+      const o = cu(mua(c), Object.values(K));
+      expect(o.rows).toStrictEqual([dong(K.LY, 'LY', '6', '1.0.SUA', '50', true, ''), dong(K.QUA, 'QUA', '3', '1.0.SUA', '2', false, ''), dong(K.BUT, 'BUT', '3', '1.0.SUA', '0', false, 'out_of_stock')]);
+      expect([o.selected, o.applied]).toStrictEqual([[K.LY], [{ programId: '1', code: 'KM-1', name: 'KM 1', viaCoupon: false, discount: '0' }]]);
+      expect(o.gifts).toStrictEqual([{ key: K.LY, programId: '1', sku: 'LY', unit: '', unitRatio: '1', qty: '6', entitled: '6', buySku: 'SUA' }]);
+      expect(gifts(cu(don(c), ['gift:1.0:0:QUA']))).toEqual([['QUA', '2', 'stock']]);
+      expect(cu(mua(c), [])).toMatchObject({ selected: [], applied: [], gifts: [] });
+    }
+    for (const keys of [[], [K.QUA], [K.LY], [K.QUA, K.LY]]) expect(cu(mua(1), keys)).toStrictEqual(cu(mua(), keys));
+  });
+});

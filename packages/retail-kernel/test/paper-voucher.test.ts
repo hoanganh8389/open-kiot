@@ -31,4 +31,10 @@ describe('voucher giấy có mệnh giá', () => {
     expect(settlePayments('97000', [p(V20.code, '60000'), p(V37.code, '37000')])).toMatchObject({ paidTotal: '97000', change: '0' });
     expect([ma(() => settlePayments('40000', [p('20K', '20000'), p('20K', '20000')])), ma(() => settlePayments('100000', [p('20K', '60000'), p('37K', '37000')]))]).toEqual(['PAYMENT_METHOD_DUPLICATE', 'PAYMENT_MISMATCH']);
   });
+  // [2026-12-28 07:52 PM Johnny Chu - Chu Hoàng Anh] L2-CA-DON-ONLINE
+  it('chia tiền: số 0, số âm, lẻ dưới một đồng, hai phần QR đều bị từ chối, kể cả khi cộng lại vừa đúng tổng', () => {
+    const p = (method: string, amount: string, tendered?: string): PaymentInput => ({ method, amount, ...(tendered ? { tendered } : {}) }), thu = (...x: PaymentInput[]) => ma(() => settlePayments('100000', x));
+    expect([thu(p('TM', '100000'), p('CK', '0')), thu(p('TM', '110000'), p('CK', '-10000')), thu(p('TM', '50000.50'), p('CK', '49999.50')), thu(p('TM', '100000', '100000.50'))]).toEqual(Array(4).fill('PAYMENT_AMOUNT_INVALID'));
+    expect([thu(p('QR', '60000'), p('QR', '40000')), thu(p('TM', '60000.00'), p('QR', '40000')), ma(() => settlePayments('100000', [p('TM', '50000.50')], '49999.50'))]).toEqual(['PAYMENT_METHOD_DUPLICATE', 'được', 'PAYMENT_AMOUNT_INVALID']);
+  });
 });

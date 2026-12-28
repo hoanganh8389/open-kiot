@@ -8,7 +8,7 @@ import { Btn } from '@bizcity/web-shell/ui-kit';
 import { useSend } from '../../controller/useSend';
 import { sendNote } from '../send-note';
 import type { StockTransfers } from '../../controller/stock/useStockTransfers';
-import { readQty, showQty, type Fmt } from '../../model/sale/money';
+import { readQty, showMoney, showQty, type Fmt } from '../../model/sale/money';
 import { cannotShip, countReceipt, labelFor, placeOf, sideOf, stepsOf } from '../../model/stock/flow';
 import type { Ticket, TicketLine } from '../../model/stock/transfer-api';
 import { askWith, type Ask } from './AskSheet';
@@ -39,6 +39,7 @@ export function TicketPart({ v, p, onAsk, t, f }: { v: StockTransfers; p: Ticket
     <section className="ks-card ks-wide" aria-label={t('ck_ticket_title')}>
       <h2>{t('ck_ticket_title')}</h2>
       <Facts rows={[[t('ck_ticket'), p.transfer_no], [t('ck_date'), date(p.doc_date, f)], [t('ck_from'), placeOf(p.from_branch, p.from_kho)], [t('ck_to'), placeOf(p.to_branch, p.to_kho)], [t('ck_line_count'), String(p.lines.length)], [t('ck_total'), showQty(p.total_qty, f)],
+        [t('ck_value'), p.total_amount === null ? '' : `${showMoney(p.total_amount, f)}đ`], [t('ck_source'), t(`ck_source_${p.source.kind}`, { no: p.source.no })],
         ...(p.close_reason ? [[t('ck_close_reason'), p.close_reason]] as [string, string][] : [])]} />
       <p><b data-tone={tone} data-testid="ck-status">{label}</b> <small>{t(`ck_hint_${p.status}_${side}`)}</small></p>
       <div className="ks-lines"><table>

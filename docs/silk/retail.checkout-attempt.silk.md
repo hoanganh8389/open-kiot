@@ -4,10 +4,10 @@ id: retail.checkout-attempt
 title: Một ý định trả tiền ở màn bán
 intent: Mỗi lần thu ngân xác nhận trả tiền là một ý định có một khoá và một nội dung; màn bán giữ nguyên cả hai qua mất mạng, hết giờ, tải lại trang cho tới khi máy chủ trả lời dứt khoát, để không bán trùng và không mất đơn.
 keywords: [ý định trả tiền, chống bấm đôi, gửi lại cùng khoá, chưa rõ đơn đã tạo hay chưa, khoá giỏ, checkout attempt, idempotency key, POS]
-version: 0.3.0
+version: 0.4.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: c0ee75ba91167aec21cb69df4c7270ded4a7cdf1
+commit: 3b620646c9ebf199bdc92ee322fd0f672d6ff325
 updated: 2026-12-27
 origin: retrospective
 spec: proposed
@@ -34,6 +34,8 @@ related: [retail.store-cutover]
 
 <!-- [2026-12-28 03:23 AM Johnny Chu - Chu Hoàng Anh] L1-HET-GIO — đọc lại và ghim 9a51a453b: R01–R07 giữ nguyên; hết giờ chờ được đọc là mất kết nối, thêm một ca cho R03. -->
 
+<!-- [2026-12-28 07:43 PM Johnny Chu - Chu Hoàng Anh] L1-HOI-HINH-THUC — đọc lại và ghim 57b50d4fa: thêm R08 hỏi lại hình thức thu; luật cũ không đổi -->
+
 # Silk — Một ý định trả tiền ở màn bán
 
 ## Ý định
@@ -51,6 +53,7 @@ Mỗi lần thu ngân xác nhận trả tiền là một ý định có một kh
 | R05 | Quá hạn máy chủ giữ khoá thì cùng khoá sẽ tạo đơn mới, nên màn bán không gửi lại nữa mà buộc tra đơn trước khi bỏ chờ | `apps/web/src/model/sale/attempt.ts#isExpired` |
 | R06 | Bấm thanh toán thì hỏi tồn, ĐVT, giá, thuế mới nhất của giỏ trước khi mở hộp trả tiền; sửa được thì sửa, báo cũ và mới rồi chờ thu ngân bấm lại; chỉ chặn khi không bán được; hỏi không được thì cảnh báo và vẫn cho bán vì máy chủ kiểm lần cuối lúc chốt | `apps/web/src/model/sale/verify.ts#verifyCart` · `apps/web/src/controller/sale/useVerify.ts#useVerify` · `apps/api/src/actions/ban-hang-doc.ts#saleItemsNowAction` |
 | R07 | Mọi hộp ghi tiền hoặc ghi kho ngoài màn bán (quỹ, chuyển tiền, hoàn hàng, thu nợ, chuyển kho) giữ khoá và nội dung xuống máy trước khi gửi, theo đơn vị, người, loại việc và chứng từ (chứng từ có bản thì kèm số bản); còn lần gửi chưa rõ kết quả thì mở lại hộp thấy đúng nội dung đó, không sửa được, chỉ Gửi lại; đóng hộp thì đọc lại số liệu | `apps/web/src/controller/useSend.ts#useSend` · `apps/web/src/model/intent.ts#reviveIntent` |
+| R08 | Hình thức thu có câu hỏi lại do cửa hàng khai thì không bao giờ được dùng khi chưa hỏi: tick, gõ tiền vào dòng chưa tick, hay hộp mở thẳng vào hình thức đó đều hỏi trước; Huỷ thì không chọn; bỏ tick thì không hỏi; hình thức không có câu thì không hỏi | `apps/web/src/model/sale/split.ts#askFirst` · `apps/web/src/view/sale/SplitSheet.tsx#SplitSheet` · `apps/api/src/ban-hang/cai-dat.ts#methodAsks` |
 
 ## Kiểm chứng
 
@@ -75,6 +78,10 @@ Mỗi lần thu ngân xác nhận trả tiền là một ý định có một kh
 | R07 | negative | `apps/web/e2e/mat-tra-loi.e2e.ts` | hoàn hàng: đóng hộp rồi hoàn lại vẫn đúng một phiếu, kể cả khi lần trước đã hoàn hết đơn |
 | R07 | detects | `apps/web/e2e/mat-tra-loi.e2e.ts` | nhận thiếu hàng chuyển kho: đóng hộp hỏi rồi nhận lại không cộng tồn hai lần; phần còn lại vẫn nhận được |
 | R03 | detects | `apps/web/e2e/het-gio.e2e.ts` | thu tiền mà cả bốn lần gửi đều hết giờ: báo chưa rõ đơn đã tạo hay chưa, giỏ khoá; Gửi lại ra đúng một đơn |
+| R08 | positive | `apps/web/e2e/hoi-hinh-thuc.e2e.ts` | chuyển khoản có câu hỏi: tick, gõ tiền hay bấm F8 đều hỏi trước; Huỷ thì không chọn, đồng ý mới dùng; hình thức không có câu thì không hỏi |
+| R08 | negative | `apps/web/test/sale-money.test.ts` | hộp mở thẳng vào hình thức có câu hỏi thì chưa tick, chờ trả lời; đồng ý thì nhận cả tổng; hình thức khác thì mở như cũ |
+| R08 | positive | `apps/api/test/hoi-hinh-thuc.test.ts` | chưa khai thì không có câu nào; khai từng hình thức, câu khác giữ nguyên; bỏ trống là xoá; công tắc khác không đổi |
+| R08 | negative | `apps/api/test/hoi-hinh-thuc.test.ts` | thu ngân không đổi được; câu quá dài hoặc không có gì để đổi thì từ chối, câu đang có còn nguyên |
 
 ## Nguồn
 

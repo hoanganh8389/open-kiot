@@ -24,7 +24,7 @@ export function PromoPanel({ s, t, f }: Props) {
           {p.rows.map((r) => ({ ...r, on: r.selected || p.isGone(r.key) })).map((r) => (
             <li key={r.key} data-on={r.on || undefined}>
               <label><input type="checkbox" checked={r.on} disabled={locked || !p.ready || (r.blocked !== '' && !r.on)} onChange={() => p.toggle(r.key)} aria-label={`${r.name}, ${rowTitle(r, t)}`} />
-                <span><b>{r.name}</b><small>{rowKind(r, t, f)} · {rowTitle(r, t)}</small>{r.blocked && !r.selected ? <small className="ks-owed">{t(`promo_block_${r.blocked}`)}</small> : null}</span></label>
+                <span><b>{r.name}</b><small>{rowKind(r, t, f)} · {rowTitle(r, t)}{r.choose ? ` · ${t('promo_n_of', { n: r.choose })}` : ''}</small>{r.blocked && !r.selected ? <small className="ks-owed">{t(`promo_block_${r.blocked}`)}</small> : null}</span></label>
             </li>
           ))}
         </ul>

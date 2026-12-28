@@ -6,6 +6,7 @@ import { sql } from 'kysely';
 import { defineAction } from '@bizcity/platform/core/actions';
 import { canStep, transferLabel, type TransferStatus } from '@open-kiot/retail-kernel';
 import type { Tx } from '../ban-hang/nap.js';
+import { chungTuGoc, giaTri } from './gia-tri.js';
 import { fundBranch } from '../quy/nap.js';
 import { loRa } from '../ton-kho/lo-dong.js';
 import { loadPhieu, phiaXem, qty, viewPhieu } from './nap.js';
@@ -51,10 +52,12 @@ export const chuyenKhoListAction = defineAction({
 
 export const chuyenKhoXemAction = defineAction({
   id: 'kiot.transfer.get', title: 'Xem một phiếu chuyển kho', permission: 'kiot:chuyen-kho-xem', effect: 'read', idempotency: 'natural',
-  input: z.object({ transfer_ref: z.string().regex(/^kiot\.transfer:[0-9A-HJKMNP-TV-Z]{26}$/) }), output: phieuOut,
+  input: z.object({ transfer_ref: z.string().regex(/^kiot\.transfer:[0-9A-HJKMNP-TV-Z]{26}$/) }),
+  output: phieuOut.extend({ total_amount: z.string().nullable().describe('giá bán đang dùng ở kho gửi × số lượng, tới đồng; null = có dòng chưa có giá'),
+    source: z.object({ kind: z.enum(['request', 'return', 'direct']), no: z.string() }).describe('chứng từ sinh ra phiếu: đề nghị điều chuyển, phiếu chuyển gốc của phiếu trả, hoặc lập thẳng') }),
   expose: { http: { method: 'GET', path: '/api/v1/kiot/chuyen-kho/phieu/:transfer_ref' }, mcp: true, ai: 'read' },
   async handler(ctx, i) {
-    const p = await loadPhieu(ctx.data.tx as unknown as Tx, ctx.tenant.id, i.transfer_ref);
-    return viewPhieu(p, phiaXem(p, ctx.branchScope));
+    const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id, p = await loadPhieu(tx, t, i.transfer_ref), v = viewPhieu(p, phiaXem(p, ctx.branchScope));
+    return { ...v, total_amount: await giaTri(tx, t, p), source: await chungTuGoc(tx, t, p) };
   },
 });

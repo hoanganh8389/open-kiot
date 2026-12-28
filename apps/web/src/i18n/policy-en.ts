@@ -40,7 +40,7 @@ export const policyEn: Record<keyof typeof policyVi, string> = {
   cs_n_lines: '{n} offers',
   cs_buy: 'Buy {what}',
   cs_give: 'Get {what}',
-  cs_give_one: 'Pick one of: {what}',
+  cs_give_one: 'Pick {n} of: {what}',
   cs_no_end: 'No end date',
   cs_open_end: 'open',
   cs_ends: 'until {day} · {n} days left',

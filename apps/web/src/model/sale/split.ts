@@ -41,6 +41,13 @@ const max0 = (v: bigint) => (v > 0n ? v : 0n);
 export const initialSplit = (total: string, balance: PayMethod = 'TM', methods: readonly PayMethod[] = PAY_METHODS, papers: readonly PaperVoucher[] = []): SplitRow[] =>
   [...methods.map((method) => ({ method, active: method === balance, amount: method === balance ? total : '0' })), ...papers.map((voucher) => ({ method: 'VOUCHER' as const, active: false, amount: '0', voucher }))];
 
+// [2026-12-28 07:36 PM Johnny Chu - Chu Hoàng Anh] L1-HOI-HINH-THUC — ADAPT open-pos@104b3075:react/src/features/checkout/SplitDialog.tsx:54
+/** Hộp mở thẳng vào hình thức có câu hỏi lại thì chưa dùng hình thức đó, hỏi trước. */
+export function askFirst(rows: SplitRow[], needs: (r: SplitRow) => boolean): { rows: SplitRow[]; asking: number | null } {
+  const i = rows.findIndex((r) => r.active && needs(r));
+  return i < 0 ? { rows, asking: null } : { rows: rows.map((r, k) => (k === i ? { ...r, active: false, amount: '0' } : r)), asking: i };
+}
+
 /** Còn thiếu (âm = thừa), không tính dòng `except`. */
 export function remaining(rows: readonly SplitRow[], total: string, except = -1): string {
   return S(rows.reduce((t, r, i) => (i === except || !r.active ? t : t - M(r.amount)), M(total)));

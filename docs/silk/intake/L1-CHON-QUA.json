@@ -1,0 +1,42 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-CHON-QUA",
+  "ref": "L1-CHON-QUA",
+  "target_branch": "main",
+  "base_sha": "626d9102578b932acb66628d2035e6b97ae721ca",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "quà khuyến mại chọn N trong nhóm",
+      "status": "OK",
+      "ids": [
+        "retail.gift-stock",
+        "retail.promotion"
+      ],
+      "result_digest": "sha256:93753d88137d870e28d525e922be6d0db9534a5699342b6b7512246788098551",
+      "at": "2026-12-28T12:05:48.479Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "quà khuyến mại chọn N trong nhóm",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:05:48.479Z"
+    },
+    {
+      "op": "library.search",
+      "query": "quà khuyến mại chọn N trong nhóm",
+      "status": "ALSO_IN_LIBRARY",
+      "ids": [
+        "hoanganh8389/open-ketoan:catalog.combo-identity"
+      ],
+      "result_digest": "sha256:fa27250cfed30c8bf66fa7237f119112539de3a82a1a07855b45ccf556e68ca6",
+      "at": "2026-12-28T12:05:48.479Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  }
+}

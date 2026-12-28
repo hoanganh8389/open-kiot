@@ -9,7 +9,7 @@ const F = { locale: 'vi' }, A = 'A'.repeat(26), B = 'B'.repeat(26);
 const EVERY: Rule[] = [
   { type: 'fixed_price', item_id: A, unit: 'Thùng', price: '1250000.5', min_qty: 2, lots: { exp_within_days: 0, exp_month: '2027-01', exp_year: '2027', lot_nos: ['L 1', 'L2'] } },
   { type: 'percent', item_id: A, pct: '12.125', min_qty: 1000, max_discount: '50000', max_mode: 'unit' }, { type: 'percent', item_id: B, unit: 'Lon', amount: '5000' },
-  { type: 'buy_get', buy: [{ item_id: A, unit: 'Kg', qty: '1.125' }, { item_id: B, qty: '2' }], gifts: [{ item_id: B, unit: 'Lon', qty: 1200 }], lots: { exp_within_days: 30 } }, { type: 'order_gift', gifts: [{ item_id: A, qty: 1 }] },
+  { type: 'buy_get', buy: [{ item_id: A, unit: 'Kg', qty: '1.125' }, { item_id: B, qty: '2' }], gifts: [{ item_id: B, unit: 'Lon', qty: 1200 }], lots: { exp_within_days: 30 } }, { type: 'order_gift', gifts: [{ item_id: A, qty: 1 }] }, { type: 'order_gift', gifts: [{ item_id: A, qty: 1 }, { item_id: B, qty: 1 }, { item_id: A, unit: 'Kg', qty: 1 }], choose: 2 },
   { type: 'cheapest_free', items: [A, B], required: 3, gift_qty: 1 }, { type: 'pool_combo', items: [A, B], tiers: [{ min_qty: 2, pct: '5' }, { min_qty: 5, pct: '7.5' }], combo_pct: '10', min_distinct: 2 }, { type: 'pool_combo', items: [A], tiers: [{ min_qty: 2, pct: '5' }] },
   { type: 'bundle', code: 'BO1', name: 'Bộ sữa', items: [{ item_id: A, qty: '0.5' }, { item_id: B, unit: 'Lon', qty: '1' }], price: '199000', max_times: 3 },
   { type: 'voucher', mode: 'percent', value: '15', max_discount: '50000', min_order: '200000', total_qty: 0, per_customer: 0 }, { type: 'voucher', mode: 'amount', value: '20000' },
@@ -29,6 +29,7 @@ describe('L2-KM-MAN một luật khuyến mại', () => {
       .toEqual(['item', 'value', 'value', 'được', 'min_qty', 'max', 'price']);
     expect([bad('fixed_price', { ...mot, value: '1', days: '1,5' }), bad('fixed_price', { ...mot, value: '1', year: '27' }), bad('buy_get', { gifts: hang }), bad('buy_get', { buy: hang }), bad('buy_get', { buy: [{ ...hang[0]!, qty: '0' }], gifts: hang }), bad('buy_get', { buy: hang, gifts: [{ ...hang[0]!, qty: '1,5' }] }), bad('order_gift', {})])
       .toEqual(['days', 'year', 'buy', 'gifts', 'qty', 'gift_qty', 'gifts']);
+    expect(['', '1', '2', '0', 'x'].map((choose) => bad('order_gift', { gifts: [hang[0]!, hang[0]!], choose }))).toEqual(['được', 'được', 'choose', 'choose', 'choose']);
     expect([bad('cheapest_free', {}), bad('cheapest_free', { items: [A], required: '' }), bad('pool_combo', { items: [A] }), bad('pool_combo', { items: [A], tiers: [newTier()] }), bad('pool_combo', { items: [A], combo_pct: '0' }), bad('bundle', { buy: hang, value: '1' }), bad('bundle', { code: 'B', name: 'B', value: '1' })])
       .toEqual(['items', 'required', 'tier', 'tier', 'combo', 'bundle', 'items']);
     expect([bad('voucher', { value: '150' }), bad('voucher', { by: 'amount', value: '150' }), bad('voucher', { value: '5', per_customer: '-1' }), bad('voucher', { value: '5', min_order: 'x' })]).toEqual(['value', 'được', 'times', 'min_order']);

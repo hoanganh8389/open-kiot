@@ -93,6 +93,7 @@ describe('L2-NO bán ghi nợ', () => {
   it('không nêu nợ mà trả thiếu vẫn bị chặn; số lẻ sai ⇒ 400, không phải 500', async () => {
     expectErr(await sell(K.tn, { payments: [{ method: 'TM', amount: '200000' }], ...LAN }), 400, 'PAYMENT_MISMATCH');
     expectErr(await sell(K.tn, { payments: [{ method: 'TM', amount: '659999.999' }] }), 400, 'PAYMENT_AMOUNT_INVALID');
+    expectErr(await sell(K.tn, { payments: [{ method: 'TM', amount: '360000.50' }, { method: 'CK', amount: '299999.50' }] }), 400, 'PAYMENT_AMOUNT_INVALID');
   });
 
   it('ca: phần nợ không vào két phải có, hiện riêng số tiền và số đơn ghi nợ', async () => {

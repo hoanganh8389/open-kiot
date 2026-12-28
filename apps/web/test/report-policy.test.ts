@@ -20,6 +20,7 @@ describe('L4-BCB nội dung chính sách bán hàng', () => {
   it('mua tặng: một trong các món mua; nhiều quà thì chọn một, một quà thì tặng thẳng; tặng theo đơn ghi mức đơn', () => {
     const mua = (q: number): Rule => ({ type: 'buy_get', buy: [{ item_id: 'a', qty: '2' }, { item_id: 'c', qty: '3', unit: 'Hộp' }], gifts: [{ item_id: 'b', qty: 1 }, { item_id: 'c', qty: 1 }].slice(0, q) });
     expect([chu(p('buy_get', [mua(1)])), chu(p('buy_get', [mua(2)]))]).toEqual(['Mua 2 A1 / 3 Hộp C1 → Tặng 1 B1', 'Mua 2 A1 / 3 Hộp C1 → Tặng chọn 1 trong: 1 B1 / 1 C1']);
+    expect(chu(p('buy_get', [{ type: 'buy_get', buy: [{ item_id: 'a', qty: '1' }], gifts: ['a', 'b', 'c'].map((item_id) => ({ item_id, qty: 1 })), choose: 2 }]))).toBe('Mua 1 A1 → Tặng chọn 2 trong: 1 A1 / 1 B1 / 1 C1');
     expect(chu(p('order_gift', [{ type: 'order_gift', gifts: [{ item_id: 'b', qty: 1 }] }], { options: { min_order_total: '500000', scope_items: ['a', 'x'] } }))).toBe('Đơn phải có một trong: Áo len (A1), (mặt hàng không còn trong danh mục); Đơn từ 500.000 → Tặng 1 B1');
   });
   it('combo và mã giảm giá: bậc theo mã, đủ mã khác nhau, giá trọn bộ, món rẻ nhất, mã theo đơn', () => {

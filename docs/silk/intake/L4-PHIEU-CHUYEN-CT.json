@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L4-PHIEU-CHUYEN-CT",
+  "ref": "L4-PHIEU-CHUYEN-CT",
+  "target_branch": "main",
+  "base_sha": "2769f5272f2e82c2ba3b1599d5ca24e92d5f2fcd",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "chi tiết phiếu chuyển kho: chứng từ nguồn và giá trị",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:30:38.062Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "chi tiết phiếu chuyển kho: chứng từ nguồn và giá trị",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:30:38.062Z"
+    },
+    {
+      "op": "library.search",
+      "query": "chi tiết phiếu chuyển kho: chứng từ nguồn và giá trị",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:30:38.062Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.stock-transfer"
+    ]
+  }
+}

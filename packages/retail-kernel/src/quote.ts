@@ -131,7 +131,7 @@ export function quoteSale(lines: readonly QuoteLineInput[], items: ReadonlyMap<s
 const moneyOf = (v: string, code: string): bigint => {
   try { return toScaled(v, SCALE.money); } catch { throw new SaleRuleError(code, `Số tiền "${v}" không hợp lệ (tối đa 2 số lẻ)`); }
 };
-
+const wholeOf = (v: string): bigint => { const n = moneyOf(v, 'PAYMENT_AMOUNT_INVALID'); if (n % toScaled('1', SCALE.money) !== 0n) throw new SaleRuleError('PAYMENT_AMOUNT_INVALID', `Số tiền "${v}" phải là đồng nguyên`); return n; }; // [2026-12-28 07:52 PM Johnny Chu - Chu Hoàng Anh] L2-CA-DON-ONLINE — tiền thu là đồng nguyên (open-pos react/packages/pos-core/src/split.ts:114): hai phần lẻ xu cộng lại vừa tổng đơn cũng không nhận
 /**
  * Khớp thanh toán với tổng: Σ số thu + nợ = tổng; chỉ tiền mặt có tiền khách đưa, tiền thừa trả lại.
  * Port open-ketoan@e387cf7f4:modules/pos/api/domain/order.ts:368-396 — nợ không quá số phải trả; ghi nợ thì không có tiền thối; mỗi hình thức một dòng.
@@ -147,11 +147,11 @@ export function settlePayments(total: string, payments: readonly PaymentInput[],
     const key = `${p.method}|${p.paperType ?? ''}`;
     if (seen.has(key)) throw new SaleRuleError('PAYMENT_METHOD_DUPLICATE', `Hình thức ${p.paperType ?? p.method} lặp lại`);
     seen.add(key);
-    const amount = moneyOf(p.amount, 'PAYMENT_AMOUNT_INVALID');
+    const amount = wholeOf(p.amount);
     if (amount <= 0n) throw new SaleRuleError('PAYMENT_AMOUNT_INVALID', 'Số tiền thanh toán phải > 0');
     if (p.tendered !== undefined) {
       if (p.method !== 'TM') throw new SaleRuleError('TENDERED_NOT_CASH', 'Chỉ tiền mặt có tiền khách đưa');
-      const tendered = moneyOf(p.tendered, 'PAYMENT_AMOUNT_INVALID');
+      const tendered = wholeOf(p.tendered);
       if (tendered < amount) throw new SaleRuleError('TENDERED_TOO_LOW', 'Tiền khách đưa ít hơn số thu');
       change += tendered - amount;
     }

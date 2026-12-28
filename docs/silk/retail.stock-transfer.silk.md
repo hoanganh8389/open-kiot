@@ -4,10 +4,10 @@ id: retail.stock-transfer
 title: Chuyển kho giữa kho và chi nhánh của cửa hàng
 intent: Hàng rời kho này sang kho kia không bao giờ mất hay nhân đôi: kho gửi giảm khi xuất, kho nhận chỉ tăng theo số thực nhận, phần chưa nhận nhìn thấy được là đang trên đường.
 keywords: [chuyen-kho, dieu-chuyen, nhan-hang, hang-di-duong, kho-qua, nhan-thieu, de-nghi-dieu-chuyen, phieu-tra, bien-ban-chenh-lech, nhat-ky-chuyen-kho, stock-transfer]
-version: 0.10.0
+version: 0.11.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: c0ee75ba91167aec21cb69df4c7270ded4a7cdf1
+commit: 3b620646c9ebf199bdc92ee322fd0f672d6ff325
 updated: 2026-12-28
 origin: retrospective
 spec: proposed
@@ -61,6 +61,7 @@ Hàng rời kho này sang kho kia không bao giờ mất hay nhân đôi: kho g�
 | R21 | Phiếu bị từ chối khôi phục được bởi bên nhận có quyền huỷ phiếu: kho gửi trừ lại đúng lô đã gửi, bên nhận có đủ hàng. Kho gửi thiếu tồn, hoặc phiếu trả mà hàng đó đã trả bằng phiếu khác hay phiếu gốc đã huỷ, thì không ghi gì. Phiếu đã huỷ không mở lại | `apps/api/src/chuyen-kho/lam-lai.ts` · `db/migrations/0290_kiot_chuyen_kho_lam_lai.sql` |
 | R22 | Sang Kế toán theo đợt: đợt đầu bị rút thì chứng từ báo huỷ, đợt sau mang mã riêng và số mới, lần nhận chờ đúng đợt của nó; đối soát ngày không tính đợt đã rút là lệch | `apps/api/src/ke-toan/chuyen-kho.ts` · `apps/api/src/ke-toan/doi-soat.ts` |
 | R23 | Huỷ hết đề nghị đang chờ của chi nhánh mình lập, kể cả ngày trước: phải có quyền duyệt đề nghị và lý do; phiếu còn nguyên cùng người huỷ; đề nghị đã duyệt hoặc đã thành phiếu thì giữ | `apps/api/src/de-nghi-chuyen/actions.ts` |
+| R24 | Chi tiết phiếu cho biết chứng từ sinh ra phiếu (đề nghị điều chuyển, phiếu gốc của phiếu trả, hoặc lập trực tiếp) và giá trị theo giá bán đang dùng ở kho gửi, cùng cách tính với báo cáo; còn dòng chưa có giá thì để trống, không báo tổng thiếu | `apps/api/src/chuyen-kho/gia-tri.ts#giaTri` · `apps/api/src/chuyen-kho/gia-tri.ts#chungTuGoc` · `apps/web/src/view/stock/TicketPart.tsx#TicketPart` |
 
 ## Ghi công
 
@@ -68,6 +69,7 @@ Hàng rời kho này sang kho kia không bao giờ mất hay nhân đôi: kho g�
 
 ## Lịch sử
 
+- 2026-12-28: 0.11.0, thêm R24 (chứng từ và giá trị ở chi tiết phiếu) từ hoanganh8389/open-pos@104b3075. Open POS lưu tổng tiền trên phiếu; Kiot tính lúc đọc nên giá đổi thì số đổi theo.
 - 2026-12-28: 0.10.0, thêm R20 tới R23 (quay lại chờ duyệt, khôi phục phiếu bị từ chối, Kế toán theo đợt, huỷ hết đề nghị chờ) từ hoanganh8389/open-pos@104b3075.
 - 2026-12-27: 0.7.1, R14 thêm lô người lập đã chọn (P4-3XK), từ hoanganh8389/open-ketoan@11cc2b1e0.
 - 2026-12-27: 0.6.0, thêm R14 (gửi từng đầu sang Kế toán) — hồi cứu từ hoanganh8389/open-ketoan@e387cf7f4; không tính là bằng chứng native (UIU-05b).
@@ -155,6 +157,9 @@ Hàng rời kho này sang kho kia không bao giờ mất hay nhân đôi: kho g�
 | R22 | positive | `apps/api/test/ke-toan-chuyen-kho-lam-lai.test.ts` | khôi phục phiếu bị từ chối: chứng từ cũ đã huỷ, đầu xuất và lần nhận mới; huỷ phiếu thì huỷ hết |
 | R23 | positive | `apps/api/test/chuyen-kho-lam-lai.test.ts` | huỷ hết đề nghị chờ: chỉ của chi nhánh mình lập, chỉ đề nghị đang chờ, kể cả ngày trước; còn nguyên phiếu, lý do, người huỷ; phải có quyền duyệt |
 | R23 | negative | `apps/web/e2e/chuyen-kho-lam-lai.e2e.ts` | huỷ hết đề nghị chờ của chi nhánh: phải ghi lý do, báo số đã huỷ; thu ngân không có nút |
+| R24 | positive | `apps/api/test/chuyen-kho-bao-cao.test.ts` | chi tiết phiếu: giá trị theo giá bán ở kho gửi, khớp báo cáo; chứng từ là đề nghị, phiếu gốc hoặc lập trực tiếp; có dòng chưa có giá thì không báo tổng |
+| R24 | negative | `apps/api/test/chuyen-kho-bao-cao.test.ts` | chi tiết phiếu: giá trị theo giá bán ở kho gửi, khớp báo cáo; chứng từ là đề nghị, phiếu gốc hoặc lập trực tiếp; có dòng chưa có giá thì không báo tổng |
+| R24 | positive | `apps/web/e2e/chuyen-kho.e2e.ts` | đề nghị đi hết đường: duyệt, duyệt xuất, nhận thiếu có cảnh báo, nhận nốt; tồn hai kho đúng từng bước |
 
 ## Nguồn
 

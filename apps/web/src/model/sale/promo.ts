@@ -7,7 +7,7 @@ import type { CustomerField } from '../customers/form';
 import { cleanReason } from './manual';
 import { isLocked, tabById, type CartState, type CartTab } from './cart';
 
-export interface PromoRow { key: string; program_id: string; code: string; name: string; type: 'discount' | 'gift' | 'cheapest' | 'bundle'; sku: string; item_name: string; unit: string; gift_qty: string; choice_group: string | null; selected: boolean; blocked: '' | 'out_of_stock' | 'conflict'; gift_stock?: string | null; list_price?: string | null; promo_price?: string | null; /** Mặt hàng và ĐVT quà bằng mấy ĐVT nhỏ nhất (L2-KHO-QUA-BAN). */ item_id?: string; gift_ratio?: string }
+export interface PromoRow { key: string; program_id: string; code: string; name: string; type: 'discount' | 'gift' | 'cheapest' | 'bundle'; sku: string; item_name: string; unit: string; gift_qty: string; choice_group: string | null; /** Nhóm phải chọn đủ mấy món; không có = 1. */ choose?: number; selected: boolean; blocked: '' | 'out_of_stock' | 'conflict'; gift_stock?: string | null; list_price?: string | null; promo_price?: string | null; /** Mặt hàng và ĐVT quà bằng mấy ĐVT nhỏ nhất (L2-KHO-QUA-BAN). */ item_id?: string; gift_ratio?: string }
 export interface PromoSkip { program_id: string; code: string; name: string; reason: string }
 export interface PromoGift { key: string; line_key: string | null; program_id: string; sku: string; item_name: string; unit: string; qty: string; entitled: string; cut: '' | 'stock' | 'pool' | 'limit' }
 export interface NeedCustomer { program_id: string; code: string; fields: CustomerField[] }
@@ -48,12 +48,13 @@ function change(s: CartState, tabId: string, f: (p: PromoPick, t: CartTab) => Pr
   return !t || isLocked(t) ? s : { ...s, tabs: s.tabs.map((x) => (x.id === tabId ? { ...x, promo: f(pickOf(x), x) } : x)) };
 }
 
-/** Chọn / bỏ một dòng. Nhóm "chọn 1 trong" thì dòng mới thay dòng cũ. */
-export function toggled(rows: readonly PromoRow[], key: string): string[] {
-  const row = rows.find((r) => r.key === key), on = rows.filter((r) => r.selected);
+/** Chọn / bỏ một dòng. Nhóm quà đã đủ món thì món mới thay món chọn sớm nhất (PromotionPanel.tsx:70 của OpenPOS); `order` = thứ tự thu ngân đã chọn. */
+export function toggled(rows: readonly PromoRow[], key: string, order: readonly string[] = []): string[] {
+  const at = (r: PromoRow) => order.indexOf(r.key), row = rows.find((r) => r.key === key), on = rows.filter((r) => r.selected).sort((a, b) => at(a) - at(b));
   if (!row) return on.map((r) => r.key);
   if (row.selected) return on.filter((r) => r.key !== key).map((r) => r.key);
-  return [...on.filter((r) => row.choice_group === null || r.choice_group !== row.choice_group || r.program_id !== row.program_id).map((r) => r.key), key];
+  const mine = row.choice_group === null ? [] : on.filter((r) => r.choice_group === row.choice_group && r.program_id === row.program_id), drop = mine.slice(0, Math.max(0, mine.length + 1 - (row.choose ?? 1)));
+  return [...on.filter((r) => !drop.includes(r)).map((r) => r.key), key];
 }
 export const pickRows = (s: CartState, tabId: string, selected: string[]): CartState => change(s, tabId, (p, t) => ({ ...p, selected, cart: cartSig(t) }));
 
@@ -73,11 +74,11 @@ export const giftsNoReason = (t: Pick<CartTab, 'promo'>, gifts: readonly PromoGi
   return gifts.filter((g) => g.cut !== 'limit' && Number(g.qty) < Number(g.entitled) && (p.giftQty[g.key] ?? Infinity) < Number(g.entitled) && !cleanReason(p.giftReason?.[g.key]));
 };
 
-/** Nhóm "chọn 1 trong" của chương trình đang áp mà chưa chọn quà nào (nhóm còn quà có tồn). */
+/** Nhóm quà của chương trình đang áp mà chưa chọn đủ món (nhóm còn quà có tồn). */
 export function pendingCount(rows: readonly PromoRow[]): number {
   const groups = new Map<string, PromoRow[]>();
   for (const r of rows) if (r.choice_group) { const k = `${r.program_id}|${r.choice_group}`; groups.set(k, [...(groups.get(k) ?? []), r]); }
-  return [...groups.values()].filter((g) => !g.some((r) => r.selected) && g.some((r) => r.blocked !== 'out_of_stock')
+  return [...groups.values()].filter((g) => g.filter((r) => r.selected).length < (g[0]!.choose ?? 1) && g.some((r) => r.blocked !== 'out_of_stock')
     && rows.some((r) => r.program_id === g[0]!.program_id && r.selected)).length;
 }
 // [2026-12-28 04:16 AM Johnny Chu - Chu Hoàng Anh] L1-BANG-KM — ADAPT open-pos@104b3075:react/src/features/promotions/promoTable.ts:161,185 (typeLabel, pendingCount)

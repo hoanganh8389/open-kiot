@@ -63,7 +63,7 @@ export function PromoSheet({ call, quay, s, t, f }: { call: KeyedCall; quay: str
                 <tr key={r.key} data-on={isOn(r) || undefined} title={r.blocked && !isOn(r) ? t(`promo_block_${r.blocked}`) : undefined} onClick={() => press(r)}>
                   <td><input type="checkbox" checked={isOn(r)} disabled={locked || (r.blocked !== '' && !isOn(r))} aria-label={t('promo_pick_of', { name: r.name, item: rowTitle(r, t) })} onClick={(e) => e.stopPropagation()} onChange={() => press(r)} /></td>
                   <td><span className="ks-tag">{rowKind(r, t, f)}</span></td><td>{r.sku}</td>
-                  <td>{rowTitle(r, t)}<small>{r.name}{r.choice_group ? ` · ${t('promo_one_of')}` : ''}</small>{canMove && giftShort(r) ? <Btn size="sm" onClick={(e) => { e.stopPropagation(); setMoved(''); setMoving({ item_id: r.item_id!, sku: r.sku, name: r.item_name, short: giftShort(r)! }); }}>{t('gs_title')}</Btn> : null}</td><td>{r.unit}</td>
+                  <td>{rowTitle(r, t)}<small>{r.name}{r.choice_group ? ` · ${r.choose ? t('promo_n_of', { n: r.choose }) : t('promo_one_of')}` : ''}</small>{canMove && giftShort(r) ? <Btn size="sm" onClick={(e) => { e.stopPropagation(); setMoved(''); setMoving({ item_id: r.item_id!, sku: r.sku, name: r.item_name, short: giftShort(r)! }); }}>{t('gs_title')}</Btn> : null}</td><td>{r.unit}</td>
                   <td className="ks-num">{r.type === 'discount' || r.type === 'bundle' ? '' : showQty(r.gift_qty, f)}</td>
                   <td className="ks-num">{r.gift_stock == null ? '' : showQty(r.gift_stock, f)}</td><td className="ks-num">{r.type === 'gift' ? showMoney('0', f) : money(r.list_price)}</td><td className="ks-num">{money(r.promo_price)}</td><td className="ks-num">{picked(r)}</td>
                 </tr>

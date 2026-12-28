@@ -30,6 +30,14 @@ describe('L1-KM lựa chọn', () => {
     expect(toggled(rows, 'b').sort()).toEqual(['b', 'c', 'd']);
     expect(toggled(rows, 'c').sort()).toEqual(['a', 'd']);
   });
+  it('nhóm chọn N quà: thêm tới đủ, quá thì bỏ món chọn sớm nhất; chưa đủ món thì chưa xong', () => {
+    const g = (...on: string[]) => ['a', 'b', 'c'].map((x) => row(x, { choice_group: 'g', choose: 2, selected: on.includes(x) }));
+    expect(toggled(g('b'), 'a', ['b'])).toEqual(['b', 'a']);
+    expect(toggled(g('a', 'b'), 'c', ['b', 'a'])).toEqual(['a', 'c']);
+    expect(toggled(g('a', 'b'), 'c', ['a', 'b'])).toEqual(['b', 'c']);
+    expect(toggled(g('a', 'b'), 'a', ['a', 'b'])).toEqual(['b']);
+    expect([g(), g('a'), g('a', 'b')].map(pendingCount)).toEqual([0, 1, 0]);
+  });
   it('hạ quà không xuống dưới 0, đủ mức thì bỏ số sửa tay; hoá đơn đang chờ xác nhận thì không đổi gì', () => {
     const s0 = addItem(emptyCart(env), ITEM, env), id = s0.activeId, low = lowerGift(s0, id, 'q', 1, 3);
     expect(ask(low).gift_qty).toEqual({ q: 1 });

@@ -36,7 +36,7 @@ export function usePromo(cart: CartHandle, tab: CartTab, quote: QuoteState) {
     togglePanel: () => setPanel((x) => !x),
     openSheet: (next: PayChoice | null = null) => setSheet({ tabId: tab.id, next }),
     closeSheet: () => setSheet(null),
-    toggle: (key: string) => apply((s) => pickRows(s, tab.id, gone.includes(key) ? rows.filter((r) => r.selected).map((r) => r.key) : toggled(rows, key))),
+    toggle: (key: string) => apply((s) => pickRows(s, tab.id, gone.includes(key) ? rows.filter((r) => r.selected).map((r) => r.key) : toggled(rows, key, picked.selected))),
     addCoupon: (text: string) => apply((s) => addCoupon(s, tab.id, text)),
     dropCoupon: (code: string) => apply((s) => dropCoupon(s, tab.id, code)),
     /** Nâng đủ mức thì đổi ngay; hạ dưới mức thì hỏi lý do trước rồi mới đổi số (LegacyCartTable.tsx:315 của OpenPOS). */

@@ -53,7 +53,7 @@ function Body({ p, names, w, full }: { p: Policy; names: Names; w: Words; full?:
   return (
     <div className="bc-body" data-full={full || undefined}>
       {p.problem ? <p className="ks-warn">{t(`cs_problem_${p.problem}`)}</p> : null}<b>{v.headline}</b>{v.summary.map((s) => <p key={s}>{s}</p>)}
-      {v.lines.length ? <ul>{v.lines.map((x, i) => <li key={i}>{x.when || <>{t('cs_buy', { what: '' })}<Items xs={x.buy} sep={x.get.length ? ' / ' : ' + '} /></>} → {x.then || <>{t(x.choose ? 'cs_give_one' : 'cs_give', { what: '' })}<Items xs={x.get} sep={x.choose ? ' / ' : ' + '} /></>}</li>)}</ul> : null}
+      {v.lines.length ? <ul>{v.lines.map((x, i) => <li key={i}>{x.when || <>{t('cs_buy', { what: '' })}<Items xs={x.buy} sep={x.get.length ? ' / ' : ' + '} /></>} → {x.then || <>{t(x.choose ? 'cs_give_one' : 'cs_give', { n: x.choose, what: '' })}<Items xs={x.get} sep={x.choose ? ' / ' : ' + '} /></>}</li>)}</ul> : null}
       {v.products.length ? <table><tbody>{v.products.map((x) => <tr key={x.item.item_id}><td>{x.item.name || x.item.sku} {x.item.name ? <small>{x.item.sku}</small> : null}</td><td className="ks-num">{x.value}</td></tr>)}</tbody></table> : null}
     </div>
   );

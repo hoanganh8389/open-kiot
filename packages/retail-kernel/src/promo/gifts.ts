@@ -5,28 +5,31 @@ import { fromScaled, toScaled } from '../decimal.js';
 import { baseQty, min, ratioQty } from './calc.js';
 import type { Evaluated } from './evaluate.js';
 import { allocatePool, type PoolEntry } from './pool.js';
-import { giftKey } from './select.js';
-import type { PromoGift, PromoInput, PromoProgram } from './types.js';
+import { giftKey, giftsNeeded } from './select.js';
+import type { PromoGift, PromoInput, PromoLookups, PromoProgram } from './types.js';
 
 const ONE = 10_000n; // một ĐVT quà, 4 số lẻ
 type Cut = 'stock' | 'pool';
 const poolOf = (p: PromoProgram): { shared: boolean; key: string } | undefined => p.giftPool ?? (p.kind === 'order_gift' ? { shared: true, key: 'order_total_gift' } : undefined);
 
-/** Các suất quà của một chương trình đã áp. Chương trình áp bằng mã nhập tay chỉ kèm quà cố định, không kèm quà phải chọn. */
-function entriesOf(e: Evaluated, chosen: ReadonlySet<string>, viaCoupon: boolean): PoolEntry[] {
+/** Các suất quà của một chương trình đã áp. Chương trình áp bằng mã nhập tay chỉ kèm quà cố định, không kèm quà phải chọn. Nhóm chưa chọn đủ số món thì chưa có quà nào. */
+function entriesOf(e: Evaluated, chosen: ReadonlySet<string>, viaCoupon: boolean, lk: PromoLookups): PoolEntry[] {
   const p = e.program, pool = poolOf(p);
   if (e.cheapest) {
     return e.cheapest.map((it, i) => ({ key: `cheapest:${p.id}:${i}`, programId: p.id, sku: it.line.sku, unit: it.line.unit, ratio: it.line.unitRatio, entitled: it.qty, buySku: '',
       source: it.line.key, wholeOrder: false, threshold: '0', unitsPerGift: (toScaled(it.line.qty, 4) * 1_000_000n * ONE) / (it.qty > ONE ? it.qty : ONE), pool: pool?.shared ? pool : undefined }));
   }
-  return e.groups.flatMap((g, i) => g.options.flatMap((o, option): PoolEntry[] => {
+  return e.groups.flatMap((g, i) => {
+    const need = giftsNeeded(g, lk), full = g.options.filter((_, x) => chosen.has(giftKey(g, x))).length >= need;
+    return g.options.flatMap((o, option): PoolEntry[] => {
     const key = giftKey(g, option), fixed = g.options.length === 1;
-    if (viaCoupon ? !fixed : !chosen.has(key)) return [];
+    if (viaCoupon ? !fixed : !full || !chosen.has(key)) return [];
     // Chỉ nhóm quà đầu của chương trình mang khoá kho quà; nhóm sau theo kho chung duy nhất của giỏ (nếu có).
     const own = i === 0 && (g.buySku === '' || pool?.shared) ? pool : undefined;
     return [{ key, programId: p.id, sku: o.sku, unit: o.unit, ratio: o.ratio, entitled: g.times * o.qty * ONE, buySku: g.buySku, wholeOrder: g.buySku === '',
-      threshold: p.conditions?.minOrderTotal ?? '0', unitsPerGift: g.required / o.qty, pool: own }];
-  }));
+      threshold: p.conditions?.minOrderTotal ?? '0', unitsPerGift: g.required / o.qty, pool: own, ...(need > 1 && !fixed ? { share: BigInt(need) } : {}) }];
+    });
+  });
 }
 
 /** Tồn quà: hàng cùng mã đang bán trong giỏ dùng trước, rồi cấp lần lượt cho từng suất. "Món rẻ nhất" lấy từ dòng bán nên không trừ tồn. */
@@ -44,7 +47,7 @@ function clampByStock(gifts: (PoolEntry & { qty: bigint; cut?: Cut })[], input: 
 }
 
 export function buildGifts(applied: readonly (Evaluated & { viaCoupon: boolean })[], chosen: ReadonlySet<string>, input: PromoInput): PromoGift[] {
-  const entries = applied.flatMap((e) => entriesOf(e, chosen, e.viaCoupon));
+  const entries = applied.flatMap((e) => entriesOf(e, chosen, e.viaCoupon, input.lookups));
   const manual = (key: string) => { const n = input.giftQty?.[key]; return n === undefined ? undefined : BigInt(Math.max(0, Math.floor(n))) * ONE; };
   const wanted = new Map(entries.map((e) => { const m = manual(e.key); return [e.key, m === undefined ? e.entitled : min(m, e.entitled)] as const; }));
   const pooled = allocatePool(entries, input.lines, wanted, (key) => manual(key) !== undefined);

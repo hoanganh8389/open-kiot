@@ -9,7 +9,7 @@ import { hasLots, newTier, type RuleForm } from '../../model/promo-admin/rules';
 import { PickItems } from '../voucher/PickItems';
 import { ItemRows, UnitPick } from './ItemRows';
 
-type Text = 'value' | 'min_qty' | 'max_discount' | 'required' | 'gift_qty' | 'combo_pct' | 'min_distinct' | 'code' | 'name' | 'max_times' | 'min_order' | 'total_qty' | 'per_customer' | 'days' | 'year';
+type Text = 'value' | 'min_qty' | 'max_discount' | 'required' | 'choose' | 'gift_qty' | 'combo_pct' | 'min_distinct' | 'code' | 'name' | 'max_times' | 'min_order' | 'total_qty' | 'per_customer' | 'days' | 'year';
 export function RuleFields({ call, quay, n, rule: r, onChange, onDrop, t }: { call: KeyedCall; quay: string; n: number; rule: RuleForm; onChange: (p: Partial<RuleForm>) => void; onDrop: (() => void) | null; t: ShellT }) {
   const k = r.type, one = k === 'percent' || k === 'fixed_price', known = useItems(call, quay, one ? r.item : []);
   const text = (f: Text, label: string, max = 15) => <label>{label}<input value={r[f]} maxLength={max} autoComplete="off" onChange={(e) => onChange({ [f]: e.target.value })} /></label>;
@@ -25,7 +25,7 @@ export function RuleFields({ call, quay, n, rule: r, onChange, onDrop, t }: { ca
         {k === 'percent' ? <>{text('max_discount', t('pa_max'))}<label>{t('pa_max_mode')}<select value={r.max_mode} onChange={(e) => onChange({ max_mode: e.target.value as RuleForm['max_mode'] })}><option value="">{t('pa_max_mode.none')}</option><option value="line">{t('pa_max_mode.line')}</option><option value="unit">{t('pa_max_mode.unit')}</option></select></label></> : null}
       </> : null}
       {k === 'buy_get' ? <ItemRows call={call} quay={quay} label={t('pa_buy')} rows={r.buy} onChange={(buy) => onChange({ buy })} t={t} /> : null}
-      {k === 'buy_get' || k === 'order_gift' ? <ItemRows call={call} quay={quay} label={t('pa_gifts')} rows={r.gifts} onChange={(gifts) => onChange({ gifts })} t={t} /> : null}
+      {k === 'buy_get' || k === 'order_gift' ? <><ItemRows call={call} quay={quay} label={t('pa_gifts')} rows={r.gifts} onChange={(gifts) => onChange({ gifts })} t={t} />{r.gifts.length > 2 || r.choose ? text('choose', t('pa_choose'), 2) : null}</> : null}
       {k === 'cheapest_free' ? <>{many(t('pa_items'))}{text('required', t('pa_required'), 6)}{text('gift_qty', t('pa_free'), 6)}</> : null}
       {k === 'pool_combo' ? <>
         {many(t('pa_items'))}

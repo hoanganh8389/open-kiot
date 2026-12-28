@@ -55,6 +55,8 @@ test('đề nghị đi hết đường: duyệt, duyệt xuất, nhận thiếu 
   await branch(page, 'CNX');
   await expect(row(page, no).locator('td')).toHaveText([no, ckNo, 'CNX → CNY (KY)', /./, '14 / 2 dòng', 'Nháp', '']);
   await row(page, no).click();
+  const fact = (name: string) => slip.locator('dl > div').filter({ has: page.locator('dt', { hasText: name }) }).locator('dd');
+  await expect(fact('Chứng từ')).toHaveText(`Đề nghị ${no}`); await expect(fact('Giá trị')).toHaveText('1.140.000đ');
   await slip.getByRole('button', { name: 'Duyệt xuất hàng' }).click();
   await expect(dialog(page).last()).toContainText('hàng bị trừ khỏi tồn kho bên gửi');
   expect(await stock('KX')).toEqual({ [ao.sku]: 50, [khan.sku]: 30 });

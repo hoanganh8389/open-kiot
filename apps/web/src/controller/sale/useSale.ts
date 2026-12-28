@@ -177,7 +177,7 @@ export function useSale(call: KeyedCall, known?: Identity, nextFor: string | nul
     voucherQuote: (quote.status === 'ok' ? quote.quote : quote.status === 'loading' ? quote.last : undefined)?.vouchers ?? null,
     /** Dòng quà đổi điểm máy chủ thêm vào báo giá. */
     redeemLines: (quote.status === 'ok' ? quote.quote : quote.status === 'loading' ? quote.last : undefined)?.lines.filter((l) => l.line_key.startsWith('lp-')) ?? [], canManual, manual,
-    sellOnCredit: rule?.sell_on_credit === true,
+    sellOnCredit: rule?.sell_on_credit === true, methodAsk: rule?.method_ask ?? {},
     /** Số vừa gõ chỉ vào giỏ sau khi có lý do; bỏ giảm thì không cần. */
     discount: (key: string, d: ManualDiscount | null) => { if (d) setManual({ kind: 'discount', key, d }); else apply((c, e) => setDiscount(c, key, null, undefined, e)); },
     saveDiscount: (reason: string) => { if (manual?.kind === 'discount') apply((c, e) => setDiscount(c, manual.key, manual.d, reason, e)); setManual(null); },

@@ -21,6 +21,8 @@ export interface PoolEntry {
   threshold: string;
   /** Số hàng mua (ĐVT nhỏ nhất, 10 số lẻ) mà một quà tiêu. */
   unitsPerGift: bigint;
+  /** Cả nhóm N món là một lần quà: mỗi món tiêu một phần N quyền lợi. */
+  share?: bigint;
   pool: { shared: boolean; key: string } | undefined;
 }
 interface Slot { key: string; want: bigint; got: bigint; manual: boolean; source: string; units: bigint; cost: bigint }
@@ -47,8 +49,8 @@ export function allocatePool(entries: readonly PoolEntry[], lines: readonly Prom
   for (const e of entries) {
     const pool = e.pool?.key ?? (shared.length === 1 ? shared[0] : undefined);
     if (pool === undefined) continue;
-    const source = sourceLine(e, lines), units = !e.wholeOrder && source ? e.unitsPerGift : 0n;
-    const cost = e.wholeOrder ? amt(e.threshold) : source ? (toScaled(source.unitPrice, 2) * units * 1_000_000n) / toScaled(source.unitRatio, 6) : 0n;
+    const source = sourceLine(e, lines), share = e.share ?? 1n, units = !e.wholeOrder && source ? e.unitsPerGift / share : 0n;
+    const cost = e.wholeOrder ? amt(e.threshold) / share : source ? (toScaled(source.unitPrice, 2) * units * 1_000_000n) / toScaled(source.unitRatio, 6) : 0n;
     pools.set(pool, [...(pools.get(pool) ?? []), { key: e.key, want: wanted.get(e.key)!, got: 0n, manual: isManual(e.key), source: source?.key ?? '', units, cost }]);
   }
   const giveOne = (s: Slot): boolean => {

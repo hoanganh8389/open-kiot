@@ -10,6 +10,10 @@ import type { PromoLookups, PromoProgram, PromoRow } from './types.js';
 export interface Row extends PromoRow { program: PromoProgram; order: number; index: number; option: number; scope: string[]; wholeOrder: boolean; stock: bigint | null }
 
 export const giftKey = (g: GiftGroup, option: number): string => `gift:${g.id}:${g.options.length > 1 ? option : 'x'}:${g.options[option]!.sku}`;
+const stockIn = (o: GiftGroup['options'][number], lk: PromoLookups): bigint | null => { const have = lk.stock(o.sku); return have === undefined ? null : (toScaled(have, 4) * 100n) / toScaled(o.ratio, 6); };
+// [2026-12-28 07:05 PM Johnny Chu - Chu Hoàng Anh] L1-CHON-QUA — quà lựa chọn: khách chọn N món (open-pos@104b3075:react/src/features/promotions/PromotionPanel.tsx:67)
+/** Phải chọn mấy món thì nhóm mới có quà: số chương trình khai, không quá số món còn tồn. */
+export const giftsNeeded = (g: GiftGroup, lk: PromoLookups): number => Math.max(1, Math.min(g.choose, g.options.filter((o) => { const s = stockIn(o, lk); return s === null || s > 0n; }).length));
 const PRICE_KINDS = new Set(['fixed_price', 'percent', 'mixed', 'pool_combo']);
 
 function rowsOf(e: Evaluated, order: number, lk: PromoLookups): Row[] {
@@ -20,10 +24,10 @@ function rowsOf(e: Evaluated, order: number, lk: PromoLookups): Row[] {
   }
   if (e.bundles) return [{ ...base, key: `bundle:${p.id}`, type: 'bundle', sku: '', index: 0, scope: [...new Set(e.bundles.flatMap((b) => b.parts.map((x) => x.sku)))] }];
   const gifts = e.groups.flatMap((g, index) => g.options.map((o, option): Row => {
-    const have = lk.stock(o.sku), choice = g.options.length > 1;
+    const choice = g.options.length > 1, need = giftsNeeded(g, lk);
     return { ...base, key: giftKey(g, option), type: 'gift', sku: o.sku, unit: o.unit, giftQty: (g.times * o.qty).toString(), index, scope: [g.buySku || o.sku],
-      wholeOrder: g.buySku === '', option: choice ? option : base.option, ...(choice ? { choiceGroup: g.id } : {}),
-      stock: have === undefined ? null : (toScaled(have, 4) * 100n) / toScaled(o.ratio, 6) };
+      wholeOrder: g.buySku === '', option: choice ? option : base.option, ...(choice ? { choiceGroup: g.id, ...(need > 1 ? { choose: need } : {}) } : {}),
+      stock: stockIn(o, lk) };
   }));
   if (!PRICE_KINDS.has(p.kind)) return gifts;
   const skus = [...e.bySku.keys()];
@@ -50,13 +54,13 @@ export function blockedReason(r: Row, selected: ReadonlySet<string>, rows: reado
   return clash ? 'conflict' : '';
 }
 
-/** Giữ các dòng còn hợp lệ theo thứ tự hiển thị; mỗi nhóm "chọn 1 trong" một dòng. */
+/** Giữ các dòng còn hợp lệ theo thứ tự hiển thị; mỗi nhóm quà không quá số món được chọn. */
 export function normalize(wanted: ReadonlySet<string>, rows: readonly Row[]): Set<string> {
-  const out = new Set<string>(), groups = new Set<string>();
+  const out = new Set<string>(), groups = new Map<string, number>();
   for (const r of rows) {
-    if (!wanted.has(r.key) || (r.choiceGroup !== undefined && groups.has(r.choiceGroup)) || blockedReason(r, out, rows) !== '') continue;
+    if (!wanted.has(r.key) || (r.choiceGroup !== undefined && (groups.get(r.choiceGroup) ?? 0) >= (r.choose ?? 1)) || blockedReason(r, out, rows) !== '') continue;
     out.add(r.key);
-    if (r.choiceGroup !== undefined) groups.add(r.choiceGroup);
+    if (r.choiceGroup !== undefined) groups.set(r.choiceGroup, (groups.get(r.choiceGroup) ?? 0) + 1);
   }
   return out;
 }
