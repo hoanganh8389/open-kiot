@@ -39,6 +39,8 @@ export const ONLINE_ORDERS_KEY = 'bizcity.kiot.online_orders';
 export const CASH_DIFF_KEY = 'bizcity.kiot.cash_diff_journal';
 // [2026-12-28 08:05 PM Johnny Chu - Chu Hoàng Anh] L4-MENU-QUY — nhóm Quỹ - Ngân hàng trên menu quầy, mặc định bật như Open POS đang chạy (open-pos@104b3075:include/class-tmdpos-init.php:199)
 export const MONEY_SECTION_KEY = 'bizcity.kiot.money_section';
+// L4-MAN-CHAM — màn chạm (dưới 1024px) mặc định bật; bật cả trên máy tính mặc định tắt (open-pos@104b3075:includes/class-tgs-pos-mobile-v2.php:45,59)
+export const TOUCH_SALE_KEY = 'bizcity.kiot.touch_sale', TOUCH_ON_PC_KEY = 'bizcity.kiot.touch_on_pc';
 type Db = Parameters<typeof getSetting>[0];
 
 const ENTRIES: SettingEntry[] = [{
@@ -92,6 +94,16 @@ const ENTRIES: SettingEntry[] = [{
 {
   key: MONEY_SECTION_KEY, label: 'Nhóm Quỹ - Ngân hàng trên menu quầy', owner: 'kiot', scopes: ['tenant'],
   storage: 'tenants.settings.kiot.money_section', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
+},
+{
+  key: TOUCH_SALE_KEY, label: 'Màn bán cho màn chạm', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.touch_sale', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
+},
+{
+  key: TOUCH_ON_PC_KEY, label: 'Dùng màn chạm trên máy tính', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.touch_on_pc', default: '"off"', class: 'B', permission: 'kiot:cau-hinh-sua',
   valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
 },
 {

@@ -8,6 +8,7 @@ import { useLoaded } from '../../controller/useLoaded';
 import { shopInfoApi } from '../../model/print/shop';
 import { FUND_HASH, TRANSFER_HASH } from '../../model/route';
 import { cashierError } from '../../model/sale/errors';
+import { touchHash } from '../../model/sale/layout';
 import { saleSwitchApi, type SaleSwitch } from '../../model/settings/sale-switch';
 import type { SectionProps } from './SettingsPage';
 
@@ -34,6 +35,17 @@ export const MoneySection = (p: SectionProps) => (
     <p><a href={FUND_HASH}>{p.t('fund')}</a> · <a href={TRANSFER_HASH}>{p.t('transfer')}</a></p>
   </>
 );
+// L4-MAN-CHAM — hai công tắc màn chạm; lưu xong máy này đổi ngay
+export function TouchSection(p: SectionProps) {
+  const put = (k: 'touch_sale' | 'touch_on_pc') => (on: boolean) => { const now = shopInfo.now(); if (now) shopInfo.set({ ...now, [k]: on }); };
+  return (
+    <>
+      <SwitchSection {...p} field="touch_sale" done={put('touch_sale')} word={{ title: 'mc_title', intro: 'mc_intro', off: 'mc_off', on: 'mc_on', saved: 'gt_saved' }} />
+      <SwitchSection {...p} field="touch_on_pc" done={put('touch_on_pc')} word={{ title: 'mc_pc_title', intro: 'mc_pc_intro', off: 'mc_pc_off', on: 'mc_pc_on', saved: 'gt_saved' }} />
+      <p><a href={touchHash('xem')}>{p.t('mc_try')}</a></p>
+    </>
+  );
+}
 interface Words { title: string; intro: string; off: string; on: string; saved: string }
 
 function SwitchSection({ call, canEdit, t, f, field, word, done }: SectionProps & { field: SaleSwitch; word: Words; done?: (on: boolean) => void }) {

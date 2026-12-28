@@ -108,7 +108,7 @@ function Discount({ kind, line: l, shown, s, locked, t, f }: { kind: ManualDisco
   );
 }
 
-function Qty({ line: l, locked, apply, t, f }: { line: CartLine; locked: boolean; apply: CartHandle['apply'] } & Pick<Props, 't' | 'f'>) {
+export function Qty({ line: l, locked, apply, t, f }: { line: CartLine; locked: boolean; apply: CartHandle['apply'] } & Pick<Props, 't' | 'f'>) {
   const decimals = decimalsOf(l), shown = decimals ? plainQty(l.qty, f) : showQty(l.qty, f);
   /** null = không gõ dở: ô mất con trỏ lúc kiểm giỏ vừa sửa số lượng thì không được ghi đè lại số cũ. */
   const [text, setText] = useState<string | null>(null);

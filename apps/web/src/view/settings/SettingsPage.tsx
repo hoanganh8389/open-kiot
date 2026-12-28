@@ -20,7 +20,7 @@ import { DocCodeSection } from './DocCodeSection';
 import { EinvoiceSection } from './EinvoiceSection';
 import { ManualStaffSection } from './ManualStaffSection';
 import { MinTotalSection } from './MinTotalSection';
-import { GiftTaxSection, MoneySection, OnlineSection, ShipSection } from './SaleSwitchSection';
+import { GiftTaxSection, MoneySection, OnlineSection, ShipSection, TouchSection } from './SaleSwitchSection';
 import { VoucherSection } from '../voucher/VoucherSection';
 import { PaperSection } from '../voucher/PaperSection';
 import { LoyaltySection } from '../loyalty/LoyaltySection';
@@ -48,6 +48,7 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['tien-ship', 'sh_title', ShipSection],
   ['don-online', 'oo_title', OnlineSection],
   ['quy-tien', 'mq_title', MoneySection],
+  ['man-cham', 'mc_title', TouchSection],
   ['khung-gio', 'sw_title', SaleWindowSection],
   ['nhom-hang', 'sg_title', ShownGroupsSection],
   ['don-toi-thieu', 'mt_title', MinTotalSection],

@@ -35,18 +35,22 @@ import { ShiftSheet } from '../shift/ShiftPage';
 import { useOnlineBill } from '../../controller/online/useOnlineBill';
 import { ThemeEffects } from './hieu-ung/ThemeEffects'; // L2-HIEU-UNG
 import { BillNote } from '../online/BillNote';
+import { useSaleLayout } from '../../controller/sale/useSaleLayout'; // L4-MAN-CHAM
+import { TouchAsk } from './touch/TouchAsk';
+import { TouchBody, type SaleParts } from './touch/TouchBody';
 
 export function SalePage({ call, identity, hash, onSignedOut }: CounterPageProps & { identity?: Identity; hash: string }) {
   const s = useSale(call, identity, sellNextOf(hash), sellToOf(hash));
   const online = useOnlineBill(call, s.cart, s.quay, s.customers, onlineBillOf(hash)); // L2-ONLINE-BAN
-  const { t, f } = useSaleT();
+  const { t, f } = useSaleT(), { layout, wide, ask } = useSaleLayout(hash);
   return (
     <CounterFrame c={s} here="sale" lockCounter={Object.keys(s.checkout.sending).length > 0} shift={s.quay ? { open: s.shift === undefined ? undefined : s.shift !== null, onClick: s.openShift } : undefined} call={call} onSignedOut={onSignedOut} t={t} f={f}>
       {(quay) => (
         <>
           <PrintNotice t={t} />
           <BillNote x={online} tab={s.tab} shipShown={s.shipShown} t={t} f={f} />
-          <Body call={call} quay={quay} s={s} t={t} f={f} />
+          <TouchAsk key={ask} call={call} ask={ask} permissions={s.who?.permissions} t={t} f={f} />
+          <Body call={call} quay={quay} s={s} touch={layout === 'touch'} wide={wide} t={t} f={f} />
           {s.shiftOpen ? <ShiftSheet key={quay} call={call} quay={quay} who={s.who} counter={s.counterName ?? quay} onChange={s.refreshShift} onClose={s.closeShift} t={t} f={f} /> : null}
         </>
       )}
@@ -56,7 +60,7 @@ export function SalePage({ call, identity, hash, onSignedOut }: CounterPageProps
 
 type Tr = ReturnType<typeof useSaleT>;
 
-function Body({ call, quay, s, t, f }: { call: KeyedCall; quay: string; s: ReturnType<typeof useSale> } & Pick<Tr, 't' | 'f'>) {
+function Body({ call, quay, s, touch, wide, t, f }: { call: KeyedCall; quay: string; s: ReturnType<typeof useSale>; touch: boolean; wide: boolean } & Pick<Tr, 't' | 'f'>) {
   const [browsing, setBrowsing] = useState(false);
   const [focus, setFocus] = useState(false); // Toàn cảnh: thu gọn phần đầu, giữ khu thanh toán (LegacyInvoiceTabs của OpenPOS)
   const api = useMemo(() => einvoiceApi(call), [call]), issuer = useIssuer(api, s.tab.id);
@@ -68,26 +72,44 @@ function Body({ call, quay, s, t, f }: { call: KeyedCall; quay: string; s: Retur
   const done = s.checkout.receipt;
   const waiting = done && isWaiting(done.receipt) ? done.receipt : null;
   const { notice } = s;
+  const bad = (failure ?? quoteError)?.lineKeys ?? [];
+  /** Các khối của màn bán; hai cách bày dùng chung, chỉ khác chỗ đứng (L4-MAN-CHAM). */
+  const parts: SaleParts = {
+    toolbar: <SaleToolbar s={s} onBrowse={() => setBrowsing(true)} t={t} f={f} />,
+    tabs: <SaleTabs s={s} t={t} focus={focus} onFocus={() => setFocus((x) => !x)} />,
+    notes: (
+      <>
+        {s.cart.saved ? null : <p className="ks-warn" role="alert">{t('not_saved')}</p>}
+        {notice ? <p className="ks-warn" role="status">{t(notice.kind.startsWith('next_') ? notice.kind : notice.kind === 'busy' ? 'next_busy' : notice.kind === 'exchange' ? 'exchange_started' : notice.kind === 'exchange_full' ? 'exchange_full' : notice.kind === 'exchange_qr' ? 'exchange_no_qr' : notice.kind === 'qr_off' ? 'qr_off_pay' : notice.kind === 'ship_qr' ? 'ship_no_qr' : notice.kind === 'open' ? 'qr_left_open' : sign(notice.refund) > 0 ? 'qr_cancelled_refund' : 'qr_cancelled', { no: notice.no, amount: showMoney(notice.refund, f), why: s.qrOff ?? '' })}</p> : null}
+        {s.exchange ? <p className="ks-swap-banner" data-testid="exchange-banner"><em>{t('exchange_tag')}</em> <span>{t('exchange_for', { no: s.exchange.part.sale_no, amount: showMoney(s.exchange.credit, f) })}</span> {s.tab.attempt ? null : <Btn size="sm" title={t('exchange_drop_title')} onClick={s.dropExchange}>{t('exchange_drop')}</Btn>}</p> : null}
+        {s.repriced.length ? <p className="ks-warn" role="status">{t('repriced', { n: s.repriced.length, skus: s.repriced.join(', ') })}</p> : null}
+        {s.unchecked ? <p className="ks-warn" role="status">{t('kt_unchecked')}</p> : null}
+        <LimitNote s={s} />
+      </>
+    ),
+    lines: <LinesTable call={call} quay={quay} s={s} bad={bad} t={t} f={f} />,
+    customer: <CustomerBlock s={s} t={t} f={f} />,
+    pay: <PayPanel s={s} failure={failure} quoteError={quoteError} t={t} f={f} />,
+  };
   return (
     <>
-      <SaleToolbar s={s} onBrowse={() => setBrowsing(true)} t={t} f={f} />
+      {touch ? null : parts.toolbar}
       {browsing ? <BrowseSheet call={call} quay={quay} s={s} onClose={() => { setBrowsing(false); s.searchRef.current?.focus(); }} t={t} f={f} /> : null}
       <ClockWarning t={t} />
-      <SaleTabs s={s} t={t} focus={focus} onFocus={() => setFocus((x) => !x)} />
-      <div className="ks-body">
-        <section className="ks-left">
-          <ThemeEffects quay={quay} />
-          {s.cart.saved ? null : <p className="ks-warn" role="alert">{t('not_saved')}</p>}
-          {notice ? <p className="ks-warn" role="status">{t(notice.kind.startsWith('next_') ? notice.kind : notice.kind === 'busy' ? 'next_busy' : notice.kind === 'exchange' ? 'exchange_started' : notice.kind === 'exchange_full' ? 'exchange_full' : notice.kind === 'exchange_qr' ? 'exchange_no_qr' : notice.kind === 'qr_off' ? 'qr_off_pay' : notice.kind === 'ship_qr' ? 'ship_no_qr' : notice.kind === 'open' ? 'qr_left_open' : sign(notice.refund) > 0 ? 'qr_cancelled_refund' : 'qr_cancelled', { no: notice.no, amount: showMoney(notice.refund, f), why: s.qrOff ?? '' })}</p> : null}
-          {s.exchange ? <p className="ks-swap-banner" data-testid="exchange-banner"><em>{t('exchange_tag')}</em> <span>{t('exchange_for', { no: s.exchange.part.sale_no, amount: showMoney(s.exchange.credit, f) })}</span> {s.tab.attempt ? null : <Btn size="sm" title={t('exchange_drop_title')} onClick={s.dropExchange}>{t('exchange_drop')}</Btn>}</p> : null}
-          {s.repriced.length ? <p className="ks-warn" role="status">{t('repriced', { n: s.repriced.length, skus: s.repriced.join(', ') })}</p> : null}
-          {s.unchecked ? <p className="ks-warn" role="status">{t('kt_unchecked')}</p> : null}
-          <LimitNote s={s} />
-          <LinesTable call={call} quay={quay} s={s} bad={(failure ?? quoteError)?.lineKeys ?? []} t={t} f={f} />
-          <CustomerBlock s={s} t={t} f={f} />
-        </section>
-        <PayPanel s={s} failure={failure} quoteError={quoteError} t={t} f={f} />
-      </div>
+      {touch ? <TouchBody wide={wide} call={call} quay={quay} s={s} bad={bad} parts={parts} t={t} f={f} /> : (
+        <>
+          {parts.tabs}
+          <div className="ks-body">
+            <section className="ks-left">
+              <ThemeEffects quay={quay} />
+              {parts.notes}
+              {parts.lines}
+              {parts.customer}
+            </section>
+            {parts.pay}
+          </div>
+        </>
+      )}
       {s.promo.open ? <PromoSheet key={s.tab.id} call={call} quay={quay} s={s} t={t} f={f} /> : null}
       <VerifySheet s={s} t={t} f={f} />
       {s.dialog === 'TM' ? <CashSheet s={s} t={t} f={f} /> : null}

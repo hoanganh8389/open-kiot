@@ -6,7 +6,7 @@ import { sql } from 'kysely';
 import { defineAction, type ActionContext } from '@bizcity/platform/core/actions';
 import { Errors } from '@bizcity/platform/core/errors';
 import type { Tx } from '../ban-hang/nap.js';
-import { MONEY_SECTION_KEY, ONLINE_ORDERS_KEY, switchOn } from '../ban-hang/cai-dat.js';
+import { MONEY_SECTION_KEY, ONLINE_ORDERS_KEY, switchOn, TOUCH_ON_PC_KEY, TOUCH_SALE_KEY } from '../ban-hang/cai-dat.js';
 import { onlineLeft } from '../don-online/doc.js';
 import { issuerOf } from '../hoa-don/xem-truoc.js';
 
@@ -22,6 +22,7 @@ const out = z.object({
   /** P5-HDDT-CT: Kế toán phát hành thì máy bán ẩn màn Gửi thuế. */
   einvoice_issuer: z.enum(['none', 'kiot', 'accounting']),
   /** L2-ONLINE-TAB: tắt và không còn đơn dở thì máy bán bỏ tab và màn Đơn online. */
+  touch_sale: z.boolean().describe('Màn nhỏ hơn 1024px dùng cách bày màn chạm'), touch_on_pc: z.boolean().describe('Máy tính cũng dùng cách bày màn chạm'),
   money_section: z.boolean().describe('Nhóm Quỹ - Ngân hàng trên menu quầy'),
   online_orders: z.boolean(), online_left: z.number().int().describe('Đơn online chưa xử lý xong ở chi nhánh của người xem'),
 });
@@ -35,7 +36,7 @@ async function read(ctx: ActionContext): Promise<z.infer<typeof out>> {
   const off = new Set((await sql<{ cn: string }>`SELECT chi_nhanh AS cn FROM kiot_quy_so WHERE tenant_id = ${t}::bigint AND NOT bat`.execute(tx)).rows.map((r) => r.cn)); // L4-MENU-QUY
   const seen = counters.filter((c) => !ctx.branchScope || ctx.branchScope.includes(c.branch)), by = new Map(rows.map((r) => [r.branch, r]));
   const pick = (b: string): Info => { const r = by.get(b); return r ? { name: r.name, phone: r.phone, address: r.address, hours: r.hours, website: r.website, logo: r.logo } : EMPTY; };
-  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '', fund: !off.has(branch) })), counters: seen, einvoice_issuer: await issuerOf(tx, t), money_section: await switchOn(tx, t, MONEY_SECTION_KEY), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
+  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '', fund: !off.has(branch) })), counters: seen, einvoice_issuer: await issuerOf(tx, t), money_section: await switchOn(tx, t, MONEY_SECTION_KEY), touch_sale: await switchOn(tx, t, TOUCH_SALE_KEY), touch_on_pc: await switchOn(tx, t, TOUCH_ON_PC_KEY), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
 }
 
 export const shopInfoGetAction = defineAction({

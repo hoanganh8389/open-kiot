@@ -1,0 +1,52 @@
+/* Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE. */
+/* [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L4-MAN-CHAM — cách bày màn chạm; bước không mở thì khuất nhưng vẫn nhận con trỏ, để phím tắt đưa tới đúng bước */
+.ks-touch { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; border-top: 1px solid var(--border); background: var(--card); }
+.ks-touch > nav { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); flex: none; }
+.ks-touch > nav button { min-height: 48px; padding: 0 var(--space-1); border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ks-touch > nav button[aria-current] { border-bottom-color: var(--primary); color: var(--primary); font-weight: 700; }
+.ks-touch > nav b { margin-inline-start: var(--space-1); padding: 0 6px; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-size: var(--fs-xs); }
+.ks-touch > section { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3); }
+.ks-touch > section:not([data-on]) { position: absolute; flex: none; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.ks-touch-tools { flex: none; }
+.ks-touch .ks-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3); }
+.ks-touch .ks-toolbar > * { flex: 1 1 140px; }
+.ks-touch .ks-toolbar .ks-search { flex-basis: 100%; }
+.ks-touch .ks-browse-open, .ks-touch .ks-focus { display: none; }
+.ks-touch:not([data-at='items']) .ks-toolbar > .ks-search, .ks-touch:not([data-at='pay']) .ks-toolbar > .ks-field { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ks-touch:is([data-at='cart'], [data-at='customer']) .ks-toolbar { padding: 0; }
+.ks-touch .ks-browse { min-height: 0; }
+.ks-touch .ks-browse nav { max-height: none; }
+.ks-touch .ks-browse li button { min-height: 96px; }
+.ks-touch-full { display: flex; justify-content: flex-end; }
+.ks-touch-cart { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-2); }
+.ks-touch-cart li { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); }
+.ks-touch-cart li[data-bad] { border-color: var(--destructive); }
+.ks-touch-cart li > header, .ks-touch-cart li > div { display: flex; align-items: center; gap: var(--space-2); }
+.ks-touch-cart li > header b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ks-touch-cart li > p { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-1) 0; }
+.ks-touch-cart small { color: var(--muted-foreground); }
+.ks-touch-cart small[data-out] { color: var(--destructive); }
+.ks-touch-money { margin-inline-start: auto; display: grid; justify-items: end; }
+.ks .ks-touch-cart :is(button, input, select) { min-height: 44px; min-width: 44px; }
+.ks .ks-touch-cart .ks-qty input { width: 56px; padding: 0; }
+.ks-touch .ks-pay { position: static; border: 0; padding: 0; }
+.ks-touch .ks-customer { grid-template-columns: minmax(0, 1fr); border-top: 0; padding: 0; }
+.ks-touch .ks-customer-info { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ks-touch > footer { flex: none; position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border-strong); background: var(--background); }
+.ks-touch > footer span { display: grid; }
+.ks-touch > footer b { font-size: var(--fs-xl); }
+.ks .ks-touch > footer .bz-btn { min-height: 52px; min-width: 140px; }
+.ks-touch-notes { flex: none; padding: 0 var(--space-3); }
+/* máy tính bật màn chạm: giỏ, khách, thanh toán bên trái; ô tìm và lưới hàng luôn ở bên phải */
+@media (min-width: 1024px) {
+  .ks-touch { display: grid; grid-template-columns: minmax(380px, 440px) minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+  .ks-touch > .ks-tabs { grid-area: 1 / 1 / 2 / 3; }
+  .ks-touch > .ks-touch-notes { grid-area: 2 / 1 / 3 / 3; }
+  .ks-touch > nav { grid-area: 3 / 1; grid-template-columns: repeat(3, 1fr); border-inline-end: 1px solid var(--border); }
+  .ks-touch > .ks-touch-tools { grid-area: 3 / 2; }
+  .ks-touch .ks-toolbar { padding: var(--space-2) var(--space-3); }
+  .ks-touch:not([data-at='items']) .ks-toolbar > .ks-search, .ks-touch:not([data-at='pay']) .ks-toolbar > .ks-field { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .ks-touch > section[data-on] { grid-area: 4 / 1; border-inline-end: 1px solid var(--border); }
+  .ks-touch > section[data-step='items'] { grid-area: 4 / 2 / 6 / 3; position: static; width: auto; height: auto; padding: var(--space-3); overflow: auto; clip-path: none; }
+  .ks-touch > footer { grid-area: 5 / 1; border-inline-end: 1px solid var(--border); }
+}
