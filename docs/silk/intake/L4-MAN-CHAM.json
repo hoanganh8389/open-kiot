@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L4-MAN-CHAM",
+  "ref": "L4-MAN-CHAM",
+  "target_branch": "main",
+  "base_sha": "400d8c95670b2cfef26e65076c7febdbd9e2d793",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "màn bán hàng cho màn chạm: từng bước, dùng chung giỏ và báo giá",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:46:29.130Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "màn bán hàng cho màn chạm: từng bước, dùng chung giỏ và báo giá",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T12:46:29.130Z"
+    },
+    {
+      "op": "library.search",
+      "query": "màn bán hàng cho màn chạm: từng bước, dùng chung giỏ và báo giá",
+      "status": "LIBRARY_ONLY",
+      "ids": [
+        "hoanganh8389/open-ketoan:sales.pos-line-money"
+      ],
+      "result_digest": "sha256:d6c5f82f0626cf58843a847cbe165b3ecdbe3241794db01f09ebcd184d35e07f",
+      "at": "2026-12-28T12:46:29.130Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": []
+  }
+}
