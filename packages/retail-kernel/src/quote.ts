@@ -148,9 +148,7 @@ export function settlePayments(total: string, payments: readonly PaymentInput[],
     if (seen.has(key)) throw new SaleRuleError('PAYMENT_METHOD_DUPLICATE', `Hình thức ${p.paperType ?? p.method} lặp lại`);
     seen.add(key);
     const amount = moneyOf(p.amount, 'PAYMENT_AMOUNT_INVALID');
-    if (amount <= 0n) throw new SaleRuleError('PAYMENT_AMOUNT_INVALID', 'Số tiền thanh toán phải > 0');
-    // [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — đơn tròn đồng thì từng phần thu cũng tròn đồng (open-pos@104b3075:react/packages/pos-core/src/split.ts:114); đơn cân lẻ tiền thì phần lẻ của tổng vẫn thu được
-    if (amount % 100n !== 0n && due % 100n === 0n) throw new SaleRuleError('PAYMENT_AMOUNT_INVALID', `Số tiền "${p.amount}" phải tròn đồng`);
+    if (amount <= 0n || (amount % 100n !== 0n && due % 100n === 0n)) throw new SaleRuleError('PAYMENT_AMOUNT_INVALID', `Số tiền thanh toán "${p.amount}" phải > 0 và tròn đồng`); // [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — đơn tròn đồng thì từng phần thu cũng tròn đồng (open-pos@104b3075:react/packages/pos-core/src/split.ts:114); đơn cân lẻ tiền thì phần lẻ của tổng vẫn thu được
     if (p.tendered !== undefined) {
       if (p.method !== 'TM') throw new SaleRuleError('TENDERED_NOT_CASH', 'Chỉ tiền mặt có tiền khách đưa');
       const tendered = moneyOf(p.tendered, 'PAYMENT_AMOUNT_INVALID');
