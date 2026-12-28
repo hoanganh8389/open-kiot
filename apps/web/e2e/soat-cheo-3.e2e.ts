@@ -3,7 +3,8 @@
 // [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — E2E phần còn thiếu của POS-UIA-083, 221, 431: khoá nút lúc chờ máy chủ xác nhận, ngày trên màn quanh nửa đêm, gõ tay mã voucher đổi điểm. API + PostgreSQL thật.
 import { expect, test } from '@playwright/test';
 import { query, salesOf } from './csdl';
-import { HANG, client, confirm, dialog, itemId, loseReplies, open, receipt, scan } from './mau';
+import { chuongTrinh } from './mau-diem';
+import { HANG, confirm, dialog, itemId, loseReplies, open, receipt, scan } from './mau';
 
 let xong: (() => Promise<unknown>)[] = [];
 test.afterEach(async () => { for (const f of xong) await f(); xong = []; });
@@ -49,11 +50,8 @@ test.describe('máy bán đặt giờ Việt Nam', () => {
 });
 
 test('một ô Mã giảm giá: gõ mã voucher đổi điểm thì áp voucher của khách, gõ mã khuyến mãi thì áp chương trình, mã lạ thì báo không có', async ({ page, request }) => {
-  const post = await client(request), khach = { phone: '0944000077', name: 'Cô Bảy Mã' }, ao = await itemId(HANG.ao.sku);
-  const diem = async (on: boolean) => post('/api/v1/kiot/diem/chuong-trinh', { base_version: Number((await query('SELECT coalesce(max(version), 0)::int AS v FROM kiot_point_program'))[0]!.v), settings: { earn: on, redeem: on, tier_multiplier: false, label: 'điểm' }, tiers: [{ key: 'moi', name: 'Mới', min_points: 0 }],
-    policies: [{ code: 'TIEN', title: 'Tích', kind: 'amount', active: on, keep_days: 20 }, { code: 'PV', title: 'Đổi voucher', kind: 'voucher', active: on, rewards: [{ code: 'V30', name: 'Giảm 30.000', points: 200, qty: 1, discount_type: 'amount', discount_value: '30000', min_order: '50000', use_days: 30 }] }] });
-  xong.push(() => diem(false));
-  await diem(true);
+  const { post, tat } = await chuongTrinh(request), khach = { phone: '0944000077', name: 'Cô Bảy Mã' }, ao = await itemId(HANG.ao.sku);
+  xong.push(tat);
   const km = await post('/api/v1/kiot/khuyen-mai', { code: 'GOMA5', name: 'Giảm 5.000', kind: 'voucher', active: true, allow_stack: true, rules: [{ type: 'voucher', mode: 'amount', value: '5000' }] });
   xong.push(() => post(`/api/v1/kiot/khuyen-mai/${km.id}/luu-tru`, {}));
   await post('/api/v1/kiot/khach', khach);

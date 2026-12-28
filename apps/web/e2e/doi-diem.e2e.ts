@@ -4,7 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { query } from './csdl';
-import { HANG, client, confirm, dialog, itemId, open, receipt, scan } from './mau';
+import { chuongTrinh as lapChuongTrinh } from './mau-diem';
+import { HANG, confirm, dialog, itemId, open, receipt, scan } from './mau';
 
 const BA = { phone: '0944000001', name: 'Chị Ba Điểm' }, TU = { phone: '0944000002', name: 'Anh Tư Điểm' };
 const total = (p: Page) => p.getByTestId('total');
@@ -17,21 +18,8 @@ const mo = (p: Page) => p.getByRole('button', { name: /^Khuyến mãi \(/ }).cli
 const thu = async (p: Page) => { await p.keyboard.press('F7'); await expect(confirm(p)).toBeEnabled(); await p.keyboard.press('Enter'); await expect(receipt(p)).toBeVisible(); };
 const so = (code: string) => query('SELECT kind, points::float AS points FROM kiot_point_entry WHERE partner_code = $1 ORDER BY id', [code]);
 
-const TAT = { earn: false, redeem: false, tier_multiplier: false, label: 'điểm' };
-async function chuongTrinh(request: APIRequestContext, them: object = {}) {
-  const post = await client(request), gau = await itemId(HANG.mu.sku);
-  const luu = async (settings: object, on = true) => {
-    const v = Number((await query('SELECT coalesce(max(version), 0)::int AS v FROM kiot_point_program'))[0]!.v);
-    await post('/api/v1/kiot/diem/chuong-trinh', { base_version: v, settings, tiers: [{ key: 'moi', name: 'Mới', min_points: 0 }, { key: 'vang', name: 'Vàng', min_points: 400, multiplier: '2' }],
-      policies: [{ code: 'TIEN', title: 'Tích', kind: 'amount', active: on, keep_days: 20 },
-        { code: 'DOI', title: 'Đổi quà', kind: 'gift', active: on, rewards: [{ code: 'MU', name: 'Mũ len tặng', points: 150, item_id: gau, qty: 2 }, { code: 'MU2', name: 'Mũ len lẻ', points: 100, item_id: gau, qty: 1 }] },
-        { code: 'PV', title: 'Đổi voucher', kind: 'voucher', active: on, rewards: [{ code: 'V30', name: 'Giảm 30.000', points: 200, qty: 1, discount_type: 'amount', discount_value: '30000', min_order: '100000', use_days: 30 }] }] });
-  };
-  await luu({ ...TAT, earn: true, redeem: true, tier_multiplier: true, ...them });
-  tat = () => luu(TAT, false);
-  return { post };
-}
 let tat: () => Promise<void> = async () => undefined;
+const chuongTrinh = async (request: APIRequestContext, them: object = {}) => { const c = await lapChuongTrinh(request, them); tat = c.tat; return { post: c.post }; };
 test.afterEach(async () => { await tat(); tat = async () => undefined; });
 
 test('khách lẻ thấy điểm dự kiến và lời mời; chọn khách thấy hạng, điểm đang có, điểm sắp hết hạn; đổi quà thành dòng 0đ, không đổi tổng, trừ điểm và trừ tồn', async ({ page, request }) => {
