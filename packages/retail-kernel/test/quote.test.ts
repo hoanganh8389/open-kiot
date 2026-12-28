@@ -58,6 +58,13 @@ describe('P3-1 settlePayments', () => {
       .toEqual({ paidTotal: '430000', debt: '0', change: '20000', paymentStatus: 'paid' });
   });
 
+  // [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — POS-RULE-057
+  it('phần thu 0, âm, lẻ đồng hoặc hai phần QR: từ chối; tổng đơn tự lẻ thì phần lẻ đó vẫn thu được', () => {
+    const loi = (...p: [string, string][]) => { try { settlePayments('100000', p.map(([method, amount]) => ({ method, amount }))); return 'được'; } catch (e) { return (e as { code: string }).code; } };
+    expect([loi(['TM', '100000'], ['POS', '0']), loi(['TM', '100001'], ['POS', '-1']), loi(['TM', '99999.50'], ['POS', '0.50']), loi(['QR', '60000'], ['QR', '40000']), loi(['QR', '60000'], ['TM', '40000'])])
+      .toEqual(['PAYMENT_AMOUNT_INVALID', 'PAYMENT_AMOUNT_INVALID', 'PAYMENT_AMOUNT_INVALID', 'PAYMENT_METHOD_DUPLICATE', 'được']);
+    expect(settlePayments('470589.75', [{ method: 'TM', amount: '470589.75' }]).paidTotal).toBe('470589.75');
+  });
   it('thiếu / thừa tiền, phương thức lạ, tiền khách đưa ở QR đều bị từ chối', () => {
     expect(code(() => settlePayments('430000', [{ method: 'TM', amount: '400000' }]))).toBe('PAYMENT_MISMATCH');
     expect(code(() => settlePayments('430000', [{ method: 'BITCOIN', amount: '430000' }]))).toBe('PAYMENT_METHOD_INVALID');
