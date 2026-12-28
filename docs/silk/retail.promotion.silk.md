@@ -7,7 +7,7 @@ keywords: [khuyến mại, promotion, combo, mã giảm giá, voucher, quà tặ
 version: 0.10.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: c0ee75ba91167aec21cb69df4c7270ded4a7cdf1
+commit: b5c9115ba06ce23da974c5aceb5d854dd515b61d
 updated: 2026-12-28
 origin: retrospective
 spec: proposed
@@ -41,6 +41,8 @@ contributors: [gh:H-Joyy]
 <!-- [2026-12-28 05:04 PM Johnny Chu - Chu Hoàng Anh] L1-LUOT-KM — đọc lại và ghim 56c0e2d5e: gộp nhánh tích hợp, luật không đổi -->
 
 <!-- [2026-12-28 05:47 PM Johnny Chu - Chu Hoàng Anh] L1-TIEN-SHIP — đọc lại và ghim 79c6fecaf: gộp hai nhánh cùng ghim, luật hai bên đủ -->
+
+<!-- [2026-12-28 07:57 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — đọc lại và ghim b5c9115ba: nối thêm ca gõ tay mã voucher đổi điểm ở ô mã giảm giá -->
 
 # Silk — Khuyến mại, combo và mã giảm giá tại quầy
 
@@ -223,6 +225,7 @@ Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, gi�
 | R32 | positive | `apps/api/test/luot-km.test.ts` | mỗi khách một lần ở mọi cửa hàng; khách khác và khách lẻ không bị giới hạn |
 | R32 | check | `apps/web/e2e/han-muc.e2e.ts` | chương trình hết lượt ở cửa hàng: báo rõ đã dùng bao nhiêu, F7 không mở hộp tiền; lượt cuối vừa bị quầy khác lấy lúc hộp tiền đang mở thì đơn không tạo; bỏ chương trình rồi bán được |
 | R27 | check | `packages/retail-kernel/test/promo-bang.test.ts` | chương trình dành cho hạng thành viên: khách ngoài hạng hoặc khách lẻ thì không áp và nêu lý do; đúng hạng thì áp, không nêu |
+| R07 | positive | `apps/web/e2e/soat-cheo-3.e2e.ts` | một ô Mã giảm giá: gõ mã voucher đổi điểm thì áp voucher của khách, gõ mã khuyến mãi thì áp chương trình, mã lạ thì báo không có |
 
 ## Nguồn
 

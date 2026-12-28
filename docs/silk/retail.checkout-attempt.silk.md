@@ -7,7 +7,7 @@ keywords: [ý định trả tiền, chống bấm đôi, gửi lại cùng khoá
 version: 0.3.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: c0ee75ba91167aec21cb69df4c7270ded4a7cdf1
+commit: b5c9115ba06ce23da974c5aceb5d854dd515b61d
 updated: 2026-12-27
 origin: retrospective
 spec: proposed
@@ -33,6 +33,8 @@ related: [retail.store-cutover]
 <!-- [2026-12-27 06:29 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-TRA-LOI — đọc lại và ghim 570ad68d4: gộp main (#149, #151, #152, #153); phần gửi lại của giỏ và của các hộp ghi không đổi. -->
 
 <!-- [2026-12-28 03:23 AM Johnny Chu - Chu Hoàng Anh] L1-HET-GIO — đọc lại và ghim 9a51a453b: R01–R07 giữ nguyên; hết giờ chờ được đọc là mất kết nối, thêm một ca cho R03. -->
+
+<!-- [2026-12-28 07:57 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — đọc lại và ghim b5c9115ba: nối thêm ca nút Thanh toán khoá kèm lý do lúc chờ xác nhận -->
 
 # Silk — Một ý định trả tiền ở màn bán
 
@@ -75,6 +77,7 @@ Mỗi lần thu ngân xác nhận trả tiền là một ý định có một kh
 | R07 | negative | `apps/web/e2e/mat-tra-loi.e2e.ts` | hoàn hàng: đóng hộp rồi hoàn lại vẫn đúng một phiếu, kể cả khi lần trước đã hoàn hết đơn |
 | R07 | detects | `apps/web/e2e/mat-tra-loi.e2e.ts` | nhận thiếu hàng chuyển kho: đóng hộp hỏi rồi nhận lại không cộng tồn hai lần; phần còn lại vẫn nhận được |
 | R03 | detects | `apps/web/e2e/het-gio.e2e.ts` | thu tiền mà cả bốn lần gửi đều hết giờ: báo chưa rõ đơn đã tạo hay chưa, giỏ khoá; Gửi lại ra đúng một đơn |
+| R04 | negative | `apps/web/e2e/soat-cheo-3.e2e.ts` | hoá đơn đang chờ máy chủ xác nhận: nút Thanh toán khoá kèm lý do, F7 không mở hộp; xác nhận xong thì hoá đơn sau thanh toán được |
 
 ## Nguồn
 

@@ -4,10 +4,10 @@ id: retail.sell-on-credit
 title: Thu tiền và bán ghi nợ tại quầy
 intent: Mỗi đơn ghi rõ đã thu bao nhiêu và khách còn nợ bao nhiêu; chỉ ghi nợ khi cửa hàng cho phép và biết ai nợ; mỗi khoản thu có một mã cố định để Kế toán không ghi tiền hai lần. Quầy thu nợ theo từng đơn; số dư công nợ thuộc Kế toán.
 keywords: [ghi nợ, bán nợ, công nợ, đã thu, còn nợ, mã khoản thu, collectionId, sell on credit, POS]
-version: 0.6.0
+version: 0.7.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: ba17f2330273fe8bf231e45adf602c53c398872e
+commit: b5c9115ba06ce23da974c5aceb5d854dd515b61d
 updated: 2026-12-27
 origin: retrospective
 spec: proposed
@@ -23,6 +23,8 @@ contributors: [gh:H-Joyy, gh:Thuy2k]
 <!-- [2026-12-27 12:26 PM Johnny Chu - Chu Hoàng Anh] MAT-16d — ghim lại e3ecaae18: tệp nguồn đổi nhưng không chạm quy tắc nào (silk reconcile) -->
 <!-- [2026-12-27 12:38 PM Johnny Chu - Chu Hoàng Anh] MAT-16d — ghim lại 0500c9a41: tệp nguồn đổi nhưng không chạm quy tắc nào (silk reconcile) -->
 
+<!-- [2026-12-28 07:57 PM Johnny Chu - Chu Hoàng Anh] L1-SOAT-CHEO-3 — đọc lại và ghim b5c9115ba: R01 thêm phần thu lớn hơn 0 và tròn đồng khi đơn tròn đồng -->
+
 # Silk — Thu tiền và bán ghi nợ tại quầy
 
 ## Ý định
@@ -33,7 +35,7 @@ Mỗi đơn ghi rõ đã thu bao nhiêu và khách còn nợ bao nhiêu; chỉ g
 
 | ID | Quy tắc | Nguồn |
 |---|---|---|
-| R01 | Đã thu + đối trừ hàng trả (chỉ khi đổi hàng) + còn nợ = tổng đơn; nợ không vượt tổng; có nợ thì không có tiền thối; ghi nợ không phải một hình thức thu; mỗi hình thức một dòng | `packages/retail-kernel/src/quote.ts#settlePayments` · `db/migrations/0210_kiot_ban_no.sql` |
+| R01 | Đã thu + đối trừ hàng trả (chỉ khi đổi hàng) + còn nợ = tổng đơn; nợ không vượt tổng; có nợ thì không có tiền thối; ghi nợ không phải một hình thức thu; mỗi hình thức một dòng, mỗi phần thu lớn hơn 0, và đơn tròn đồng thì từng phần thu cũng tròn đồng | `packages/retail-kernel/src/quote.ts#settlePayments` · `db/migrations/0210_kiot_ban_no.sql` |
 | R02 | Cửa hàng bật mới bán ghi nợ được, mặc định tắt (DEBT_OFF); đã bật thì người có quyền bán là đủ, không cần quyền riêng | `apps/api/src/ban-hang/khach-va-quyen.ts#buyerOf` · `apps/api/src/actions/cai-dat-ban.ts#saleRuleSetAction` |
 | R03 | Đơn có nợ phải biết ai nợ: đủ tên và SĐT, khách lẻ nhập tên + SĐT thì mã khách là SĐT, mã khách phải có trong danh mục khách | `packages/retail-kernel/src/quote.ts#resolveBuyer` |
 | R04 | Mỗi khoản thu của đơn có mã do Kiot cấp, duy nhất theo doanh nghiệp, không đổi qua các version chứng từ; dòng thu chỉ thêm, không sửa | `apps/api/src/ban-hang/ghi.ts#collectionIds` · `db/migrations/0209_kiot_ma_khoan_thu.sql` |
@@ -74,6 +76,7 @@ Số dư và đối trừ công nợ của khách: `accounting.debt-reconciliati
 ## Lịch sử
 
 - 2026-12-27: 0.6.0, thêm R09 (P4-3HT), đọc theo `hoanganh8389/open-ketoan@11cc2b1e0:packages/kernel/src/modules/intake/collection.ts:57-98`.
+- 2026-12-28: 0.7.0, R01 thêm phần thu tròn đồng (L1-SOAT-CHEO-3), đọc theo `open-pos@104b3075:react/packages/pos-core/src/split.ts:104-118`.
 - 2026-12-27: 0.5.0, thêm R08 (P4-3TN; R07 và 0.4.0 là của L2-HTT), đối chứng `hoanganh8389/open-ketoan@e387cf7f4:modules/pos/api/debt.ts:114-156`.
 - 2026-12-27: 0.4.0, thêm R07 — hồi cứu (retrospective) từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586; không tính là bằng chứng native (UIU-05b). Ghim lại `908e5a365`.
 - 2026-12-27: 0.3.0, thêm R05–R06 — hồi cứu (retrospective) từ hoanganh8389/open-ketoan@e387cf7f4e566a2bada0737756187175f1f35705; không tính là bằng chứng native (UIU-05b). Ghim lại `57569f14b`.
@@ -115,6 +118,8 @@ Số dư và đối trừ công nợ của khách: `accounting.debt-reconciliati
 | R09 | positive | `apps/api/test/ke-toan-doi-hinh-thuc.test.ts` | tiền QR thu ngân tự xác nhận: đổi thành tiền mặt và chuyển khoản, phiếu bán không đổi |
 | R09 | negative | `apps/api/test/ke-toan-doi-hinh-thuc.test.ts` | lời báo huỷ phần sau chưa có trả lời mà lại chia lần nữa: chờ người, không gửi đè; huỷ xong gửi lại thì đủ tiền |
 | R09 | negative | `apps/api/test/ke-toan-doi-hinh-thuc.test.ts` | phiếu gốc đang bị giữ thì phần sau cũng giữ; quầy đã trả quyền ghi sổ thì bản ở Kế toán giữ nguyên |
+| R01 | negative | `packages/retail-kernel/test/quote.test.ts` | phần thu 0, âm, lẻ đồng hoặc hai phần QR: từ chối; tổng đơn tự lẻ thì phần lẻ đó vẫn thu được |
+| R01 | negative | `apps/api/test/chot-don-kiem.test.ts` | phần thu 0, âm, lẻ đồng, hai phần QR, hình thức lạ, thiếu hoặc thừa tiền: từ chối, không ghi đơn, không trừ tồn |
 
 ## Nguồn
 
