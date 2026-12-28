@@ -56,6 +56,8 @@ export function CustomerBlock({ s, t, f }: { s: Sale; t: ShellT; f: Fmt }) {
             </div>
           </div>
         ) : null}
+        {box.offlinePhone && !locked ? <OfflineCustomer s={s} phone={box.offlinePhone} t={t} /> : null}
+        {c && box.byPhone ? <p className="ks-warn" role="status">{t('off_phone_done', { phone: box.byPhone })}</p> : null}
         {care.error ? <p className="ks-warn" role="alert">{cashierError(care.error, [], t, f).title}</p> : null}
         {care.said ? <p className="ks-warn" role="status">{t(`cb_${care.said.how}`, { name: care.said.name, phone: care.said.phone })}</p> : null}
         <div className="ks-customer-links">
@@ -75,6 +77,16 @@ export function CustomerBlock({ s, t, f }: { s: Sale; t: ShellT; f: Fmt }) {
       </div>
       {care.ask ? <CustomerSheet api={s.customers} ask={care.ask} canEdit={care.editOn} onDone={care.done} onClose={care.closeForm} t={t} f={f} /> : null}
     </div>
+  );
+}
+
+function OfflineCustomer({ s, phone, t }: { s: Sale; phone: string; t: ShellT }) {
+  const [name, setName] = useState('');
+  return (
+    <form className="ks-found ks-found-up ks-new-customer" aria-label={t('off_phone', { phone })} onSubmit={(e) => { e.preventDefault(); s.customer.usePhone(name); }}>
+      <label className="ks-field"><span>{t('off_phone', { phone })}</span><input placeholder={t('off_phone_name')} value={name} maxLength={200} onChange={(e) => setName(e.target.value)} /></label>
+      <Btn type="submit" size="sm" tone="primary">{t('off_phone_use')}</Btn>
+    </form>
   );
 }
 

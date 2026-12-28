@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer web
 // [2026-12-28 11:06 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3 — MODEL (không React): điều phối bán dự phòng của một quầy: giữ gói và dải số mới, đổi chế độ, lập đơn vào hàng đợi, gửi bù. Theo open-pos@104b3075:react/src/features/fallback/store.ts.
+// [2026-12-28 11:31 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-4 — nhiều trang dùng chung một bộ điều phối theo chỗ đang hiện.
 import type { LocalStore } from '../../core-candidate/local-store';
 import type { OutboxStore, Queued } from '../../core-candidate/outbox-store';
 import type { KeyedCall } from '../http';
@@ -39,6 +40,7 @@ const refusal = (code: string, message: string) => localRefusal({ message, detai
 
 export function offlineEngine(d: EngineDeps) {
   let view = startView, mode: Mode = startMode, at: Place | null = null, shop: LocalShop | null = null, bundle: Bundle | null = null, store: ReturnType<typeof bundleStore> | null = null, rows: Queued<OfflineRow>[] = [];
+  const places: Place[] = [], keyOf = (p: Place) => `${p.tenantId}:${p.userId}:${p.quay}`;
   let keeping: Promise<void> | null = null, sending: Promise<void> | null = null;
   const on = new Set<() => void>(), scope = () => `${at!.tenantId}:${at!.quay}`, pool = () => codePool(d.kv, `${scope()}:so`, d.now);
   const owner = (): PoolOwner => ({ cashierId: at!.userId, caId: shop?.head.shift?.ca_id ?? null });
@@ -94,6 +96,7 @@ export function offlineEngine(d: EngineDeps) {
     if (r.stop === 'down') failure(); else if (r.stop === 'done') { success(); if (r.sent) void engine.keep(); }
   }
 
+  const settle = async () => { const p = places.at(-1); if (!p) engine.close(); else if (!at || keyOf(p) !== keyOf(at)) await engine.open(p); };
   const engine = {
     view: () => view,
     subscribe(f: () => void) { on.add(f); return () => { on.delete(f); }; },
@@ -110,6 +113,15 @@ export function offlineEngine(d: EngineDeps) {
       if (mode.allowed) await engine.keep();
       if (rows.length) await engine.push();
     },
+    /** Mỗi trang đang mở gắn chỗ của mình; chỗ vào sau hoặc vừa hiện lại thì dùng. Trang cuối cùng rời đi mới đóng. */
+    join(p: Place): () => void {
+      places.push(p); void settle();
+      return () => { places.splice(places.indexOf(p), 1); void settle(); };
+    },
+    /** Trang của chỗ này vừa hiện lại. */
+    front(p: Place) { const i = places.indexOf(p); if (i >= 0) { places.push(...places.splice(i, 1)); void settle(); } },
+    /** Gói và hàng đợi đang giữ là của quầy này; quầy khác thì không trả lời thay được. */
+    serves: (quay: string) => at?.quay === quay,
     close() { at = null; shop = null; bundle = null; rows = []; show({ ...startView }); },
     /** Công tắc của cửa hàng. Tắt thì thôi bán dự phòng; đơn đã lập vẫn gửi. */
     allow(v: boolean) { if (v === mode.allowed) return; mode = setAllowed(mode, v); if (v) mode = resume(mode, waiting()); show(); if (v && at) void engine.keep(); },
@@ -128,7 +140,7 @@ export function offlineEngine(d: EngineDeps) {
     async sell(body: ConfirmBody, key: string, shown: Quote): Promise<Receipt> {
       const mine = scope(), had = async () => (await d.outbox.list(mine)).find((r) => r.key === key)?.item.receipt, old = await had();
       if (old) return old;
-      if (!shop || !bundle) throw refusal('OFFLINE_NO_DATA', 'Máy chưa có danh mục để bán khi mất mạng');
+      if (!shop || !bundle || body.quay !== at?.quay) throw refusal('OFFLINE_NO_DATA', 'Máy chưa có danh mục để bán khi mất mạng');
       const now = d.now(), base = { key, body, shown, uses: usesOf(shop, body, shown, now), bundleVersion: bundle.version, now }, s = shop;
       try { sellOffline(s, { ...base, range: { rangeId: '', code: null } }); } catch (e) { throw localRefusal(e); } // đơn sai luật thì không tốn số phiếu
       const from = await pool().take(owner());

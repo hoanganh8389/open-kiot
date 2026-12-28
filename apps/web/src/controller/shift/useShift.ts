@@ -11,6 +11,7 @@ import { saleApi } from '../../model/sale/api';
 import { shiftApi, type CloseBody, type ShiftReport, type ShiftSummary } from '../../model/shift/api';
 import { useTabReturn } from '../shell/usePageTabs';
 import { peekCart } from '../sale/useCart';
+import { useOffline } from '../offline/useOffline'; // L1-MAT-MANG-4
 
 /** Trên máy này: hoá đơn còn giữ (chuyển ca sau) và đơn đã gửi mà chưa rõ kết quả (tiền có thể đã nằm trong két). */
 export interface OnMachine { held: number; unsure: number; unsureTotal: string }
@@ -29,6 +30,9 @@ export function useShift(call: KeyedCall, quay: string, who: Identity | null, on
   const key = useRef(newId());
   const reload = useCallback(() => setTurn((n) => n + 1), []);
   useTabReturn(reload);
+  // đơn mất mạng vừa về máy chủ (gửi tay hay tự gửi) thì số liệu ca đã đổi
+  const { net } = useOffline(call), left = net.left.waiting + net.left.refused, before = useRef(left);
+  useEffect(() => { if (left < before.current) reload(); before.current = left; }, [left, reload]);
 
   useEffect(() => {
     let off = false;
@@ -53,7 +57,7 @@ export function useShift(call: KeyedCall, quay: string, who: Identity | null, on
     } finally { setBusy(false); }
   };
   return {
-    shift, report, loadError, error, busy, machine, reload,
+    shift, report, loadError, error, busy, machine, reload, net,
     open: (cash: string) => run(async () => { setShift(await api.open(quay, cash, key.current)); }),
     close: (body: CloseBody) => run(async () => { setReport(await api.close(body, key.current)); setShift(null); }),
     /** Tồn hiện tại ở kho của quầy, cho Excel tồn kho cuối ca. */

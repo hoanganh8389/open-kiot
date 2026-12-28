@@ -89,7 +89,7 @@ export function useSale(call: KeyedCall, known?: Identity, nextFor: string | nul
   const { apply, current } = cart, closePay = useCallback(() => setDialogOf(null), []);
   const lost = useCallback((name: string, no: number) => setNotAdded((x) => ({ code: 'gone', items: [...(x?.code === 'gone' ? x.items : []), { name, no }] })), []);
   const targetNow = useCallback((): Target => { const { id, no } = activeTab(current()); return { id, no }; }, [current]);
-  const customer = useCustomer(customers, cart, lost);
+  const customer = useCustomer(customers, cart, lost, net.active);
   const care = useCustomerCare(customers, cart, { credit: rule?.sell_on_credit === true, edit: rule?.customer_edit === true, sold: checkout.receipt?.receipt.sale_id ?? null, lost, changed: requote });
   const need = useNeed(quote, tab, care, customer, asked !== null && !due && promo.lacks, closePay);
   const points = usePoints(customers, cart, tab, quote, care.code, checkout.receipt?.receipt.sale_id ?? null);

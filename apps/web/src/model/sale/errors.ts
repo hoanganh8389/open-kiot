@@ -14,7 +14,7 @@ export const KNOWN = [
   'PRICE_MISSING', 'ITEM_NOT_SELLABLE', 'ITEM_NOT_FOR_SALE', 'UNIT_INVALID', 'QTY_INVALID', 'QTY_WHOLE', 'QTY_DECIMALS', 'PAYMENT_MISMATCH', 'TENDERED_TOO_LOW', 'NETWORK_ERROR', 'INTERNAL_ERROR',
   'BAD_PHONE', 'PARTNER_UNUSABLE', 'MISSING_NAME', 'UNKNOWN_CUSTOMER', 'DEBT_OFF', 'DEBT_NEED_CUSTOMER', 'MANUAL_REASON_REQUIRED', 'MANUAL_DENIED', 'LINE_AMOUNT_INVALID', 'QR_EXPIRED', 'SALE_VOIDED', 'CANCEL_COMPLETED',
   'UNAUTHORIZED', 'FORBIDDEN', 'IDEMPOTENCY_CONFLICT', 'SHIFT_ALREADY_OPEN', 'SHIFT_CLOSED', 'SHIFT_BLOCKED', 'CASH_COUNT_INVALID', 'CASH_COUNT_MISMATCH', 'RATE_LIMITED',
-  'SALE_NOT_RETURNABLE', 'RETURN_EXPIRED', 'RETURN_APPROVAL_NOTE', 'RETURN_REASON', 'RETURN_EMPTY', 'RETURN_QTY', 'RETURN_GIFT_REQUIRED', 'EXCHANGE_LOWER', 'EXCHANGE_NO_QR', 'EXCHANGE_NO_QR_WAIT', 'EXCHANGE_CUSTOMER', 'SALE_WINDOW_CLOSED', 'BELOW_MIN_TOTAL', 'POINTS_SHORT', 'VOUCHER_USED',
+  'SALE_NOT_RETURNABLE', 'RETURN_EXPIRED', 'RETURN_APPROVAL_NOTE', 'RETURN_REASON', 'RETURN_EMPTY', 'RETURN_QTY', 'RETURN_GIFT_REQUIRED', 'EXCHANGE_LOWER', 'EXCHANGE_NO_QR', 'EXCHANGE_NO_QR_WAIT', 'EXCHANGE_CUSTOMER', 'SALE_WINDOW_CLOSED', 'BELOW_MIN_TOTAL', 'POINTS_SHORT', 'VOUCHER_USED', 'SALE_PENDING_REVIEW',
 ] as const;
 
 export function cashierError(err: unknown, lines: readonly CartLine[], t: ShellT, f: Fmt = {}): CashierError {
@@ -32,7 +32,7 @@ export function cashierError(err: unknown, lines: readonly CartLine[], t: ShellT
     return i.available === undefined ? name : t('err.stock_item', { name, available: showQty(i.available, f), need: showQty(i.need ?? '0', f) });
   });
   const params = {
-    min: showMoney(typeof d.min === 'string' ? d.min : null, f), open: String(d.open ?? ''), close: String(d.close ?? ''), quay: String(d.quay ?? ''), state: String(d.state ?? ''), total: showMoney(typeof d.total === 'string' ? d.total : null, f), items: named.join('; '),
+    min: showMoney(typeof d.min === 'string' ? d.min : null, f), sale_no: String(d.sale_no ?? ''), open: String(d.open ?? ''), close: String(d.close ?? ''), quay: String(d.quay ?? ''), state: String(d.state ?? ''), total: showMoney(typeof d.total === 'string' ? d.total : null, f), items: named.join('; '),
     line: lines.find((l) => l.key === d.line_key)?.name ?? '', unit: lines.find((l) => l.key === d.line_key)?.unit ?? '',
   };
   const hintKey = `err.${code}.hint`;

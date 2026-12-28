@@ -17,7 +17,7 @@ export interface CashLine { denom: number; qty: number }
 export interface ShiftReport extends ShiftSummary {
   closed_at: string; closed_by: string; counted_cash: string; difference: string; note: string; forced: boolean; cash_count: CashLine[] | null; cash_other: string | null;
 }
-export interface CloseBody { ca_id: string; counted_cash: string; cash_count: CashLine[]; cash_other: string; note?: string; force?: true }
+export interface CloseBody { ca_id: string; counted_cash: string; cash_count: CashLine[]; cash_other: string; note?: string; force?: true; /** Đơn lập lúc mất mạng chưa gửi được: máy khai, biên bản ca lưu lại. */ offline_pending?: { count: number; total: string; reason: string } }
 
 export const shiftApi = (call: KeyedCall) => ({
   /** null = quầy chưa mở ca (máy chủ trả 404). */

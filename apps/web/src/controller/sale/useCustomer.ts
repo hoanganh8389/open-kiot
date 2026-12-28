@@ -1,13 +1,14 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer web
 // [2026-12-27 12:13 PM Johnny Chu - Chu Hoàng Anh] L1-KHACH — CONTROLLER ô khách hàng: tìm trong danh mục, chọn, dùng khách mới theo SĐT, bỏ chọn. ADAPT open-pos@104b3075:react/src/features/sale/legacy/LegacyCustomerSearch.tsx.
+// [2026-12-28 11:31 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-4 — ghi khách theo SĐT lúc mất mạng (POS-UIA-213).
 import { useEffect, useRef, useState } from 'react';
 import type { Customer, CustomersApi } from '../../model/customers/api';
 import { activeTab, isLocked, tabById } from '../../model/sale/cart';
 import { cartCustomerOf, fullPhone, setCustomer, type CartCustomer } from '../../model/sale/customer';
 import type { CartHandle } from './useCart';
 
-export function useCustomer(api: CustomersApi, cart: CartHandle, lost: (name: string, no: number) => void) {
+export function useCustomer(api: CustomersApi, cart: CartHandle, lost: (name: string, no: number) => void, /** Đang bán dự phòng: không tìm được danh mục, ghi khách theo SĐT. */ offline: boolean) {
   const tab = activeTab(cart.state);
   const [q, setQText] = useState('');
   const [open, setOpen] = useState(false);
@@ -17,22 +18,23 @@ export function useCustomer(api: CustomersApi, cart: CartHandle, lost: (name: st
   const [error, setError] = useState<unknown>(null);
   const [checking, setChecking] = useState(false);
   /** SĐT khách mới trùng khách cũ: đã dùng khách cũ. */
+  const [byPhone, setByPhone] = useState('');
   const [existed, setExisted] = useState<Customer | null>(null);
   const ref = useRef<HTMLInputElement>(null);
   const text = q.trim();
   const items = open && found?.q === text ? found.items : null;
   const phone = fullPhone(q);
 
-  const reset = () => { setQText(''); setOpen(false); setCreating(false); setFound(null); setCursor(0); setError(null); };
+  const reset = () => { setQText(''); setOpen(false); setCreating(false); setFound(null); setCursor(0); setError(null); setByPhone(''); };
   useEffect(() => { reset(); setExisted(null); }, [tab.id]);
   useEffect(() => {
-    if (text.length < 2) return;
+    if (text.length < 2 || offline) return;
     let off = false;
     const timer = setTimeout(() => {
       api.search(text).then((r) => { if (!off) { setFound({ q: text, items: r }); setCursor(0); setError(null); } }, (e: unknown) => { if (!off) setError(e); });
     }, 200);
     return () => { off = true; clearTimeout(timer); };
-  }, [api, text]);
+  }, [api, text, offline]);
 
   const put = (c: CartCustomer | undefined) => { cart.apply((s) => setCustomer(s, c)); reset(); };
   const choose = (c: Customer) => put(cartCustomerOf(c));
@@ -52,6 +54,9 @@ export function useCustomer(api: CustomersApi, cart: CartHandle, lost: (name: st
     } catch (e) { if (here()) setError(e); else lost(name, to.no); } finally { setChecking(false); }
   };
   return {
+    /** Có khi đang bán dự phòng và đã gõ đủ SĐT. */
+    offlinePhone: offline && !tab.customer ? phone : null, /** SĐT vừa ghi lúc mất mạng. */ byPhone: tab.customer?.phone === byPhone ? byPhone : '',
+    usePhone: (name: string) => { if (phone) { put({ name: name.trim(), phone }); setByPhone(phone); } },
     q, items, cursor, creating, checking, existed, error, phone, ref,
     /** Gõ đủ SĐT mà danh mục chưa có ⇒ dùng khách mới, tạo cùng lúc chốt đơn. */
     canCreate: items !== null && items.length === 0,

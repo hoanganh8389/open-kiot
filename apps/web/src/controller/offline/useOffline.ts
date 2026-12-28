@@ -12,6 +12,7 @@ import { offlineApi } from '../../model/offline/offline-api';
 import { saleApi, type Identity, type SaleApi } from '../../model/sale/api';
 import type { PaperVoucher } from '../../model/sale/split';
 import { useShopInfo } from '../print/shop-info';
+import { useTabShown } from '../shell/usePageTabs';
 
 export const KEEP_MS = 120_000;
 /** Lúc bán dự phòng không nhận voucher giấy. */
@@ -42,13 +43,15 @@ export function useOffline(call: KeyedCall): { api: SaleApi; net: Net } {
 /** Gắn người và quầy đang đứng, chạy các nhịp nền. Đổi chế độ thì tính lại giỏ: khuyến mại lúc có mạng do máy chủ tính (POS-UIA-315). */
 export function useOfflineAt(net: Net, who: Identity | null, quay: string | null, requote: () => void): void {
   const { engine, active, stale } = net, on = useShopInfo()?.offline_sale;
-  useEffect(() => { if (on !== undefined) engine.allow(on); }, [engine, on]);
-  const tenantId = who?.tenantId, userId = who?.userId;
   useEffect(() => {
-    if (!tenantId || !userId || !quay) return;
-    void engine.open({ tenantId, userId, quay });
-    return () => engine.close();
-  }, [engine, tenantId, userId, quay]);
+    if (on === undefined) return;
+    engine.allow(on);
+    if (on) void navigator.storage?.persist?.().catch(() => undefined); // xin trình duyệt đừng tự xoá đơn chờ gửi khi máy đầy
+  }, [engine, on]);
+  const tenantId = who?.tenantId, userId = who?.userId, shown = useTabShown();
+  const place = useMemo(() => (tenantId && userId && quay ? { tenantId, userId, quay } : null), [tenantId, userId, quay]);
+  useEffect(() => (place ? engine.join(place) : undefined), [engine, place]);
+  useEffect(() => { if (place && shown) engine.front(place); }, [engine, place, shown]);
   useEffect(() => {
     const back = () => { void engine.probe(); void engine.push(); };
     const probe = setInterval(() => void engine.probe(), PROBE_MS), push = setInterval(() => void engine.push(), REPLAY_MS);

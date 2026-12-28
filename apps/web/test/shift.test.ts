@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { cashCountTotal } from '@open-kiot/retail-kernel';
 import type { ShiftReport } from '../src/model/shift/api';
-import { DENOMS, closeBody, countOf } from '../src/model/shift/count';
+import { DENOMS, closeBody, countOf, reasonLacks } from '../src/model/shift/count';
 import { buildSlip } from '../src/model/shift/slip';
 import { shiftStockSheet } from '../src/model/shift/stock-sheet';
 import { renderBill } from '../src/model/print/bill-html';
@@ -44,6 +44,21 @@ describe('L1-CA nội dung chốt', () => {
     const b = closeBody({ ca_id: '7', blockers: [] }, c, 'mất mạng', { unsure: 2, unsureTotal: '465000' });
     expect(b.note).toBe('Còn 2 đơn chưa rõ kết quả (tổng 465.000). Lý do: mất mạng');
     expect(b).not.toHaveProperty('force');
+  });
+});
+
+// [2026-12-28 11:32 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-4
+describe('L1-MAT-MANG-4 chốt ca khi còn đơn mất mạng chưa gửi', () => {
+  const c = countOf({ qty: {}, other: '0' }), off = { waiting: 1, refused: 1, total: '155500' };
+  it('khai số đơn, tổng tiền, lý do cho máy chủ và ghép vào ghi chú ca; đơn bị từ chối vẫn tính vì tiền đã nằm trong két', () => {
+    expect(closeBody({ ca_id: '7', blockers: [] }, c, '  hết giờ, mai gửi  ', OK, off)).toMatchObject({ note: 'Còn 2 đơn mất mạng chưa gửi (155.500): hết giờ, mai gửi', offline_pending: { count: 2, total: '155500', reason: 'hết giờ, mai gửi' } });
+    expect(closeBody({ ca_id: '7', blockers: [] }, c, 'mai gửi', { unsure: 1, unsureTotal: '35000' }, off).note).toBe('Còn 1 đơn chưa rõ kết quả (tổng 35.000). Còn 2 đơn mất mạng chưa gửi (155.500): mai gửi');
+    expect(closeBody({ ca_id: '7', blockers: [] }, c, '', OK, { waiting: 0, refused: 0, total: '0' })).not.toHaveProperty('offline_pending');
+  });
+  it('vừa giới hạn của máy chủ: ghi chú 500 ký tự, lý do 300; lý do dưới 3 ký tự thì chưa cho chốt', () => {
+    const b = closeBody({ ca_id: '7', blockers: [] }, c, 'x'.repeat(400), { unsure: 1, unsureTotal: '1' }, { ...off, total: '9'.repeat(60) });
+    expect([b.note!.length, b.offline_pending!.reason.length]).toEqual([500, 300]);
+    expect([reasonLacks(' ab ', off), reasonLacks('abc', off), reasonLacks('a', { waiting: 0, refused: 0, total: '0' }), reasonLacks(' ', { waiting: 0, refused: 0, total: '0' })]).toEqual([true, false, false, true]);
   });
 });
 

@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import type { ShellT } from '@bizcity/web-shell/i18n-core';
 import { Sheet } from '@bizcity/web-shell/ui-kit';
 import { useCounter } from '../../controller/sale/useCounter';
+import { useOffline, useOfflineAt } from '../../controller/offline/useOffline';
 import { useShift } from '../../controller/shift/useShift';
 import { useSaleT } from '../../i18n/sale';
 import type { KeyedCall } from '../../model/http';
@@ -13,6 +14,7 @@ import type { Fmt } from '../../model/sale/money';
 import { CounterFrame, type CounterPageProps } from '../sale/CounterFrame';
 import { ShiftPanel } from './ShiftPanel';
 
+const NOTHING = () => undefined;
 interface Props { call: KeyedCall; quay: string; who: Identity | null; counter: string; t: ShellT; f: Fmt }
 
 export function ShiftPage({ call, identity, onSignedOut }: CounterPageProps & { identity?: Identity }) {
@@ -26,6 +28,7 @@ export function ShiftPage({ call, identity, onSignedOut }: CounterPageProps & { 
 }
 
 function OnPage({ call, quay, ...p }: Props) {
+  useOfflineAt(useOffline(call).net, p.who, quay, NOTHING); // mở thẳng trang này vẫn thấy và gửi được đơn mất mạng
   const x = useShift(call, quay, p.who);
   return <><h1 className="ks-h1">{t0(x, p.t)}</h1><ShiftPanel x={x} {...p} /></>;
 }

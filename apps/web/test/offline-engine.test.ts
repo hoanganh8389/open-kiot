@@ -157,6 +157,24 @@ describe('điều phối bán dự phòng', () => {
     for (let i = 0; i < 3; i++) await k.e.keep();
     expect(k.e.view().active).toBe(true);
   });
+  it('nhiều trang cùng mở: cùng quầy thì chung một gói, trang này đóng không làm mất gói của trang kia; trang hiện lại ở quầy khác thì đổi theo; không trả lời thay quầy khác', async () => {
+    const q = await quay(), nghi = () => new Promise((r) => setTimeout(r, 5)), dem = () => q.goiLen('kiot.offline.bundle').length, n = dem(), ban = { ...NOI }, ca = { ...NOI };
+    const roiBan = q.e.join(ban), roiCa = q.e.join(ca);
+    await nghi();
+    roiCa();
+    expect([dem(), q.e.shop() !== null]).toEqual([n, true]);
+    const kho = { ...NOI, quay: 'Q2' }, roiKho = q.e.join(kho);
+    await nghi();
+    expect([q.e.serves('Q2'), q.e.serves('Q1'), dem()]).toEqual([true, false, n + 1]);
+    await q.dut();
+    await expect(q.api.quote(HOI)).rejects.toMatchObject({ status: 0 });
+    await expect(q.e.sell(than(), KEY, {} as never)).rejects.toMatchObject({ details: { code: 'OFFLINE_NO_DATA' } });
+    q.may.song = true;
+    q.e.front(ban); await nghi();
+    expect(q.e.serves('Q1')).toBe(true);
+    roiKho(); roiBan(); await nghi();
+    expect([q.e.serves('Q1'), q.e.shop()]).toEqual([false, null]);
+  });
   it('máy chủ trả lời là không thì hiện đúng câu của máy chủ, không tính bằng gói trên máy', async () => {
     const loi = { status: 409, code: 'CONFLICT', message: 'Quầy đã tắt' }, q = await quay({ chan: (id) => { if (id === 'kiot.sale.quote') throw loi; } });
     for (let i = 0; i < 4; i++) await expect(q.api.quote(HOI)).rejects.toBe(loi);
