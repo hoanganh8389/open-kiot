@@ -18,6 +18,7 @@ import { CounterUsersSection } from './CounterUsersSection';
 import { DecimalQtySection } from './DecimalQtySection';
 import { DocCodeSection } from './DocCodeSection';
 import { EinvoiceSection } from './EinvoiceSection';
+import { ManualStaffSection } from './ManualStaffSection';
 import { MinTotalSection } from './MinTotalSection';
 import { GiftTaxSection, MoneySection, OnlineSection, ShipSection } from './SaleSwitchSection';
 import { VoucherSection } from '../voucher/VoucherSection';
@@ -38,6 +39,7 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['cua-hang', 'si_title', ShopInfoSection],
   ['hoa-don', 'ei_issuer_label', EinvoiceSection],
   ['qua-tang', 'gt_title', GiftTaxSection],
+  ['giam-tay', 'ms_title', ManualStaffSection],
   ['khuyen-mai', 'pa_title', PromoSection],
   ['voucher', 'va_title', VoucherSection],
   ['voucher-giay', 'vg_title', PaperSection],

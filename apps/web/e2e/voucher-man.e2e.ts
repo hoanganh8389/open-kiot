@@ -37,7 +37,7 @@ test('lập đợt, phát mã, thu hồi, ngừng; mất trả lời rồi bấm
   await hop.getByRole('button', { name: 'Phát mã' }).click();
   await expect(hop.getByRole('alert')).toBeVisible();
   await hop.getByRole('button', { name: 'Phát mã' }).click();
-  await expect(hop.getByRole('status')).toContainText('Đã phát 1 mã.');
+  await expect(hop.getByRole('status').filter({ hasText: 'Đã phát' })).toContainText('Đã phát 1 mã.');
   await expect(hop.getByRole('list', { name: 'Dòng bị bỏ qua' })).toContainText('số điện thoại sai');
   const [m, ...du] = await ma();
   expect([du, m!.phone, m!.status]).toEqual([[], SDT, 'active']);

@@ -13,6 +13,8 @@ import type { SectionProps } from './SettingsPage';
 
 export const GiftTaxSection = (p: SectionProps) => <SwitchSection {...p} field="gift_tax_block" word={{ title: 'gt_title', intro: 'gt_intro', off: 'gt_warn', on: 'gt_block', saved: 'gt_saved' }} />;
 export const ShipSection = (p: SectionProps) => <SwitchSection {...p} field="ship_collect" word={{ title: 'sh_title', intro: 'sh_intro', off: 'sh_off', on: 'sh_on', saved: 'gt_saved' }} />;
+// [2026-12-28 07:45 PM Johnny Chu - Chu Hoàng Anh] L2-GIAM-TAY
+export const ManualAllSwitch = (p: SectionProps) => <SwitchSection {...p} field="manual_promo_all" word={{ title: 'ms_title', intro: 'ms_intro', off: 'ms_off', on: 'ms_on', saved: 'gt_saved' }} />;
 // [2026-12-28 05:58 PM Johnny Chu - Chu Hoàng Anh] L2-ONLINE-TAB — công tắc Đơn online; lưu xong thì menu và tab đổi ngay trên máy này
 // [2026-12-28 07:00 PM Johnny Chu - Chu Hoàng Anh] L2-ONLINE-CON-DO — đang tắt mà còn đơn dở thì báo số đơn; đọc lại từ máy chủ sau khi lưu và khi mở mục này để số không cũ
 export function OnlineSection(p: SectionProps) {

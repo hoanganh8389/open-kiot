@@ -94,7 +94,7 @@ export function useSale(call: KeyedCall, known?: Identity, nextFor: string | nul
   const need = useNeed(quote, tab, care, customer, asked !== null && !due && promo.lacks, closePay);
   const points = usePoints(customers, cart, tab, quote, care.code, checkout.receipt?.receipt.sale_id ?? null);
   useNextCustomer(cart, orders, customers, nextFor, nextCode, useCallback((how, no) => setNotice({ kind: how === 'busy' ? how : `next_${how}`, no, refund: '0' }), []));
-  const canManual = Boolean(rule?.manual_promo_all || who?.permissions?.includes('kiot:chiet-khau-sua'));
+  const canManual = Boolean(rule?.manual_promo_me || rule?.manual_promo_all || who?.permissions?.includes('kiot:chiet-khau-sua'));
   const { clearFailure, failure } = checkout, wrong = quote.status === 'error' ? quote.error : failure?.error;
   // Cửa hàng bắt buộc mở ca mà quầy chưa mở ⇒ bật luôn hộp Mở ca; đơn vẫn giữ trong giỏ
   useEffect(() => { if (failure && errorCode(failure.error) === 'SHIFT_REQUIRED') setShiftOpen(true); }, [failure, setShiftOpen]);

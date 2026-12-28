@@ -4,11 +4,11 @@
 import type { ActionContext } from '@bizcity/platform/core/actions';
 import { AppError, Errors } from '@bizcity/platform/core/errors';
 import { DecimalError, resolveBuyer, SaleRuleError, toScaled, WALK_IN, type Buyer } from '@open-kiot/retail-kernel';
-import { MANUAL_PROMO_ALL_KEY, SELL_ON_CREDIT_KEY, switchOn } from './cai-dat.js';
+import { mayManual } from '../cua-hang/nguoi-giam-tay.js';
+import { SELL_ON_CREDIT_KEY, switchOn } from './cai-dat.js';
 import { buyerByCode } from './ho-so-khach.js';
 import type { Tx } from './nap.js';
 
-type Db = Parameters<typeof switchOn>[0];
 type ManualLine = { line_key: string; discount_gross?: string; is_gift?: boolean; manual_reason?: string };
 
 /** Lỗi luật bán của kernel ⇒ lỗi chuẩn của lõi (400 có mã + dòng); lỗi khác giữ nguyên. */
@@ -20,10 +20,9 @@ export function saleRuleError(e: unknown): unknown {
 /** Dòng giảm tay / quà tay: Kiot chưa có chương trình khuyến mại nên mọi dòng quà đều là quà tay. */
 const manualLines = (lines: readonly ManualLine[]) => lines.filter((l) => l.is_gift || /[1-9]/.test(l.discount_gross ?? '0'));
 
-/** Được giảm tay / tặng quà: có quyền kiot:chiet-khau-sua, hoặc cửa hàng bật cho mọi nhân viên (open-ketoan manual-promo.ts:18-21). */
+/** Được giảm tay / tặng quà: có quyền kiot:chiet-khau-sua, có tên trong danh sách cửa hàng chọn (L2-GIAM-TAY), hoặc cửa hàng bật cho mọi nhân viên (open-ketoan manual-promo.ts:18-21). */
 export async function assertManualRight(ctx: ActionContext, lines: readonly ManualLine[]): Promise<void> {
-  if (!manualLines(lines).length || ctx.can('kiot:chiet-khau-sua')) return;
-  if (!(await switchOn(ctx.data.tx as unknown as Db, ctx.tenant.id, MANUAL_PROMO_ALL_KEY))) throw new AppError('FORBIDDEN', 'Chiết khấu / quà tặng cần quyền kiot:chiet-khau-sua', 403, { code: 'MANUAL_DENIED' });
+  if (manualLines(lines).length && !(await mayManual(ctx))) throw new AppError('FORBIDDEN', 'Tài khoản này chưa được chọn để giảm tay, tặng quà ngoài chương trình', 403, { code: 'MANUAL_DENIED' });
 }
 
 /** Mỗi dòng giảm tay / quà tay phải có lý do 1–200 ký tự (open-ketoan domain/manual-promo.ts:62-73, C5). */

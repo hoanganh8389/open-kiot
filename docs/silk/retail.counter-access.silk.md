@@ -7,7 +7,7 @@ keywords: [người dùng quầy, phân quyền quầy, giới hạn quầy, cou
 version: 0.1.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: bc4c36c449bfdb6e001df90f54000b2d7576ab29
+commit: c0ee75ba91167aec21cb69df4c7270ded4a7cdf1
 updated: 2026-12-27
 origin: retrospective
 spec: proposed

@@ -2,7 +2,7 @@
 // @bizcity-layer web
 // [2026-12-28 02:37 AM Johnny Chu - Chu Hoàng Anh] L1-DUONG-CU — E2E: từng địa chỉ OpenPOS (open-pos@104b3075:react/src/app/router.tsx) mở đúng màn trên API thật; tải lại vẫn ở đó; địa chỉ lạ báo 404.
 import { expect, type Page } from '@playwright/test';
-import { dialog, HANG, KHACH, open, search, vaoChiNhanh } from './mau';
+import { dialog, HANG, KHACH, open, search, vaoChiNhanh, vaoNhom } from './mau';
 import { test } from './may-tinh';
 
 const muc = (p: Page) => p.locator('.ks-top nav a[aria-current="page"]');

@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-GIAM-TAY",
+  "ref": "BA-LANE-L2",
+  "target_branch": "main",
+  "base_sha": "973bd99b980d820e29acdd7e0b79303926e032d8",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "chọn nhân viên được giảm tay, tặng quà ngoài chương trình",
+      "status": "OK",
+      "ids": [
+        "retail.promotion"
+      ],
+      "result_digest": "sha256:3cf1732465b3a5aac6dda90e68fa5a37fe30faeda3f7555204a469542764b1ff",
+      "at": "2026-12-28T11:59:41.530Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "chọn nhân viên được giảm tay, tặng quà ngoài chương trình",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T11:59:41.530Z"
+    },
+    {
+      "op": "library.search",
+      "query": "chọn nhân viên được giảm tay, tặng quà ngoài chương trình",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T11:59:41.530Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  }
+}

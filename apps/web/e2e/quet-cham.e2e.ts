@@ -66,7 +66,7 @@ test('sang màn Đơn hàng lúc đang chờ: quay lại màn bán thì báo mã
   await page.getByRole('link', { name: 'Đơn hàng' }).click();
   net.release(HANG.sua.barcode);
   await expect(page.getByText('Không có đơn nào trong khoảng lọc.')).toBeVisible();
-  await page.getByRole('link', { name: 'Bán hàng' }).click();
+  await page.getByRole('link', { name: 'Bán hàng', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText(`${HANG.sua.barcode}: chưa thêm vào giỏ`);
   await expect(page.getByText('Giỏ hàng trống').first()).toBeVisible();
 });
