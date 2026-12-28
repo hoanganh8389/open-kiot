@@ -1,0 +1,40 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-MAT-MANG-4",
+  "ref": "L1-MAT-MANG-4",
+  "target_branch": "main",
+  "base_sha": "6770a829e1464e8170c483ea9fcb1b6f0e504e5d",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "chốt ca khi máy bán còn đơn mất mạng chưa gửi; ghi khách theo SĐT khi mất mạng",
+      "status": "OK",
+      "ids": [
+        "retail.offline-counter",
+        "retail.checkout-attempt"
+      ],
+      "result_digest": "sha256:0e8556fcf28aeb2300b3b34cc53f81a4b79e2f98ad82a8f82dfeac76731f5e88",
+      "at": "2026-12-28T16:32:51.832Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "chốt ca khi máy bán còn đơn mất mạng chưa gửi; ghi khách theo SĐT khi mất mạng",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T16:32:51.832Z"
+    },
+    {
+      "op": "library.search",
+      "query": "chốt ca khi máy bán còn đơn mất mạng chưa gửi; ghi khách theo SĐT khi mất mạng",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T16:32:51.832Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  }
+}
