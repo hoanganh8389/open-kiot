@@ -14,7 +14,7 @@ export interface NeedCustomer { program_id: string; code: string; fields: Custom
 /** Phần khuyến mại của một lần báo giá. */
 export interface PromoQuote {
   rows: PromoRow[]; selected: string[]; gifts: PromoGift[]; fingerprint: string;
-  applied: { program_id: string; code: string; name: string; via_coupon: boolean; discount: string }[];
+  applied: { program_id: string; code: string; name: string; via_coupon: boolean; discount: string; /** Bản chương trình đã áp. */ version?: number; hash?: string }[];
   coupon_errors: { coupon: string; code: string; message: string }[];
   /** Chương trình bị kẹp vì hết hạn mức số lượng; câu do máy chủ viết. */
   limits?: { program_id: string; code: string; dropped: boolean; text: string }[];

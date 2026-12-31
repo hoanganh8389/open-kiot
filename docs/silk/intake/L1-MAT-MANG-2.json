@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-MAT-MANG-2",
+  "ref": "L1-MAT-MANG-2",
+  "target_branch": "main",
+  "base_sha": "58c59e3d6cd40e5b6905d475a9cafa5042d5e8f6",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "báo giá và lập đơn trên máy bán khi mất mạng từ gói dữ liệu lưu sẵn",
+      "status": "OK",
+      "ids": [
+        "retail.offline-sale"
+      ],
+      "result_digest": "sha256:e1012809ce9dad34927326fbfa7c9984c18b5b237222ee1706d0d220d08f7f14",
+      "at": "2026-12-28T15:41:40.747Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "báo giá và lập đơn trên máy bán khi mất mạng từ gói dữ liệu lưu sẵn",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T15:41:40.747Z"
+    },
+    {
+      "op": "library.search",
+      "query": "báo giá và lập đơn trên máy bán khi mất mạng từ gói dữ liệu lưu sẵn",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2026-12-28T15:41:40.747Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  }
+}
