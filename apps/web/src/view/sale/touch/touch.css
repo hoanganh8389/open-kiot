@@ -8,6 +8,9 @@
 .ks .ks-touch > nav b { margin-inline-start: var(--space-1); padding: 0 6px; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-size: var(--fs-xs); }
 .ks .ks-touch > section { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3); }
 .ks .ks-touch > section:not([data-on]) { position: absolute; flex: none; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+/* [2027-01-01 01:28 PM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — hộp mở từ bước đang khuất (F7, xoay máy khi hộp đang mở) không được khuất theo; gợi ý khách mở xuống vì ô khách nằm sát mép trên */
+.ks .ks-touch > section:not([data-on]):has([role='dialog']) { clip-path: none; }
+.ks .ks-touch .ks-found-up { top: calc(100% + 2px); bottom: auto; }
 .ks-touch-tools { flex: none; }
 .ks .ks-touch .ks-toolbar { display: flex; flex-wrap: wrap; margin: 0; border: 0; gap: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3); }
 .ks .ks-touch .ks-toolbar > * { flex: 1 1 140px; }
