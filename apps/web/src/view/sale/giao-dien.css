@@ -276,3 +276,9 @@
 /* L1-CHAN-TRANG */
 .ks > .bz-footer { flex: none; margin-top: -6px; }
 .ks > .bz-footer > .bz-footer-line { padding-block: 2px !important; }
+/* [2027-01-01 05:04 PM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG-2 — khổ hẹp trang dài theo nội dung: chân trang dính đáy màn, khối thanh toán đứng ngay trên nó */
+@media (max-width: 860px) {
+  .ks { --ks-chan: 26px; }
+  .ks > .bz-footer { position: sticky; bottom: 0; z-index: 2; height: var(--ks-chan); margin-top: 0; overflow: hidden; background: var(--background); }
+  .ks .ks-pay { bottom: var(--ks-chan); }
+}
