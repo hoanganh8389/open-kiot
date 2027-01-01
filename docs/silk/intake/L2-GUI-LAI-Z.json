@@ -1,0 +1,45 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-GUI-LAI-Z",
+  "ref": "POS-UIB-182",
+  "target_branch": "main",
+  "base_sha": "9710d21c82acdf34ea2ce2f1f726e07ba7f7de88",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "gửi lại hoá đơn điện tử lỗi khi có dòng sang bill Z",
+      "status": "OK",
+      "ids": [
+        "retail.e-invoice",
+        "retail.online-order",
+        "retail.unsent-invoice-reminder",
+        "retail.checkout-attempt",
+        "retail.return-approval"
+      ],
+      "result_digest": "sha256:023385ddf447543418f1b8fac6751d5ef3f81b9b5d97e5c17ed4aa731e7216ec",
+      "at": "2027-01-01T05:17:22.703Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "gửi lại hoá đơn điện tử lỗi khi có dòng sang bill Z",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T05:17:22.703Z"
+    },
+    {
+      "op": "library.search",
+      "query": "gửi lại hoá đơn điện tử lỗi khi có dòng sang bill Z",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T05:17:22.703Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.e-invoice"
+    ]
+  }
+}
