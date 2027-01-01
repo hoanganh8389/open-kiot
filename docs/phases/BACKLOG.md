@@ -27,7 +27,7 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 
 <!-- [2027-01-01 11:21 AM Johnny Chu - Chu Hoàng Anh] P9-0 -->
 
-Danh sách PR nằm ở trang từng lane, thứ tự chung ở [kế hoạch P9](P9-QUAN-TRI-CUA-HANG/00-KE-HOACH.md). Nhóm B đã duyệt 01/01/2027. **Chưa nhận việc nào** cho tới khi chủ dự án trả lời C7 ở [trang câu hỏi](P9-QUAN-TRI-CUA-HANG/70-CAU-HOI-CHU-DU-AN.md).
+Danh sách PR nằm ở trang từng lane, thứ tự chung ở [kế hoạch P9](P9-QUAN-TRI-CUA-HANG/00-KE-HOACH.md). Nhóm B đã duyệt 01/01/2027. Ngày 01/01/2027 chủ dự án mở C7 **cho đợt nền**: BC-1, BC-2, KT-0.4, một lượt test trọn bộ, GIA-1, GIA-2 <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-C7 -->. Việc khác của P9 chưa mở; xem [trang câu hỏi](P9-QUAN-TRI-CUA-HANG/70-CAU-HOI-CHU-DU-AN.md).
 
 ## P0 — Kiểm kê nguồn & chốt canon
 

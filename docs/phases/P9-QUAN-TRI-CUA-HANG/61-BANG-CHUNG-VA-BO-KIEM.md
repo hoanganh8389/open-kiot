@@ -137,7 +137,7 @@ Viết các ca này **trước** bộ kiểm mới. Với công cụ hiện tạ
 |---|---|---|---|---|
 | G01 | Ô trống, `[]`, `[""]` | NOT_RUN | `EVIDENCE_EMPTY` | Kiot |
 | G02 | Chữ bất kỳ: `"x"`, `"đã chạy"` | UNKNOWN, lỗi | `EVIDENCE_NOT_A_RUN` | Kiot |
-| G03 | Địa chỉ web tự chế, mã lượt không có | UNKNOWN, lỗi | `NOT_FOUND` | Lõi |
+| G03 | Địa chỉ web tự chế, mã lượt không có | UNKNOWN, lỗi | `NOT_FOUND` | Kiot; `verifyRunDir` không trả mã này |
 | G04 | Xoá phiếu ca hoặc `junit.xml` khỏi lượt | UNKNOWN | `ARTIFACT_UNAVAILABLE` | Lõi |
 | G05 | Sửa một byte trong tệp kèm | lỗi | `ARTIFACT_TAMPERED` | Lõi |
 | G06 | Sửa biên nhận `FAIL` thành `PASS` rồi commit | lỗi | `MANIFEST_MODIFIED` | Kiot, bước 3 |
@@ -261,16 +261,16 @@ Bốn bảng ở [60, mục 4](60-NGHIEM-THU-VA-TAI.md#4-bảng-điểm) nằm t
 
 | PR | Việc | Xong khi | Chờ |
 |---|---|---|---|
-| BC-1 | Ca thử phá G00–G23 và bản ghi mẫu. Công cụ cũ phải đỏ đúng chỗ | Có lượt đỏ được ghi lại | — |
-| BC-2 | Công cụ bỏ `evidence.length`; gọi `verifyRunDir`; G01–G06, G11, G23 | Các ca đó xanh; kết quả hôm nay vẫn là 0 mục đạt | BC-1 |
+| BC-1 | Ca thử phá G00–G23 và bản ghi mẫu. Công cụ cũ phải đỏ đúng chỗ | **Xong 01/01/2027.** Công cụ cũ trượt 45 đầu vào | — |
+| BC-2 | Công cụ bỏ `evidence.length`; gọi `verifyRunDir`; G01–G06, G11, G23 | **Xong 01/01/2027** <!-- [2027-01-01 05:45 PM Johnny Chu - Chu Hoàng Anh] P9-BC -->. Các ca đó xanh; vẫn là 0 mục đạt vì chưa có bước 5–8 | BC-1 |
 | BC-3 | Phiếu ca: hàm ghi dùng chung cho test API và trình duyệt, `scenarios` ở dòng năng lực; G07–G10, G13, G16, G18, G21, G22 | Một ca thật đi trọn đường, ra M1 | BC-2 |
-| BC-4 | Hết hạn và chập chờn: G12, G14, G15, G19 | Sửa một dòng mã thì ô đổi sang `STALE` | BC-3 |
+| BC-4 | Hết hạn, chập chờn, mức tin (mục 4, bước 8): G12, G14, G15, G19 và G00 | Sửa một dòng mã thì ô đổi sang `STALE`; một lượt thật ra `PASS` | BC-3 |
 | BC-5 | ADR danh sách bỏ, `QD-P9-01`, G17 | 39 mục nối được; mục thứ 40 bị chặn | Chủ gộp PR |
 | BC-6 | `diem-pos.mjs`: không nhảy qua lượt hỏng mới hơn, so theo ca | Công bố số cũ và số mới cạnh nhau, không sửa tay | BC-4; báo người giữ bảng máy bán |
 | BC-7 | `scoreboard.json`, sổ PM và X, lịch sử; G20 | Trang bảng điểm sinh ra từ JSON | BC-4, nhóm `C0` |
 | BC-8 | Quy trình CI chạy test và bộ kiểm | Một lượt M3 thật | Mở khoá thanh toán |
 
-BC-1 và BC-2 phải xong trước khi bất kỳ lane nào ghi mục đầu tiên là đã chạy. Ước lượng ngày công: chưa có cơ sở, không ghi.
+BC-1 và BC-2 phải xong trước khi bất kỳ lane nào ghi mục đầu tiên là đã chạy. Mục đầu tiên chỉ có điểm sau BC-3 và BC-4. Chạy lấy bằng chứng ở commit đã vào `main`, rồi nộp bằng PR sau: chạy trên nhánh rồi gộp kiểu squash thì lượt đó không bao giờ hợp lệ. Ước lượng ngày công: chưa có cơ sở, không ghi.
 
 Việc gửi nơi khác:
 

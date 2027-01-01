@@ -4,7 +4,7 @@
 Đưa phần quản trị của `open-pos-backend` (plugin `tgs_shop_management`) vào Open-Kiot, chạy được từ một cửa hàng tới chuỗi 10.000 cửa hàng, trong **một repo, một bản cài**.
 
 <!-- [2027-01-01 11:33 AM Johnny Chu - Chu Hoàng Anh] P9-B — trạng thái sau khi duyệt nhóm B -->
-**Trạng thái: chủ dự án đã duyệt tám quyết định nền (nhóm B) ngày 01/01/2027.** Chưa có mã sản phẩm nào của P9. Chưa bài nghiệm thu nào đạt. Viết mã chờ câu C7 (mở lệnh tạm dừng). Cùng ngày, tài liệu được nâng theo bản V2 của chủ dự án; 18 câu hỏi mới ở trang 70, nhóm E.
+**Trạng thái: chủ dự án đã duyệt tám quyết định nền (nhóm B) ngày 01/01/2027.** Chưa có mã sản phẩm nào của P9. Chưa bài nghiệm thu nào đạt. Câu C7 đã mở cho đợt nền (01/01/2027) <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-C7 -->; các đợt sau vẫn chờ. Cùng ngày, tài liệu được nâng theo bản V2 của chủ dự án; 18 câu hỏi mới ở trang 70, nhóm E.
 
 ## Đọc theo thứ tự
 

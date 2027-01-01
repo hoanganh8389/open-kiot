@@ -135,7 +135,7 @@ Chưa ước lượng ngày công: phụ thuộc số người làm và thời �
 
 | Cổng | Qua khi | Hôm nay |
 |---|---|---|
-| S0 Kiểm kê, bộ kiểm | Kiểm kê 0 lỗi, bằng chứng giả bị từ chối, chủ dự án duyệt phạm vi, danh sách bỏ, câu hỏi chặn | Kiểm kê xong, nhóm B đã duyệt 01/01/2027. **Còn chờ C7**, bộ kiểm (BC-1, BC-2) và giấy phép dùng lại mã |
+| S0 Kiểm kê, bộ kiểm | Kiểm kê 0 lỗi, bằng chứng giả bị từ chối, chủ dự án duyệt phạm vi, danh sách bỏ, câu hỏi chặn | Kiểm kê xong, nhóm B đã duyệt 01/01/2027. C7 đã mở cho đợt nền. **Còn chờ** bộ kiểm (BC-1, BC-2) và giấy phép dùng lại mã |
 | S1 Nền, một cửa hàng | Trọn bộ test xanh trên lõi 0.9.18; một module mới cài, tắt, bật, nâng được | Chưa đạt. Ngày 01/01/2027 cả 304 tệp test đều đã đạt ít nhất một lần, nhưng chưa có lượt nào xanh trọn bộ, chưa có biên nhận |
 | S2 Hai bản cài, hai cửa hàng | Không lẫn dữ liệu; mở cửa hàng, cấp quyền từ hai phía; một đơn đi tới Kế toán thật và vào sổ đúng một lần sau chốt ngày | Chờ LOI-2, LOI-3, KT-MOI-C, KT-MOI-D |
 | S3 Theo nhóm, theo nấc | Từng nhóm năng lực có bằng chứng; tải đạt nấc 100 rồi 1.000 | Chưa chạy |

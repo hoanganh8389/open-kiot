@@ -14,14 +14,14 @@
         "grant",
         "configure-once"
       ],
-      "version": "0.1.0",
-      "spec": "proposed",
+      "version": "0.2.0",
+      "spec": "mixed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "8101baa52b9d2d32f09a76ae6673aa259a971535",
+      "commit": "eab6e3f3d1cd76b0b77caa0fde53df714bf75432",
       "path": "docs/silk/identity.erp-authority-axis.silk.md",
       "relations": {
         "requires": [],
@@ -211,7 +211,7 @@
         "hoá đơn thuế",
         "tồn thuế"
       ],
-      "version": "0.5.1",
+      "version": "0.5.2",
       "spec": "proposed",
       "implementation": "partial",
       "verification": "none",
@@ -341,14 +341,14 @@
         "idempotency key",
         "POS"
       ],
-      "version": "0.4.0",
+      "version": "0.5.0",
       "spec": "proposed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "6325a35d595a5ffe32fd91662168d2e0a5ce2b44",
+      "commit": "c85ef1d57f72a4c5a6933d181978e08798b41945",
       "path": "docs/silk/retail.checkout-attempt.silk.md",
       "relations": {
         "requires": [],
@@ -363,7 +363,9 @@
       "inbound": {
         "required_by": [],
         "extended_by": [],
-        "related_by": [],
+        "related_by": [
+          "retail.offline-counter"
+        ],
         "superseded_by": [],
         "derived_by": [],
         "composed_into": []
@@ -379,14 +381,14 @@
         "giới hạn quầy",
         "counter-access"
       ],
-      "version": "0.1.0",
-      "spec": "proposed",
+      "version": "0.2.0",
+      "spec": "mixed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "8101baa52b9d2d32f09a76ae6673aa259a971535",
+      "commit": "eab6e3f3d1cd76b0b77caa0fde53df714bf75432",
       "path": "docs/silk/retail.counter-access.silk.md",
       "relations": {
         "requires": [],
@@ -608,7 +610,9 @@
       "inbound": {
         "required_by": [],
         "extended_by": [],
-        "related_by": [],
+        "related_by": [
+          "retail.offline-counter"
+        ],
         "superseded_by": [],
         "derived_by": [],
         "composed_into": []
@@ -870,6 +874,81 @@
       }
     },
     {
+      "id": "retail.offline-counter",
+      "title": "Bán hàng khi máy bán mất mạng",
+      "intent": "Quầy vẫn bán được khi không tới được máy chủ; đơn nằm bền trên máy, mỗi đơn một khoá, có mạng thì gửi bù theo thứ tự lập mà không mất đơn và không tạo đơn thứ hai.",
+      "keywords": [
+        "mất mạng",
+        "bán dự phòng",
+        "gửi bù",
+        "hàng đợi trên máy",
+        "dải số phiếu",
+        "offline sale",
+        "outbox",
+        "POS"
+      ],
+      "version": "0.5.0",
+      "spec": "proposed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "requires": [],
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "bab28cff4de1c9756e8d85b14125dce0551b2f3e",
+      "path": "docs/silk/retail.offline-counter.silk.md",
+      "relations": {
+        "requires": [],
+        "extends": [],
+        "related": [
+          "retail.checkout-attempt",
+          "retail.document-number",
+          "retail.shift-cash"
+        ],
+        "supersedes": [],
+        "derived_from": [],
+        "composed_of": []
+      },
+      "inbound": {
+        "required_by": [],
+        "extended_by": [],
+        "related_by": [],
+        "superseded_by": [],
+        "derived_by": [],
+        "composed_into": []
+      }
+    },
+    {
+      "id": "retail.offline-sale",
+      "title": "Đơn bán lập lúc mất mạng",
+      "intent": "Quầy vẫn bán được khi mất mạng; đơn gửi bù được tính lại theo giá, thuế, khuyến mại lúc lập đơn chứ không theo lúc máy chủ nhận.",
+      "keywords": [],
+      "version": "0.7.0",
+      "spec": "mixed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "requires": [],
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "eab6e3f3d1cd76b0b77caa0fde53df714bf75432",
+      "path": "docs/silk/retail.offline-sale.silk.md",
+      "relations": {
+        "requires": [],
+        "extends": [],
+        "related": [],
+        "supersedes": [],
+        "derived_from": [],
+        "composed_of": []
+      },
+      "inbound": {
+        "required_by": [],
+        "extended_by": [],
+        "related_by": [],
+        "superseded_by": [],
+        "derived_by": [],
+        "composed_into": []
+      }
+    },
+    {
       "id": "retail.online-order",
       "title": "Đơn online từ bot tới hoá đơn",
       "intent": "Khách chốt đơn qua bot hoặc điện thoại; cửa hàng xác nhận, giao, thu tiền; việc của khách không mất, không làm hai lần, và ai hay bom hàng thì cửa hàng nào cũng biết.",
@@ -955,18 +1034,21 @@
         "đổi điểm",
         "đổi quà",
         "voucher đổi điểm",
+        "điểm là thanh toán",
+        "points as tender",
+        "3387",
         "redeem",
         "reward",
         "loyalty voucher"
       ],
-      "version": "0.1.0",
-      "spec": "proposed",
+      "version": "0.3.0",
+      "spec": "mixed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "cc9c2bae69a387a4e3b2a6ddf6489fa6ab27df10",
+      "commit": "edeb45c68d70c4e68fe966bef985c3798247d4f8",
       "path": "docs/silk/retail.point-redemption.silk.md",
       "relations": {
         "requires": [],
@@ -1454,14 +1536,14 @@
         "cash-count",
         "pos"
       ],
-      "version": "0.6.0",
+      "version": "0.6.1",
       "spec": "proposed",
       "implementation": "partial",
       "verification": "none",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "6325a35d595a5ffe32fd91662168d2e0a5ce2b44",
+      "commit": "4100a552ed90e6176710ca7bd9b75c7fe5b07982",
       "path": "docs/silk/retail.shift-cash.silk.md",
       "relations": {
         "requires": [],
@@ -1478,6 +1560,7 @@
           "retail.activity-log",
           "retail.awaiting-transfer",
           "retail.cash-book",
+          "retail.offline-counter",
           "retail.sell-on-credit"
         ],
         "superseded_by": [],
@@ -1984,6 +2067,105 @@
         ],
         "supersedes": [],
         "derived_from": [],
+        "composed_of": []
+      },
+      "inbound": {
+        "required_by": [],
+        "extended_by": [],
+        "related_by": [],
+        "superseded_by": [],
+        "derived_by": [],
+        "composed_into": []
+      }
+    },
+    {
+      "id": "trust.capability-evidence",
+      "title": "Năng lực chỉ được tính khi có lượt chạy thật, kiểm được",
+      "intent": "Bảng điểm năng lực của Kiot chỉ tính một mục là đã chạy khi bộ kiểm tự mở được lượt chạy và tự kết luận; chữ người làm gõ không có giá trị.",
+      "keywords": [
+        "FP-02",
+        "bằng chứng",
+        "bằng chứng giả",
+        "biên nhận",
+        "lượt chạy",
+        "bảng điểm",
+        "evidence",
+        "run receipt",
+        "scoreboard",
+        "fake evidence"
+      ],
+      "version": "0.1.0",
+      "spec": "proposed",
+      "implementation": "partial",
+      "verification": "reported",
+      "acceptance": "not-recorded",
+      "requires": [],
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "9ce317ab92949eaa878f28253de7246ecc7fde54",
+      "path": "docs/silk/trust.capability-evidence.silk.md",
+      "kind": "trust",
+      "property_refs": [
+        "FP-02"
+      ],
+      "relations": {
+        "requires": [],
+        "extends": [],
+        "related": [],
+        "supersedes": [],
+        "derived_from": [
+          "hoanganh8389/open-silk:trust.evidence-integrity"
+        ],
+        "composed_of": []
+      },
+      "inbound": {
+        "required_by": [],
+        "extended_by": [],
+        "related_by": [],
+        "superseded_by": [],
+        "derived_by": [],
+        "composed_into": []
+      }
+    },
+    {
+      "id": "trust.module-ownership",
+      "title": "Mỗi bảng, mỗi thao tác có một khoang làm chủ; nợ phụ thuộc chỉ giảm",
+      "intent": "Người sửa Kiot biết ngay khi mã mới ghi bảng của khoang khác, gọi ngược lớp, tạo vòng hay thêm thứ không ai làm chủ, để còn tách được module về sau.",
+      "keywords": [
+        "RL-03",
+        "chủ bảng",
+        "chủ thao tác",
+        "khoang",
+        "module",
+        "phụ thuộc vòng",
+        "gọi ngược lớp",
+        "ghi chéo",
+        "mốc nợ",
+        "data ownership",
+        "single writer",
+        "dependency cycle",
+        "ratchet"
+      ],
+      "version": "0.1.0",
+      "spec": "proposed",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "requires": [],
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "dbdea8ea16abcea0e5e1d2d0c0582c1e5527b623",
+      "path": "docs/silk/trust.module-ownership.silk.md",
+      "kind": "trust",
+      "property_refs": [
+        "RL-03"
+      ],
+      "relations": {
+        "requires": [],
+        "extends": [],
+        "related": [],
+        "supersedes": [],
+        "derived_from": [
+          "hoanganh8389/open-silk:trust.regression-protection"
+        ],
         "composed_of": []
       },
       "inbound": {

@@ -4,13 +4,13 @@ id: retail.counter-access
 title: Cấp và thu hồi quyền dùng máy bán ở quầy
 intent: Chủ cửa hàng chọn được ai dùng máy bán ở quầy nào, đổi là có hiệu lực ngay, và không bao giờ lỡ tay khoá hết mọi người.
 keywords: [người dùng quầy, phân quyền quầy, giới hạn quầy, counter-access]
-version: 0.1.0
+version: 0.2.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 8101baa52b9d2d32f09a76ae6673aa259a971535
-updated: 2026-12-27
+commit: eab6e3f3d1cd76b0b77caa0fde53df714bf75432
+updated: 2027-01-01
 origin: retrospective
-spec: proposed
+spec: mixed
 implementation: partial
 verification: none
 acceptance: not-recorded
@@ -42,6 +42,7 @@ Chủ cửa hàng chọn được ai dùng máy bán ở quầy nào, đổi là
 
 ## Lịch sử
 
+- 2027-01-01: 0.2.0 (EVOLVE, biên nhận `P9-CHOT-14`): thêm R05 theo quyết định của chủ dự án. Chưa đổi mã. <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — quản lý vùng chỉ xem -->
 - 2026-12-27: hồi cứu (origin retrospective) từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586; không tính là bằng chứng native (UIU-05b).
 
 ## Nguồn
@@ -66,3 +67,4 @@ Chủ cửa hàng chọn được ai dùng máy bán ở quầy nào, đổi là
 | R02 | negative | `apps/api/test/nguoi-quay.test.ts` | bật: chỉ người có tên dùng được quầy đó, kể cả chủ cửa hàng; quầy khác và cửa hàng khác không đổi |
 | R03 | negative | `apps/api/test/nguoi-quay.test.ts` | thu hồi có hiệu lực ngay; không thu hồi được người cuối cùng; hai người thu hồi cùng lúc vẫn còn một |
 | R04 | positive | `apps/web/e2e/thiet-lap-nguoi-quay.e2e.ts` | chọn Lan rồi bật giới hạn: Minh và chủ không còn thấy quầy để bán, Lan vẫn bán; tắt thì ai cũng thấy lại |
+| R05 | **Đã duyệt 01/01/2027, chưa có mã.** Quản lý vùng vào cửa hàng trong vùng chỉ để xem. Muốn sửa hay bán thì phải được giao thêm vai ở cửa hàng đó | `docs/phases/P9-QUAN-TRI-CUA-HANG/20-LANE1-CUA-HANG-VA-CHUOI.md` (P9-L1-14) |

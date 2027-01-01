@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "P9-VOUCHER-DIEM",
+  "ref": "GIA-Q4",
+  "target_branch": "main",
+  "base_sha": "edeb45c68d70c4e68fe966bef985c3798247d4f8",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "voucher đổi điểm là hình thức thanh toán, doanh thu và thuế tính trên giá đủ; voucher cửa hàng là giảm giá",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:17:16.809Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "voucher đổi điểm là hình thức thanh toán, doanh thu và thuế tính trên giá đủ; voucher cửa hàng là giảm giá",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:17:16.809Z"
+    },
+    {
+      "op": "library.search",
+      "query": "voucher đổi điểm là hình thức thanh toán, doanh thu và thuế tính trên giá đủ; voucher cửa hàng là giảm giá",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:17:16.809Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.point-redemption"
+    ]
+  }
+}

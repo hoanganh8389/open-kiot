@@ -1,0 +1,45 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "P9-DO",
+  "ref": "KT-0.4 / CM-1, docs/phases/P9-QUAN-TRI-CUA-HANG/51 mục 6; biên nhận ghi SAU commit mã 1d6dc6a1, không phải native",
+  "target_branch": "main",
+  "base_sha": "a35309cf164ebe755360323a5e337172952b1e7d",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "mỗi bảng, thao tác có đúng một module chủ; nợ phụ thuộc chỉ được giảm",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:20:30.892Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "mỗi bảng, thao tác có đúng một module chủ; nợ phụ thuộc chỉ được giảm",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:20:30.892Z"
+    },
+    {
+      "op": "library.search",
+      "query": "mỗi bảng, thao tác có đúng một module chủ; nợ phụ thuộc chỉ được giảm",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:20:30.892Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": [
+      "trust.module-ownership"
+    ]
+  },
+  "asset_decisions": [
+    {
+      "id": "trust.module-ownership",
+      "decision": "CREATE"
+    }
+  ]
+}

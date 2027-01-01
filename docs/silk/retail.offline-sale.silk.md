@@ -4,13 +4,13 @@ id: retail.offline-sale
 title: Đơn bán lập lúc mất mạng
 intent: Quầy vẫn bán được khi mất mạng; đơn gửi bù được tính lại theo giá, thuế, khuyến mại lúc lập đơn chứ không theo lúc máy chủ nhận.
 keywords: []
-version: 0.7.0
+version: 0.8.0
 language: vi
 repo: hoanganh8389/open-kiot
 commit: f7b0c83a593a124636e140de644eeb3172d02620
 updated: 2027-01-01
 origin: native
-spec: proposed
+spec: mixed
 implementation: partial
 verification: none
 acceptance: not-recorded
@@ -60,6 +60,12 @@ Quầy vẫn bán được khi mất mạng; đơn gửi bù được tính lạ
 | R28 | Mục duyệt và số đơn đang chờ chỉ hiện với người có quyền duyệt; người chỉ duyệt, không bán thì mở máy là vào thẳng màn duyệt, không phải chọn quầy | `apps/web/src/model/offline-review/api.ts#reviewOnly` · `apps/web/src/controller/offline-review/useLanding.ts#useReviewLanding` |
 | R29 | Mỗi mã lý do chờ duyệt có tên ngắn và câu giải thích ở cả hai tiếng; mã màn chưa biết thì hiện câu của máy chủ, không ẩn | `apps/web/src/model/offline-review/api.ts#reasonText` |
 | R30 | Không có nút từ chối. Người bán thấy nút khoá kèm lý do và ai duyệt được; người khác vừa duyệt, mất trả lời hay bấm hai lần thì đơn vẫn chỉ sang Kế toán một lần | `apps/web/src/view/offline-review/ReviewSheet.tsx#ReviewSheet` · `apps/web/src/controller/offline-review/useReview.ts#useApprove` |
+| R31 | **Đã duyệt 01/01/2027, chưa có mã.** Mất mạng thì quầy được bán tiếp tối đa 12 giờ kể từ lần kiểm quyền gần nhất, chỉ bán và thu tiền; không trả hàng, không sửa giá. Đơn bán sau lúc người đó bị thu hồi quyền vẫn nhận về và chờ duyệt | `docs/phases/P9-QUAN-TRI-CUA-HANG/21-DINH-DANH-VA-THAM-QUYEN.md` (V2-C-4) |
+
+## Lịch sử
+
+- 2027-01-01: 0.8.0 (EVOLVE, biên nhận `L2-HAN-MUC-GUI-BU`): R13 nói rõ khi nào hạn mức số lượng là lý do chờ duyệt; thêm hai ca kiểm. <!-- [2027-01-01 06:54 PM Johnny Chu - Chu Hoàng Anh] L2-HAN-MUC-GUI-BU — ca kiểm hạn mức -->
+- 2027-01-01: 0.7.0 (EVOLVE, biên nhận `P9-CHOT-14`): thêm R31 theo quyết định của chủ dự án. Chưa đổi mã. <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — hạn bán khi mất mạng -->
 
 ## Kiểm chứng
 

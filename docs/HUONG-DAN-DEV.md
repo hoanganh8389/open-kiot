@@ -36,7 +36,7 @@ Lõi băm cả thư mục `modules/` (trừ `node_modules`), nên đổi mã mod
 | `modules/<khoá>` | module | Một miền: `defineEntity`, `defineScreen`, action nghiệp vụ của miền | import module khác; ghi bảng của lõi |
 | `apps/api` | app | Lắp ráp: quyền, action, server, migrate, seed | chứa luật nghiệp vụ |
 | `apps/web` | web | Khung quản trị (web-shell) và (P3) màn bán | tự fetch trong view; tính tiền chuẩn |
-| `db/migrations` | — | SQL dải `02xx`, chỉ thêm | sửa tệp đã áp |
+| `db/migrations` | — | SQL dải `0200`–`0399`, chỉ thêm | sửa tệp đã áp |
 | `tests/golden` | — | Fixture vàng có nguồn | sửa số để test qua |
 
 Lõi `@bizcity/*` ghim **v0.8.1** (`opensilk.lock.json`). <!-- [2026-12-14 08:43 PM Johnny Chu - Chu Hoàng Anh] CLL-06 — lõi 0.8.1 --> Cần sửa lõi ⇒ PR ở open-silk, không vá `node_modules`.
@@ -56,6 +56,8 @@ Lớp `master`, `document`, `ledger` **không** tự sinh ghi (SC-ENT-1): ghi qu
 **Hàng hoá / ĐVT / kho / đối tác:** đã có từ `@bizcity/catalog` (`apps/api/src/catalog.ts`) — **không** tự tạo bảng hàng hoá. Tham chiếu hàng bằng `item_id` (ULID). Trường riêng của cửa hàng (bật bán, thứ tự, min / max) đi vào lớp ghi đè `kiot.*` (việc P2-2b), không sửa bảng catalog. `BIZCITY_INSTANCE` phải cố định cho mỗi bản cài thật (ghi vào `data_authority`).
 
 **Đổi mã trong `modules/`:** nâng `version` ở `modules/bizcity.module.json`. Bản thật so mã với bản đã cài; cùng phiên bản mà khác mã ⇒ job migrate báo `MODULE_IMMUTABLE` và dừng. Máy dev không bị chặn. <!-- [2026-12-14 09:37 PM Johnny Chu - Chu Hoàng Anh] P1-10 -->
+
+**Chủ của tệp, bảng, thao tác:** tệp ở thư mục mới, bảng mới, thao tác mới phải có khoang làm chủ trong `tests/conformance/phu-thuoc/chu-so-huu.json`; selfcheck `PT-CHU` chặn nếu thiếu. Module mới thì thêm khoá của nó vào `lop`. `PT-NO` chặn vòng, gọi ngược lớp, ghi hay đọc chéo bảng mới; nợ đã giảm thì hạ mốc bằng `node tests/conformance/phu-thuoc.mjs --ha-moc`. Sửa bộ đo thì chạy `node tests/conformance/thu-pha-phu-thuoc.mjs`. <!-- [2027-01-01 05:15 PM Johnny Chu - Chu Hoàng Anh] P9-DO -->
 
 ### 3.2 Thêm một action ghi (bán, trả, mở ca…)
 

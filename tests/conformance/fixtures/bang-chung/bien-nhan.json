@@ -1,0 +1,18 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "repo": "open-kiot",
+  "scope": { "mode": "full", "name": "ca-mau" },
+  "kind": "acceptance",
+  "runner": "junit",
+  "runner_version": "v22.24.0",
+  "source": { "dirty": false, "core_version": "0.9.18" },
+  "recipe": { "command": ["pnpm", "exec", "vitest", "run", "apps/api/test/ca-mau.test.ts"], "missing": ["fixture_digest", "source_digest"] },
+  "environment": { "type": "local", "os": "linux", "arch": "x64", "runtime": "node v22.24.0", "db_engine": "postgres" },
+  "duration_ms": 60000,
+  "status": "PASS",
+  "exit_code": 0,
+  "counts": { "level": "case", "total": 2, "passed": 2, "failed": 0, "skipped": 0, "todo": 0, "cancelled": 0 },
+  "metrics": [],
+  "relations": {},
+  "provenance": { "type": "machine", "tool": "@bizcity/testing/evidence", "tool_version": "0.9.18" }
+}

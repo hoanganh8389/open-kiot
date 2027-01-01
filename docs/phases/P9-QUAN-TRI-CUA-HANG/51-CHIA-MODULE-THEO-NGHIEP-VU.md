@@ -59,7 +59,7 @@ Phần nghe sự kiện và lịch có ghi tên module, nên lõi tự bỏ qua 
 
 ### 1.3 Cách đo và điểm mù
 
-Đọc cây cú pháp TypeScript của toàn bộ `apps/api/src` và `modules`, nối từng hàm với hàm nó gọi, gộp câu SQL tới từng thao tác. Danh sách đăng ký lấy bằng cách nạp `modules.ts` thật, không chạm CSDL. Chạy chưa tới một phút. Script là bản nháp, chưa ở trong repo (việc KT-0.4).
+Đọc cây cú pháp TypeScript của toàn bộ `apps/api/src` và `modules`, nối từng hàm với hàm nó gọi, gộp câu SQL tới từng thao tác. Danh sách đăng ký lấy bằng cách nạp `modules.ts` thật, không chạm CSDL. Chạy chưa tới một phút. Bộ đo nay ở `tests/conformance/phu-thuoc.mjs` <!-- [2027-01-01 05:38 PM Johnny Chu - Chu Hoàng Anh] P9-DO -->. Số của bộ đo thay số ghi tay ở trang này: đọc thẳng bảng khoang khác là 277 (bản nháp ghi 279), bảng có nhiều thư mục ghi là 6 (bản nháp ghi 5).
 
 | Điểm mù | Ảnh hưởng |
 |---|---|

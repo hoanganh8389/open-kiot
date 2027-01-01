@@ -30,7 +30,7 @@ Kiot chưa có ai dùng (chủ dự án, 01/01/2027), nên ba câu dưới đã 
 | A4 | Đơn đã bán 8% trong ngày 01/01/2027 xử thế nào? | Không có đơn thật nào | — |
 
 <!-- [2027-01-01 01:26 PM Johnny Chu - Chu Hoàng Anh] P9-GIA -->
-**Chủ dự án yêu cầu ngày 01/01/2027:** khai giá từ trước thuế theo mặt hàng chuẩn, rồi mới tới thuế, khuyến mại, voucher, quà và ghi sổ; không lấy giá cuối đã gồm thuế làm đơn giá gốc. Đã duyệt cùng ngày. Còn GIA-Q3 (làm tròn) và GIA-Q4 (kế toán xác nhận hạch toán): [ADR-0013](../../adr/ADR-0013-gia-goc-truoc-thue.md). Lưu ý: bảng giá của Kế toán hôm nay cũng lưu giá đã gồm thuế nên phải sửa cả hai repo.
+**Chủ dự án yêu cầu ngày 01/01/2027:** khai giá từ trước thuế theo mặt hàng chuẩn, rồi mới tới thuế, khuyến mại, voucher, quà và ghi sổ; không lấy giá cuối đã gồm thuế làm đơn giá gốc. Đã duyệt cùng ngày. Cũng đã chốt: voucher cửa hàng là giảm giá, voucher đổi điểm là hình thức thanh toán. Làm tròn 500 đồng (GIA-Q3) và điểm chỉ dùng trong cùng sổ (GIA-Q5) cũng đã duyệt. Còn GIA-Q4 chờ kế toán trưởng ký: [ADR-0013](../../adr/ADR-0013-gia-goc-truoc-thue.md). Lưu ý: bảng giá của Kế toán hôm nay cũng lưu giá đã gồm thuế nên phải sửa cả hai repo.
 
 ## B. Chặn việc bắt đầu: đã quyết
 <!-- [2027-01-01 11:33 AM Johnny Chu - Chu Hoàng Anh] P9-B — chủ dự án duyệt cả nhóm B theo đề xuất -->
@@ -60,12 +60,12 @@ Danh sách 39 mục đã duyệt bỏ: lọc `PROPOSE_NOT_APPLICABLE` trong [kie
 | Mã | Câu hỏi | Đề xuất | Cần trước |
 |---|---|---|---|
 | C1 | Cửa hàng trong chuỗi được đặt giá riêng không? | Mặc định không; trụ sở bật cho từng nơi | L2A-20 |
-| C2 | Quản vùng vào cửa hàng được sửa hay chỉ xem? | Chỉ xem; muốn sửa thì giao thêm vai | P9-L1-14 |
+| C2 | Quản vùng vào cửa hàng được sửa hay chỉ xem? | **Đã duyệt 01/01/2027.** Chỉ xem; muốn sửa thì giao thêm vai | P9-L1-14 |
 | C3 | Đình chỉ rồi còn nhận khách trả hàng không? | Không. Ca đang mở vẫn đóng được, chứng từ vẫn gửi hết | P9-L1-16 |
 | C4 | Khuôn mã cửa hàng? | Chữ thường, số, gạch ngang, 3–30 ký tự; mã cũ giữ ở cột riêng | P9-L1-12 |
 | C5 | Đơn bán trước ngày nối có gửi sang Kế toán không? | Mặc định không; người có quyền chọn ngày lùi | L3-K02 |
 | C6 | Ai cấp bản Kế toán thử có hai đơn vị? | Dựng riêng, dữ liệu giả | L3-K03, cổng S2 |
-| C7 | Lệnh tạm dừng 28/12 có mở cho P9 không? | Mở từ S1, sau khi trọn bộ test xanh trên lõi 0.9.18 | Cổng S1 |
+| C7 | Lệnh tạm dừng 28/12 có mở cho P9 không? | **Đã mở cho đợt nền 01/01/2027** (BC-1, BC-2, KT-0.4, lượt test trọn bộ, GIA-1, GIA-2) <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-C7 -->. Phần sau: mở từ S1, sau khi trọn bộ test xanh trên lõi 0.9.18 | Cổng S1 |
 | C8 | Đã thay bằng V2-A-1 ở nhóm E | — | — |
 | C9 | Số đơn mỗi ngày thật, máy đo, mức trễ chấp nhận được? | Lấy số 30 ngày của hệ cũ; máy đo riêng; 95% dưới 5 phút | Nấc 1.000 |
 | C10 | Đơn vị chưa có giá: tự tính hay không bán? | Giữ cách tự tính, hiện rõ "giá tính ra", cho phép tắt | L2A-08, 18 |
@@ -98,17 +98,26 @@ Lý do và hệ quả đầy đủ: [61, mục 10](61-BANG-CHUNG-VA-BO-KIEM.md#1
 | V2-C-1 | Từ lúc nào Kế toán giữ danh sách cửa hàng của chuỗi? | Kiot giữ tới khi Kế toán mở được cửa hàng thật, rồi chuyển một lần | Giao ngay: chuỗi chưa mở được cửa hàng mới |
 | V2-C-2 | Đã nối, không có Open Cake: ai giữ hồ sơ khách? | Kiot | Kế toán giữ: mất mạng thì quầy không thêm được khách |
 | V2-C-3 | Cửa hàng không dùng WordPress thì ai cấp danh tính? | Kế toán | Bắt buộc WordPress: phải cài thêm một hệ |
-| V2-C-4 | Quầy mất mạng bán tiếp bao lâu sau lần kiểm quyền cuối? | 12 giờ, chỉ bán và thu tiền | Dài hơn thì rủi ro hơn; ngắn hơn thì quầy phải đóng |
+| V2-C-4 | Quầy mất mạng bán tiếp bao lâu sau lần kiểm quyền cuối? | **Đã duyệt 01/01/2027.** 12 giờ, chỉ bán và thu tiền | Dài hơn thì rủi ro hơn; ngắn hơn thì quầy phải đóng |
 | V2-C-5 | Gỡ nối hẳn thì Kiot được tự quản lại? | Có, hai bên cùng duyệt | Gỡ nối xong không sửa được hàng |
 
 ### E3. Cần kế toán cùng xem, trước khi bật chốt ngày
 
 | Mã | Câu hỏi | Đề xuất | Nếu chọn khác |
 |---|---|---|---|
-| V2-D-1 | Đơn chờ tiền QR có chờ chốt ngày mới vào sổ? | Có. Sửa dòng 11 của chính sách 24/12 | Sổ hiện khách nợ trong lúc chờ |
-| V2-D-2 | Nguồn đã khai có chốt ngày mà thiếu cấu hình thì giữ hay cho qua? | Giữ chờ và báo; quầy vẫn bán | Sổ nhận sớm mà không ai biết |
-| V2-D-3 | Giờ cắt ngày đặt ở đâu? | Ở Kiot, gửi kèm bảng kê | Quầy phải chờ Kế toán |
-| V2-D-4 | Thiếu đơn so với bảng kê thì ai được chốt vượt? | Không ai | Ngày đã chốt không còn nghĩa là đủ |
+| V2-D-1 | Đơn chờ tiền QR có chờ chốt ngày mới vào sổ? | Chủ dự án đồng ý hướng 01/01/2027, **chờ kế toán trưởng ký**: có. Sửa dòng 11 của chính sách 24/12 | Sổ hiện khách nợ trong lúc chờ |
+| V2-D-2 | Nguồn đã khai có chốt ngày mà thiếu cấu hình thì giữ hay cho qua? | **Đã duyệt 01/01/2027.** Giữ chờ và báo; quầy vẫn bán | Sổ nhận sớm mà không ai biết |
+| V2-D-3 | Giờ cắt ngày đặt ở đâu? | **Đã duyệt 01/01/2027.** Ở Kiot, gửi kèm bảng kê | Quầy phải chờ Kế toán |
+| V2-D-4 | Thiếu đơn so với bảng kê thì ai được chốt vượt? | **Đã duyệt 01/01/2027.** Không ai; đơn mất mạng đã khai lý do tính là "muộn" | Ngày đã chốt không còn nghĩa là đủ |
+
+### E5. Chốt thêm về quyền, ngày 01/01/2027
+<!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — ba câu về quyền -->
+
+| Câu hỏi | Quyết định | Cần trước |
+|---|---|---|
+| Kế toán quản vai thì vai riêng ở Kiot còn cho thêm quyền không? | Không. Quyền Kế toán cấp là mức trần | Giao trục vai của cửa hàng thật |
+| Đổi nơi quản quyền cần gì? | Xác nhận lại mật khẩu và bên kia đồng ý | Giao trục vai của cửa hàng thật |
+| Mã người khi nối nhiều nơi cấp danh tính? | Luôn kèm nơi cấp | Nối WordPress thứ hai |
 
 ### E4. Không chặn việc nào
 
