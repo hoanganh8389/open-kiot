@@ -4,11 +4,11 @@ id: retail.shop-profile
 title: Thông tin và giao diện của cửa hàng ở máy bán
 intent: Phiếu đưa cho khách mang đúng tên, địa chỉ và số gọi của nơi bán, và mỗi cửa hàng đổi màu máy bán theo dịp mà không động tới cách bán.
 keywords: [thông tin cửa hàng, màu chủ đạo, đầu phiếu, logo trên bill, giao diện máy bán, shop-profile]
-version: 0.2.0
+version: 0.3.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 8101baa52b9d2d32f09a76ae6673aa259a971535
-updated: 2026-12-27
+commit: 3e6c10313ad46ebd296e586ef41b2a1e3c8f24c4
+updated: 2027-01-01
 origin: retrospective
 spec: proposed
 implementation: partial
@@ -39,6 +39,7 @@ Phiếu đưa cho khách mang đúng tên, địa chỉ và số gọi của nơ
 | R06 | Khoá giao diện lạ hoặc chưa đọc được thì về mặc định | `apps/web/src/model/settings/theme.ts#themeAt` |
 | R07 | Màu chủ đạo riêng của chi nhánh thắng màu của giao diện; chữ trên nút tự chọn trắng hay đen để luôn đọc được; bỏ màu riêng thì về đúng giao diện đang chọn | `apps/api/src/cua-hang/giao-dien.ts#accentSetAction` · `apps/web/src/model/settings/theme.ts#accentCss` |
 | R08 | Báo cáo tách ba tình trạng: chưa động vào, đã chọn mặc định, đã đổi; người bị giới hạn chi nhánh chỉ thấy chi nhánh của mình | `apps/api/src/cua-hang/giao-dien.ts#themeReportAction` |
+| R09 | Chi nhánh chưa ai mở trang giao diện thì nhóm Thiết lập đeo chấm nhắc; người bán hàng mở trang một lần là cả chi nhánh thôi nhắc và giữ giờ lần đầu. Xem không đổi giao diện; chi nhánh đã chọn giao diện từ trước thì không nhắc | `apps/api/src/cua-hang/giao-dien.ts#themeSeenAction` · `apps/web/src/model/settings/theme.ts#themeUnseen` |
 
 ## Ghi công
 
@@ -85,3 +86,9 @@ Phiếu đưa cho khách mang đúng tên, địa chỉ và số gọi của nơ
 | R07 | negative | `apps/api/test/thong-tin-in.test.ts` | màu chủ đạo: chủ đặt và bỏ được, nhận mã ngắn, không đụng giao diện; mã sai, chi nhánh lạ, thu ngân bị từ chối |
 | R07 | limit | `apps/web/test/theme.test.ts` | màu chủ đạo riêng: chữ trên nút luôn đủ tương phản, mã lạ thì không thêm màu; ô gõ nhận mã ngắn và mã thiếu dấu thăng |
 | R08 | positive | `apps/api/test/thong-tin-in.test.ts` | báo cáo giao diện: tách chi nhánh chưa động vào, đã chọn mặc định và đã đổi; thu ngân không xem được, cửa hàng khác không lẫn |
+| R09 | positive | `apps/api/test/thong-tin-in.test.ts` | đã xem trang giao diện: ghi một lần cho cả chi nhánh, giữ giờ lần đầu; không thành đã chọn giao diện; chi nhánh lạ, người lạ bị từ chối |
+| R09 | negative | `apps/api/test/thong-tin-in.test.ts` | đã xem trang giao diện: ghi một lần cho cả chi nhánh, giữ giờ lần đầu; không thành đã chọn giao diện; chi nhánh lạ, người lạ bị từ chối |
+| R09 | positive | `apps/web/test/theme.test.ts` | nhắc xem trang giao diện: chỉ khi chi nhánh của quầy chưa mở và người này bán hàng; chưa đọc được, máy chủ cũ hay chưa chọn quầy thì không nhắc |
+| R09 | negative | `apps/web/test/theme.test.ts` | nhắc xem trang giao diện: chỉ khi chi nhánh của quầy chưa mở và người này bán hàng; chưa đọc được, máy chủ cũ hay chưa chọn quầy thì không nhắc |
+| R09 | positive | `apps/web/e2e/thiet-lap-giao-dien.e2e.ts` | chi nhánh chưa mở trang giao diện thì mục Thiết lập đeo chấm; mở một lần thì tắt ở mọi máy của chi nhánh, chi nhánh khác vẫn nhắc; không thành đã chọn giao diện |
+| R09 | negative | `apps/web/e2e/thiet-lap-giao-dien.e2e.ts` | chi nhánh chưa mở trang giao diện thì mục Thiết lập đeo chấm; mở một lần thì tắt ở mọi máy của chi nhánh, chi nhánh khác vẫn nhắc; không thành đã chọn giao diện |

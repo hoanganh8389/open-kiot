@@ -4,6 +4,7 @@
 import { expect, test } from '@playwright/test';
 import { query } from './csdl';
 import { dialog, HANG, open, row, scan } from './mau';
+import { moMuc, muc, nhom } from './menu';
 
 const CHU = 'chu-cua-hang@vi-du.test';
 test.afterAll(() => query(`DELETE FROM kiot_thong_tin_in WHERE tenant_id = (SELECT id FROM tenants WHERE code = 'e2e')`));
@@ -67,4 +68,28 @@ test('màu chủ đạo: lưu thì đổi ngay và thắng màu giao diện, m�
   await dialog(page).getByRole('button', { name: 'Đổi giao diện' }).click();
   await expect.poll(primary).toBe(goc);
   await expect(bang).toContainText('1 chọn mặc định');
+});
+
+// [2027-01-01 10:40 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM —
+test('chi nhánh chưa mở trang giao diện thì mục Thiết lập đeo chấm; mở một lần thì tắt ở mọi máy của chi nhánh, chi nhánh khác vẫn nhắc; không thành đã chọn giao diện', async ({ page, browser }) => {
+  test.slow();
+  for (const [q, cn] of [['GDXA', 'CNGDA'], ['GDXB', 'CNGDB']]) await query("INSERT INTO kiot_quay (tenant_id, code, name, kho, chi_nhanh, created_by) VALUES (9001, $1, 'Quầy ' || $1, 'KE2E', $2, 'e2e') ON CONFLICT (tenant_id, code) DO UPDATE SET archived_at = NULL", [q, cn]);
+  const may2 = await (await browser.newContext()).newPage(), moi = (p: typeof page) => moMuc(p, 'Cài đặt');
+  try {
+    await open(page, 'GDXA' as never);
+    await expect(nhom(page, 'Thiết lập')).toHaveAttribute('title', 'Có mục mới');
+    await expect(await moi(page)).toHaveAttribute('title', 'Mới');
+    await (await moi(page)).click();
+    const gd = page.getByRole('link', { name: 'Giao diện máy bán', exact: true });
+    await expect(gd).toHaveAttribute('title', 'Mới');
+    expect(await query("SELECT 1 FROM kiot_thong_tin_in WHERE chi_nhanh = 'CNGDA'")).toEqual([]); // mở Thiết lập chưa phải mở trang giao diện
+    await gd.click();
+    await expect(gd).not.toHaveAttribute('data-new');
+    await expect(muc(page, 'Cài đặt')).not.toHaveAttribute('data-new');
+    expect(await query("SELECT theme, accent, theme_seen_at IS NOT NULL AS xem FROM kiot_thong_tin_in WHERE chi_nhanh = 'CNGDA'")).toEqual([{ theme: '', accent: '', xem: true }]);
+    await open(may2, 'GDXA' as never);
+    await expect(muc(may2, 'Cài đặt')).not.toHaveAttribute('data-new');
+    await may2.getByRole('combobox', { name: 'Quầy', exact: true }).selectOption('GDXB');
+    await expect(muc(may2, 'Cài đặt')).toHaveAttribute('data-new');
+  } finally { await may2.context().close(); await query("UPDATE kiot_quay SET archived_at = now() WHERE tenant_id = 9001 AND code IN ('GDXA', 'GDXB')"); }
 });

@@ -12,7 +12,7 @@ import type { CounterState } from '../../controller/sale/useCounter';
 import { useTabShown } from '../../controller/shell/usePageTabs';
 import { tabKey } from '../../model/page-tabs';
 import type { KeyedCall } from '../../model/http';
-import { accentAt, accentCss, themeAt, themeCss } from '../../model/settings/theme';
+import { accentAt, accentCss, themeAt, themeCss, themeUnseen } from '../../model/settings/theme';
 import { canApprove } from '../../model/offline-review/api'; // P-OFF-DUYET-MAN
 import { cashierError } from '../../model/sale/errors';
 import type { Fmt } from '../../model/sale/money';
@@ -38,7 +38,7 @@ export function CounterFrame({ c, here, lockCounter, shift, call, onSignedOut, t
       <style>{TABLE_CSS}{themeCss(theme)}{accentCss(accentAt(shop, c.quay))}</style>
       <header className="ks-top">
         <b title={name}><i aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</i><span>{name}</span></b>
-        <GroupMenu here={here} hidden={hidden} call={call} t={t} />
+        <GroupMenu here={here} hidden={hidden} call={call} t={t} newTheme={themeUnseen(shop, c.quay, c.who?.permissions)} />
         <span className="ks-gap" />
         {c.counters && c.counters.length > 0 ? (
           <label className="ks-counter"><span>{t('counter')}</span>

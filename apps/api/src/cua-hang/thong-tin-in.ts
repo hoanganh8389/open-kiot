@@ -17,7 +17,8 @@ const text = (max: number) => z.string().max(max).optional();
 const LOGO = /^https:\/\/[^\s"'<>]+$/;
 const info = z.object({ name: z.string(), phone: z.string(), address: z.string(), hours: z.string(), website: z.string(), logo: z.string() });
 const out = z.object({
-  shop: info.describe('Dòng chung; tên trống = tên cửa hàng đã đăng ký'), branches: z.array(info.extend({ branch: z.string(), theme: z.string().describe('Trống = chưa chọn, dùng mặc định'), accent: z.string().describe('Màu chủ đạo riêng; trống = theo giao diện') })).describe('Ô trống = theo dòng chung'),
+  shop: info.describe('Dòng chung; tên trống = tên cửa hàng đã đăng ký'), branches: z.array(info.extend({ branch: z.string(), theme: z.string().describe('Trống = chưa chọn, dùng mặc định'), accent: z.string().describe('Màu chủ đạo riêng; trống = theo giao diện'),
+    theme_seen: z.boolean().describe('Chi nhánh đã mở trang chọn giao diện') })).describe('Ô trống = theo dòng chung'),
   counters: z.array(z.object({ code: z.string(), branch: z.string() })),
   /** P5-HDDT-CT: Kế toán phát hành thì máy bán ẩn màn Gửi thuế. */
   einvoice_issuer: z.enum(['none', 'kiot', 'accounting']),
@@ -30,11 +31,12 @@ const EMPTY: Info = { name: '', phone: '', address: '', hours: '', website: '', 
 
 export async function shopInfo(ctx: ActionContext): Promise<z.infer<typeof out>> {
   const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id;
-  const { rows } = await sql<Info & { branch: string; theme: string; accent: string }>`SELECT chi_nhanh AS branch, name, phone, address, hours, website, logo, theme, accent FROM kiot_thong_tin_in WHERE tenant_id = ${t}::bigint`.execute(tx);
+  const { rows } = await sql<Info & { branch: string; theme: string; accent: string; theme_seen: boolean }>`SELECT chi_nhanh AS branch, name, phone, address, hours, website, logo, theme, accent, theme_seen_at IS NOT NULL AS theme_seen FROM kiot_thong_tin_in WHERE tenant_id = ${t}::bigint`.execute(tx);
   const { rows: counters } = await sql<{ code: string; branch: string }>`SELECT code, chi_nhanh AS branch FROM kiot_quay WHERE tenant_id = ${t}::bigint AND archived_at IS NULL ORDER BY code`.execute(tx);
   const seen = counters.filter((c) => !ctx.branchScope || ctx.branchScope.includes(c.branch)), by = new Map(rows.map((r) => [r.branch, r]));
   const pick = (b: string): Info => { const r = by.get(b); return r ? { name: r.name, phone: r.phone, address: r.address, hours: r.hours, website: r.website, logo: r.logo } : EMPTY; };
-  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '' })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
+  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '',
+    theme_seen: by.get(branch)?.theme_seen ?? false })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
 }
 
 export const shopInfoGetAction = defineAction({

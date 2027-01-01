@@ -29,6 +29,21 @@ export const themeSetAction = defineAction({
   },
 });
 
+// [2027-01-01 10:39 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM — chi nhánh đã mở trang chọn giao diện thì menu thôi nhắc (mark_seen, open-pos@104b3075:includes/class-tgs-pos-shop-theme.php:575-589 và class-tgs-pos-backoffice-rest.php:328). Không ghi vào cột theme, nên báo cáo vẫn nói đúng là chưa chọn.
+export const themeSeenAction = defineAction({
+  id: 'kiot.shop-theme.seen', title: 'Ghi nhận chi nhánh đã xem trang chọn giao diện', permission: 'kiot:ban-hang-lap', effect: 'write', idempotency: 'required', sideEffects: ['settings'],
+  input: z.object({ branch: z.string().regex(/^[A-Z0-9_.-]{0,20}$/) }), output: z.object({ branch: z.string(), theme_seen: z.boolean() }),
+  expose: { http: { method: 'POST', path: '/api/v1/kiot/cai-dat/giao-dien/da-xem' }, mcp: false, ai: 'deny' }, branchOf: async (_ctx, i) => i.branch || null,
+  evidence: { objectType: 'kiot.shop-theme', objectId: (i) => i.branch || 'chung' },
+  async handler(ctx, { branch }) {
+    const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id;
+    await branchExists(tx, t, branch);
+    await sql`INSERT INTO kiot_thong_tin_in (tenant_id, chi_nhanh, theme_seen_at, updated_by) VALUES (${t}::bigint, ${branch}, now(), ${ctx.actor.id})
+      ON CONFLICT (tenant_id, chi_nhanh) DO UPDATE SET theme_seen_at = coalesce(kiot_thong_tin_in.theme_seen_at, excluded.theme_seen_at)`.execute(tx);
+    return { branch, theme_seen: true };
+  },
+});
+
 // [2026-12-27 10:59 PM Johnny Chu - Chu Hoàng Anh] P5-GD-MAU — màu chủ đạo tự chọn (open-pos@104b3075:functions/ajax/class-tgs-pos-ajax-order.php:8965-8984). Hệ cũ gõ sai thì lặng lẽ về màu gốc; ở đây báo lỗi.
 export const accentSetAction = defineAction({
   id: 'kiot.shop-accent.set', title: 'Đổi màu chủ đạo máy bán', permission: 'kiot:cau-hinh-sua', effect: 'write', idempotency: 'required', sideEffects: ['settings'],
