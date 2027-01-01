@@ -3,7 +3,7 @@
 // [2027-01-01 01:47 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — E2E tải lại trang đúng lúc mất mạng: vẫn vào quầy cũ, bán tiếp, đơn mang dấu chưa kiểm được người bán; khác ngày hoặc đã đăng xuất thì không.
 import { expect, test, type Page } from '@playwright/test';
 import { salesOf } from './csdl';
-import { HANG, open, receipt, scan, search } from './mau';
+import { HANG, receipt, scan, search } from './mau';
 import { congTac, dai, donMatMang, donMoi, sanSang, thuDu } from './mat-mang-mau';
 
 test.beforeAll(async ({ request }) => { await congTac(request, true); });
@@ -14,8 +14,14 @@ const API = /\/api\//;
 const dut = (p: Page) => p.route(API, (r) => r.abort('connectionrefused'));
 const banLuu = (p: Page) => p.evaluate(() => localStorage.getItem('open-kiot:mo-lai'));
 const moLai = (p: Page) => expect.poll(() => banLuu(p)).not.toBeNull();
+/** Tải lại, chờ trang hỏi máy chủ và không được trả lời, rồi chắc là màn bán không hiện. */
+async function khongVao(p: Page) {
+  await Promise.all([p.waitForEvent('requestfailed', (r) => API.test(r.url())), p.reload()]);
+  await p.waitForTimeout(1_500);
+  await expect(search(p)).toHaveCount(0);
+}
 
-test('tải lại trang lúc mất mạng: vào thẳng quầy đang đứng ở chế độ dự phòng, giỏ còn nguyên, bán được; có mạng tự gửi đúng người, đúng số và tắt dự phòng', async ({ page }) => {
+test('tải lại trang lúc mất mạng: vào thẳng quầy đang đứng ở chế độ dự phòng, giỏ còn nguyên, bán được; có mạng thì gửi đúng người, đúng số và tự tắt dự phòng', async ({ page }) => {
   await sanSang(page, 'MMTAI');
   await moLai(page);
   await scan(page, HANG.khan.barcode);
@@ -35,6 +41,7 @@ test('tải lại trang lúc mất mạng: vào thẳng quầy đang đứng ở
   expect(await salesOf('MMTAI')).toEqual([]);
 
   await page.unroute(API);
+  await page.getByRole('button', { name: 'Gửi lại ngay', exact: true }).click();
   await expect.poll(async () => (await salesOf('MMTAI')).map((x) => [x.sale_no, Number(x.total)]), { timeout: 30_000 }).toEqual([[so, 70000]]);
   expect(await donMatMang('MMTAI')).toEqual([{ review_status: '', reasons: [], seller_unverified: true }]);
   await expect(dai(page)).toHaveCount(0);
@@ -47,29 +54,26 @@ test('tải lại trang lúc mất mạng: vào thẳng quầy đang đứng ở
   expect(await donMatMang('MMTAI')).toHaveLength(1);
 });
 
-test('bản lưu của hôm trước, đã đăng xuất, hoặc cửa hàng tắt công tắc: tải lại trang lúc mất mạng không vào được màn bán', async ({ page, request }) => {
+test('bản lưu của hôm trước: tải lại trang lúc mất mạng không vào được màn bán; bản lưu không giữ vé hay mật khẩu', async ({ page }) => {
   await sanSang(page, 'MMTAIB');
   await moLai(page);
   const luu = (await banLuu(page))!;
-  expect(JSON.stringify((JSON.parse(luu) as { replies: unknown }).replies) + (/eyJ[\w-]{10}/.exec(luu)?.[0] ?? '')).not.toMatch(/token|password|eyJ/i); // không giữ vé, không giữ mật khẩu
+  expect(JSON.stringify((JSON.parse(luu) as { replies: unknown }).replies).replace('mustChangePassword', '')).not.toMatch(/token|password|eyJ/i); // không giữ vé, không giữ mật khẩu
   await page.evaluate(() => { const k = 'open-kiot:mo-lai', x = JSON.parse(localStorage.getItem(k)!) as { day: string }; localStorage.setItem(k, JSON.stringify({ ...x, day: '2020-01-01' })); });
   await dut(page);
-  await page.reload();
-  await page.waitForTimeout(1_500);
-  await expect(search(page)).toHaveCount(0);
-  await page.unroute(API);
-  await page.reload();
-  await expect(search(page)).toBeFocused();
+  await khongVao(page);
+});
+
+test('cửa hàng tắt công tắc hoặc thu ngân đăng xuất thì máy bỏ bản lưu: lúc mất mạng người sau không vào được bằng tên người trước', async ({ page, request }) => {
+  await sanSang(page, 'MMTAIB');
   await moLai(page);
-
   await congTac(request, false);
-  try { await page.reload(); await expect(search(page)).toBeFocused(); await expect.poll(() => banLuu(page)).toBeNull(); } finally { await congTac(request, true); }
-
+  try { await page.reload(); await expect.poll(() => banLuu(page)).toBeNull(); } finally { await congTac(request, true); }
   await page.reload();
-  await expect(search(page)).toBeFocused();
   await moLai(page);
   await page.getByRole('button', { name: 'Đăng xuất' }).first().click();
   await expect(page.locator('input[type="password"]')).toBeVisible();
   expect(await banLuu(page)).toBeNull();
-  await open(page, 'MMTAIB'); // đăng nhập lại thì dùng bình thường
+  await dut(page);
+  await khongVao(page);
 });

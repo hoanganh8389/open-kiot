@@ -22,10 +22,11 @@ async function giam(request: APIRequestContext, code: string, sku: string, pct: 
   xong.push(bo);
   return bo;
 }
-/** Số lần máy hỏi gói, số lần có trả lời, giờ máy chủ của lần trả lời gần nhất. */
+/** Số lần máy hỏi gói, số lần hỏi hỏng, số lần có trả lời, giờ máy chủ của lần trả lời gần nhất. */
 function xemGoi(page: Page) {
-  const x = { hoi: 0, ve: 0, gio: '' };
+  const x = { hoi: 0, hong: 0, ve: 0, gio: '' };
   page.on('request', (r) => { if (GOI.test(r.url())) x.hoi++; });
+  page.on('requestfailed', (r) => { if (GOI.test(r.url())) x.hong++; });
   page.on('response', async (r) => { if (!GOI.test(r.url()) || !r.ok()) return; x.gio = new Date(((await r.json()) as { data: { server_time: string } }).data.server_time).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' }); x.ve++; });
   return x;
 }
@@ -74,7 +75,8 @@ test('không tải được danh mục mới thì báo đang dùng bản lưu l�
   await page.clock.runFor(50_000);
   expect(goi.hoi).toBe(dau + 1);
   await page.clock.runFor(11_000);
-  await expect.poll(() => goi.hoi).toBe(dau + 2);
+  await expect.poll(() => goi.hong).toBe(2); // lần hỏi trước xong hẳn thì nhịp sau mới hỏi tiếp
+  expect(goi.hoi).toBe(dau + 2);
   await page.unroute(GOI);
   await page.clock.runFor(61_000);
   await expect(dai(page)).toHaveCount(0);
