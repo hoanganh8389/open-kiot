@@ -18,7 +18,7 @@ afterAll(() => env?.server.close());
 
 describe('P5-TC thông tin cửa hàng in trên phiếu', () => {
   it('chưa khai thì mọi ô trống, không có số mẫu; thu ngân đọc được để in', async () => {
-    expect(await get(A.cashier)).toEqual({ shop: TRONG, branches: [{ branch: 'CN01', ...TRONG, theme: '', accent: '' }], counters: [{ code: A.quay, branch: 'CN01' }], einvoice_issuer: 'none', online_orders: true, online_left: 0, offline_sale: false });
+    expect(await get(A.cashier)).toEqual({ shop: TRONG, branches: [{ branch: 'CN01', ...TRONG, theme: '', accent: '', fund: true }], counters: [{ code: A.quay, branch: 'CN01' }], einvoice_issuer: 'none', online_orders: true, online_left: 0, offline_sale: false, money_section: true });
   });
   it('lưu chung và lưu riêng chi nhánh: làm sạch chữ, ô không gửi thì giữ nguyên, cửa hàng khác không đổi, có dòng nhật ký', async () => {
     expect((await put({ branch: '*', name: '  Sữa <b>Mẫu</b>\n ', phone: '19001234', hours: '7h - 21h30', logo: 'https://anh.mau/l.png' })).statusCode).toBe(200);

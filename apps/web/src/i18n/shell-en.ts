@@ -20,4 +20,6 @@ export const shellEn: Record<keyof typeof shellVi, string> = {
   tabs_online: '{n} online orders waiting', tabs_news: 'Customers just responded on {n} online orders (change, cancel, message, complaint).', tabs_news_see: 'View', tabs_news_hide: 'Hide',
   tabs_waiting: '{receipts} transfers to receive · {approvals} requests to approve', tabs_ask_one: 'Close {name}?', tabs_ask_all: 'Close all pages?', tabs_lose_yes: 'Close, drop changes',
   tabs_lose_one: 'This page has unsaved changes. Closing it drops them.', tabs_lose_all: '{n} pages have unsaved changes. Closing them drops the changes.',
+  mq_logo: 'Shop logo', mq_title: 'Cash - Bank menu', mq_off: 'Hide this group', mq_on: 'Show this group',
+  mq_intro: 'When hidden, the counter menu has no Cash - Bank group. Data and permissions do not change; the screens still open from the links below. Cash fund hides itself at branches whose cash book is off.',
 };

@@ -22,7 +22,7 @@ import { EinvoiceSection } from './EinvoiceSection';
 import { ZaloBillSection } from '../zalo/ZaloBillSection';
 import { ManualStaffSection } from './ManualStaffSection';
 import { MinTotalSection } from './MinTotalSection';
-import { GiftTaxSection, OfflineSaleSection, OnlineSection, ShipSection } from './SaleSwitchSection';
+import { GiftTaxSection, MoneySection, OfflineSaleSection, OnlineSection, ShipSection } from './SaleSwitchSection';
 import { VoucherSection } from '../voucher/VoucherSection';
 import { PaperSection } from '../voucher/PaperSection';
 import { LoyaltySection } from '../loyalty/LoyaltySection';
@@ -53,6 +53,7 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['nguon-ban', 'nb_title', SaleSourceSection],
   ['hoi-hinh-thuc', 'ma_title', MethodAskSection],
   ['tien-ship', 'sh_title', ShipSection],
+  ['quy-tien', 'mq_title', MoneySection],
   ['don-online', 'oo_title', OnlineSection],
   ['ban-mat-mang', 'mm_title', OfflineSaleSection],
   ['khung-gio', 'sw_title', SaleWindowSection],

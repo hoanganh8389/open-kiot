@@ -7,6 +7,7 @@
 .ks > .ks-top { position: relative; z-index: 25; flex: none; flex-wrap: nowrap; gap: 6px; min-height: 0; padding: 7px 12px 0; border-bottom: 0; background: var(--ks-head); }
 .ks-top > b { display: flex; align-items: center; gap: 8px; min-width: 28px; max-width: 220px; margin-right: 6px; font-size: var(--fs-lg); font-weight: 800; white-space: nowrap; }
 .ks-top > b > i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 6px; background: var(--primary-hover); color: var(--primary-foreground); font-style: italic; }
+.ks-top > b > .ks-logo { flex: none; height: 28px; max-width: 84px; object-fit: contain; }
 .ks-top > b > span { overflow: hidden; text-overflow: ellipsis; }
 .ks .ks-groups { order: 0; flex: none; display: flex; flex-wrap: nowrap; gap: 6px; padding: 0; }
 .ks .ks-menu-btn, .ks .ks-top .bz-btn, .ks .ks-counter select { min-height: 34px; height: 34px; padding: 0 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--foreground); font-size: var(--fs-sm); font-weight: 600; }

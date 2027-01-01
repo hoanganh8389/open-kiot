@@ -4,6 +4,7 @@
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { currentHref, GROUPS, inGroup, MENU, menuFor, PIN_ONLY, PINS, type AdminGroup, type MenuGroup, type Screen } from '../src/model/menu';
+import { fundShown, withFund, type ShopInfo } from '../src/model/print/shop';
 
 const items = (gs: readonly MenuGroup[]) => gs.flatMap((g) => g.columns.flatMap((c) => c.items.map((x) => ({ ...x, at: `${g.key}/${c.key}` }))));
 const I18N = new URL('../src/i18n/', import.meta.url);
@@ -53,5 +54,24 @@ describe('L1-GIAO-DIEN-2 ẩn mục và mục quản trị', () => {
   it('màn có nhiều phần: địa chỉ cũ và địa chỉ thiếu phần rơi về phần đầu', () => {
     expect([currentHref('stock', '#/kho'), currentHref('stock-move', '#/chuyen-kho'), currentHref('reports', '#/bao-cao'), currentHref('orders', '#/don-hang/HD-1'), currentHref('reports', '#/bao-cao/cs')])
       .toEqual(['#/kho/ton', '#/chuyen-kho', '#/bao-cao/dong', '#/don-hang', '#/chinh-sach']);
+  });
+});
+
+// [2027-01-01 10:14 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-QUY — ẩn theo công tắc mục tiền và công tắc sổ quỹ của chi nhánh
+describe('L1-MENU-QUY ẩn nhóm Quỹ - Ngân hàng theo công tắc', () => {
+  const T = { name: '', phone: '', address: '', hours: '', website: '', logo: '' };
+  const info: ShopInfo = { shop: T, branches: [{ branch: 'A', ...T, fund: true }, { branch: 'B', ...T, fund: false }], counters: [{ code: 'QA', branch: 'A' }, { code: 'QB', branch: 'B' }], money_section: true };
+  const see = (i: ShopInfo | null, quay: string | null) => Object.fromEntries(menuFor({ hidden: fundShown(i, quay) ? none : new Set<Screen>(['fund']), admin: null, money: i?.money_section }).map((g) => [g.key, g.columns.map((c) => [c.key, ...c.items.map((x) => x.screen)])]));
+  const DU = [['cash', 'fund'], ['bank', 'transfer', 'bank-txn']];
+  it('sổ quỹ của chi nhánh đang tắt thì mất mục Quản lý quỹ và cột của nó; chi nhánh khác vẫn đủ; bật tắt xong đổi ngay', () => {
+    expect([see(info, 'QA').fund, see(info, 'QB').fund]).toEqual([DU, [DU[1]]]);
+    expect([see(withFund(info, 'A', false), 'QA').fund, see(withFund(info, 'B', true), 'QB').fund]).toEqual([[DU[1]], DU]);
+  });
+  it('tắt mục tiền thì mất cả nhóm, các nhóm khác còn nguyên; chưa đọc được cài đặt hay chưa chọn quầy thì hiện đủ', () => {
+    expect(Object.keys(see({ ...info, money_section: false }, 'QA'))).toEqual(['overview', 'stock', 'reports', 'setup']);
+    expect([see(null, 'QB').fund, see(info, null).fund]).toEqual([DU, DU]);
+  });
+  it('Báo cáo chia ba cột Bán hàng, Khách hàng, Thuế; Quỹ - Ngân hàng chia hai cột', () => {
+    expect([see(info, 'QA').reports!.map((c) => c[0]), see(info, 'QA').fund!.map((c) => c[0])]).toEqual([['sales', 'people', 'tax'], ['cash', 'bank']]);
   });
 });

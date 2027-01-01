@@ -6,6 +6,8 @@ import type { ShellT } from '@bizcity/web-shell/i18n-core';
 import { Btn, Confirm, State } from '@bizcity/web-shell/ui-kit';
 import type { FundView } from '../../controller/fund/useFund';
 import { useSend } from '../../controller/useSend';
+import { shopInfo } from '../../controller/print/shop-info';
+import { withFund } from '../../model/print/shop'; // L1-MENU-QUY: menu đổi ngay sau khi tắt, bật
 import { TRANSFER_HASH } from '../../model/route';
 import type { Fmt } from '../../model/sale/money';
 import { SETTINGS_WRITE } from '../../model/settings/doc-code';
@@ -18,7 +20,7 @@ const allowed = (v: FundView) => Boolean(v.who?.permissions?.includes(SETTINGS_W
 export function FundSwitch({ v, branch, on, t, f }: P & { on: boolean }) {
   const [asking, setAsking] = useState(false);
   const end = () => { setAsking(false); v.refresh(); };
-  const x = useSend(`${v.scope}:quy-${on ? 'bat' : 'tat'}:${branch}`, (_: null, key) => v.api.turn(branch, on, key), end);
+  const x = useSend(`${v.scope}:quy-${on ? 'bat' : 'tat'}:${branch}`, (_: null, key) => v.api.turn(branch, on, key).then((r) => { const now = shopInfo.now(); if (now) shopInfo.set(withFund(now, branch, on)); return r; }), end);
   if (!allowed(v)) return null;
   const k = on ? 'qb_on' : 'qb_off';
   return (
