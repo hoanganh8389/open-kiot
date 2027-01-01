@@ -2,11 +2,17 @@
 
 <!-- [2027-01-01 11:16 AM Johnny Chu - Chu Hoàng Anh] P9-0 — bảng B01–B18, ba bài tải, bảng điểm, cổng S0–S4, vòng học -->
 
+<!-- [2027-01-01 12:29 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — bốn bảng điểm không trộn, nấc tải theo V2, một bộ cổng S0–S5; kiểm lại nguồn ở commit mới -->
+
 **Hôm nay chưa bài nào của P9 đạt.** P9 mới có tài liệu và kiểm kê. Mọi mục dưới đây là NOT RUN hoặc BLOCKED.
+
+Ba điều cần nhớ: có **bốn bảng điểm riêng**, không cộng thành một số (mục 4). Tải đi từng nấc 1 → 2 → 100 → 1.000 → 10.000, trượt thì dừng (mục 3). Dùng **một** bộ cổng S0–S5 (mục 5, chờ V2-A-6).
+
+Thế nào là bằng chứng hợp lệ: [61-BANG-CHUNG-VA-BO-KIEM.md](61-BANG-CHUNG-VA-BO-KIEM.md).
 
 Ba từ dùng nghiêm trong trang này: *có mã* không phải *đã chạy*; *đã chạy* không phải *đã nghiệm thu*. Chạy với bản giả lập không tính là chạy với hệ thật.
 
-Viết tắt nguồn như ở [50-KIEN-TRUC-MODULE.md](50-KIEN-TRUC-MODULE.md): `K` = `open-kiot@ee2f480e`, `B918` = `open-backend@61c9c79c` (v0.9.18), `Bm` = `open-backend@09b3909a` (main), `T` = `open-ketoan@ba72e998`.
+Viết tắt nguồn như ở [50-KIEN-TRUC-MODULE.md](50-KIEN-TRUC-MODULE.md): `K` = `open-kiot@ee2f480e`, `B918` = `open-backend@61c9c79c` (v0.9.18), `Bm` = `open-backend@09b3909a` (main), `T` = `open-ketoan@ba72e998`. Đã mở lại các khẳng định chính ở `open-kiot@9710d21c`, `open-backend@cae38095`, `open-ketoan@b5884113` ngày 01/01/2027: mã Kiot không đổi; `BIZCITY-RETAIL-SOURCE-v1` vẫn là bản nháp, chưa có mã.
 
 ## 1. Lệnh đang có
 
@@ -26,7 +32,7 @@ Viết tắt nguồn như ở [50-KIEN-TRUC-MODULE.md](50-KIEN-TRUC-MODULE.md): 
 | `standard-check`, `spine-check`, `users-check`, `failure-check` ở `../bizcity-platform/tools/` (cách gọi: `AGENTS.md:45-46`) | Chuẩn chung, trục chứng từ, người dùng, bản đồ lỗi | NOT RUN |
 | `pnpm exec bizcity-evidence run --kind acceptance -- <lệnh>` | Chạy lệnh và ghi biên nhận | NOT RUN |
 
-Repo **chưa có CI chạy test**. Mọi lượt chạy là trên máy cục bộ. Lượt trọn bộ gần nhất có biên nhận là `20261228T173624496Z-5a3847f94b38f63d`: 2.042 / 2.042 ca đạt, commit 34027ac5, lõi 0.9.17. Lượt đó **cũ hơn** main và lõi 0.9.18 hôm nay, nên S1 phải chạy lại trước khi lấy làm mốc.
+Repo **chưa có CI chạy test**, và CI của GitHub đang không khởi động được vì khoá thanh toán. Mọi lượt chạy là trên máy cục bộ; cách làm trong lúc chờ ở [61, mục 7](61-BANG-CHUNG-VA-BO-KIEM.md#7-khi-ci-trên-github-không-chạy). Lượt trọn bộ gần nhất có biên nhận là `20261228T173624496Z-5a3847f94b38f63d`: 2.042 / 2.042 ca đạt, commit 34027ac5, lõi 0.9.17. Lượt đó **cũ hơn** main và lõi 0.9.18 hôm nay, nên S1 phải chạy lại trước khi lấy làm mốc.
 
 ## 2. Bảng nghiệm thu B01–B18
 
@@ -56,10 +62,13 @@ Repo **chưa có CI chạy test**. Mọi lượt chạy là trên máy cục b�
 Luật đọc bảng:
 
 - Ca bị bỏ qua, ca cố ý ghi "chưa đạt" không tính là đạt.
-- Mỗi lượt ghi: commit, phiên bản lõi, lệnh đúng nguyên văn, mã thoát, máy, giờ chạy. Thiếu một mục thì không tính.
-- Đổi mã hoặc đổi lõi trong phạm vi của một bài thì kết quả cũ của bài đó hết hiệu lực.
+- Mỗi lượt phải có biên nhận máy và phiếu ca theo [61, mục 3](61-BANG-CHUNG-VA-BO-KIEM.md#3-bản-ghi-tối-thiểu). Thiếu thì không tính.
+- Đổi mã, lõi, hợp đồng hoặc dữ liệu mẫu trong phạm vi của một bài thì kết quả cũ hết hiệu lực.
+- B01–B18 là **bài phải chạy**, không phải bảng điểm thứ năm. Kết quả chảy vào bảng ở mục 4: B01, B02, B10, B13 → bảng 2; B04–B09 → bảng 3; B14, B15 → bảng 4; B17, B18 → bảng 1; B03, B11 → nấc tải. B12, B16 là điều kiện cổng S5 và S1.
 
 ## 3. Kế hoạch tải
+
+Chưa có số đo nào. Mọi con số ở mục này là suy từ mã, giả định hoặc mục tiêu. **Không suy** kết quả 10.000 từ 1, 2 hay 100 cửa hàng rồi công bố.
 
 Mã hôm nay viết cho một chuỗi vừa. Đọc mã đã thấy vài chỗ chắc chắn chậm ở 10.000 cửa hàng. Đây là **số suy từ mã**, chưa đo.
 
@@ -80,9 +89,9 @@ Ba bài đo **tách riêng**. Trộn ngay từ đầu thì hỏng mà không bi�
 | | T1: Tạo và liệt kê | T2: Nhiều cửa hàng bán cùng lúc | T3: Dồn đồng bộ và hồi phục |
 |---|---|---|---|
 | Câu hỏi | Văn phòng tạo, tìm, lọc, chuyển cửa hàng có nhanh không? | Quầy có chậm đi khi cả chuỗi cùng bán không? | Kế toán tắt vài giờ rồi bật: bao lâu gửi hết, có cửa hàng nào bị bỏ quên không? |
-| Việc | Nhập tệp; danh sách, tìm, lọc theo vùng và trạng thái, trang đầu và trang sâu; chuyển cửa hàng; khoá hàng loạt | Tính tiền, xác nhận đơn, thu tiền, trả hàng, xem tồn | Tắt Kế toán, tích hàng đợi, bật lại; 1% cửa hàng hỏng lâu; dừng tiến trình giữa chừng |
+| Việc | Nhập tệp; **tạo ánh xạ với Kế toán**; danh sách, tìm, lọc theo vùng và trạng thái, trang đầu và trang sâu; chuyển cửa hàng; khoá hàng loạt | Tính tiền, xác nhận đơn, thu tiền, trả hàng, xem tồn | Tắt Kế toán **4 giờ**, tích hàng đợi, bật lại; 1% cửa hàng hỏng lâu; dừng tiến trình và CSDL giữa chừng; gửi trùng; **đối soát ngày cửa hàng** sau khi xả |
 | Đo ở máy chủ | p50 / p95 / p99 từng thao tác; dòng mỗi giây khi nhập | p50 / p95 / p99 xác nhận đơn; đơn mỗi giây; chờ kết nối; khoá CSDL | Chứng từ mỗi giây; tuổi việc cũ nhất theo **từng** cửa hàng; thời gian xả hết |
-| Đúng sai | Đúng số cửa hàng, 0 trùng | Tồn và tiền khớp đơn; 0 đơn trùng | Số chứng từ và tiền hai đầu khớp; 0 trùng |
+| Đúng sai | Đúng số cửa hàng, 0 trùng, 0 ánh xạ mồ côi | Tồn và tiền khớp đơn; 0 đơn trùng | Số chứng từ và tiền hai đầu khớp; 0 trùng; 0 thiếu biên nhận; cửa hàng hỏng không chặn cửa hàng khác |
 | Chờ | U-1, U-2 | Chỉ cần nhiều tenant. Có thể dựng tenant bằng lệnh triển khai để đo sớm | Kế toán giả lập cho bài tải; Kế toán thật cho B07, B08 |
 
 T2 chạy được sớm nhất và quan trọng nhất với quầy. Nên làm đầu tiên.
@@ -112,6 +121,8 @@ Công thức, với `N` là số cửa hàng, `d` là đơn mỗi ngày, `h` là
 `r` = 11 gồm đơn, 3 dòng hàng, khoảng 1 dòng thu tiền, 3 dòng kho, 1 việc gửi Kế toán, 2 sự kiện. Phải đếm lại bằng mã ở nấc 1.
 
 Nhận xét: tổng số chứng từ mỗi ngày không lớn so với sức gửi lý thuyết. Vấn đề là **mỗi cửa hàng phải chờ lâu mới tới lượt**. Vì vậy T3 phải đo tuổi việc theo từng cửa hàng, không chỉ đo tổng.
+
+Trước nấc 100, chủ dự án chốt và **đóng băng** hồ sơ: số cửa hàng đã tạo, số đang hoạt động, số bán cùng lúc; tỷ lệ bán, trả, tiền mặt, QR; số ca; số lần thu quyền khi đang tải; một cửa hàng gây tải lớn. "Đã tạo 10.000" và "10.000 đang bán" là hai kết quả khác nhau, phải ghi rõ. Đổi hồ sơ là bài mới, không so với số cũ.
 
 Ba bộ dữ liệu:
 
@@ -152,7 +163,7 @@ Mốc so sánh duy nhất đã được duyệt là của riêng lõi: p95 ≤ 5
 | Nấc | Mục đích | Lên nấc sau khi |
 |---:|---|---|
 | 1 | Mốc nền: đếm dòng mỗi đơn, thời gian giữ kết nối, kế hoạch truy vấn | Có số nền, lặp 3 lượt lệch ≤ 15% |
-| 2 | Cách ly | B04 đạt, 0 dòng chéo |
+| 2 | Cách ly và hành trình: **hai bản cài riêng** (Kiot, Kế toán), 2 cửa hàng; nối hai chiều, cấp và thu quyền, chứng từ chờ rồi vào sổ, chạy một mình sau khởi động lại | B04 đạt, 0 dòng chéo; X01–X04, X07 đạt với hai cửa hàng, cùng ca khởi động lại của X09 |
 | 100 | Chỗ tăng theo số cửa hàng; đo byte mỗi dòng | p95 không quá 1,5 lần nấc 1 với cùng tải mỗi cửa hàng |
 | 1.000 | Công bằng, kết nối, việc nền | Mọi mục tiêu đạt; ngoại suy lên 10.000 còn dư ≥ 30% |
 | 10.000 | Bài chính thức | 3 lượt liên tiếp đạt |
@@ -165,6 +176,12 @@ Mốc so sánh duy nhất đã được duyệt là của riêng lõi: p95 ≤ 5
 4. Tuổi việc cũ nhất tăng đều trong 15 phút khi tải không tăng.
 5. Hết kết nối quá 30 giây, hoặc đĩa còn dưới 20%.
 6. Câu truy vấn chính quét toàn bảng có nhiều hơn 100.000 dòng.
+7. Người đã bị thu quyền vẫn gọi được API sau hạn đã chốt.
+8. Một cửa hàng hỏng làm cửa hàng khoẻ ngừng gửi.
+9. Có chứng từ đã gửi mà không có biên nhận, sau khi hàng đợi đã xả hết.
+10. Mã, lõi, máy hoặc hồ sơ tải đổi giữa các lượt: bỏ cả ba lượt, chạy lại.
+
+Dừng vì mục 1, 2 hoặc 7 thì ghi **NO-GO** và quay về nấc 2 sau khi sửa. Dừng vì mục khác thì chạy lại từ nấc đang đứng. Lượt dừng vẫn giữ biên nhận, không xoá. Không tăng số kết nối tuỳ tiện để qua nấc.
 
 Mỗi lượt: làm nóng 5 phút, đo 30 phút. Nấc 10.000 chạy thêm một lượt 8 giờ. Báo cả ba lượt, không chọn lượt đẹp. p99 chỉ báo khi có ít nhất 1.000 mẫu.
 
@@ -174,7 +191,8 @@ Mỗi lượt: làm nóng 5 phút, đo 30 phút. Nấc 10.000 chạy thêm một
 - CSDL: kết nối đang dùng và đang chờ, khoá, câu chậm nhất từ `pg_stat_statements`, `EXPLAIN (ANALYZE, BUFFERS)` của 10 câu chính bằng **đúng vai chạy** (vai quản trị bỏ qua luật cách ly nên kế hoạch sẽ khác).
 - Việc nền: độ sâu, tuổi việc cũ nhất theo từng cửa hàng, số lần thử lại, việc chết.
 - Máy: CPU, bộ nhớ, đĩa của tiến trình và của PostgreSQL.
-- Hồ sơ: máy, hệ điều hành, phiên bản PostgreSQL và Node, cấu hình, commit, bản lõi, hạt giống dữ liệu.
+- Đồng bộ: thời gian từ lúc bán tới lúc có biên nhận, phân bố theo từng cửa hàng; số trùng, mồ côi, thiếu biên nhận; số dòng chéo cửa hàng (phải là 0).
+- Hồ sơ: máy, hệ điều hành, phiên bản PostgreSQL và Node, cấu hình, commit, bản lõi, hạt giống và cỡ dữ liệu, nhật ký.
 
 ### 3.6 Công cụ
 
@@ -189,61 +207,86 @@ Chưa repo nào có công cụ tạo tải đồng thời nhiều cửa hàng. C
 
 ## 4. Bảng điểm
 
-### 4.1 Hai bảng, không cộng vào nhau
+<!-- [2027-01-01 12:29 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — bốn bảng thay hai bảng; giữ bảng máy bán riêng -->
 
-| | Máy bán (đã có) | Quản trị cửa hàng (P9) |
-|---|---|---|
-| Nguồn | `open-pos@104b3075` | `open-pos-backend@1a5050ff` |
-| Công cụ | `tools/diem-pos.mjs` | `tools/kiem-nang-luc-quan-tri.mjs` |
-| Kết quả | `docs/nghiem-thu/POS-PARITY.md`, `pos-parity-summary.json` | `docs/nghiem-thu/BACKEND-PARITY.md`, `backend-parity-summary.json` |
-| Điểm | 1.183 / 1.281 (92,3%), lượt 28/12 | **0** năng lực đã chạy |
+### 4.1 Bốn bảng, không cộng vào nhau
 
-Mục ở bảng máy bán đạt rồi **không** tự tính điểm cho bảng P9. Phải chạy đối chiếu với nguồn TSM.
+| | 1. Module | 2. Giống nguồn cũ (P9) | 3. Liên ứng dụng | 4. Kế thừa và nợ |
+|---|---|---|---|---|
+| Trả lời câu | Module có tháo lắp được không? | Đã chuyển đủ việc của `open-pos-backend` chưa? | Kiot và Kế toán dùng chung trơn tru và an toàn không? | Có dùng đúng lõi không, hay đang chép lại? |
+| Đơn vị đếm | 12 cổng mỗi module, 100 điểm | Năng lực | X01–X10, 100 điểm | Số đếm, **không có điểm tổng** |
+| Mẫu số | Nhóm module đóng băng; đề xuất `C0` chỉ có `kiot` | 233 tổng; 194 phải xét sau khi chủ duyệt bỏ 39 | Ca đóng băng theo từng mã X | Theo từng chỉ số |
+| Hôm nay | UNKNOWN | **0 / 233** tổng; **0 / 194** phải xét | UNKNOWN | Mốc đọc mã: 21 thư mục trong một cụm vòng, 363 import chéo, 5 bảng nhiều nơi ghi |
+| Trang | [PORTABLE-MODULE-SCOREBOARD](../../nghiem-thu/PORTABLE-MODULE-SCOREBOARD.md) mục 2, 6 | [BACKEND-PARITY](../../nghiem-thu/BACKEND-PARITY.md) | [PORTABLE-MODULE-SCOREBOARD](../../nghiem-thu/PORTABLE-MODULE-SCOREBOARD.md) mục 3 | [52](52-KE-THUA-LOI.md), [50, mục 2](50-KIEN-TRUC-MODULE.md) |
+| Công cụ | Chưa có (BC-7) | `tools/kiem-nang-luc-quan-tri.mjs`, phải sửa trước khi dùng (BC-1, BC-2) | Chưa có (BC-7) | Chưa có (KT-0.4) |
+
+Hai thứ đứng ngoài bốn bảng:
+
+- **Nấc tải** (mục 3): ghi nấc cao nhất đã đạt và nấc đang đứng, không đổi thành điểm.
+- **Máy bán** ([POS-PARITY](../../nghiem-thu/POS-PARITY.md)): nguồn khác (`open-pos@104b3075`), 1.183 / 1.281 ở lượt 28/12. Mục đã đạt ở đó **không** tự tính cho bảng 2; phải chạy đối chiếu với nguồn TSM.
+
+Vì sao không trộn: điểm trung bình che được lỗi. Cách ly dữ liệu trượt mà 9 phần khác đạt thì con số chung vẫn đẹp, nhưng cửa hàng không dùng được.
 
 ### 4.2 Chỉ số
 
-| Chỉ số | Công thức | Trạng thái công cụ |
-|---|---|---|
-| Phủ bề mặt | mục có ít nhất một năng lực ÷ tổng mục | Có |
-| Phủ hàm | hàm nằm trong tệp đã gán ÷ tổng hàm. Đếm theo **tệp**, nên chỉ là ước lượng trên | Có |
-| Tương đương đã chạy | năng lực có trạng thái đã chạy **và** có bằng chứng ÷ năng lực áp dụng | Có, nhưng chưa đối chiếu bằng chứng với lượt chạy thật |
-| Tách có mã / có test / đã chạy / đã nghiệm thu | đếm theo trạng thái | Một phần: chưa có trạng thái "có test" |
-| Đề xuất bỏ | đếm, kèm lý do, tách "chờ duyệt" và "đã duyệt" | Có: `owner_approved` ghi người và ngày duyệt |
-| Quy mô | số cửa hàng tạo được, đã nối, lỗi, trùng; nấc tải cao nhất đã đạt | Cần thêm |
-| Tích hợp | số cửa hàng nối thật, gửi lại, trùng, lệch, tuổi việc; tách giả và thật | Cần thêm |
-| Module độc lập | theo từng module: 12 cổng PM, mỗi cổng PASS / FAIL / BLOCKED / NOT RUN | Cần thêm |
-| Mã dính nhau | số thư mục trong vòng, import chéo, bảng ghi chéo. Mốc: 21 / 363 / 5 | Cần thêm (KT-0.4) |
-| Vòng học | lỗi → ca tái hiện → luật → lần dùng lại | Lấy từ công cụ platform |
+| Bảng | Chỉ số | Công thức | Trạng thái công cụ |
+|---|---|---|---|
+| 1 | Điểm module, điểm trung bình | Tổng trọng số cổng đạt; trung bình mọi module trong nhóm, kể cả bị chặn | Cần thêm |
+| 1 | Chứng nhận APR100 | Kết quả của open-backend, cột riêng | UNKNOWN |
+| 2 | Phủ bề mặt | Mục có ít nhất một năng lực ÷ tổng mục | Có: 748 / 748 |
+| 2 | Phủ hàm | Hàm nằm trong tệp đã gán ÷ tổng hàm. Đếm theo **tệp**, chỉ là ước lượng trên; không phải phần đã chạy | Có: 2.205 / 2.205 |
+| 2 | Đã kiểm trên tổng | Năng lực `PASS` ÷ 233 | Cần thêm |
+| 2 | Đã kiểm trên phần phải xét | Năng lực `PASS` ÷ (233 − mục bỏ đã duyệt **có dấu vết**) | Có, nhưng đang tin chữ gõ tay |
+| 2 | Thiếu nguồn, bị chặn, chưa chạy, bỏ | Đếm riêng từng loại. Giao cho lane chưa phải là tiến độ | Một phần |
+| 3 | Ca đạt ÷ ca đóng băng, theo mã X | Mã X chỉ nhận điểm khi **mọi** ca đạt | Cần thêm |
+| 3 | Cửa hàng nối thật, gửi lại, trùng, lệch, tuổi việc | Đếm; tách giả lập và thật | Cần thêm |
+| 4 | Vòng, import chéo, bảng nhiều nơi ghi | Đếm; chỉ được giảm | Cần thêm (KT-0.4) |
+| 4 | Dùng lõi thật, chép lại lõi | Đếm theo năng lực lõi, có chỗ gọi thật | Cần thêm |
+| 4 | Silk đã kiểm, đã dùng lại; lỗi đã đóng | Chỉ đếm khi có lượt chạy; "dùng lại" cần module khác chạy ca của nó | Lấy từ công cụ platform |
+| 4 | Token, chi phí, thời gian | Số đo thật; không có thì UNKNOWN | Chưa đo |
 
-Công thức đích, theo brief:
+Mẫu số bảng 2 là 194 theo quyết định B7 ngày 01/01/2027, gồm cả 20 mục thiếu nguồn. Luôn in kèm số trên 233.
 
-- Phủ kiểm kê = mục đã có cách xử lý ÷ tổng mục nguồn.
-- Tương đương = năng lực đã chạy đạt ÷ (năng lực áp dụng + **đề xuất bỏ chưa được duyệt**).
-
-Công cụ tính đúng cách này: mẫu số hôm nay là 233, gồm cả mục thiếu nguồn và mục đề xuất bỏ. Chỉ trừ mục có `owner_approved`.
-
-Không lấy trung bình các chỉ số. Trượt cách ly dữ liệu hoặc trượt cổng sổ thì cả bảng ghi **NO-GO**, dù các phần khác đạt bao nhiêu.
+Trượt cách ly dữ liệu, trượt quyền hoặc trượt cổng sổ thì bản phát hành ghi **NO-GO**, dù các bảng khác đạt bao nhiêu.
 
 ### 4.3 Khi nào cập nhật
 
 | Lúc | Ai | Việc |
 |---|---|---|
-| PR của lane | Lane | Sửa dòng năng lực của mình trong `kiem-ke/nang-luc-<lane>.jsonl`, chạy với `--lane` |
-| Gộp vào main | Điều phối | Chạy `--write`, commit hai tệp sinh ra |
-| Sau lượt test có biên nhận | Điều phối | Gắn mã lượt chạy vào `evidence` |
-| Nguồn TSM đổi | Điều phối | Kiểm kê lại ở commit mới, ghi chênh; không sửa số cũ bằng tay |
+| PR của lane | Lane | Sửa dòng năng lực của mình, gắn mã lượt và mã ca. **Không gõ trạng thái đạt**; bộ kiểm tính |
+| Duyệt PR | Người không viết ca đó | Chạy lại ca ở bản tải sạch, nộp biên nhận của mình |
+| Gộp vào main | Điều phối | Sinh lại các bảng, thêm một dòng lịch sử theo commit |
+| Mỗi ngày có gộp | Điều phối | Báo cáo theo mẫu ở [bảng điểm, mục 7](../../nghiem-thu/PORTABLE-MODULE-SCOREBOARD.md#7-mẫu-báo-cáo-mỗi-ngày-và-mỗi-pr); nêu cả mục vừa hết hạn |
+| Nguồn TSM đổi | Điều phối | Kiểm kê lại ở commit mới, mở nhóm mới; không sửa số cũ bằng tay |
 
-## 5. Cổng S0–S4
+## 5. Cổng S0–S5
+
+<a id="5-cổng-s0s4"></a>
+<!-- [2027-01-01 12:29 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — gộp S0–S4 của P9 với S0–S5 của V2 thành một bộ, chờ V2-A-6 -->
+
+Trang này từng có S0–S4, V2 có S0–S5. Hai bộ trùng tên nhưng khác việc ở nửa sau. **Đề xuất một bộ S0–S5**: S0 tới S3 giữ số cũ, S4 cũ tách đôi.
+
+| Cổng | P9 cũ | V2 | Bộ đề xuất |
+|---|---|---|---|
+| S0 | Kiểm kê, duyệt phạm vi | Đóng băng mốc, **bộ kiểm** | Cả hai |
+| S1 | Nền, một cửa hàng | Module thí điểm, một lát bán khi chạy một mình | Cả hai |
+| S2 | Hai cửa hàng, tới Kế toán thật | Hai bản cài: cửa hàng, người dùng, mã, chứng từ, ngày cửa hàng, ca bị từ chối | Theo V2 |
+| S3 | Theo nhóm; nấc 100, 1.000 | Tách module, đủ năng lực | Cả hai |
+| S4 | Hệ thật, nấc 10.000, nghiệm thu | Tải, lỗi, cùng gói ở nhiều nơi | Theo V2 |
+| S5 | (không có) | Phát hành, nâng cấp, quay lui | Theo V2, cộng phần hệ thật và nghiệm thu của S4 cũ |
 
 Qua cổng khi **mọi** dòng đạt. Người duyệt qua cổng là chủ dự án.
 
 | Cổng | Điều kiện đo được | Hôm nay |
 |---|---|---|
-| **S0** Kiểm kê | `kiem-nang-luc-quan-tri.mjs` thoát 0 (đã đạt). Mục không có mã nguồn có danh sách và quyết định. Chủ duyệt giấy phép dùng lại mã, danh sách đề xuất bỏ, bản đồ module. Các câu hỏi chặn S1 đã trả lời. Lệnh tạm dừng 28/12 được mở cho P9 | Chờ chủ dự án duyệt |
-| **S1** Nền và 1 cửa hàng | Trọn bộ test xanh trên main với lõi 0.9.18, có biên nhận. KT-0.1, 0.3, 0.4, 0.5 xong. `so-migration.mjs` chạy được. Một module mới cài, tắt, bật, nâng trên CSDL sạch. Tạo 1 cửa hàng bằng cách chính thức của lõi. Hợp đồng ở tệp 50 mục 6.3 đã khoá. Khôi phục bản sao lưu một lần | NOT RUN |
-| **S2** Lát dọc và 2 cửa hàng | 1 đơn, 1 phiếu thu, 1 đường lần vết từ quầy tới danh sách chờ của Kế toán thật; chưa ghi sổ sớm. B04 đạt với 2 cửa hàng. Người dùng chuyển đúng cửa hàng và bị từ chối ở cửa hàng kia. Kế toán tắt, quầy vẫn bán. T2 có số nền ở nấc 1 và 2 | BLOCKED: U-2; cần Kế toán bản thử nghiệm |
-| **S3** Theo nhóm và theo nấc | Từng nhóm năng lực đạt B02, B10, B13. T1, T2, T3 đạt nấc 100 rồi 1.000. Module mới đạt PM-01…PM-08. Điểm máy bán không giảm | NOT RUN |
-| **S4** Hệ thật | B07, B08, B09 với Kế toán thật. Đối soát khớp 100% số đơn và tiền, 7 ngày liền. Nấc 10.000 đạt 3 lượt. B12 đạt: chuyển đổi và khôi phục thử. Chủ dự án nghiệm thu trên cửa hàng thật | NOT RUN |
+| **S0** Kiểm kê, bộ kiểm | `kiem-nang-luc-quan-tri.mjs` thoát 0 (đã đạt). BC-1, BC-2 xong: bằng chứng giả bị từ chối. Nhóm module `C0` đóng băng. 39 mục bỏ nối được tới quyết định (BC-5). Mục không có mã nguồn có danh sách và quyết định. Chủ duyệt giấy phép dùng lại mã, bản đồ module. Lệnh tạm dừng 28/12 được mở cho P9 | Nhóm B đã duyệt 01/01/2027, gồm danh sách bỏ và bản đồ module. Còn chờ: C7, giấy phép dùng lại mã, bộ kiểm, `C0` |
+| **S1** Nền và 1 cửa hàng | Trọn bộ test xanh trên main với lõi đang ghim, có biên nhận. KT-0.1, 0.3, 0.4, 0.5 xong. `so-migration.mjs` chạy được. Một module thí điểm cài, tắt, bật, nâng trên CSDL sạch. Tạo 1 cửa hàng bằng cách chính thức của lõi. **Bán trọn một đơn khi không có Kế toán.** Hợp đồng ở tệp 50 mục 6.3 đã khoá. Khôi phục bản sao lưu một lần. B16 đạt | NOT RUN |
+| **S2** Hai bản cài, 2 cửa hàng | J01, J02, J03 chạy trên màn, hai bản cài thật. X03, X04 đạt, gồm đủ ca bị từ chối. Một đơn, một phiếu thu đi tới danh sách chờ của Kế toán; không vào sổ trước khi đóng ngày trừ các loại chính sách 24/12/2026 cho ghi ngay ([41, mục 6](41-CHUNG-TU-VA-NGAY-CUA-HANG.md)), vào đúng một lần sau khi đóng (X07, X08; B07, B09 với 2 cửa hàng). Kế toán tắt, quầy vẫn bán. T2 có số nền ở nấc 1 và 2 | BLOCKED: U-2; cần Kế toán bản thử nghiệm; hợp đồng nguồn bán lẻ còn nháp |
+| **S3** Theo nhóm và theo nấc | Từng nhóm năng lực đạt B02, B10, B13. X05, X06 đạt. Module mới đạt PM-01…PM-09. T1, T2, T3 đạt nấc 100 rồi 1.000. Điểm máy bán không giảm | NOT RUN |
+| **S4** Tải, lỗi, nhiều nơi | Nấc 10.000 đạt 3 lượt liên tiếp và một lượt 8 giờ (B11). B03, B08 đạt: ngắt 4 giờ, 1% cửa hàng hỏng, khởi động lại. X09, X10 và J04 đạt. Module thí điểm cài cùng gói ở H1, H2, H3 (PM-10) | NOT RUN |
+| **S5** Hệ thật, phát hành | B07, B08, B09 chạy lại tại commit ứng viên với Kế toán thật. Đối soát khớp 100% số đơn và tiền, 7 ngày liền. B12, PM-11, PM-12 đạt: nâng cấp, chuyển đổi, khôi phục thử. Nhãn phát hành đúng [bảng điểm, mục 8](../../nghiem-thu/PORTABLE-MODULE-SCOREBOARD.md#8-được-nói-gì-khi-phát-hành). Chủ dự án nghiệm thu trên cửa hàng thật | NOT RUN |
+
+Nhóm năng lực không cần Kế toán được làm tiếp sang phần S3 khi S2 còn bị chặn, nhưng **cổng S3 không được đóng** trước S2. Nơi khác đang ghi "S4" theo nghĩa hệ thật thì đọc là S5.
 
 **NO-GO, không có ngoại lệ:**
 
@@ -285,4 +328,4 @@ Các lệnh Silk và sổ lỗi **chưa chạy** cho P9 trong đợt tài liệu
 | Q-KT-9 | Hồ sơ 80 / 18 / 2 và mục tiêu ở mục 3.3 có đúng thực tế không? | Lấy số đơn theo ngày của chuỗi đang chạy, chỉ số đếm, rồi chốt | Chốt thấp thì đạt dễ mà không có nghĩa; chốt cao thì tốn máy | Chặn chấm B11; không chặn viết công cụ |
 | Q-KT-10 | Trễ gửi Kế toán bao lâu là chấp nhận được? | 95% cửa hàng ≤ 5 phút | Phải sửa vòng gửi ở Kiot trước nấc 1.000 | Chặn thiết kế T3 |
 | Q-KT-11 | Lệnh tạm dừng 28/12 có mở cho P9 không? | Mở cho P9 từ S1, sau khi trọn bộ test xanh trên lõi 0.9.18 | Chưa mở thì P9 dừng ở tài liệu | Chặn S1 |
-| Q-KT-12 | Có Kế toán bản thử nghiệm với 2 đơn vị cho S2 không? | Dựng một bản riêng, dữ liệu giả | Không có thì B07, B08, B09 mãi là BLOCKED | Chặn S2, S4 |
+| Q-KT-12 | Có Kế toán bản thử nghiệm với 2 đơn vị cho S2 không? | Dựng một bản riêng, dữ liệu giả | Không có thì B07, B08, B09 mãi là BLOCKED | Chặn S2, S4, S5 |

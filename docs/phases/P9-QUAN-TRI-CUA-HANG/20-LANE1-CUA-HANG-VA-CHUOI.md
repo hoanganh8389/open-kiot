@@ -2,17 +2,21 @@
 
 <!-- [2027-01-01 11:13 AM Johnny Chu - Chu Hoàng Anh] P9-0 — khảo sát và thiết kế lane 1: cửa hàng trong chuỗi, danh tính xuyên cửa hàng, tạo hàng loạt, vòng đời; BẢN NHÁP chờ duyệt -->
 
-Trạng thái: **bản nháp, chờ chủ dự án duyệt**. Chưa có dòng mã nào của P9. Đặc tả nghiệp vụ: [QUAN-TRI-CUA-HANG.md](../../dac-ta-nghiep-vu/QUAN-TRI-CUA-HANG.md). Danh sách năng lực: [nang-luc-L1.jsonl](kiem-ke/nang-luc-L1.jsonl) (58 dòng).
+Trạng thái: **quyết định nền (nhóm B) đã duyệt 01/01/2027**; câu nhóm C, D còn mở. Chưa có dòng mã nào của P9. Đặc tả nghiệp vụ: [QUAN-TRI-CUA-HANG.md](../../dac-ta-nghiep-vu/QUAN-TRI-CUA-HANG.md). Danh sách năng lực: [nang-luc-L1.jsonl](kiem-ke/nang-luc-L1.jsonl) (58 dòng).
+
+<!-- [2027-01-01 12:31 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — kiểm lại nguồn ở commit mới; định danh, thẩm quyền và thao tác hai chiều dời sang trang 21, 22 -->
+
+Ai giữ dữ liệu gì, nối người và cửa hàng giữa hai bản cài: [21](21-DINH-DANH-VA-THAM-QUYEN.md). Các bước người dùng mở cửa hàng, giao quyền từ hai phía: [22](22-THAO-TAC-HAI-CHIEU.md). Trang này giữ phần **trong một bản cài Kiot**.
 
 Viết tắt nguồn:
 
 | Viết tắt | Repo và commit |
 |---|---|
-| KI | open-kiot@ee2f480e |
+| KI | open-kiot@9710d21c (mã giống ee2f480e đã khảo sát) |
 | OB18 | open-backend@61c9c79c, bản phát hành v0.9.18 mà Kiot đang ghim |
-| OB | open-backend@09b3909a, nhánh chính ngày 01/01/2027, chưa phát hành chính thức |
-| KT | open-ketoan@ba72e998 |
-| PF | bizcity-platform@832ed5f7 |
+| OB | open-backend@cae38095, nhánh chính ngày 01/01/2027, chưa phát hành chính thức |
+| KT | open-ketoan@b5884113 |
+| PF | bizcity-platform@0a8e909a |
 | QT | open-pos-backend@1a5050ff, hệ cũ |
 
 ## 1. Tóm tắt cho chủ dự án
@@ -47,7 +51,7 @@ Viết tắt nguồn:
 | Màn người dùng, màn vai | có sẵn trong bộ giao diện (OB18:`packages/web-shell/src/users-screen.tsx`, `roles-screen.tsx`) | như cũ | Kiot chưa gắn vào khung quản trị |
 | Thử tải 10.000 | 10.000 **chi nhánh trong một đơn vị** (OB:`packages/platform/test/scale-10k-workspace-day.test.mjs`) | như cũ | chưa phải 10.000 đơn vị |
 
-Ngày 01/01/2027 open-backend có bản 0.9.19 dạng xem trước, ghi rõ không dùng cho bản thật (OB:`CHANGELOG.md:24`). Từ bản đó có hai việc ảnh hưởng lane này: quyền mới phải được đơn vị cũ duyệt mới có hiệu lực (migration 0040), và việc đọc xuyên đơn vị cần vai hệ thống riêng (migration 0042).
+Ngày 01/01/2027 open-backend có bản 0.9.19 dạng xem trước, ghi rõ không dùng cho bản thật (OB:`CHANGELOG.md:34`). Từ bản đó có hai việc ảnh hưởng lane này: quyền mới phải được đơn vị cũ duyệt mới có hiệu lực (migration 0040), và việc đọc xuyên đơn vị cần vai hệ thống riêng (migration 0042).
 
 ### 2.2 Đã có đề xuất nhiều cửa hàng cho một người chưa
 
@@ -57,7 +61,7 @@ Ngày 01/01/2027 open-backend có bản 0.9.19 dạng xem trước, ghi rõ khô
 | KT:`docs/phases/PHASE-026-MASTER-DATA-GOVERNANCE/20-KIEN-TRUC.md:50` | cột của hai bảng, báo cáo nhóm chỉ đọc với quyền `group:read` | thiết kế |
 | PF:`docs/research/NC-006-DA-CHI-NHANH-DANH-MUC-SO-CAI.md:18` | ghi luôn trong một đơn vị; đọc gộp chỉ đọc; chọn cửa hàng ở thanh trên | nghiên cứu. Phần "sổ theo pháp nhân" **khác** quyết định 1 cửa hàng Kiot ↔ 1 đơn vị Kế toán; P9 theo quyết định sau |
 | PF:`docs/standard/BIZCITY-SPINE-v1.md:31` | chuỗi = nhiều đơn vị; mã `^[a-z][a-z0-9-]{2,29}$` | chuẩn; lõi đang nhận rộng hơn (40 ký tự, có `_`, được bắt đầu bằng số) |
-| OB:`docs/phases/CLAIMS.md:364` | thêm đơn vị bằng lệnh triển khai | đã vào nhánh chính |
+| OB:`docs/phases/CLAIMS.md:366` | thêm đơn vị bằng lệnh triển khai | đã vào nhánh chính |
 | "Danh sách cửa hàng của tôi", "chuyển cửa hàng" | tìm ở CLAIMS, LANES, ADR của open-backend và open-ketoan | **không thấy** |
 
 ### 2.3 Kiot có gì
@@ -120,9 +124,11 @@ Mỗi nhóm 5 phải chờ nơi chậm nhất trong nhóm. Một nơi treo làm 
 
 Luật nối người, áp cho A:
 
+- Một người được nhận ra bằng **nơi phát danh tính + mã cố định ở nơi đó**, không bằng email hay số điện thoại. Cùng mã số ở hai nơi phát là hai người ([21, mục 3.2](21-DINH-DANH-VA-THAM-QUYEN.md#32-định-danh-chuẩn-và-cách-nối)).
 - Không tự nối chỉ vì trùng email. Người đó phải đăng nhập được ở cả hai nơi, hoặc nhập mã nối một lần. Cùng cách với nối cửa hàng ở KT:`docs/adr/ADR-0037-khoa-cai-dat-open-pos-moi-blog-mot-tenant.md`.
 - Người được giao quyền theo vùng chưa có dòng ở cửa hàng đích thì lõi tạo dòng ngay lúc vào lần đầu. Không tạo sẵn 10.000 dòng cho một người quản chuỗi.
 - Email đó đã có ở cửa hàng đích mà chưa nối thì dừng và yêu cầu xác nhận.
+- Khi Kế toán giữ tài khoản và vai, lớp này chỉ nhận bản đã cấp; không sửa ở Kiot.
 
 ### 3.2 Dữ liệu chuỗi để ở đâu
 
@@ -141,7 +147,7 @@ Cửa hàng lẻ không cần văn phòng chuỗi và không thấy menu Chuỗi
 |---|---|
 | Lõi (PR lên open-backend) | người xuyên đơn vị, nhóm đơn vị, cây vùng, giao quyền theo nhóm, chuyển đơn vị, tạo đơn vị lúc đang chạy, vòng đời đơn vị |
 | Kiot | thông tin bán lẻ của cửa hàng, mẫu cửa hàng, nạp tệp, áp cài đặt, màn hình, luật khi đình chỉ với ca, đơn, chứng từ |
-| Kế toán | dùng lại nhóm của lõi cho báo cáo nhóm; không phải làm trong P9 |
+| Kế toán | dùng lại nhóm của lõi. Bảng nhóm không phải làm trong P9. Muốn mở cửa hàng và giao người từ Kế toán thì cần các việc KT-MOI-C ở [21, mục 10](21-DINH-DANH-VA-THAM-QUYEN.md#10-việc-phải-làm) |
 
 ## 4. Mô hình dữ liệu đề xuất
 
@@ -151,7 +157,7 @@ Tên bảng là đề xuất, chốt khi làm PR. Cột `tenant_id` dưới đâ
 
 | Bảng | Cột chính | Khoá và chỉ mục | Ai đọc, ghi |
 |---|---|---|---|
-| `principals` | `id` (ULID), `status`, `created_at`. Không chứa tên, email | khoá chính `id` | không thuộc đơn vị nào; người dùng không đọc thẳng; chỉ hàm của lõi, trong phạm vi hệ thống có lý do riêng |
+| `principals` | `id` (ULID), `status`, `created_at`. Không chứa tên, email. Kèm bảng con: nơi phát, mã ở nơi phát, duy nhất theo cặp | khoá chính `id` | không thuộc đơn vị nào; người dùng không đọc thẳng; chỉ hàm của lõi, trong phạm vi hệ thống có lý do riêng |
 | `principal_users` | `principal_id`, `tenant_id` (đơn vị của dòng người dùng), `user_id`, `linked_by`, `linked_at`, `revoked_at` | duy nhất `(tenant_id, user_id)`; duy nhất `(principal_id, tenant_id)` khi chưa thu hồi | tách theo đơn vị như bảng người dùng; câu "các đơn vị của tôi" do hàm lõi chạy với đúng `principal_id` của người hỏi |
 | `tenant_groups` | `tenant_id`, `id`, `code`, `name`, `status` | duy nhất `(tenant_id, code)` | luật tách theo đơn vị có sẵn |
 | `tenant_group_units` (vùng) | `tenant_id`, `group_id`, `id`, `parent_id`, `code`, `name`, `path` | duy nhất `(group_id, code)`; chỉ mục `(tenant_id, path)` | như trên |
@@ -170,6 +176,8 @@ Các bảng có `tenant_id` đều bật và buộc luật tách theo đơn vị
 | `mod_chuoi.mau` | `tenant_id`, `ma`, `phien_ban`, `noi_dung` (cài đặt, quầy đầu, danh mục đầu) | duy nhất `(tenant_id, ma, phien_ban)` |
 | `mod_chuoi.viec` | `tenant_id`, `id`, `loai` (tao, cai-dat, vong-doi, vung), `khoa`, `tep_bam`, `trang_thai`, `tong`, `xong`, `loi`, `nguoi`, `tao_luc` | duy nhất `(tenant_id, loai, khoa)` |
 | `mod_chuoi.viec_dong` | `tenant_id`, `viec_id`, `dong`, `ma`, `du_lieu`, `trang_thai` (cho, dang, xong, loi, bo), `loi_ma`, `loi_cau`, `store_tenant_id`, `giu_toi` | khoá chính `(viec_id, dong)`; duy nhất `(viec_id, ma)`; chỉ mục `(viec_id, trang_thai, dong)` |
+
+Khi Kế toán giữ tổ chức, tên, mã, vùng ở đây là bản chỉ xem; thông tin bán lẻ (khai trương, mẫu, loại hình) vẫn sửa ở Kiot. Mã nối với Kế toán nằm ở `entity_links` của lõi, không thêm cột riêng.
 
 Tên và mã nằm ở cả `tenants` lẫn `mod_chuoi.cua_hang` để tìm và phân trang trong một đơn vị. Nguồn đúng là `tenants`; một hàm duy nhất ghi cả hai trong cùng giao dịch.
 
@@ -201,7 +209,7 @@ Thao tác, quyền và bảng của chuỗi thuộc module `chuoi` ([00, mục 3
 | Thao tác | Loại | Quyền | Chống trùng |
 |---|---|---|---|
 | `chuoi.cua-hang.list`, `.summary`, `.get` | đọc | `chuoi:xem` | — |
-| `chuoi.cua-hang.create` | ghi | `chuoi:cua-hang-tao` | khoá yêu cầu, mã cửa hàng |
+| `chuoi.cua-hang.create` | ghi; Kế toán giữ tổ chức thì trả 409, màn đổi sang gửi yêu cầu ([22, mục 4.3](22-THAO-TAC-HAI-CHIEU.md#43-kế-toán-đang-giữ-tổ-chức)) | `chuoi:cua-hang-tao` | khoá yêu cầu, mã cửa hàng |
 | `chuoi.cua-hang.update`, `.move-region` | ghi | `chuoi:sua` | khoá yêu cầu |
 | `chuoi.cua-hang.suspend`, `.reopen`, `.archive` | ghi, rủi ro cao | `chuoi:vong-doi` | khoá yêu cầu, trạng thái đang có |
 | `chuoi.nap.preview`, `.start`, `.status`, `.pause`, `.resume`, `.cancel`, `.errors` | ghi, đọc | `chuoi:cua-hang-tao` | khoá việc |
@@ -278,7 +286,7 @@ stateDiagram-v2
 | Chạy tiếp | lấy dòng còn "chờ", và dòng "đang" đã quá hạn giữ |
 | Huỷ | dòng chưa chạy thành "bỏ"; cửa hàng đã tạo giữ nguyên, muốn bỏ thì lưu trữ |
 | Mật khẩu | không đặt mật khẩu hàng loạt. Người quản lý nhận lời mời; quản chuỗi vào được nhờ quyền theo nhóm |
-| Kế toán | không tạo đơn vị bên Kế toán. Nối sau, theo lane L3 |
+| Kế toán | Kiot giữ tổ chức: không tự tạo đơn vị bên Kế toán; nối sau, theo lane L3. Kế toán giữ tổ chức: nạp từ tệp làm ở Kế toán, Kiot nhận từng cửa hàng theo J01 ở trang [22](22-THAO-TAC-HAI-CHIEU.md) |
 
 Ước lượng khối lượng, tính từ mã, **chưa đo**: mỗi cửa hàng khoảng 8 đến 12 dòng ghi (đơn vị, người hoặc lời mời, nối người, quầy, thông tin in, thành viên nhóm, thông tin cửa hàng, dòng việc, 2 nhật ký, cài đặt khác mặc định). 10.000 cửa hàng khoảng 80.000 đến 120.000 dòng ghi. Nếu mỗi giao dịch mất 50 ms và chạy lần lượt thì khoảng 8 phút. Con số thật phải lấy từ lượt thử B03.
 
@@ -331,7 +339,7 @@ Phân biệt ba phép thử: (1) tạo và liệt kê 10.000 cửa hàng; (2) nh
 | PR | Hợp đồng đề xuất | Xong khi |
 |---|---|---|
 | **CORE-1** Nhóm đơn vị | bảng `tenant_groups`, `tenant_group_units`, `tenant_group_members`; hàm `memberTenants(tx, groupId, scope, cursor)`; action `core.group.get`, `core.group.unit.*`, `core.group.member.list`, `.move` | 2 nhóm không thấy nhau; một cửa hàng không vào hai nhóm; chặn vòng; danh sách 10.000 phân trang không trùng, không sót |
-| **CORE-2** Một người nhiều đơn vị | bảng `principals`, `principal_users`; action `core.tenant.mine` trả `[{tenantId, code, name, lifecycle, via}]`; `core.identity.link.start`, `.accept` (mã một lần, 24 giờ) | trùng email không tự nối; câu đọc chỉ trả đơn vị của chính người hỏi; đối chứng bỏ điều kiện thì ca phải đỏ |
+| **CORE-2** Một người nhiều đơn vị | bảng `principals`, `principal_users`; định danh theo nơi phát + mã (LOI-MOI-C-1); action `core.tenant.mine` trả `[{tenantId, code, name, lifecycle, via}]`; `core.identity.link.start`, `.accept` (mã một lần, 24 giờ) | trùng email không tự nối; câu đọc chỉ trả đơn vị của chính người hỏi; đối chứng bỏ điều kiện thì ca phải đỏ |
 | **CORE-3** Chuyển đơn vị | `core.tenant.switch({ tenantId })` ra kết quả như đăng nhập; đóng phiên cũ lý do `switched`; nhật ký ở cả hai đơn vị; cần phiên còn sống, không nhận khoá API | không có quyền trả 403 và phiên cũ còn; sau khi chuyển, phiên cũ 401; bắt buộc đổi mật khẩu thì không chuyển được |
 | **CORE-4** Tạo đơn vị lúc đang chạy | hàm `createTenant(tx, { code, name, groupId, unitId, originRef, by }, seed)`; số lấy từ bộ đếm, kèm bước nâng bộ đếm lên trên số lớn nhất; `seed` chạy trong ngữ cảnh đơn vị mới; lý do hệ thống `core.tenant.provision`; quyền `tenants:create` mặc định không vai nào có | 50 lượt song song ra 50 số khác nhau; cùng `originRef` trả đơn vị cũ; seed lỗi thì không còn dòng nào; lệnh triển khai cũ dùng chung hàm này |
 | **CORE-5** Vòng đời | cột `lifecycle`; kiểm ở mỗi yêu cầu cùng câu kiểm phiên; action khai `whenSuspended: 'allow'`, mặc định đọc được, ghi trả 423 `TENANT_SUSPENDED`; action `core.tenant.suspend`, `.reopen`, `.archive`; móc `canArchive` cho app báo việc dở | mọi action ghi chưa khai đều bị chặn; phiên đang mở bị chặn ở yêu cầu kế tiếp; việc nền vẫn chạy trừ khi khai dừng |
@@ -393,7 +401,7 @@ B03, B04, B05 là mã ca kiểm trong brief của chủ dự án. B04 (không l�
 | Đình chỉ làm kẹt chứng từ | thiếu doanh thu ở Kế toán | vòng gửi vẫn chạy; ca kiểm riêng |
 | Giỏ hoặc đơn mất mạng lẫn cửa hàng | bán sai nơi | gắn mã cửa hàng trên máy; máy chủ so lại |
 | Vòng nền nghẽn | danh mục cũ, chứng từ gửi chậm | mục 7, đo theo ba phép thử |
-| Nhóm ở Kiot và ở Kế toán khác nhau | hai sơ đồ chuỗi | một mô hình ở lõi; giai đoạn đầu Kiot giữ, Kế toán đọc sau |
+| Nhóm ở Kiot và ở Kế toán khác nhau | hai sơ đồ chuỗi | một mô hình ở lõi, mỗi lúc một nơi giữ. Đề xuất Kiot giữ tới khi Kế toán mở được cửa hàng, rồi chuyển một lần có epoch (câu V2-C-1 ở [21](21-DINH-DANH-VA-THAM-QUYEN.md#11-câu-hỏi-cho-chủ-dự-án)) |
 | Thiếu mã plugin ngoài | sót việc nhân viên đang dùng | xin mã hoặc ảnh chụp trước khi cắt chuyển |
 | Quyền mới chưa được duyệt ở cửa hàng cũ sau khi nâng lõi | màn mới báo không có quyền | bước duyệt trong P9-L1-10 |
 

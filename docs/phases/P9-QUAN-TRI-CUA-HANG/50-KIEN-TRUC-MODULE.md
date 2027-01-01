@@ -1,25 +1,27 @@
 # P9: kiến trúc module và phần kế thừa từ lõi
 
 <!-- [2027-01-01 11:12 AM Johnny Chu - Chu Hoàng Anh] P9-0 — hiện trạng module, bản đồ đích, phần lõi có / thiếu, luật phối hợp -->
+<!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — đo lại theo commit mới; số thao tác thật 387; tách chi tiết chia khoang sang 51, kế thừa lõi sang 52 -->
 
 Trang này trả lời bốn câu: chuẩn module nào là thật, mã Kiot hôm nay dính nhau ra sao, P9 chia thành mấy module, và lõi còn thiếu gì. **P9 chưa có mã nào chạy.**
 
 Tóm tắt:
 
-- Kiot hôm nay là **một module duy nhất** (`kiot`, 263 action). 21 thư mục nghiệp vụ phụ thuộc vòng vào nhau. Không tắt được phần nào.
-- P9 thêm **4 module mới**: `chuoi`, `danh-muc`, `mua-hang`, `bao-cao-chuoi`. Mã bán hàng đang chạy ở nguyên trong `kiot`, chỉ tách phần nào khi chạm tới phần đó.
+- Kiot hôm nay là **một module duy nhất** (`kiot`). Tệp khai báo ghi 263 action; lúc chạy có **387**, vì lõi sinh thêm 124. 21 thư mục nghiệp vụ phụ thuộc vòng vào nhau. Không tắt được phần nào.
+- P9 thêm **4 module mới**: `chuoi`, `danh-muc`, `mua-hang`, `bao-cao-chuoi`. Mã bán hàng đang chạy ở nguyên trong `kiot`, xếp lại thành mười khoang, mỗi bảng một chủ: [51](51-CHIA-MODULE-THEO-NGHIEP-VU.md).
 - Lõi đã có phần lớn cơ chế cần dùng. Thiếu nhất là phần **nhiều cửa hàng**: tạo cửa hàng bằng job, một người dùng nhiều cửa hàng, quyền theo chuỗi / vùng, đọc gộp theo phạm vi được cấp.
+- Chỗ Kiot dùng lõi thật, chỗ tự làm trùng: [52](52-KE-THUA-LOI.md).
 - "Phase-049" không có. Dùng chuẩn module `bizcity_module@1` và bảng cổng APR100 thay.
 
 Cách đọc nguồn. Mỗi trích dẫn có dạng `viết tắt:đường/dẫn:dòng`.
 
 | Viết tắt | Nguồn |
 |---|---|
-| `K` | `open-kiot@ee2f480e` |
+| `K` | `open-kiot@9710d21c` |
 | `B918` | `open-backend@61c9c79c` (thẻ v0.9.18, bản Kiot đang ghim); đường dẫn tính từ `packages/` |
-| `Bm` | `open-backend@09b3909a` (main, **chưa** có trong bản Kiot dùng); đường dẫn tính từ `packages/`, trừ khi bắt đầu bằng `docs/`, `templates/` |
-| `T` | `open-ketoan@ba72e998` |
-| `P` | `bizcity-platform@832ed5f7` |
+| `Bm` | `open-backend@cae38095` (main, **chưa phát hành**); đường dẫn tính từ `packages/`, trừ khi bắt đầu bằng `docs/`, `templates/` |
+| `T` | `open-ketoan@b5884113` |
+| `P` | `bizcity-platform@0a8e909a` |
 
 ## 1. Chuẩn module: cái gì là thật
 
@@ -50,7 +52,7 @@ APR100 là tên gọi của mục tiêu **"module nghiệp vụ mang đi đượ
 
 Brief nhắc "APR100 / Phase-049". Đã tìm trong lịch sử mọi nhánh của open-ketoan, open-backend, bizcity-platform: không có phase nào số 049. Phase cuối của open-ketoan là PHASE-048. Chữ "PHASE-049" chỉ xuất hiện trong dữ liệu mẫu của bộ kiểm (`T:tests/conformance/fixtures/flow-scoreboard/docs/phases/PHASE-049-MOI`).
 
-**Đề xuất dùng thay:** `P:docs/standard/BIZCITY-MODULE-v1.md` (luật manifest và vòng đời) cộng bảng cổng PM-01…PM-12 của APR100. Không tự đặt thang điểm khác. Xem Q-KT-1.
+**Đề xuất dùng thay:** `P:docs/standard/BIZCITY-MODULE-v1.md` (luật manifest và vòng đời) cộng bảng cổng PM-01…PM-12 của APR100. Trọng số 100 điểm chủ dự án giao ngày 01/01/2027 dùng làm điểm quản trị của Kiot, không thay chứng nhận của lõi: [bảng điểm module](../../nghiem-thu/PORTABLE-MODULE-SCOREBOARD.md). <!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — trỏ về bảng điểm module -->
 
 ### 1.3 Chuẩn manifest
 
@@ -79,21 +81,21 @@ Brief nhắc "APR100 / Phase-049". Đã tìm trong lịch sử mọi nhánh củ
 
 ### 2.1 Một manifest cho tất cả
 
-- `K:modules/bizcity.module.json`: id `open-kiot.kiot`, khoá `kiot`, version 0.1.21, 263 action. Không khai quyền, bảng, sự kiện, cài đặt hay phụ thuộc.
+- `K:modules/bizcity.module.json`: id `open-kiot.kiot`, khoá `kiot`, version 0.1.21, 263 action viết tay. 124 action do lõi sinh từ 12 thực thể không nằm trong tệp này; lõi 0.9.18 cho phép (`B918:module-sdk/src/index.ts:215-217`). Không khai quyền, bảng, sự kiện, cài đặt hay phụ thuộc.
 - `modules/quay` và `modules/ban-hang` chỉ chứa khai báo thực thể và màn. Không có manifest riêng. Nghiệp vụ nằm ở `apps/api/src`.
 - Module khai `required: true` và lấy cả thư mục `modules/` làm phạm vi băm (`K:apps/api/src/modules.ts:183-184`).
 
 Ba hệ quả phải xử lý **trước** khi thêm module đầu tiên:
 
 1. Thêm `modules/chuoi/` là đổi mã băm của `kiot`, nên bản thật đòi nâng version `kiot` dù `kiot` không đổi gì.
-2. Mã nghiệp vụ ở `apps/api/src` nằm **ngoài** phạm vi băm. Sửa nghiệp vụ mà lõi không nhận ra.
+2. Mã nghiệp vụ ở `apps/api/src` (229 tệp), migration và `packages/retail-kernel` nằm **ngoài** phạm vi băm. Sửa nghiệp vụ mà lõi không nhận ra.
 3. Không tắt được phần nào của Kiot theo cửa hàng.
 
 Ghi chú đầu tệp `modules.ts:5` đã nói rõ: tách khoá cho phần quầy / bán hàng sẽ đổi mã API và quyền, là việc chủ dự án quyết.
 
 ### 2.2 Đồ thị phụ thuộc thật của `apps/api/src`
 
-Đo ngày 2027-01-01 bằng cách đọc mọi lệnh import của 229 tệp `.ts`, 31 thư mục cộng nhóm tệp gốc.
+Đo ngày 2027-01-01, đo lại cùng ngày ở `9710d21c`: các số không đổi. Cách đo: đọc mọi lệnh import của 229 tệp `.ts`, 31 thư mục cộng nhóm tệp gốc.
 
 | Chỉ số | Kết quả |
 |---|---:|
@@ -107,7 +109,7 @@ Ghi chú đầu tệp `modules.ts:5` đã nói rõ: tách khoá cho phần quầ
 
 Ngoài cụm: `bao-cao`, `dao-tao`, `de-nghi-chuyen`, `duyet-nhom`, `khoa-so`, `lien-thong`, `ma-phieu`, `nhat-ky`, `qr`. Thư mục `actions` là lớp cửa vào, tính riêng; kể cả nó thì cụm vòng là 22. Tính cả import chỉ lấy kiểu thì thêm `khoa-so` và `ma-phieu`.
 
-Nhận xét: vòng ở mức tệp chỉ có 4. Phần lớn vòng thư mục là do **đồ dùng chung đặt nhầm chỗ**, không phải do nghiệp vụ rối. Gỡ được mà không viết lại.
+Nhận xét: vòng ở mức tệp chỉ có 4. Phần lớn vòng thư mục là do **đồ dùng chung đặt nhầm chỗ**, không phải do nghiệp vụ rối. Gỡ được mà không viết lại: mô phỏng ở [51](51-CHIA-MODULE-THEO-NGHIEP-VU.md) cho thấy dời 53 mục và đảo một chỗ gọi là hết vòng import giữa các khoang. Phần đọc thẳng bảng của nhau thì vẫn còn.
 
 | Tệp bị thư mục khác import nhiều nhất | Số lần | Từ số thư mục |
 |---|---:|---:|
@@ -158,11 +160,11 @@ Bảng theo thư mục. Cột "ra" và "vào" ghi `số thư mục / số lần 
 
 Đường dẫn tính từ `K:apps/api/src/`.
 
-| Bảng | Nơi ghi | Chủ đề xuất |
+| Bảng | Nơi ghi | Khoang chủ (51, mục 2.2) |
 |---|---|---|
 | `kiot_sale` | `ban-hang/ghi.ts:79`, `ban-hang/lap-phieu-tra.ts:101`, `ban-hang/nguon-ban.ts:48`, `actions/cho-tien.ts:50,69,104,128`, `ban-mat-mang/don.ts:33`, `ke-toan/hang-doi.ts:39` | `ban-hang` |
 | `kiot_sale_payment` | `ban-hang/ghi.ts:100`, `actions/cho-tien.ts:67` | `ban-hang` |
-| `kiot_sale_voucher` | `diem/ghi-doi-diem.ts:37`, `voucher/giay.ts:35`, `voucher/tren-don.ts:136` | `voucher` |
+| `kiot_sale_voucher` | `diem/ghi-doi-diem.ts:37`, `voucher/giay.ts:35`, `voucher/tren-don.ts:136` | `khach` |
 | `kiot_stock_balance` | `ban-hang/ghi.ts:17,25,35,51`, `ban-hang/kiem-ke.ts:37,56`, `ban-hang/lap-phieu-tra.ts:95`, `chuyen-kho/ghi.ts:30,50` | `ton-kho` |
 | `kiot_stock_move` | `ban-hang/ghi.ts:47,94`, `ban-hang/kiem-ke.ts:53`, `ban-hang/lap-phieu-tra.ts:81`, `chuyen-kho/ghi.ts:36` | `ton-kho` |
 
@@ -170,7 +172,7 @@ Hai bảng tồn kho là điểm chặn của P9: nhận hàng mua sẽ là nơi
 
 Bảng được đọc chéo nhiều nhất: `kiot_quay` (26 thư mục), `kiot_sale` (20), `kiot_return` (13), `kiot_stock_balance` (11). Một bảng của lõi được Kiot cập nhật trực tiếp: `users` (`K:apps/api/src/actions/lien-thong.ts:101`).
 
-Giới hạn phép đo: chỉ thấy câu SQL viết chữ và lệnh ghi có tên bảng. Tên bảng ghép động thì không thấy. Công cụ đo là bản nháp, chưa nằm trong repo (xem việc KT-0.4).
+Giới hạn phép đo: chỉ thấy câu SQL viết chữ và lệnh ghi có tên bảng. Tên bảng ghép động thì không thấy. Công cụ đo là bản nháp, chưa nằm trong repo (xem việc KT-0.4). Chủ của cả 102 bảng và từng thao tác: [51, mục 2.2](51-CHIA-MODULE-THEO-NGHIEP-VU.md#22-mười-khoang-trong-kiot).
 
 ## 3. Bản đồ module đích
 
@@ -185,7 +187,7 @@ Nguyên tắc: tách khi phần đó **có lý do sống riêng** (chủ khác, 
 | Chạy ở đâu | Cửa hàng | Văn phòng chuỗi | Văn phòng chuỗi; cửa hàng lẻ cũng dùng được | Cửa hàng hoặc kho tổng | Văn phòng chuỗi |
 | Bảng sở hữu | Mọi bảng `kiot_*` hiện có | Schema `mod_chuoi`: hồ sơ cửa hàng, mẫu, đợt tạo, tình trạng kết nối | Schema `mod_danh_muc`: bản gốc, phiên bản, đợt phát | Schema `mod_mua_hang`: phiếu nhận, phiếu trả và dòng của chúng | Schema `mod_bao_cao_chuoi`: số tổng hợp theo ngày |
 | Tiền tố action | `kiot.` (giữ nguyên) | `chuoi.` | `danh-muc.` | `mua-hang.` | `bao-cao-chuoi.` |
-| Cần bắt buộc | Lõi | Lõi; `kiot` | Lõi; `kiot` | `kiot` (cổng ghi tồn), `danh-muc` | `chuoi` |
+| Cần bắt buộc | Lõi | Lõi; `kiot`. Lát đầu "mẫu cửa hàng" chỉ cần lõi | Lõi; `kiot` | `kiot` (cổng ghi tồn), `danh-muc` | `chuoi` |
 | Cần tuỳ chọn | `danh-muc`, `chuoi` qua cổng; Kế toán qua mạng | `danh-muc` | `chuoi` (để phát nhiều cửa hàng) | Kế toán (gửi phiếu mua) | `danh-muc`, `mua-hang` |
 | Tắt được | **Không** | Có | Có; cửa hàng giữ bản đã nhận và bán tiếp | Có | Có |
 
@@ -193,7 +195,7 @@ Luật quan trọng nhất: **thanh toán tại quầy không được gọi b�
 
 Các thành phần không nằm trong danh sách:
 
-- `noi-ke-toan` (gồm `ke-toan`, `don-ke-toan`, `hoa-don`, `lien-thong`): là ứng viên tách tiếp theo, nhưng đang nằm trong cụm vòng. Để trong `kiot` tới khi bài 2.3 xong và đợt S3 đã ổn. Mã theo dõi kết nối cho 10.000 cửa hàng nằm ở `chuoi`, chỉ đọc tình trạng qua cổng.
+- `noi-ke-toan` (gồm `ke-toan`, `don-ke-toan`, `lien-thong`) rồi `hoa-don` (gồm Zalo): hai ứng viên tách sau P9. Trong P9 là khoang của `kiot`. Câu hỏi V2-B-2 ở trang 51. Mã theo dõi kết nối cho 10.000 cửa hàng nằm ở `chuoi`, chỉ đọc tình trạng qua cổng.
 - `kho` riêng: chỉ xét khi có bản cài cần quản kho mà không bán hàng. Hôm nay chưa có.
 
 ### 3.2 Nhóm năng lực rơi vào module nào
@@ -204,8 +206,8 @@ Các thành phần không nằm trong danh sách:
 | Người dùng, quyền | Lõi; `chuoi` chỉ thêm phần nhiều cửa hàng | `authz.ts` |
 | Danh mục, đơn vị tính, thuế, giá | `danh-muc` giữ bản gốc; `kiot` giữ bản đang bán (`kiot_hang_ban`, `kiot_gia`) | `modules/ban-hang/module.ts` |
 | Nhà cung cấp | `danh-muc` | chưa có |
-| Khách hàng, điểm | `kiot` (quầy cần khi mất mạng) | `ban-hang`, `diem` |
-| Khuyến mại | `kiot` tính và áp; `danh-muc` giữ bản chung của chuỗi và phát xuống | `khuyen-mai`, `voucher` |
+| Khách hàng, điểm | `kiot`, khoang `khach` (quầy cần khi mất mạng) | `ban-hang`, `diem` |
+| Khuyến mại | `kiot`, khoang `khach`, tính và áp; `danh-muc` giữ bản chung của chuỗi và phát xuống | `khuyen-mai`, `voucher` |
 | Mua và nhận hàng | `mua-hang` | ghi tồn qua cổng của `kiot` |
 | Kho, chuyển kho, kiểm kê, lô | `kiot` | `ton-kho`, `chuyen-kho`, `dinh-muc`, `doi-chieu-ton`, `de-nghi-chuyen`, `xuat-dieu-chinh` |
 | Thu chi, quỹ | `kiot` | `quy` |
@@ -229,16 +231,16 @@ Chuỗi gồm nhiều tenant, còn lõi bắt **mọi** bảng của module ph�
 - Báo cáo chuỗi đọc số đã tổng hợp, không quét trực tiếp bảng bán của 10.000 cửa hàng.
 - Đường chuyển dữ liệu từ cửa hàng về văn phòng cần lõi bổ sung (mục 4, U-3 và U-4).
 
-Xem Q-KT-2.
+Đã duyệt (B2). <!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — ghi quyết định B2 -->
 
 ### 3.4 Module gọi nhau thế nào
 
 | Nhu cầu | Cách đúng | Cấm |
 |---|---|---|
 | Lấy kết quả ngay | Cổng: `definePort` / `providePort` (`B918:platform/src/core/ports.ts:85`, `:98`) | Import tệp của module khác |
-| Báo đã xảy ra | Sự kiện ghi cùng giao dịch (`emitEvent`) | Gọi thẳng hàm của module nhận |
+| Báo đã xảy ra | Sự kiện ghi cùng giao dịch (`emitEvent`). Module chỉ phát sự kiện mang tiền tố của mình | Gọi thẳng hàm của module nhận |
 | Đọc dữ liệu module khác | View `bizcity_read.*` khai ở `data.reads`; Kiot **chưa có** schema này, phải tạo | `SELECT` thẳng bảng của module khác |
-| Ghi dữ liệu module khác | Gọi action hoặc cổng của chủ bảng | `INSERT` / `UPDATE` chéo |
+| Ghi dữ liệu module khác | Gọi action hoặc cổng của chủ bảng. Cổng nhận cùng giao dịch đang mở (`B918:platform/src/core/ports.ts:63`) | `INSERT` / `UPDATE` chéo |
 | Hàm tính thuần (tiền, thuế) | `packages/retail-kernel` | Chép lại công thức |
 
 Bốn cổng `kiot` cần mở cho P9: ghi tồn (`kiot.ton`), nhận bản hàng và giá (`kiot.danh-muc`), tình trạng kết nối Kế toán (`kiot.noi-ke-toan`), số ngày của cửa hàng (`kiot.so-ngay`). Tên là đề xuất.
@@ -291,9 +293,11 @@ Tên năng lực trong `requires.capabilities` mới chỉ đúng mẫu chữ. L
 | Mã nghiệp vụ `kiot` nằm ngoài phạm vi băm | Chấp nhận với mã cũ, ghi thành nợ. Module mới đặt **toàn bộ** mã trong thư mục của nó |
 | Module lõi nhận là `module.mjs`, không `node_modules`; Kiot viết TypeScript trong workspace pnpm | Module mới biên dịch thành `.mjs` trong thư mục trước khi kiểm và đóng gói. Cách dựng cụ thể: `TBD—SOURCE`, phải chốt ở lát đầu của S1 |
 | Bộ luật của Kiot (`K:tests/conformance/luat-ma.mjs`) chỉ quét `db/migrations`, `apps/api/src` và một manifest | Mở rộng trước khi có module mới. Không mở thì mã mới thoát mọi luật cách ly, sổ chỉ thêm, tiền không dùng số thực |
-| Action sinh từ thực thể phải có trong manifest | Sinh danh sách từ mã, không gõ tay |
+| Action sinh từ thực thể: lõi không bắt ghi trong manifest (`B918:module-sdk/src/index.ts:215-217`), nhưng tệp V2 đòi kiểm kê đủ | Module mới ghi cả action sinh, lấy danh sách từ mã, không gõ tay. `kiot` cũ: kiểm kê ở `kiem-ke/thao-tac-chu-so-huu.jsonl` <!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — sửa: không phải luật bắt buộc của lõi --> |
 
 ## 4. Lõi đã có gì, thiếu gì
+
+Bảng này liệt kê cơ chế lõi cho P9. Chỗ Kiot đang gọi thật và cách xử từng nhóm: [52](52-KE-THUA-LOI.md). Bản phát hành mới nhất của lõi ngày 01/01/2027 vẫn là v0.9.18; main ghi 0.9.19 nhưng chưa có thẻ. <!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — dẫn sang 52, trạng thái bản phát hành -->
 
 "Có" nghĩa là có mã trong lõi. Việc nó chạy tốt ở 10.000 cửa hàng thì chưa ai đo.
 
@@ -343,15 +347,17 @@ Không viết lại lớn. Mỗi bước là một PR nhỏ, test cũ phải xan
 
 | Bước | Việc | Xong khi |
 |---|---|---|
-| KT-0.1 | Dời manifest `kiot` vào `modules/kiot/`, thu hẹp phạm vi băm, nâng version | 263 action và mã quyền không đổi; test cũ xanh |
+| KT-0.1 | Dời manifest `kiot` vào `modules/kiot/`, thu hẹp phạm vi băm, nâng version | 387 action và mã quyền không đổi; test cũ xanh |
 | KT-0.2 | Đưa phần nền của `ban-hang/nap.ts`, `cai-dat.ts` ra một thư mục dùng chung | `ban-hang/nap.ts` không còn bị 30 thư mục import |
-| KT-0.3 | Gom mọi lệnh ghi 5 bảng ở mục 2.3 về đúng một chủ | Mỗi bảng còn một thư mục ghi |
+| KT-0.3 | Gom mọi lệnh ghi 5 bảng ở mục 2.3 về đúng một chủ. Hai bảng tồn làm trước (trùng KHO-2b) | Mỗi bảng còn một khoang ghi |
 | KT-0.4 | Đưa phép đo đồ thị vào `tests/conformance`, khoá ở mức hôm nay: số vòng và import chéo chỉ được giảm | Thêm một vòng mới thì bộ kiểm đỏ |
 | KT-0.5 | Mở rộng luật `RLS-1`, `SO-1`, `ACT-1`, `DAI-1`, `TIEN-1` sang `modules/*` | Một module mẫu sai bị bắt |
-| KT-1 | Lát đầu của `chuoi`: một thực thể, cài, tắt, bật, nâng trên CSDL sạch | Cổng PM-01…PM-06 có lượt chạy |
+| KT-1 | Module thử đầu tiên: lát "mẫu cửa hàng" của `chuoi`, cài, tắt, bật, nâng trên CSDL sạch | Cổng PM-01…PM-06 có lượt chạy |
 | KT-2 | `danh-muc`, rồi `mua-hang` (sau KT-0.3) | Theo cổng S3 ở tệp 60 |
 | KT-3 | `bao-cao-chuoi` | Sau U-3 hoặc U-4 |
-| KT-4 | Xét tách `noi-ke-toan` | Chỉ khi cụm vòng đã hết nhóm này |
+| KT-4 | Sau P9: xét tách `noi-ke-toan`, rồi `hoa-don` | Chỉ khi không còn đọc thẳng bảng khoang khác |
+
+Thứ tự làm: **KT-0.4 trước tiên**, để mọi bước sau có mốc so. Chia PR, nợ được giữ, lối lui: [51, mục 6–8](51-CHIA-MODULE-THEO-NGHIEP-VU.md#6-thứ-tự-cắt). <!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — thứ tự và chi tiết PR -->
 
 Luật cho mã mới từ ngày bắt đầu P9:
 
@@ -406,13 +412,12 @@ Khoá nghĩa là: kiểu dữ liệu và ca kiểm đã gộp vào main. Đổi 
 
 ## 7. Câu hỏi cho chủ dự án
 
+<!-- [2027-01-01 12:36 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — bỏ câu đã có đáp án -->
+
+Đã có đáp án: Q-KT-2 theo B2; Q-KT-3 và Q-KT-4 theo B6; Q-KT-5 theo B1 ([70](70-CAU-HOI-CHU-DU-AN.md)). Q-KT-1 chuyển thành V2-A-1 ở [61](61-BANG-CHUNG-VA-BO-KIEM.md).
+
 | Mã | Câu hỏi | Đề xuất | Hệ quả | Chặn gì |
 |---|---|---|---|---|
-| Q-KT-1 | "Phase-049" không tìm thấy. Dùng chuẩn nào? | Dùng `BIZCITY-MODULE-v1` và 12 cổng APR100 | Nếu anh có tài liệu Phase-049 ở nơi khác, mục 1 và cổng B17, B18 phải viết lại | Không chặn S0; chặn chấm B17, B18 |
-| Q-KT-2 | Văn phòng chuỗi là một tenant riêng, không bán hàng, không nối sổ? | Đồng ý | Chuỗi N cửa hàng có N+1 tenant. Nếu không, lõi phải cho phép bảng ngoài tenant, là thay đổi an toàn dữ liệu lớn hơn | Chặn `chuoi`, `danh-muc`, `bao-cao-chuoi` |
-| Q-KT-3 | Module mới có khoá, mã action và quyền riêng (`chuoi.*`, `danh-muc.*`…), còn `kiot.*` giữ nguyên? | Đồng ý | Tắt được từng module theo cửa hàng. Nếu dồn hết vào `kiot.*` thì không tắt được gì | Chặn manifest đầu tiên |
-| Q-KT-4 | Dời manifest `kiot` vào `modules/kiot/` ngay đầu P9? | Đồng ý, một PR riêng | Nếu không, mỗi lần sửa module mới đều phải nâng version `kiot` | Chặn module mới |
-| Q-KT-5 | Làm U-1 và U-2 ở lõi trước, hay chờ nhóm lõi? | Mở hai đề xuất ngay ở S0; làm danh mục, mua hàng, kho trong lúc chờ | Không có U-2 thì một quản lý không thể dùng một tài khoản cho nhiều cửa hàng | Chặn S1 (U-1), S2 (U-2) |
 | Q-KT-6 | Khối migration 0400–0499 cho P9? | Đồng ý | Tránh tranh số với lane bán hàng đang chạy | Chặn migration `kiot_*` đầu tiên |
 | Q-KT-7 | Nâng lõi lên bản sau 0.9.18 trước hay trong P9? | Một đợt riêng, trước S1, khi có bản chính thức | U-1 cần mã chỉ có ở main. Làm lẫn với tính năng thì khó biết lỗi do đâu | Chặn U-1 |
 

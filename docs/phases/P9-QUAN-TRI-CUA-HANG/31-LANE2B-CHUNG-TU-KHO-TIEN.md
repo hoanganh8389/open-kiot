@@ -54,6 +54,7 @@ Tổng cộng 78 năng lực:
 | Quỹ, chuyển tiền | `KIOT:apps/api/src/quy/actions.ts:34-121`, `quy/chuyen-tien.ts:61-122` | Ghi tay, không duyệt | Phiếu thu chi có đối tượng, lý do, duyệt |
 | Thu nợ khách | `KIOT:apps/api/src/actions/thu-no.ts:47` | Chia đơn cũ trước, trừ đúng phần đã thu | Khách trả trước |
 | Báo cáo | `KIOT:apps/api/src/bao-cao/ban-hang.ts:43-83`, `ton-kho/bao-cao.ts:26-74` | Tính thẳng từ chứng từ | Bảng tổng hợp ngày, báo cáo nhiều cửa hàng, sổ chứng từ chung |
+| Ca bán, đếm két <!-- [2027-01-01 12:35 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — thêm dòng ca bán, tách khỏi chốt ngày --> | `KIOT:apps/api/src/actions/ca.ts:124-198` | Đếm theo mệnh giá; còn đơn chờ tiền thì phải ghi lý do mới đóng được | Giờ cắt ngày: ca qua đêm đang bị chia hai ngày. Đóng ca **không** phải chốt ngày; chốt ngày ở Kế toán, xem [trang 41, mục 5](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#5-đóng-ca-khác-chốt-ngày) |
 | Khoá sổ, mã phiếu, nhật ký | `KIOT:apps/api/src/khoa-so`, `ma-phieu`, `nhat-ky` | Số tăng dần, không ngẫu nhiên | Áp cho các phiếu mới |
 
 Loại chuyển động kho Kiot cho phép hôm nay: bán, huỷ bán, khách trả, điều chỉnh, đầu kỳ, chuyển đi/đến/trả/bỏ nhận, xuất điều chỉnh (`KIOT:db/migrations/0271_kiot_ly_do_xuat_dieu_chinh.sql:3-5`). Chưa có loại cho nhập mua và trả nhà cung cấp.
@@ -427,7 +428,7 @@ Trụ sở xem 200 cửa hàng trong 31 ngày: đọc 6.200 dòng thay vì hàng
 |---|---|
 | Có đơn, trả, nhận, chuyển, thu chi | Đánh dấu (cửa hàng, ngày chứng từ) cần tính lại |
 | Mỗi 5 phút | Tính lại cả ngày đã đánh dấu, ghi đè. Tối đa khoảng 33 lượt/giây nếu cả 10.000 cửa hàng cùng có việc |
-| Xong một ngày | Gửi tin tóm tắt có số phiên bản; chuỗi chỉ nhận bản mới hơn |
+| Xong một ngày kinh doanh (theo giờ cắt của cửa hàng, [trang 41, mục 5.1](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#51-ngày-kinh-doanh-giờ-cắt-ca-qua-đêm)) | Gửi tin tóm tắt có số phiên bản; chuỗi chỉ nhận bản mới hơn |
 | Mỗi đêm | Tính lại 7 ngày gần nhất, so với chứng từ, lệch thì báo |
 | Sửa ngày cũ | Đánh dấu đúng ngày cũ; ngày đã khoá sổ thì không đổi |
 

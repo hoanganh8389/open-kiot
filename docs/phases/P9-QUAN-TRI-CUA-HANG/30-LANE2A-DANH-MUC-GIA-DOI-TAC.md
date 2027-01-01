@@ -128,12 +128,16 @@ Cột "Kiot": **Có** · **Một phần** · **Chưa**.
 
 ### 4.4 Khách hàng, nhà cung cấp
 
+<!-- [2027-01-01 12:31 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — số điện thoại là ô tìm, không phải định danh; không tự gộp khách -->
+
+Định danh của khách theo [21, mục 9](21-DINH-DANH-VA-THAM-QUYEN.md#9-khách-hàng-và-đối-tác): `id` cố định, số điện thoại đổi được.
+
 | # | Luật | Nguồn | Kiot | Cách xử lý |
 |---|---|---|---|---|
-| L39 | Khách: tên và số điện thoại bắt buộc, số không trùng | `TA:contact.php:204`, `TA:customer.php:26` | Có | Giữ |
+| L39 | Khách: tên và số điện thoại bắt buộc, số không trùng | `TA:contact.php:204`, `TA:customer.php:26` | Có | Giữ làm mặc định: trùng số thì mở khách cũ. Thêm lối "là người khác" khi người dùng xác nhận; không chặn cứng ở CSDL |
 | L40 | Số nhận 0 hoặc +84 rồi 9 đến 10 số | `TA:customer.php:26` | Chặt hơn | Kiot nhận đúng 10 số (`K:apps/api/src/actions/khach.ts`); khi nhập tệp đổi +84 thành 0, số còn lại sai thì vào danh sách cần sửa |
-| L41 | Nhập Excel: số đã có thì chỉ ghi đè ô có dữ liệu | `TA:excel-import.php:1657` | Chưa | Giữ; là luật chung cho mọi tệp |
-| L42 | Khôi phục khách không kiểm lại số trùng | `TA:contact.php:481` | Chưa | Sửa: phải kiểm |
+| L41 | Nhập Excel: số đã có thì chỉ ghi đè ô có dữ liệu | `TA:excel-import.php:1657` | Chưa | Giữ; là luật chung cho mọi tệp. Một số ứng với hai khách thì dòng đó chờ người chọn |
+| L42 | Khôi phục khách không kiểm lại số trùng | `TA:contact.php:481` | Chưa | Sửa: phải kiểm và hỏi; không tự gộp |
 | L43 | Mã nhà cung cấp không trùng, không phân biệt hoa thường, tính cả mã đã xoá | `TA:global-supplier.php:211` | Một phần | Lõi phân biệt hoa thường: viết hoa mã trước khi ghi |
 | L44 | Trùng số điện thoại nhà cung cấp: nguồn cấp mạng cảnh báo, nguồn cấp cửa hàng chặn | `TA:global-supplier.php:166`, `TA:supplier.php:71` | Chưa | Một danh sách, chỉ cảnh báo |
 | L45 | Tệp đính kèm tối đa 10 MB | `TA:global-supplier.php:503` | Chưa | Dùng kho tệp của lõi |
@@ -225,19 +229,24 @@ Nếu cửa hàng nào cũng bán đủ 20.000 mặt hàng thì D cũng lên kho
 |---|---|---|
 | Chủ danh mục | ADR-0005 §1 chỉ có `local` hoặc `ketoan` | Thêm chủ thứ ba là bản gốc của chuỗi |
 | Đọc chéo tenant | ADR-0004: một cửa hàng một tenant; RLS chặn đọc chéo | Lối đọc chỉ xem, chỉ trong cùng chuỗi, do lane cửa hàng và lõi cung cấp |
-| Khoá mặt hàng | `id` là khoá chính toàn cục (`C:catalog/migrations/item/0911_cc_item.sql:8`): một mã kỹ thuật chỉ nằm ở một tenant | Tenant dùng mã kỹ thuật mới kèm bảng liên kết, hoặc lõi đổi khoá thành (tenant, id) |
+| Khoá mặt hàng (theo [21, mục 8](21-DINH-DANH-VA-THAM-QUYEN.md#8-mặt-hàng)) | `id` là khoá chính toàn cục (`C:catalog/migrations/item/0911_cc_item.sql:8`): một mã kỹ thuật chỉ nằm ở một tenant | Tenant dùng mã kỹ thuật mới kèm một dòng `entity_links` tới mã của chủ, hoặc lõi đổi khoá thành (tenant, id) (LOI-9). Cả hai cách: đã nối rồi thì nhập lại không sinh mã mới |
 | Chuỗi có nối Kế toán | Một tenant Kiot nối đúng một tenant Kế toán | Kế toán của trụ sở cấp cho bản gốc; cửa hàng không kéo giá riêng (Q-L2A-2) |
 
 Trước khi có ADR mới: các PR 01–17 vẫn làm được và không phải sửa lại, vì đều nằm trong một tenant.
 
 ## 7. Thẩm quyền theo trục
 
+<!-- [2027-01-01 12:31 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — mặt hàng và khách khớp trang 21 -->
+
+Luật chung và cách chuyển chủ nằm ở [21, mục 4 và 5](21-DINH-DANH-VA-THAM-QUYEN.md#4-ai-được-sửa). Bảng dưới chỉ nói danh mục.
+
 | Trục | Chạy một mình | Nối Kế toán, chưa chuyển chủ | Kế toán giữ | Thuộc chuỗi (sau ADR mới) |
 |---|---|---|---|---|
-| Mặt hàng, nhóm, đơn vị, mã vạch | Kiot | Kiot | Kế toán; Kiot chỉ xem | Bản gốc chuỗi |
+| Mặt hàng, nhóm, đơn vị, mã vạch | Kiot | Kiot | Kế toán; Kiot chỉ xem, cần thêm thì gửi yêu cầu. `item_id` cũ của Kiot giữ nguyên, nối bằng `entity_links` | Bản gốc chuỗi |
 | Giá, bảng giá | Kiot | Kiot | Kế toán; Kiot chỉ xem | Chuỗi; cửa hàng có giá riêng nếu được phép |
 | Thuế | Kiot | Kiot | Kế toán | Chuỗi |
-| Khách hàng, nhà cung cấp | Kiot | Kiot | Kế toán giữ đối tác; khách thêm tại quầy vẫn do Kiot | Theo lane cửa hàng |
+| Nhà cung cấp | Kiot | Kiot | Kế toán; Kiot chỉ xem | Theo lane cửa hàng |
+| Khách hàng | Kiot | Kiot | Đề xuất: Kiot giữ hồ sơ, Kế toán giữ đối tác của sổ và không ghi ngược. Có Open Cake thì Cake giữ. Chờ câu V2-C-2 | Theo lane cửa hàng |
 | Dưới 24 tháng | Kiot | Kiot | Kế toán (feed có cờ này: `BR:class-tgs-acc-catalog-sync.php:956`) | Chuỗi |
 | Không bán, nhóm hiện ở quầy, mã vạch theo lô | Kiot | Kiot | **Kiot** | Cửa hàng |
 | Khuyến mại, điểm | Kiot | Kiot | Kiot | Chuỗi phát xuống, máy tính ở cửa hàng |
@@ -265,6 +274,7 @@ Mọi bảng có `tenant_id`, bật RLS, migration chỉ thêm. Số migration l
 | `kiot_ma_thue` (mới) | Mã thuế, phần trăm, từ ngày, đến ngày | Khoảng ngày của một mã không chồng nhau |
 | `kiot_ncc` (mới) | Phần thêm của nhà cung cấp: loại, người liên hệ, website, ngân hàng | Khoá theo mã đối tác của lõi |
 | `kiot_ncc_hang` (mới) | Nhà cung cấp nào bán mặt hàng nào | Duy nhất (tenant, đối tác, mặt hàng) |
+| `kiot_khach.id` (cột mới) | Định danh cố định của khách; `code` cũ giữ nguyên | ULID, duy nhất trong tenant, không đổi |
 | `kiot_khach.ngung` (cột mới) | Ngừng khách nhập sai | Không xoá dòng |
 
 Giữ `kiot_gia` là **nơi duy nhất** chứa giá. Thứ tự tìm giá: giá theo kho → bảng giá đang áp của kho → giá công ty. Hàng chính bỏ qua hai bước đầu.
@@ -342,7 +352,7 @@ Mọi action ghi: kiểm quyền ở máy chủ, có khoá chống lặp, kiểm
 |---|---|---|
 | Mặt hàng | Mã hàng*, Tên, Mã nhóm, Đơn vị, Tỷ lệ, Đơn vị bán chính, Giá, Bảng giá, Mã thuế, Mã vạch, Loại mã, Dưới 24 tháng | Mã hàng; mặt hàng nhiều đơn vị thì mỗi đơn vị một dòng |
 | Nhóm hàng | Mã nhóm*, Tên*, Mã nhóm cha, Đoạn mã SKU | Mã nhóm |
-| Đối tác | Loại*, Mã, Tên*, Điện thoại, Địa chỉ, Mã số thuế… | Khách: điện thoại. Nhà cung cấp: mã |
+| Đối tác | Loại*, Mã, Tên*, Điện thoại, Địa chỉ, Mã số thuế… | Khách: mã nếu có, không thì điện thoại (ra đúng một khách). Nhà cung cấp: mã |
 | Hàng của nhà cung cấp | Mã nhà cung cấp*, Mã hàng* | Cả hai |
 
 Luật chung:
@@ -417,8 +427,8 @@ Số liệu lấy từ test và tài liệu nghiệm thu của nguồn, **đã t
 | G-55 | Giá chuỗi 28.000; cửa hàng B có giá riêng 27.500 | A bán 28.000, B bán 27.500 | đề xuất |
 | G-56 | Như trên, hàng chính | Cả hai bán 28.000 | `K:packages/retail-kernel/src/price-list.ts:51`; đề xuất |
 | G-57 | Đổi một giá chuỗi, 1.000 cửa hàng | 2 dòng ghi; cửa hàng khác chuỗi không đọc được | đề xuất |
-| G-58 | Tạo khách trùng số | Mở khách cũ, không tạo thêm | `TA:contact.php:204`, `K:apps/api/src/actions/khach.ts` |
-| G-59 | Ngừng khách, tạo khách khác cùng số, khôi phục khách cũ | Từ chối khôi phục | đề xuất; nguồn không kiểm (`TA:contact.php:481`) |
+| G-58 | Tạo khách trùng số | Mở khách cũ, không tạo thêm; chọn "là người khác" thì tạo hồ sơ riêng, công nợ tách | `TA:contact.php:204`, `K:apps/api/src/actions/khach.ts` |
+| G-59 | Ngừng khách, tạo khách khác cùng số, khôi phục khách cũ | Báo trùng, đòi xác nhận là hai người; không tự gộp | đề xuất; nguồn không kiểm (`TA:contact.php:481`) |
 | G-60 | Mã nhà cung cấp "ncc01" khi đã có "NCC01" | Từ chối | `TA:global-supplier.php:211` |
 | G-61 | Trùng số điện thoại nhà cung cấp | Cảnh báo, vẫn lưu | `TA:global-supplier.php:166` |
 | G-62 | Tệp có hai dòng cùng nhà cung cấp và mã hàng | Dòng sau là lỗi | `TA:global-supplier.php:1998` |
@@ -444,7 +454,7 @@ PR nào cũng phải: có test của Kiot, chạy thử trên cửa hàng thử,
 | L2A-11 | Màn nhập, loại Mặt hàng | 02, 04, 08 | Thêm và sửa; xuất rồi nhập lại 0 thay đổi | G-42…G-46, G-41 | 029, 030, 031, 035 |
 | L2A-12 | Hồ sơ nhà cung cấp, tệp | Không | Khai đủ hồ sơ, tải tệp | G-60, G-61 | 046, 047 |
 | L2A-13 | Loại mã, khoá sửa; kiểm chuẩn hàng hoá | 04, 07 | Màn kiểm liệt kê đúng | G-31…G-33 | 007, 010, 053 |
-| L2A-14 | Trang khách hàng, ngừng, khôi phục | Không | Phân trang, xuất, ngừng | G-58, G-59 | 040, 041 |
+| L2A-14 | Trang khách hàng, ngừng, khôi phục; `id` cố định (P9-C-02) | Không | Phân trang, xuất, ngừng; đổi số điện thoại không đổi mã | G-58, G-59, KH-01…KH-03 | 040, 041 |
 | L2A-15 | Nhập Nhóm hàng, Đối tác | 06, 11, 12 | Bốn loại tệp cùng một luật | G-47…G-50 | 032, 033, 034 |
 | L2A-16 | Hàng của nhà cung cấp | 11, 12 | Đơn mua lọc được hàng | G-62, G-63 | 048 |
 | L2A-17 | Dưới 24 tháng trên form hàng | 04 | Khai ở form, hoá đơn nhận đúng | G-40, G-41 | 028 |

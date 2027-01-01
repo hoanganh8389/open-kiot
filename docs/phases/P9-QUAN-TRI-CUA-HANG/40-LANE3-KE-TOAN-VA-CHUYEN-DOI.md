@@ -1,7 +1,8 @@
 # 40 · Lane 3: nối Kế toán theo cửa hàng, đối soát, chuyển đổi từ hệ cũ
 <!-- [2027-01-01 11:11 AM Johnny Chu - Chu Hoàng Anh] P9-0 — hiện trạng nối Kế toán, thiết kế cho 10.000 cửa hàng, chuyển đổi từ hệ cũ; chờ duyệt, chưa viết mã -->
+<!-- [2027-01-01 12:35 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — đổi mốc nguồn sang commit mới, nói rõ cổng ngày đang cho qua, trỏ sang trang 41 -->
 
-> **Trạng thái:** tài liệu chờ chủ dự án duyệt. P9 chưa có gì chạy. "Có mã" không có nghĩa là đã chạy hay đã nghiệm thu.
+> **Trạng thái:** quyết định nền (nhóm B) đã duyệt 01/01/2027. P9 chưa có gì chạy. "Có mã" không có nghĩa là đã chạy hay đã nghiệm thu.
 > **Kiểm kê:** [nang-luc-L3.jsonl](kiem-ke/nang-luc-L3.jsonl) (40 năng lực).
 
 ## 1. Tóm tắt
@@ -12,15 +13,15 @@
 4. **Hỏi trạng thái còn nặng hơn gửi.** Chứng từ chờ duyệt bị hỏi lại từng cái một. Kế toán cần một đường hỏi theo lô.
 5. **Nối 10.000 cửa hàng:** đề xuất một khoá cho mỗi chuỗi, mỗi cửa hàng nối riêng vào một sổ đã được xác nhận. Cửa hàng lẻ và đợt thử đầu vẫn dùng khoá riêng như hiện nay. Việc này cần sửa ở Kế toán và sửa ADR-0008.
 6. **Kế toán chưa có API tạo đơn vị.** Chưa có nó thì không mở được hàng nghìn sổ một cách tự động.
-7. **Store Day và `bizcity_retail_source@1` chưa dùng được cho Kiot.** Cổng Store Day có mã nhưng chưa bật. Phần nhận ca, quầy, ngày mới là bản nháp.
+7. **Store Day và `bizcity_retail_source@1` chưa dùng được cho Kiot.** Cổng Store Day có mã nhưng chưa bật; chưa bật nghĩa là **cho qua**. Chứng từ của Kiot đang chờ là nhờ chế độ duyệt. Phần nhận ca, quầy, ngày mới là bản nháp. Chi tiết: [trang 41](41-CHUNG-TU-VA-NGAY-CUA-HANG.md).
 8. **Chuyển từ hệ cũ:** Kiot đã có máy trạng thái cắt chuyển. Còn thiếu bộ nhập, báo cáo chạy bóng, và chốt "một người ghi" ở phía Kế toán.
 
 Ký hiệu nguồn, dùng thay phần `repo@commit8:` ở đầu đường dẫn:
 
 | Ký hiệu | Nguồn |
 |---|---|
-| `KI:` | open-kiot@ee2f480e |
-| `KT:` | open-ketoan@ba72e998 |
+| `KI:` | open-kiot@9710d21c. Mã ứng dụng không đổi so với `ee2f480e` của bản trước |
+| `KT:` | open-ketoan@b5884113. Các tệp dẫn ở trang này không đổi so với `ba72e998` của bản trước |
 | `OB:` | open-backend@61c9c79c (v0.9.18), bản Kiot đang ghim |
 | `TSM:` | open-pos-backend@1a5050ff |
 | `BR:` | open-ketoan-bridge@0e2badb0 |
@@ -117,7 +118,7 @@ Nguồn: `KT:packages/kernel/src/modules/documents/document.service.ts:502-521`,
 |---|---|---|---|
 | Khoá của đơn vị `kt_` | Một khoá, một sổ | Có. Kiot đang dùng | `KI:docs/adr/ADR-0008-cong-ke-toan.md:17` |
 | Khoá cài đặt `okti_` + `X-OKT-Blog` | Một khoá cho cả mạng WordPress. Mỗi blog nối một sổ bằng mã dùng một lần, 8 ký tự, hạn 24 giờ | Chưa. Mã cửa hàng phải là **số** blog | `KT:db/migrations/0180_khoa_cai_dat_open_pos.sql:35-57` · `KT:packages/ketoan-legacy/src/pos-installation-auth.ts:17`, `:35` |
-| Khoá ứng dụng | Một khoá cho mỗi ứng dụng, mỗi đơn vị; có nhận sự kiện về | Chưa. Mã chứng từ phải bắt đầu `kiot:`, còn Kiot dùng `kiot.sale:`. Chủ dự án đã chốt 31/12 là sẽ nhận `<app>.<loại>:` | `KT:docs/api/ung-dung.md:59` · `KT:docs/framework/06-NGUON-BAN-HANG.md:3`, `:52` |
+| Khoá ứng dụng | Một khoá cho mỗi ứng dụng, mỗi đơn vị; có nhận sự kiện về | Chưa. Mã chứng từ phải bắt đầu `kiot:`, còn Kiot dùng `kiot.sale:`. Lõi đã nhận `<app>.<loại>:` ở bản thử 0.9.19 (`open-backend@cae38095:CHANGELOG.md:50-59`); cả hai app còn ghim 0.9.18 nên chưa dùng được | `KT:docs/api/ung-dung.md:59` · `KT:docs/framework/06-NGUON-BAN-HANG.md:3`, `:52` |
 
 Mẫu khoá cài đặt đáng dùng lại vì người của sổ đích phải tự nhận cửa hàng, và một sổ chỉ nhận một cửa hàng (`KT:db/migrations/0180_khoa_cai_dat_open_pos.sql:56`). Các phần chưa có mã: gỡ một cửa hàng, nối lại, xoay khoá có thời gian gối, nối theo lô. Đường hiện có chỉ là tạo, thu hồi cả khoá, nhận từng mã (`KT:apps/api/src/modules/connections/pos-installation.routes.ts:88-104`). Tìm chữ `pos-installations` trong `apps`, `modules`, `packages` chỉ ra tệp đường gọi và tệp thử, nên **chưa thấy màn "Nhận cửa hàng"** mà ADR-0037 mô tả.
 
@@ -129,15 +130,17 @@ Mẫu khoá cài đặt đáng dùng lại vì người của sổ đích phải
 
 ### 3.5 Store Day và nguồn bán lẻ
 
+<!-- [2027-01-01 12:35 PM Johnny Chu - Chu Hoàng Anh] P9-V2 — cổng chưa đăng ký thì cho qua -->
+
 | Phần | Trạng thái | Nguồn |
 |---|---|---|
 | Hàng chờ duyệt ACC14 | **Có mã.** Chế độ duyệt thì chứng từ về `pending` | `KT:packages/kernel/src/modules/documents/document.service.ts:572-575` |
-| Cổng Store Day | **Có mã, chưa bật.** Chỗ đăng ký phạm vi chưa được gọi ngoài bộ thử, và chỉ nhận mã `pos:` | `KT:apps/api/src/phan-he/ke-toan/dong-ngay/pham-vi.ts:8`, `:22` · `KT:packages/kernel/src/modules/store-day/gate.ts:29`, `:66` |
+| Cổng Store Day | **Có mã, chưa bật, đang cho qua.** Chỗ đăng ký phạm vi chưa được gọi ngoài bộ thử; bản khai có sẵn chỉ nhận mã `pos:` | `KT:apps/api/src/phan-he/ke-toan/dong-ngay/pham-vi.ts:8`, `:22` · `KT:packages/kernel/src/modules/store-day/gate.ts:29`, `:66` |
 | Nguồn số liệu để đóng ngày | **Chưa ai đăng ký** nên chưa đóng được ngày theo đường mới | `KT:apps/api/src/phan-he/ke-toan/dong-ngay/nguon.ts:5-8` |
 | `bizcity_retail_source@1` | **Bản nháp.** Tìm `retail/facts`, `retail/sources`, `retail/days` trong mã: 0 kết quả | `KT:docs/contracts/BIZCITY-RETAIL-SOURCE-v1.md:4`, `:64`, `:149-151` |
-| Quầy, ca, kênh kèm chứng từ | Kiot **đã gửi** ở `extra.retail`; Kế toán chưa đọc | `KI:apps/api/src/ke-toan/ngu-canh.ts:3`, `:21` |
+| Quầy, ca, kênh kèm chứng từ | Kiot **đã gửi** ở `extra.retail` cho đơn bán và phiếu trả, còn thiếu dấu `offline`; Kế toán chưa đọc | `KI:apps/api/src/ke-toan/ngu-canh.ts:3`, `:21` |
 
-**Một điểm phải xử lý khi bật Store Day cho Kiot.** Cổng coi đơn có tiền thu nhỏ hơn tổng là bán nợ và cho ghi sổ ngay (`KT:packages/kernel/src/modules/store-day/gate.ts:54-59`). Đơn chờ tiền QR của Kiot cũng có dạng đó, nên sẽ lọt qua cổng.
+**Một điểm phải xử lý khi bật Store Day cho Kiot.** Cổng coi đơn có tiền thu nhỏ hơn tổng là bán nợ và cho ghi sổ ngay (`KT:packages/kernel/src/modules/store-day/gate.ts:54-59`). Đơn chờ tiền QR và đơn đổi hàng của Kiot cũng có dạng đó, nên sẽ lọt qua cổng. Còn bốn việc khác phải làm cùng lúc: [trang 41, mục 3.4](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#34-năm-việc-phải-đi-cùng-nhau-khi-bật-cho-kiot).
 
 ## 4. Thiết kế nối 10.000 cửa hàng
 
@@ -270,7 +273,7 @@ flowchart LR
 
 **Hai trạng thái luôn tách nhau.** `sale_status` nói việc bán: đã bán, đã huỷ, đã trả. `accounting_status` nói việc sổ. Sổ lỗi không làm đơn thành chưa bán. Màn hình không được viết "chưa thanh toán" khi chỉ là chưa ghi sổ.
 
-Chỉ Kế toán ghi sổ và đóng ngày. Kiot không gọi lệnh ghi sổ, không có nút đóng ngày kế toán. "Khoá sổ" ở Kiot chỉ chặn sửa phiếu cũ tại cửa hàng.
+Chỉ Kế toán ghi sổ và đóng ngày. Kiot không gọi lệnh ghi sổ, không có nút đóng ngày kế toán. "Khoá sổ" ở Kiot chỉ chặn sửa phiếu cũ tại cửa hàng. Đóng ca khác chốt ngày: [trang 41, mục 5](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#5-đóng-ca-khác-chốt-ngày).
 
 ### Đối soát theo cửa hàng
 
@@ -349,8 +352,8 @@ Phải đo thật trước khi chốt: D và giờ cao điểm của chuỗi th�
 | `GET /api/v1/tenant` | **Có mã** | Xác minh sổ |
 | Feed danh mục `bizcity_sync@1`, feed giá | **Có mã** ở Kế toán, Kiot chưa nhận | Chế độ lấy danh mục từ Kế toán |
 | Khoá cài đặt (ADR-0037) | **Có mã**, chỉ WordPress | Mở cho mã cửa hàng dạng chữ |
-| Khoá ứng dụng, nhận sự kiện | **Có mã**, chưa nhận `kiot.sale:` | Nhận `<app>.<loại>:` |
-| Store Day | **Có mã, chưa bật** | Phạm vi theo nguồn và loại chứng từ |
+| Khoá ứng dụng, nhận sự kiện | **Có mã**, chưa nhận `kiot.sale:` | Kế toán nâng lõi lên bản có `<app>.<loại>:` |
+| Store Day | **Có mã, chưa bật, đang cho qua** | Phạm vi theo nguồn và loại chứng từ |
 | `bizcity_retail_source@1` | **Nháp** | Ca, quầy, trạng thái ngày |
 | Trạng thái theo lô | **Cần thêm** | Hỏi tối đa 200–500 mã một câu |
 | Gỡ, nối lại, xoay khoá, nối theo lô | **Cần thêm** | §4 |
@@ -431,7 +434,7 @@ Tắt cầu nối cũ bằng nút tạm dừng thì **hàng chờ vẫn giữ** 
 
 ### 8.5 Còn thiếu ở Kế toán
 
-ADR-0010 đã giao hai việc cho open-ketoan: mô-đun `pos` từ chối ghi cho cửa hàng đã chuyển (K1), và cửa nạp chỉ nhận đúng nguồn được gán cho chi nhánh (K2) (`KI:docs/adr/ADR-0010-chuyen-doi-tung-shop.md`, Bổ sung 26/12). Lượt này chưa thấy đường nào của K1, K2 trong `ba72e998`. **Chưa có K1 và K2 thì không cắt chuyển cửa hàng thật.**
+ADR-0010 đã giao hai việc cho open-ketoan: mô-đun `pos` từ chối ghi cho cửa hàng đã chuyển (K1), và cửa nạp chỉ nhận đúng nguồn được gán cho chi nhánh (K2) (`KI:docs/adr/ADR-0010-chuyen-doi-tung-shop.md`, Bổ sung 26/12). Lượt này chưa thấy đường nào của K1, K2 trong `b5884113`. **Chưa có K1 và K2 thì không cắt chuyển cửa hàng thật.**
 
 ## 9. Danh sách PR
 
@@ -458,7 +461,7 @@ Mỗi dòng là một PR nhỏ. Thứ tự từ trên xuống, trừ khi cột "
 | L3-K15 | Nhập danh mục và ánh xạ id từ hệ cũ | L2A | Năng lực 017–019 | Nhập hai lần; xung đột SKU |
 | L3-K16 | Báo cáo chạy bóng | K15 | Năng lực 027 | Lệch một đồng báo đúng đơn |
 | L3-K17 | Cắt chuyển: máy tự kiểm điều kiện, làm theo đợt | U08, K16 | Năng lực 028; không còn ô người tự khai | Hệ cũ còn 1 đơn chờ: không cho chuyển |
-| L3-K18 | Hiện trạng thái ngày của Kế toán | U07, U09 | Chỉ đọc, không có nút đóng ngày | Đóng, mở lại, đơn tới muộn |
+| L3-K18 | Hiện trạng thái ngày của Kế toán; việc kèm theo D-K02…D-K06 ở [trang 41](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#9-việc-ở-từng-repo) | U07, U09 | Chỉ đọc, không có nút đóng ngày | Đóng, mở lại, đơn tới muộn |
 | L3-K19 | Khoá sổ: báo khi đổi, đặt nhiều cửa hàng; bảng mã phiếu | L1 | Năng lực 002, 003, 007 | Theo kiểm kê |
 | L3-K20 | Thử tải 10.000 cửa hàng | K05–K08 | Có báo cáo số đo §6.3 và cấu hình máy | Tải hỗn hợp, 5% cửa hàng hỏng |
 
@@ -466,15 +469,15 @@ Mỗi dòng là một PR nhỏ. Thứ tự từ trên xuống, trừ khi cột "
 
 | Mã | Việc | Xong khi | Ca kiểm |
 |---|---|---|---|
-| L3-U01 | Khoá ứng dụng nhận `<app>.<loại>:` (đã chốt 31/12) | Kiot dùng được khoá ứng dụng | `kiot.sale:` được, `kiotx.sale:` bị từ chối |
+| L3-U01 | Nâng lõi để khoá ứng dụng nhận `<app>.<loại>:` (lõi đã có mã ở 0.9.19 thử) | Kiot dùng được khoá ứng dụng | `kiot.sale:` được, `kiotx.sale:` bị từ chối |
 | L3-U02 | Hỏi trạng thái theo lô mã chứng từ; trả `Retry-After` khi quá tải | Tối đa 200–500 mã, chỉ trong đơn vị của khoá | Mã của đơn vị khác: trả như không có |
 | L3-U03 | ADR và mã: khoá cài đặt cho nguồn không phải WordPress | Cầu nối WordPress cũ chạy nguyên bộ thử cũ | Mã cửa hàng lạ, khoá thu hồi, sai tiền tố chứng từ |
 | L3-U04 | Gỡ, nối lại một cửa hàng; xoay khoá có gối | Cửa hàng khác không bị ảnh hưởng | Yêu cầu của lần nối cũ bị từ chối |
 | L3-U05 | Nối theo lô có duyệt, và màn nhận cửa hàng | Biên nhận từng dòng | Chạy lại không nối thêm; thiếu quyền một sổ thì dòng đó lỗi |
 | L3-U06 | API tạo đơn vị: quyền riêng, chạy nền, chống trùng | Đơn vị mới có đủ tài khoản, chi nhánh mặc định | Tạo 1.000, ngắt giữa chừng, chạy lại đủ đúng 1.000 |
-| L3-U07 | Store Day theo nguồn và loại chứng từ; xử lý đơn chờ QR | Kiot bật được theo từng cửa hàng | Đơn QR chờ tiền không lọt cổng; phiếu kho không bị giữ |
+| L3-U07 | Store Day theo nguồn và loại chứng từ; xử lý đơn chờ QR. Chia nhỏ thành KT-MOI-D-1…4 ở [trang 41](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#9-việc-ở-từng-repo) | Kiot bật được theo từng cửa hàng | Đơn QR chờ tiền không lọt cổng; phiếu kho không bị giữ |
 | L3-U08 | Một người ghi (K1, K2) và đường đọc số đơn chờ của cửa hàng | Nguồn không được gán thì giữ chờ | Hệ cũ gửi muộn sau khi chuyển |
-| L3-U09 | `bizcity_retail_source@1`: nhận ca, quầy, trạng thái ngày | Hợp đồng được duyệt rồi mới làm | Theo khuôn của hợp đồng |
+| L3-U09 | `bizcity_retail_source@1`: nhận ca, quầy, trạng thái ngày. Chia nhỏ thành KT-MOI-D-5…7 | Hợp đồng được duyệt rồi mới làm | Theo khuôn của hợp đồng |
 
 ### 9.3 Ở open-backend (lõi)
 
@@ -492,7 +495,7 @@ Mỗi dòng là một PR nhỏ. Thứ tự từ trên xuống, trừ khi cột "
 
 | Cần | Ai cấp | Ghi chú |
 |---|---|---|
-| Một bản Kế toán ở `ba72e998` trở lên, dựng riêng | Đội open-ketoan hoặc chủ dự án | Không dùng bản thật. Bộ thử hiện chỉ nhận `127.0.0.1` |
+| Một bản Kế toán ở `b5884113` trở lên, dựng riêng | Đội open-ketoan hoặc chủ dự án | Không dùng bản thật. Bộ thử hiện chỉ nhận `127.0.0.1` |
 | Hai đơn vị trong bản đó, mỗi đơn vị một khoá | Người quản trị Kế toán tạo bằng lệnh cài đặt | Chưa có API tạo |
 | Kiot nối CSDL bằng vai không phải quản trị | Lane L3 | Để kiểm RLS thật |
 | Cầu mạng cắt được trả lời | Có sẵn | `KI:apps/api/tich-hop/khung-that.ts` |
@@ -500,6 +503,8 @@ Mỗi dòng là một PR nhỏ. Thứ tự từ trên xuống, trừ khi cột "
 | Máy thử tải | Chủ dự án | Cấu hình phải ghi trong báo cáo |
 
 ### 10.2 Ma trận
+
+Ca chi tiết cho B07 (chứng từ) và B09 (chốt ngày), có số chứng từ và số bút toán phải ra: [trang 41, mục 7 và 8](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#7-ca-thử-x07-chứng-từ-tới-sổ-đúng-một-lần).
 
 | Mã | Ca | Mong đợi | Chạy được ngay? |
 |---|---|---|---|
