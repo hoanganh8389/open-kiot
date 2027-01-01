@@ -24,6 +24,7 @@ test('bảng hàng đủ 13 cột đúng thứ tự: dòng bán, dòng quà tay 
   await expect(o(qua, 12)).toHaveText('—');
   await expect(o(qua, 13)).toContainText('Lý do: khách quen');
   await page.setViewportSize({ width: 390, height: 800 });
+  await page.getByRole('button', { name: 'Bảng chi tiết' }).click(); // [2027-01-01 10:37 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — điện thoại bày thẻ trước, bảng nằm sau nút này
   await expect(o(qua, 12)).toBeHidden();
   await page.getByRole('button', { name: `Bỏ ${HANG.binh.name}` }).click();
   await expect(qua).toHaveCount(0);

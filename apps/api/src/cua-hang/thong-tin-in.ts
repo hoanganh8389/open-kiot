@@ -6,9 +6,10 @@ import { sql } from 'kysely';
 import { defineAction, type ActionContext } from '@bizcity/platform/core/actions';
 import { Errors } from '@bizcity/platform/core/errors';
 import type { Tx } from '../ban-hang/nap.js';
-import { OFFLINE_SALE_KEY, ONLINE_ORDERS_KEY, switchOn } from '../ban-hang/cai-dat.js';
+import { OFFLINE_SALE_KEY, ONLINE_ORDERS_KEY, switchOn, TOUCH_ON_PC_KEY, TOUCH_SALE_KEY } from '../ban-hang/cai-dat.js';
 import { onlineLeft } from '../don-online/doc.js';
 import { issuerOf } from '../hoa-don/xem-truoc.js';
+import { layoutAsk } from './kieu-bay.js';
 
 const PATH = '/api/v1/kiot/cai-dat/cua-hang', SHOP = '*';
 /** Bỏ thẻ, ký tự điều khiển và khoảng trắng thừa như hệ cũ (sanitize_text_field). */
@@ -24,6 +25,8 @@ const out = z.object({
   /** L2-ONLINE-TAB: tắt và không còn đơn dở thì máy bán bỏ tab và màn Đơn online. */
   online_orders: z.boolean(), online_left: z.number().int().describe('Đơn online chưa xử lý xong ở chi nhánh của người xem'),
   /** P-OFF: cửa hàng cho bán khi mất mạng. */ offline_sale: z.boolean(),
+  /** L1-CACH-BAY: cách bày màn bán. */
+  touch_sale: z.boolean().describe('Màn hẹp hơn 1024px dùng màn chạm'), touch_on_pc: z.boolean().describe('Máy tính cũng dùng màn chạm'), layout_ask: z.boolean().describe('Máy tính hỏi người này chọn kiểu bày'),
 });
 type Info = z.infer<typeof info>;
 const EMPTY: Info = { name: '', phone: '', address: '', hours: '', website: '', logo: '' };
@@ -33,8 +36,9 @@ export async function shopInfo(ctx: ActionContext): Promise<z.infer<typeof out>>
   const { rows } = await sql<Info & { branch: string; theme: string; accent: string }>`SELECT chi_nhanh AS branch, name, phone, address, hours, website, logo, theme, accent FROM kiot_thong_tin_in WHERE tenant_id = ${t}::bigint`.execute(tx);
   const { rows: counters } = await sql<{ code: string; branch: string }>`SELECT code, chi_nhanh AS branch FROM kiot_quay WHERE tenant_id = ${t}::bigint AND archived_at IS NULL ORDER BY code`.execute(tx);
   const seen = counters.filter((c) => !ctx.branchScope || ctx.branchScope.includes(c.branch)), by = new Map(rows.map((r) => [r.branch, r]));
+  const touchOnPc = await switchOn(tx, t, TOUCH_ON_PC_KEY), layout = { touch_sale: await switchOn(tx, t, TOUCH_SALE_KEY), touch_on_pc: touchOnPc, layout_ask: await layoutAsk(ctx, touchOnPc) };
   const pick = (b: string): Info => { const r = by.get(b); return r ? { name: r.name, phone: r.phone, address: r.address, hours: r.hours, website: r.website, logo: r.logo } : EMPTY; };
-  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '' })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
+  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '' })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')), ...layout };
 }
 
 export const shopInfoGetAction = defineAction({

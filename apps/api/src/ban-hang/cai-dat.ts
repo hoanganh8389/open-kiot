@@ -42,6 +42,8 @@ export const ASK_METHODS = ['CK', 'QR', 'POS'] as const;
 export const METHOD_ASK_KEY = (m: (typeof ASK_METHODS)[number]) => `bizcity.kiot.method_ask.${m.toLowerCase()}`;
 // [2026-12-28 10:37 PM Johnny Chu - Chu Hoàng Anh] P-OFF-MAY-CHU — bán hàng khi mất mạng, mặc định tắt (ADR-0007 bổ sung 28/12)
 export const OFFLINE_SALE_KEY = 'bizcity.kiot.offline_sale';
+// [2027-01-01 10:35 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — màn chạm dưới 1024px mặc định bật; bật cả trên máy tính mặc định tắt (open-pos@104b3075:includes/class-tgs-pos-mobile-v2.php:45,59). Hỏi cửa hàng chọn kiểu bày: mặc định không hỏi, như Open POS từ 28/09/2026 (class-tgs-pos-pc-ux-choice.php)
+export const TOUCH_SALE_KEY = 'bizcity.kiot.touch_sale', TOUCH_ON_PC_KEY = 'bizcity.kiot.touch_on_pc', ASK_LAYOUT_KEY = 'bizcity.kiot.ask_sale_layout';
 type Db = Parameters<typeof getSetting>[0];
 
 const ENTRIES: SettingEntry[] = [{
@@ -53,6 +55,19 @@ const ENTRIES: SettingEntry[] = [{
   key: CUTOVER_KEY, label: 'Trạng thái chuyển từ Open POS sang Kiot', owner: 'kiot', scopes: ['tenant', QUAY_SCOPE],
   storage: 'tenants.settings.kiot.cutover', default: '"native"', class: 'B', permission: 'kiot:cau-hinh-sua',
   valueType: 'enum(native|legacy|shadow|frozen|kiot|rollback)', usedBy: [{ kind: 'action', ref: 'kiot.sale.confirm' }, { kind: 'action', ref: 'kiot.cutover.set' }],
+},
+{
+  key: TOUCH_SALE_KEY, label: 'Màn bán cho màn chạm', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.touch_sale', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
+}, {
+  key: TOUCH_ON_PC_KEY, label: 'Dùng màn chạm trên máy tính', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.touch_on_pc', default: '"off"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }, { kind: 'action', ref: 'kiot.sale-layout.choose' }],
+}, {
+  key: ASK_LAYOUT_KEY, label: 'Hỏi cửa hàng chọn kiểu bày màn bán', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.ask_sale_layout', default: '"off"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-layout.ask' }],
 },
 // [2026-12-27 09:39 AM Johnny Chu - Chu Hoàng Anh] SR-K2A — chủ quản từng trục (ADR-0009): app = Kiot cài một mình tự quản; erp = Open Kế toán cấp qua API đồng bộ. Chỉ đổi qua kiot.lien-thong.set
 {
