@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Hoá đơn điện tử
+- 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z --> **Hoá đơn lỗi có dòng đã sang bill Z thì không gửi lại bản cũ.** Trước đây bấm Gửi lại (hoặc việc ngầm đang chờ) vẫn phát hành cả dòng đó. Nay nút Gửi lại ẩn, máy chủ từ chối kèm lý do; bấm Gửi thuế để lập lại từ các dòng còn phải khai. Lần gửi trước chưa rõ kết quả thì vẫn tra nhà cung cấp trước.
+- 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-DON-DAY-DU --> Thêm ca kiểm trên màn hình: một đơn đủ khách, khuyến mãi, quà, điểm, voucher, ghi chú và mã chi nhánh của quầy trên chứng từ Kế toán; khuyến mãi theo lô cận hạn.
+
 ### Đổi giao diện quầy
 - 2027-01-01 — <!-- [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN --> Thanh bên trang Quản trị có nền trắng, viền nhẹ; mục đang mở có vạch màu.
 - 2027-01-01 — <!-- [2027-01-01 10:11 AM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG --> **Mọi màn quầy có dòng "Open Backend phiên bản …" ở cuối trang.** Trước đó chỉ trang quản trị có. Số lấy từ máy chủ.

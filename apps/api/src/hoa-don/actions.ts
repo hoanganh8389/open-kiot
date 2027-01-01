@@ -16,7 +16,7 @@ import { mayPost } from '../ke-toan/duoc-ghi.js';
 import { lastMail, requeue, saveDraft, writeLog } from './ghi.js';
 import { mailingOf } from './thu.js';
 import { defaultProvider } from './nha-cung-cap.js';
-import { allZ, isFrozen, issuerOf, OPEN, problemOf, review, totalsOf, type Review } from './xem-truoc.js';
+import { allZ, isFrozen, issuerOf, OPEN, problemOf, review, STALE_Z, staleZ, totalsOf, type Review } from './xem-truoc.js';
 
 export const SALE = z.string().regex(/^kiot\.sale:[0-9A-HJKMNP-TV-Z]{26}$/), PATH = '/api/v1/kiot/hoa-don/don/:sale_id';
 const text = (n: number) => z.string().trim().max(n).default('');
@@ -47,7 +47,7 @@ export const show = async (ctx: ActionContext, r: Review) => {
   const tx = ctx.data.tx as unknown as Tx, id = (await saleRow(tx, ctx.tenant.id, sale.sale_id))!.id, closed = await bookClosed(tx, ctx.tenant.id, { sales: [id] }), open = closed === null; // P5-KSO
   const frozen = isFrozen(row); // đã gửi thì xem đúng bản đã gửi
   return { sale_id: sale.sale_id, sale_no: sale.sale_no, z_code: sale.z_code, issuer, state: row?.state ?? ('none' as const), simulated: (row?.provider || defaultProvider(ctx.tenant.id)?.name) === 'gia_lap',
-    book_closed: closed ?? '', can_issue: open && issuer !== 'none' && ended(sale.sale_status) && (!row || (OPEN.includes(row.state) && !row.uncertain)), can_retry: open && (row?.state === 'issue_error' || row?.state === 'cqt_error'),
+    book_closed: closed ?? '', can_issue: open && issuer !== 'none' && ended(sale.sale_status) && (!row || (OPEN.includes(row.state) && !row.uncertain)), can_retry: open && (row?.state === 'issue_error' || row?.state === 'cqt_error') && !staleZ(r).length,
     can_lookup: open && issuer === 'kiot' && row?.state === 'issue_error', can_attach: open && issuer === 'kiot' && ended(sale.sale_status) && !allZ(lines) && (!row || row.state === 'issue_error'), can_amend: open && issuer === 'kiot' && ctx.can('kiot:hoa-don-sua') && LIVE.includes(row?.state ?? ''), all_z: allZ(lines),
     buyer, buyer_problem: problemOf(buyer), lines, totals: frozen ? { net: row!.net, tax: row!.tax, gross: row!.gross } : totalsOf(sent),
     doc: { created_at: sale.created_at, customer: sale.partner_name, phone: sale.partner_phone, cashier: sale.created_by_name, total: sale.totals.total, debt: sale.debt, payments: sale.payments.map(({ method, amount }) => ({ method, amount })) },
@@ -117,8 +117,9 @@ export const einvoiceRetryAction = defineAction({
   async handler(ctx, i) {
     const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id;
     await assertBookOpen(tx, t, { sales: [(await lockSale(tx, t, i.sale_id))?.id ?? '0'] });
-    const { row } = await review(tx, t, i.sale_id, ctx.actor.id);
+    const r = await review(tx, t, i.sale_id, ctx.actor.id), { row } = r, z = staleZ(r);
     if (row?.state !== 'issue_error' && row?.state !== 'cqt_error') throw Errors.conflict('Hoá đơn không ở trạng thái lỗi', { code: 'NOTHING_TO_RETRY', state: row?.state ?? 'none' });
+    if (z.length) throw Errors.conflict(STALE_Z.message, { code: STALE_Z.code, line_keys: z }); // L2-GUI-LAI-Z
     await requeue(tx, row.id, row.state === 'issue_error' ? 'queued' : 'issued');
     await writeLog(tx, t, row.id, { step: 'request', outcome: 'retry', actor: ctx.actor.name });
     return show(ctx, await review(tx, t, i.sale_id, ctx.actor.id));
