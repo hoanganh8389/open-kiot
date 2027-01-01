@@ -4,16 +4,8 @@
 //   item_id phải là mặt hàng có thật, chưa ngừng, cùng đơn vị (RLS); ĐVT của giá phải là ĐVT gốc hoặc ĐVT quy đổi còn dùng của mặt hàng đó.
 import { sql } from 'kysely';
 import { registerValidator } from '@bizcity/platform/entity/entity';
+import { itemUnits } from '@open-kiot/module-ban-hang';
 import type { Tx } from './nap.js';
-
-async function itemUnits(tx: Tx, tenantId: string, itemId: string): Promise<string[] | null> {
-  const { rows } = await sql<{ uom: string }>`SELECT uom FROM cc_items
-    WHERE tenant_id = ${tenantId}::bigint AND id = ${itemId} AND status <> 'retired'`.execute(tx);
-  if (!rows[0]) return null;
-  const { rows: u } = await sql<{ unit: string }>`SELECT unit FROM cc_item_units
-    WHERE tenant_id = ${tenantId}::bigint AND item_id = ${itemId} AND retired_at IS NULL`.execute(tx);
-  return [rows[0].uom, ...u.map((x) => x.unit)];
-}
 
 let done = false;
 

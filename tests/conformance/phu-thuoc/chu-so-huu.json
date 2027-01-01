@@ -240,6 +240,7 @@
     "kiot.training.save": "cua-hang",
     "kiot.decimal-qty.get": "hang-gia",
     "kiot.decimal-qty.set": "hang-gia",
+    "kiot.price.set": "hang-gia",
     "kiot.sale-groups.list": "hang-gia",
     "kiot.sale-groups.set": "hang-gia",
     "kiot.sale.browse": "hang-gia",

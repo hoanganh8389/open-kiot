@@ -1,0 +1,46 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "P9-GIA-1A",
+  "ref": "docs/adr/ADR-0013-gia-goc-truoc-thue.md",
+  "target_branch": "main",
+  "base_sha": "33781aa8f83258d2e8004f7eb0fd70449a8f254e",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "giá gốc trước thuế, giá khách trả là số tính ra",
+      "status": "OK",
+      "ids": [
+        "retail.customer",
+        "retail.e-invoice"
+      ],
+      "result_digest": "sha256:3e86e670453f7f5320ee6db8203342edc2bce3020952c51acc17bb67bbbf767c",
+      "at": "2027-01-01T10:17:23.231Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "giá gốc trước thuế, giá khách trả là số tính ra",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:17:23.231Z"
+    },
+    {
+      "op": "library.search",
+      "query": "giá gốc trước thuế, giá khách trả là số tính ra",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:17:23.231Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": []
+  },
+  "asset_decisions": [
+    {
+      "id": "retail.line-money",
+      "decision": "EVOLVE"
+    }
+  ]
+}

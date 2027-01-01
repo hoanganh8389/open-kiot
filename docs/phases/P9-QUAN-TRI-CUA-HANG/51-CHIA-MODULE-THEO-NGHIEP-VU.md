@@ -111,7 +111,7 @@ Lớp trên được gọi lớp dưới. Lớp dưới không gọi lên.
 
 Dưới cùng còn lớp **nền**: đổi số, ngày giờ, bỏ dấu, đọc cài đặt. Nền không có bảng và không có thao tác.
 
-Từng thao tác một dòng: [`kiem-ke/thao-tac-chu-so-huu.jsonl`](kiem-ke/thao-tac-chu-so-huu.jsonl), 387 dòng. Trường `khoang` là chủ đề xuất, `khoang_cung_ghi` là các khoang khác có bảng bị ghi trong cùng thao tác, `ly_do` chỉ điền khi không hiển nhiên. Mọi dòng có `module` là `kiot`: P9 không chuyển thao tác nào sang module khác.
+Từng thao tác một dòng: [`kiem-ke/thao-tac-chu-so-huu.jsonl`](kiem-ke/thao-tac-chu-so-huu.jsonl), 388 dòng. Trường `khoang` là chủ đề xuất, `khoang_cung_ghi` là các khoang khác có bảng bị ghi trong cùng thao tác, `ly_do` chỉ điền khi không hiển nhiên. Mọi dòng có `module` là `kiot`: P9 không chuyển thao tác nào sang module khác.
 
 ### 2.3 Chỗ xếp khác với trực giác
 

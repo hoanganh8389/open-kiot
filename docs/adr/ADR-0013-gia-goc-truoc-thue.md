@@ -42,7 +42,7 @@ Vì vậy phải sửa ở Kế toán cùng lúc. Chỉ sửa Kiot thì hai bên
 2. **Giá trước thuế là số gốc; giá khách trả là số tính ra.** Giá khách trả = giá trước thuế × (1 + mức thuế tại ngày bán), rồi làm tròn theo luật của bảng giá. Quầy, tem và bill vẫn hiện giá đã gồm thuế cho khách.
 3. **Giá niêm yết là một bản phát hành**, lưu kèm giá trước thuế, mức thuế và luật làm tròn đã dùng. Thuế đổi thì hệ thống lập bản mới để người có quyền xem và duyệt; không đổi giá trên kệ trong im lặng.
 4. **Không có giá trị mặc định ngầm.** Nhập giá hoặc tệp phải nói rõ "trước thuế" hay "đã gồm thuế". Người dùng được gõ giá đã gồm thuế; phần mềm quy về trước thuế và lưu cả hai.
-5. **Giữ 6 số lẻ cho giá trước thuế.** Thử quy đổi 45.360 tổ hợp giá, thuế, số lượng tới 5.000: 6 số lẻ không lệch đồng nào; 4 số lẻ bắt đầu lệch 1 đồng ở dòng 1.000 đơn vị.
+5. **Giữ 6 số lẻ cho giá trước thuế.** Thử quy đổi 45.360 tổ hợp giá, thuế, số lượng tới 5.000: 6 số lẻ không lệch đồng nào; 4 số lẻ làm lệch 1 đồng giữa tiền hàng và thuế từ dòng 500 đơn vị; tổng dòng chỉ lệch từ 20.000 đơn vị, nên chỉ kiểm tổng thì không thấy. <!-- [2027-01-01 06:42 PM Johnny Chu - Chu Hoàng Anh] P9-GIA — đo lại 144.408 tổ hợp -->
 6. **Làm tròn từng dòng như cũ** (ADR-0011 mục 3). Tổng khách trả bằng tổng các dòng; thuế là phần chênh.
 7. **Trả hàng theo ảnh chụp của đơn gốc**, cả giá lẫn mức thuế.
 8. **Kiot không chọn tài khoản.** Kiot gửi sự việc và nguồn: `itemId`, mã và phiên bản chương trình, loại giảm, nguồn quà, hình thức thu. Kế toán định khoản.
@@ -89,7 +89,7 @@ Bút toán điểm theo thiết kế của Kế toán (`KT:docs/nghiem-thu/ban-h
 |---|---|---|---|
 | KT-MOI-E-1 | open-ketoan | Bảng giá có loại giá, giá trước thuế, ngày hiệu lực, bản niêm yết; đường phát giá trả cả hai số | Máy bán cũ vẫn nhận đúng giá đang dùng |
 | KT-MOI-E-2 | open-ketoan | Module bán và bảng giá tự động tính từ giá trước thuế | Bộ mẫu chung cho cùng kết quả từng đồng |
-| GIA-1 | Kiot | Mức thuế có ngày; thêm cột giá trước thuế, chưa dùng để bán | Số bán không đổi |
+| GIA-1 | Kiot | Mức thuế có ngày; thêm cột giá trước thuế, chưa dùng để bán. Tạm quy đổi theo mức đường bán đang dùng, GIA-3 đổi cả hai cùng lúc | Số bán không đổi |
 | GIA-2 | Kiot | Dữ liệu mẫu và bộ thử khai lại từ giá trước thuế. Kiot chưa ai dùng nên **không** có bước quy giá cũ | Không còn dữ liệu mẫu nào ghi giá gồm thuế làm giá gốc |
 | GIA-3 | Kiot | Máy tính tiền, khuyến mại, gói bán mất mạng dùng giá gốc mới; voucher đổi điểm thành hình thức thanh toán | Bộ mẫu chung với KT-MOI-E-2 đạt |
 | GIA-4 | Kiot | Gửi `itemId`, `policyRef`, loại voucher, nguồn quà, tiền giảm trước thuế | Kế toán thật nhận đủ |

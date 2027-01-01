@@ -4,6 +4,10 @@
 export { SCALE, DecimalError, toScaled, fromScaled, divRound } from './decimal.js';
 export { priceLine, sumLines, sumAmounts, partialRefunds, taxCodeOf } from './money.js';
 export type { LineInput, LineResult, Totals, TaxRate } from './money.js';
+// [2027-01-01 05:02 PM Johnny Chu - Chu Hoàng Anh] P9-GIA — giá trước thuế và mức thuế theo ngày
+export { grossPriceOf, netPriceOf } from './money.js';
+export { TAX_SCHEDULE, taxCodeOn, taxRateOn } from './tax-rate.js';
+export type { TaxPeriod } from './tax-rate.js';
 // [2026-12-02 12:30 AM Johnny Chu - Chu Hoàng Anh] P2-3 — bộ giải giá DM14
 export { findUnit, resolveUnitPrices } from './price-list.js';
 export type { UnitDef, PriceMap, ResolveInput } from './price-list.js';

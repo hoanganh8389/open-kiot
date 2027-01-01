@@ -99,3 +99,23 @@ export function partialRefunds(lineTotal: string, qtySold: string, returns: read
     return refund.toString();
   });
 }
+
+// [2027-01-01 05:02 PM Johnny Chu - Chu Hoàng Anh] P9-GIA — GIA-1 (ADR-0013 mục 2, 4, 5): quy đổi giá một ĐVT giữa trước thuế (6 số lẻ) và gồm thuế (4 số lẻ). Mọi nơi khác gọi hai hàm này, không tự nhân chia.
+const percentOf = (rate: TaxRate): bigint => {
+  const r = isKct(rate) ? 0n : toScaled(rate, SCALE.rate);
+  if (r < 0n) throw new DecimalError(`Thuế suất "${rate}" phải ≥ 0`);
+  return r;
+};
+const priceOf = (price: string, scale: number): bigint => {
+  const p = toScaled(price, scale);
+  if (p < 0n) throw new DecimalError('Giá phải ≥ 0');
+  return p;
+};
+/** Giá gồm thuế → giá trước thuế: 430.000 gồm 8% ⇒ 398148.148148. */
+export function netPriceOf(grossPrice: string, rate: TaxRate): string {
+  return fromScaled(divRound(priceOf(grossPrice, SCALE.unitPrice) * 10n ** BigInt(SCALE.netPrice - SCALE.unitPrice) * 10_000n, 10_000n + percentOf(rate)), SCALE.netPrice);
+}
+/** Giá trước thuế → giá gồm thuế, chưa làm tròn theo luật giá niêm yết: 398148.148148 thuế 8% ⇒ 430000. Đi rồi về luôn ra đúng giá gồm thuế ban đầu. */
+export function grossPriceOf(netPrice: string, rate: TaxRate): string {
+  return fromScaled(divRound(priceOf(netPrice, SCALE.netPrice) * (10_000n + percentOf(rate)), 10_000n * 10n ** BigInt(SCALE.netPrice - SCALE.unitPrice)), SCALE.unitPrice);
+}

@@ -759,23 +759,30 @@
         "làm tròn",
         "hoàn tiền từng phần",
         "retail money",
-        "partial refund"
+        "partial refund",
+        "giá trước thuế",
+        "giá gốc",
+        "giá gồm thuế",
+        "quy đổi giá",
+        "net price"
       ],
-      "version": "0.2.1",
+      "version": "0.3.0",
       "spec": "decided",
-      "implementation": "implemented",
+      "implementation": "partial",
       "verification": "reported",
       "acceptance": "not-recorded",
       "requires": [],
       "repo": "hoanganh8389/open-kiot",
-      "commit": "1807e1d73c5f029bf145563e4efe89649f62580c",
+      "commit": "4691deeb2ce51b89754c9ac7c9d09c7f6d7c9266",
       "path": "docs/silk/retail.line-money.silk.md",
       "relations": {
         "requires": [],
         "extends": [
           "hoanganh8389/open-ketoan:sales.pos-line-money"
         ],
-        "related": [],
+        "related": [
+          "retail.tax-rate-by-date"
+        ],
         "supersedes": [],
         "derived_from": [],
         "composed_of": []
@@ -787,7 +794,8 @@
           "retail.counter-item",
           "retail.e-invoice",
           "retail.sale-receipt",
-          "retail.sell-on-credit"
+          "retail.sell-on-credit",
+          "retail.tax-rate-by-date"
         ],
         "superseded_by": [],
         "derived_by": [],
@@ -2034,6 +2042,52 @@
           "retail.stock-issue",
           "retail.stock-lot",
           "retail.stock-transfer"
+        ],
+        "superseded_by": [],
+        "derived_by": [],
+        "composed_into": []
+      }
+    },
+    {
+      "id": "retail.tax-rate-by-date",
+      "title": "Mức thuế của mặt hàng theo ngày bán",
+      "intent": "Mặt hàng giữ loại thuế, mức thuế tra theo ngày bán của cửa hàng; đổi mức theo quy định không phải sửa từng mặt hàng và không đổi đơn đã bán.",
+      "keywords": [
+        "mức thuế",
+        "thuế suất",
+        "ngày hiệu lực",
+        "giảm thuế 8%",
+        "thuế 10%",
+        "loại thuế",
+        "ngày bán",
+        "tax rate",
+        "VAT",
+        "effective date"
+      ],
+      "version": "0.1.0",
+      "spec": "decided",
+      "implementation": "partial",
+      "verification": "none",
+      "acceptance": "not-recorded",
+      "requires": [],
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "4691deeb2ce51b89754c9ac7c9d09c7f6d7c9266",
+      "path": "docs/silk/retail.tax-rate-by-date.silk.md",
+      "relations": {
+        "requires": [],
+        "extends": [],
+        "related": [
+          "retail.line-money"
+        ],
+        "supersedes": [],
+        "derived_from": [],
+        "composed_of": []
+      },
+      "inbound": {
+        "required_by": [],
+        "extended_by": [],
+        "related_by": [
+          "retail.line-money"
         ],
         "superseded_by": [],
         "derived_by": [],
