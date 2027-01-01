@@ -63,6 +63,11 @@ export async function chanTat(tx: Tx, t: string, cn: string): Promise<void> {
   if (r.rows[0]?.bat === false) throw new AppError('FORBIDDEN', 'Sổ quỹ của chi nhánh đang tắt. Số liệu cũ còn nguyên, bật lại là xem tiếp', 403, { code: 'FUND_OFF', chi_nhanh: cn });
 }
 
+// [2027-01-01 07:10 PM Johnny Chu - Chu Hoàng Anh] PT-NO — cho khoang cửa hàng qua cổng
+export async function fundOff(tx: Tx, t: string): Promise<ReadonlySet<string>> {
+  return new Set((await sql<{ cn: string }>`SELECT chi_nhanh AS cn FROM kiot_quy_so WHERE tenant_id = ${t}::bigint AND NOT bat`.execute(tx)).rows.map((r) => r.cn));
+}
+
 export interface Khoan { entry_ref: string; entry_code: string; entry_type: string; direction: string; amount: string; entry_date: string; note: string; created_by: string; created_at: string }
 /** Khoản ghi tay còn hiệu lực, cũ → mới. */
 export async function loadKhoan(tx: Tx, t: string, cn: string): Promise<Khoan[]> {

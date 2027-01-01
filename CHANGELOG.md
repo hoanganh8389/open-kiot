@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Hoá đơn điện tử
+- 2027-01-01 — <!-- [2027-01-01 07:14 PM Johnny Chu - Chu Hoàng Anh] PT-NO --> **Ba khoang cửa hàng, hoá đơn, mã phiếu thôi đọc thẳng bảng của khoang khác**: công tắc sổ quỹ, số phiếu thu chi lớn nhất và dòng đã sang bill Z nay hỏi qua khoang làm chủ dữ liệu. Cách chạy không đổi.
 - 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z --> **Hoá đơn lỗi có dòng đã sang bill Z thì không gửi lại bản cũ.** Trước đây bấm Gửi lại (hoặc việc ngầm đang chờ) vẫn phát hành cả dòng đó. Nay nút Gửi lại ẩn, máy chủ từ chối kèm lý do; bấm Gửi thuế để lập lại từ các dòng còn phải khai. Lần gửi trước chưa rõ kết quả thì vẫn tra nhà cung cấp trước.
 - 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-DON-DAY-DU --> Thêm ca kiểm trên màn hình: một đơn đủ khách, khuyến mãi, quà, điểm, voucher, ghi chú và mã chi nhánh của quầy trên chứng từ Kế toán; khuyến mãi theo lô cận hạn.
 

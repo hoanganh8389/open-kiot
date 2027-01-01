@@ -4,6 +4,7 @@
 import { sql } from 'kysely';
 import { eachSite } from '@bizcity/platform/core/events';
 import { currentRequest, withRequestContext } from '@bizcity/platform/core/request-context';
+import { anyMovedToZ } from '../ban-hang/bill-z.js';
 import type { Tx } from '../ban-hang/nap.js';
 import { queueBill } from '../bao-zalo/gui.js';
 import { bookClosed } from '../khoa-so/chan.js';
@@ -30,15 +31,18 @@ const closedStop = (tenantId: string, c: Claimed, state: 'issue_error' | 'cqt_er
 });
 // [2027-01-01 12:17 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z
 /** Dòng của bản sắp gửi đã sang bill Z sau lúc lập: dừng để người lập gửi lại từ các dòng còn phải khai. Hoá đơn điều chỉnh đi theo phiếu trả nên không xét. */
-const movedToZ = async (tx: Tx, c: Claimed): Promise<boolean> => !c.adjusts && (await sql`SELECT 1 FROM kiot_einvoice e JOIN kiot_sale_chuyen_z z ON z.tenant_id = e.tenant_id AND z.sale_id = e.sale_id
-  WHERE e.id = ${c.id}::bigint AND z.line_key = ANY(${c.lines.map((l) => l.line_key)}::text[]) LIMIT 1`.execute(tx)).rows.length > 0;
+async function movedToZ(tx: Tx, tenantId: string, c: Claimed): Promise<boolean> {
+  if (c.adjusts) return false;
+  const sale = (await sql<{ id: string }>`SELECT sale_id::text AS id FROM kiot_einvoice WHERE tenant_id = ${tenantId}::bigint AND id = ${c.id}::bigint`.execute(tx)).rows[0];
+  return sale !== undefined && anyMovedToZ(tx, tenantId, sale.id, c.lines.map((l) => l.line_key));
+}
 /** Lúc sắp phát hành mà cửa hàng đã giao việc cho Kế toán, tắt hoá đơn, hoặc quầy không còn ghi sổ ở Kiot thì dừng: hai nơi không cùng phát hành một đơn. */
 const stopReason = (tenantId: string, c: Claimed): Promise<Result | null> => inTx(async (tx) => {
   const issuer = await issuerOf(tx, tenantId);
   if (issuer === 'accounting') return { kind: 'stopped', state: c.adjusts ? 'issue_error' : 'accounting', message: 'Cửa hàng đã giao Kế toán phát hành hoá đơn' };
   if (issuer !== 'kiot') return { kind: 'stopped', state: 'issue_error', message: 'Cửa hàng đã tắt phát hành hoá đơn' };
   if (!(await mayPost(tx, tenantId, { quayId: c.quay_id }))) return { kind: 'stopped', state: 'issue_error', message: 'Quầy không ghi sổ ở Kiot lúc này' };
-  if (await movedToZ(tx, c)) return { kind: 'stopped', state: 'issue_error', ...STALE_Z };
+  if (await movedToZ(tx, tenantId, c)) return { kind: 'stopped', state: 'issue_error', ...STALE_Z };
   return null;
 });
 

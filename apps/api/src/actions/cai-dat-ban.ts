@@ -6,8 +6,9 @@ import { z } from 'zod';
 import { defineAction, type ActionContext } from '@bizcity/platform/core/actions';
 import { Errors } from '@bizcity/platform/core/errors';
 import { setSetting } from '@bizcity/platform/core/settings';
+import { MONEY_SECTION_KEY } from '../cua-hang/cai-dat.js';
 import { mayManual } from '../cua-hang/nguoi-giam-tay.js';
-import { ASK_METHODS, CUSTOMER_EDIT_KEY, GIFT_TAX_BLOCK_KEY, MANUAL_PROMO_ALL_KEY, METHOD_ASK_KEY, MONEY_SECTION_KEY, ONLINE_ORDERS_KEY, REQUIRE_SHIFT_KEY, SELL_ON_CREDIT_KEY, SHIP_COLLECT_KEY, methodAsks, switchOn } from '../ban-hang/cai-dat.js';
+import { ASK_METHODS, CUSTOMER_EDIT_KEY, GIFT_TAX_BLOCK_KEY, MANUAL_PROMO_ALL_KEY, METHOD_ASK_KEY, ONLINE_ORDERS_KEY, REQUIRE_SHIFT_KEY, SELL_ON_CREDIT_KEY, SHIP_COLLECT_KEY, methodAsks, switchOn } from '../ban-hang/cai-dat.js';
 
 type Db = Parameters<typeof switchOn>[0];
 const PATH = '/api/v1/kiot/cai-dat/ban-hang';

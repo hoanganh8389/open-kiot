@@ -7,6 +7,7 @@ import { defineAction, type ActionContext } from '@bizcity/platform/core/actions
 import { Errors } from '@bizcity/platform/core/errors';
 import { cashCode, cashSeqOf, CODE_START, returnCode, returnSeqOf, saleCode, saleSeqMax, saleSeqOf, shopCode, type CashKind, type CodeStyle } from '@open-kiot/retail-kernel';
 import type { Tx } from '../ban-hang/nap.js';
+import { highestCashOf } from './cong.js';
 
 const PATH = '/api/v1/kiot/cai-dat/ma-phieu', BRANCH = z.string().regex(/^[A-Z0-9_.-]{0,20}$/), STYLE = z.enum(['kiot', 'bt', 'htsoft']);
 const row = z.object({ branch: z.string(), style: STYLE, shop_code: z.string(),
@@ -43,14 +44,6 @@ async function highest(tx: Tx, t: string, shop: string, style: CodeStyle): Promi
   return { sale: s ? saleSeqOf(s, shop, style) : 0, ret: r ? returnSeqOf(r, shop, style) : 0 };
 }
 
-/** Số chạy lớn nhất của mã thu hoặc mã chi đã có trong sổ. Chữ xếp theo A…Y nên dài nhất, rồi chữ lớn nhất, rồi số lớn nhất. */
-async function highestCash(tx: Tx, t: string, shop: string, kind: CashKind): Promise<number> {
-  const all = kind === 'receipt' ? sql`SELECT receipt_no AS no FROM kiot_sale_payment WHERE tenant_id = ${t}::bigint UNION ALL SELECT receipt_no FROM kiot_debt_receipt WHERE tenant_id = ${t}::bigint` : sql`SELECT payment_no AS no FROM kiot_return WHERE tenant_id = ${t}::bigint`;
-  const r = (await sql<{ no: string }>`SELECT no FROM (${all}) x WHERE no ~ ${`^${shop}${kind === 'receipt' ? 'T' : 'C'}[0-9]+[A-Z][0-9]+$`}
-    ORDER BY length(no) DESC, regexp_replace(substr(no, ${shop.length + 2}::int), '[0-9]', '', 'g') COLLATE "C" DESC, regexp_replace(substr(no, ${shop.length + 2}::int), '[A-Z]', '', 'g') COLLATE "C" DESC LIMIT 1`.execute(tx)).rows[0];
-  return r ? cashSeqOf(r.no, shop, kind) : 0;
-}
-
 const START = z.number().int().min(0).max(63_000_000);
 const CASH = z.string().trim().toUpperCase().regex(/^[A-Z0-9]{8,24}$/);
 export const docCodeSetAction = defineAction({
@@ -76,7 +69,7 @@ export const docCodeSetAction = defineAction({
       if ((i.last_sale ?? 0) >= saleSeqMax(i.style)) throw Errors.validation('Số phiếu bán vượt dãy mã', { code: 'START_TOO_HIGH', max: saleSeqMax(i.style) - 1 });
       await sql`UPDATE kiot_ma_phieu SET style = ${i.style}, ${bt} = coalesce(${i.last_sale ?? null}::int, greatest(${bt}, ${top.sale}::int)), ${rt} = coalesce(${i.last_return ?? null}::int, greatest(${rt}, ${top.ret}::int)) WHERE tenant_id = ${t}::bigint AND chi_nhanh = ${i.branch}`.execute(tx);
       for (const [kind, code, name] of [['receipt', i.last_receipt, 'Mã phiếu thu'], ['payment', i.last_payment, 'Mã phiếu chi']] as const) {
-        const seen = await highestCash(tx, t, shop, kind), got = code === undefined ? null : cashSeqOf(code, shop, kind), col = sql.ref(`${kind}_seq`);
+        const seen = await highestCashOf(tx, t, shop, kind), got = code === undefined ? null : cashSeqOf(code, shop, kind), col = sql.ref(`${kind}_seq`);
         if (got === 0) throw Errors.validation(`${name} ${code} không đúng dạng của cửa hàng ${shop}, ví dụ ${cashCode(shop, kind, 1)}`, { code: 'CASH_CODE_FORMAT', shop_code: shop });
         if (got !== null && got < seen) throw Errors.validation(`${name} phải từ ${cashCode(shop, kind, seen)} trở lên: sổ đã có mã này`, { code: 'START_TOO_LOW', min: cashCode(shop, kind, seen), got: code });
         await sql`UPDATE kiot_ma_phieu SET ${col} = coalesce(${got}::bigint, greatest(${col}, ${seen}::bigint)) WHERE tenant_id = ${t}::bigint AND chi_nhanh = ${i.branch}`.execute(tx);

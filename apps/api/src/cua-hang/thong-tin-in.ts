@@ -6,9 +6,11 @@ import { sql } from 'kysely';
 import { defineAction, type ActionContext } from '@bizcity/platform/core/actions';
 import { Errors } from '@bizcity/platform/core/errors';
 import type { Tx } from '../ban-hang/nap.js';
-import { MONEY_SECTION_KEY, OFFLINE_SALE_KEY, ONLINE_ORDERS_KEY, switchOn } from '../ban-hang/cai-dat.js';
+import { OFFLINE_SALE_KEY, ONLINE_ORDERS_KEY, switchOn } from '../ban-hang/cai-dat.js';
 import { onlineLeft } from '../don-online/doc.js';
 import { issuerOf } from '../hoa-don/xem-truoc.js';
+import { MONEY_SECTION_KEY } from './cai-dat.js';
+import { fundOffOf } from './cong.js';
 
 const PATH = '/api/v1/kiot/cai-dat/cua-hang', SHOP = '*';
 /** Bỏ thẻ, ký tự điều khiển và khoảng trắng thừa như hệ cũ (sanitize_text_field). */
@@ -33,7 +35,7 @@ export async function shopInfo(ctx: ActionContext): Promise<z.infer<typeof out>>
   const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id;
   const { rows } = await sql<Info & { branch: string; theme: string; accent: string }>`SELECT chi_nhanh AS branch, name, phone, address, hours, website, logo, theme, accent FROM kiot_thong_tin_in WHERE tenant_id = ${t}::bigint`.execute(tx);
   const { rows: counters } = await sql<{ code: string; branch: string }>`SELECT code, chi_nhanh AS branch FROM kiot_quay WHERE tenant_id = ${t}::bigint AND archived_at IS NULL ORDER BY code`.execute(tx);
-  const off = new Set((await sql<{ cn: string }>`SELECT chi_nhanh AS cn FROM kiot_quy_so WHERE tenant_id = ${t}::bigint AND NOT bat`.execute(tx)).rows.map((r) => r.cn)); // L1-MENU-QUY
+  const off = await fundOffOf(tx, t); // L1-MENU-QUY
   const seen = counters.filter((c) => !ctx.branchScope || ctx.branchScope.includes(c.branch)), by = new Map(rows.map((r) => [r.branch, r]));
   const pick = (b: string): Info => { const r = by.get(b); return r ? { name: r.name, phone: r.phone, address: r.address, hours: r.hours, website: r.website, logo: r.logo } : EMPTY; };
   return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '', fund: !off.has(branch) })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), money_section: await switchOn(tx, t, MONEY_SECTION_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
