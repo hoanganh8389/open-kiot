@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-CA-MAT-MANG",
+  "ref": "POS-UIA-323",
+  "target_branch": "main",
+  "base_sha": "95db5e3463336f0755d5897490520fc503021423",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "mở lại trang khi mất mạng bán tiếp dưới tên người đăng nhập gần nhất",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T06:38:23.999Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "mở lại trang khi mất mạng bán tiếp dưới tên người đăng nhập gần nhất",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T06:38:23.999Z"
+    },
+    {
+      "op": "library.search",
+      "query": "mở lại trang khi mất mạng bán tiếp dưới tên người đăng nhập gần nhất",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T06:38:23.999Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.offline-counter"
+    ]
+  }
+}
