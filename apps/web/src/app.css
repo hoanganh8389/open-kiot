@@ -3,15 +3,21 @@ body { margin: 0; background: var(--background); color: var(--foreground); font:
 .kiot-app { min-height: 100vh; display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: 52px 1fr auto; }
 .kiot-top { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-5); background: var(--card); border-bottom: 1px solid var(--border); }
 .kiot-sub { color: var(--muted-foreground); font-size: var(--fs-sm); }
-.kiot-nav { padding: var(--space-3) var(--space-2); display: grid; align-content: start; gap: var(--space-1); }
-.kiot-nav a { display: flex; align-items: center; min-height: var(--control); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--foreground); text-decoration: none; }
+/* [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN — thanh bên nền trắng, viền nhẹ, mục đang mở có vạch màu chính (chủ dự án yêu cầu, theo Open Kế toán) */
+.kiot-nav { padding: var(--space-3) var(--space-2); display: grid; align-content: start; gap: 2px; background: var(--card); border-right: 1px solid var(--border); }
+.kiot-nav > div { display: grid; gap: 2px; margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--border); }
+.kiot-nav a { display: flex; align-items: center; min-height: var(--control); padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--foreground); font-weight: 500; text-decoration: none; }
 .kiot-nav a:hover { background: var(--accent); }
-.kiot-nav a[aria-current='page'] { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.kiot-nav a[aria-current='page'] { background: var(--primary-soft); color: var(--primary); font-weight: 700; box-shadow: inset 3px 0 0 var(--primary); }
 .kiot-main { padding: var(--space-5) var(--space-7); min-width: 0; }
-.kiot-app > footer { grid-column: 1 / -1; }
+.kiot-nav { grid-row: 2 / -1; }
+.kiot-app > footer { grid-column: 2; }
 @media (max-width: 640px) {
   .kiot-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px auto 1fr auto; }
-  .kiot-nav { display: flex; overflow-x: auto; }
+  .kiot-app > footer { grid-column: 1; }
+  .kiot-nav { grid-row: auto; display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .kiot-nav a { white-space: nowrap; }
+  .kiot-nav > div { display: flex; margin: 0; padding: 0; border: 0; }
   .kiot-main { padding: var(--space-4); }
 }
 /* [2026-12-27 03:38 PM Johnny Chu - Chu Hoàng Anh] P4-3 — form nối Open Kế toán */

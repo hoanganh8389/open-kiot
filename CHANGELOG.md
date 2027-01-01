@@ -8,6 +8,8 @@
 - 2027-01-01 — <!-- [2027-01-01 10:38 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY --> **Nâng module `kiot` lên 0.1.22** vì thêm ba lệnh kiểu bày; migration 0313 thêm bảng `kiot_kieu_bay`.
 
 ### Đổi giao diện quầy
+- 2027-01-01 — <!-- [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN --> Thanh bên trang Quản trị có nền trắng, viền nhẹ; mục đang mở có vạch màu.
+- 2027-01-01 — <!-- [2027-01-01 10:11 AM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG --> **Mọi màn quầy có dòng "Open Backend phiên bản …" ở cuối trang.** Trước đó chỉ trang quản trị có. Số lấy từ máy chủ.
 - 2027-01-01 — <!-- [2027-01-01 04:58 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-CON-TRO --> Menu đầu trang không còn tự đóng khi màn vừa mở đặt con trỏ vào ô của nó (gặp ở màn Ca bán).
 - 2027-01-01 — <!-- [2027-01-01 01:19 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-2 --> **Màn quầy theo mẫu đã duyệt.** Đầu trang còn hai hàng: năm nhóm Tổng quan, Kho, Quỹ - Ngân hàng, Báo cáo, Thiết lập ở hàng trên, dải tab ở hàng dưới; mục quản trị nằm trong nhóm Thiết lập, vẫn lọc theo quyền. Đổi ngôn ngữ, mật khẩu và đăng xuất nằm trong thẻ nhân viên. Hộp lập phiếu có tổng tiền ở chân hộp, điện thoại thì đầy màn. Phông Manrope để sẵn trong bộ cài, dùng được khi mất mạng. Cửa hàng có vài trăm quầy vẫn bấm được menu khi chưa chọn quầy.
 
