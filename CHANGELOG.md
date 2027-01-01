@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Hoá đơn điện tử
+- 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z --> **Hoá đơn lỗi có dòng đã sang bill Z thì không gửi lại bản cũ.** Trước đây bấm Gửi lại (hoặc việc ngầm đang chờ) vẫn phát hành cả dòng đó. Nay nút Gửi lại ẩn, máy chủ từ chối kèm lý do; bấm Gửi thuế để lập lại từ các dòng còn phải khai. Lần gửi trước chưa rõ kết quả thì vẫn tra nhà cung cấp trước.
+- 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-DON-DAY-DU --> Thêm ca kiểm trên màn hình: một đơn đủ khách, khuyến mãi, quà, điểm, voucher, ghi chú và mã chi nhánh của quầy trên chứng từ Kế toán; khuyến mãi theo lô cận hạn.
+
 ### Đổi giao diện quầy
 - 2027-01-01 — <!-- [2027-01-01 04:58 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-CON-TRO --> Menu đầu trang không còn tự đóng khi màn vừa mở đặt con trỏ vào ô của nó (gặp ở màn Ca bán).
 - 2027-01-01 — <!-- [2027-01-01 01:19 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-2 --> **Màn quầy theo mẫu đã duyệt.** Đầu trang còn hai hàng: năm nhóm Tổng quan, Kho, Quỹ - Ngân hàng, Báo cáo, Thiết lập ở hàng trên, dải tab ở hàng dưới; mục quản trị nằm trong nhóm Thiết lập, vẫn lọc theo quyền. Đổi ngôn ngữ, mật khẩu và đăng xuất nằm trong thẻ nhân viên. Hộp lập phiếu có tổng tiền ở chân hộp, điện thoại thì đầy màn. Phông Manrope để sẵn trong bộ cài, dùng được khi mất mạng. Cửa hàng có vài trăm quầy vẫn bấm được menu khi chưa chọn quầy.
