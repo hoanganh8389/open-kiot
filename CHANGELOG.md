@@ -8,6 +8,8 @@
 
 ### Đổi giao diện quầy
 - 2027-01-01 — <!-- [2027-01-01 10:32 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-QUY --> **Đầu trang hiện logo và tên cửa hàng của chi nhánh; nhóm Quỹ - Ngân hàng ẩn được.** Chi nhánh tắt sổ quỹ thì menu mất mục Quản lý quỹ; Thiết lập có công tắc "Menu Quỹ - Ngân hàng" để bỏ cả nhóm. Mặc định vẫn hiện đủ như trước.
+
+- 2027-01-01 — <!-- [2027-01-01 05:04 PM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG-2 --> Trên điện thoại, trang dài (như Báo cáo khi có nhiều chi nhánh) vẫn thấy dòng "Open Backend phiên bản …" mà không phải cuộn; dòng này không che khối thanh toán.
 - 2027-01-01 — <!-- [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN --> Thanh bên trang Quản trị có nền trắng, viền nhẹ; mục đang mở có vạch màu.
 - 2027-01-01 — <!-- [2027-01-01 10:11 AM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG --> **Mọi màn quầy có dòng "Open Backend phiên bản …" ở cuối trang.** Trước đó chỉ trang quản trị có. Số lấy từ máy chủ.
 - 2027-01-01 — <!-- [2027-01-01 04:58 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-CON-TRO --> Menu đầu trang không còn tự đóng khi màn vừa mở đặt con trỏ vào ô của nó (gặp ở màn Ca bán).
