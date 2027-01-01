@@ -4,7 +4,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { query, salesOf } from './csdl';
 import { HANG, client, receipt, scan, search } from './mau';
-import { DAI_SO, congTac, dai, donMatMang, donMoi, sanSang, soPhieu, thuDu } from './mat-mang-mau';
+import { DAI_SO, GOI, congTac, dai, donMatMang, donMoi, sanSang, soPhieu, thuDu } from './mat-mang-mau';
 
 test.beforeAll(async ({ request }) => { await congTac(request, true); });
 let tat: () => Promise<unknown> = async () => undefined;
@@ -38,7 +38,9 @@ test('đơn đang chờ máy chủ: nhiều lỗi liên tiếp thì máy bật d
   await expect(page.getByRole('dialog').getByRole('button', { name: 'Xác nhận (Enter)' })).toBeEnabled();
   await page.keyboard.press('Enter');
   await expect.poll(() => gui).toBe(1);
+  const goi = page.waitForResponse((r) => GOI.test(r.url()) && r.ok());
   await page.reload(); // thu ngân tải lại trang: đơn còn nguyên, chờ người bấm
+  await goi; // trả lời về muộn sẽ tính là máy chủ còn sống
   await expect(cho(page)).toContainText('Chưa rõ đơn đã tạo hay chưa');
   await expect(cho(page)).toContainText('Bấm Gửi lại');
   await expect(dai(page)).toHaveCount(0);

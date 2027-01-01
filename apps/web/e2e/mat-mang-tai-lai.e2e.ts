@@ -71,7 +71,8 @@ test('cửa hàng tắt công tắc hoặc thu ngân đăng xuất thì máy b�
   try { await page.reload(); await expect.poll(() => banLuu(page)).toBeNull(); } finally { await congTac(request, true); }
   await page.reload();
   await moLai(page);
-  await page.getByRole('button', { name: 'Đăng xuất' }).first().click();
+  await page.getByRole('button', { name: 'Nhân viên phụ trách' }).click();
+  await page.getByRole('button', { name: 'Đăng xuất' }).click();
   await expect(page.locator('input[type="password"]')).toBeVisible();
   expect(await banLuu(page)).toBeNull();
   await dut(page);
