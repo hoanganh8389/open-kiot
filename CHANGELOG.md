@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Cách bày màn bán
+- 2027-01-01 — <!-- [2027-01-01 10:38 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY --> **Màn bán cho màn chạm.** Điện thoại và máy tính bảng (hẹp hơn 1024px) bán theo bốn bước Chọn hàng, Giỏ hàng, Khách hàng, Thanh toán, nút to; đơn ghi ra như ở quầy. Thiết lập có công tắc tắt, và công tắc dùng cả trên máy tính (mặc định tắt); địa chỉ `#/ban-hang?man-cham=xem` để xem thử, `bat` / `tat` thì hỏi lại trước khi đổi cho cả cửa hàng.
+- 2027-01-01 — <!-- [2027-01-01 10:38 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY --> **Hỏi một lần kiểu bày màn bán** (Đơn giản / Nhiều thông tin) khi cửa hàng bật câu hỏi ở Thiết lập; lưu ai trả lời, không hỏi lại. Mặc định không hỏi.
+- 2027-01-01 — <!-- [2027-01-01 10:38 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY --> **Nâng module `kiot` lên 0.1.22** vì thêm ba lệnh kiểu bày; migration 0313 thêm bảng `kiot_kieu_bay`.
+
 ### Đổi giao diện quầy
 - 2027-01-01 — <!-- [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN --> Thanh bên trang Quản trị có nền trắng, viền nhẹ; mục đang mở có vạch màu.
 - 2027-01-01 — <!-- [2027-01-01 10:11 AM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG --> **Mọi màn quầy có dòng "Open Backend phiên bản …" ở cuối trang.** Trước đó chỉ trang quản trị có. Số lấy từ máy chủ.

@@ -13,7 +13,7 @@ async function moiMan(p: Page): Promise<string[]> {
   return [...new Set(['#/ban-hang', '#/don-online', '#/hoan-hang/yeu-cau', '#/duyet-mat-mang/ca', '#/thiet-lap/giao-dien', '#/thiet-lap/nhat-ky', ...menu])];
 }
 const tran = (p: Page) => p.evaluate(() => {
-  const than = [...document.querySelectorAll<HTMLElement>('.ks-orders, .ks-body, .ks-top')].filter((x) => x.offsetHeight > 0);
+  const than = [...document.querySelectorAll<HTMLElement>('.ks-orders, .ks-body, .ks-touch, .ks-top')].filter((x) => x.offsetHeight > 0);
   return { trang: document.documentElement.scrollWidth - innerWidth, than: Math.max(...than.map((x) => x.scrollWidth - x.clientWidth)) };
 });
 
@@ -26,7 +26,7 @@ for (const [rong, cao] of Object.entries(CO)) {
     expect(man.length).toBeGreaterThan(30);
     for (const dia of man) await test.step(dia, async () => {
       await page.goto(`/${dia}`);
-      await expect(page.locator('.ks-orders, .ks-body').filter({ visible: true }).first()).toBeVisible();
+      await expect(page.locator('.ks-orders, .ks-body, .ks-touch').filter({ visible: true }).first()).toBeVisible();
       await expect(page.getByText(/^Đang tải/).filter({ visible: true })).toHaveCount(0);
       const t = await tran(page);
       expect.soft(t, dia).toEqual({ trang: 0, than: 0 });

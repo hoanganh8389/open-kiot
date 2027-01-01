@@ -7,6 +7,7 @@ import { shopInfo, useShopInfo } from '../../controller/print/shop-info';
 import { useLoaded } from '../../controller/useLoaded';
 import { shopInfoApi } from '../../model/print/shop';
 import { cashierError } from '../../model/sale/errors';
+import { touchHash } from '../../model/sale/layout';
 import { offlineSwitchApi, saleSwitchApi, type SaleSwitch, type SwitchApi } from '../../model/settings/sale-switch';
 import type { SectionProps } from './SettingsPage';
 import './switch.css';
@@ -31,6 +32,17 @@ export function OnlineSection(p: SectionProps) {
 export function OfflineSaleSection(p: SectionProps) {
   const { call } = p, api = useMemo(() => offlineSwitchApi(call), [call]);
   return <SwitchSection {...p} field="offline_sale" own={api} done={() => { void shopInfoApi(call).get().then(shopInfo.set, () => { /* nuot-loi: công tắc đã lưu, máy này nhận khi tải lại */ }); }} word={{ title: 'mm_title', intro: 'mm_intro', off: 'mm_off', on: 'mm_on', saved: 'mm_saved' }} />;
+}
+// [2027-01-01 10:35 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — hai công tắc màn chạm; lưu xong máy này đổi ngay
+export function TouchSection(p: SectionProps) {
+  const put = (k: 'touch_sale' | 'touch_on_pc') => (on: boolean) => { const now = shopInfo.now(); if (now) shopInfo.set({ ...now, [k]: on }); };
+  return (
+    <>
+      <SwitchSection {...p} field="touch_sale" done={put('touch_sale')} word={{ title: 'mc_title', intro: 'mc_intro', off: 'mc_off', on: 'mc_on', saved: 'gt_saved' }} />
+      <SwitchSection {...p} field="touch_on_pc" done={put('touch_on_pc')} word={{ title: 'mc_pc_title', intro: 'mc_pc_intro', off: 'mc_pc_off', on: 'mc_pc_on', saved: 'gt_saved' }} />
+      <p><a href={touchHash('xem')}>{p.t('mc_try')}</a></p>
+    </>
+  );
 }
 interface Words { title: string; intro: string; off: string; on: string; saved: string }
 

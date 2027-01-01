@@ -20,9 +20,10 @@ import { DecimalQtySection } from './DecimalQtySection';
 import { DocCodeSection } from './DocCodeSection';
 import { EinvoiceSection } from './EinvoiceSection';
 import { ZaloBillSection } from '../zalo/ZaloBillSection';
+import { LayoutSection } from './LayoutSection';
 import { ManualStaffSection } from './ManualStaffSection';
 import { MinTotalSection } from './MinTotalSection';
-import { GiftTaxSection, OfflineSaleSection, OnlineSection, ShipSection } from './SaleSwitchSection';
+import { GiftTaxSection, OfflineSaleSection, OnlineSection, ShipSection, TouchSection } from './SaleSwitchSection';
 import { VoucherSection } from '../voucher/VoucherSection';
 import { PaperSection } from '../voucher/PaperSection';
 import { LoyaltySection } from '../loyalty/LoyaltySection';
@@ -66,6 +67,8 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
   ['ton-hoa-don', 'tz_title', InvoicedStockSection],
   ['lech-ton', 'ld_title', StockDiffSection, true], // người đứng quầy phải tự giải trình được để bán tiếp
   ['giao-dien', 'th_title', ThemeSection, true], // ai bán hàng cũng chọn được, như OpenPOS
+  ['man-cham', 'mc_title', TouchSection],
+  ['kieu-bay', 'lo_title', LayoutSection],
   ['nhat-ky', 'ac_title', ActivitySection, true], // ai đứng quầy cũng xem được số của chi nhánh mình
 ];
 
