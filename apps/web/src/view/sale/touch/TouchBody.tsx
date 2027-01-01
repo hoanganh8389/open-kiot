@@ -2,7 +2,7 @@
 // @bizcity-layer web
 // [2027-01-01 10:37 AM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — máy tự đưa con trỏ về ô tìm (chọn khách, đóng hộp) thì không đổi bước, chỉ F2 mới đổi; mã quét không vào giỏ được thì về bước Chọn hàng để thấy câu báo.
 // [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L4-MAN-CHAM — VIEW màn bán cho màn chạm: bốn bước Chọn hàng, Giỏ hàng, Khách hàng, Thanh toán; máy tính thì giỏ bên trái, lưới hàng bên phải. Chỉ xếp lại các khối của màn bán, không có luồng bán thứ hai. PORT open-pos@104b3075:templates/front/partials/mobile-v2/{vo-man,man-ban-hang,man-ban-hang-pc}.php.
-import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FocusEvent, type ReactNode } from 'react';
 import type { ShellT } from '@bizcity/web-shell/i18n-core';
 import { Btn } from '@bizcity/web-shell/ui-kit';
 import type { Sale } from '../../../controller/sale/useSale';
@@ -21,15 +21,13 @@ export function TouchBody({ wide, call, quay, s, bad, parts, t, f }: Props) {
   // hoá đơn khác (đổi tab, hoặc vừa bán xong): về đúng chỗ của hoá đơn đó
   useEffect(() => { setStep(tab.lines.length ? 'cart' : 'items'); }, [tab.id]); // eslint-disable-line react-hooks/exhaustive-deps -- chỉ theo lúc đổi hoá đơn
   const priced = quote.status === 'ok' ? quote.quote : quote.status === 'loading' ? quote.last : undefined, n = sumQty(tab.lines.map((l) => l.qty));
-  const f2 = useRef(false), { note, failed, items } = s.search, told = Boolean(note || failed || items || s.notAdded);
-  useEffect(() => { const on = (e: KeyboardEvent) => { f2.current = e.key === 'F2'; }; addEventListener('keydown', on, true); return () => removeEventListener('keydown', on, true); }, []);
+  const { note, failed, items } = s.search, told = Boolean(note || failed || items || s.notAdded);
+  useEffect(() => { /* F2 lúc con trỏ đã ở ô tìm thì không có sự kiện focus, nên nghe thẳng phím */ const on = (e: KeyboardEvent) => { if (e.key === 'F2' && !document.querySelector('[role="dialog"]')) setStep('items'); }; addEventListener('keydown', on, true); return () => removeEventListener('keydown', on, true); }, []);
   useEffect(() => { if (told) setStep('items'); }, [told]);
   /** Phím tắt và nút "bổ sung thông tin khách" đưa con trỏ vào khối đang khuất: chuyển tới bước đó. */
   const follow = ({ target: x }: FocusEvent<HTMLElement>) => {
     const to = x.closest('.ks-toolbar') ? (x.closest('.ks-search') ? 'items' : 'pay') : (x.closest('section[data-step]') as HTMLElement | null)?.dataset.step as Step | undefined;
-    if (to === 'items' && !f2.current) return;
-    f2.current = false;
-    if (to && to !== step && !(wide && to === 'items')) setStep(to);
+    if (to && to !== step && to !== 'items') setStep(to);
   };
   const part = (id: Step, body: ReactNode) => <section data-step={id} data-on={step === id || undefined} aria-label={t(`mc_${id}`)}>{body}</section>;
   return (
