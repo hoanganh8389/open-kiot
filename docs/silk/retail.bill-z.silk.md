@@ -4,11 +4,11 @@ id: retail.bill-z
 title: Bill Z: hàng tặng không lên hoá đơn thuế
 intent: Hàng tặng 0đ bằng mã không gửi thuế in thành phiếu riêng đi kèm đơn, để hoá đơn thuế chỉ có hàng khách mua và tồn thuế không lệch.
 keywords: [bill Z, hàng tặng, quà không gửi thuế, hoá đơn thuế, tồn thuế]
-version: 0.5.1
+version: 0.5.2
 language: vi
 repo: hoanganh8389/open-kiot
 commit: 6325a35d595a5ffe32fd91662168d2e0a5ce2b44
-updated: 2026-12-28
+updated: 2027-01-01
 origin: retrospective
 spec: proposed
 implementation: partial
@@ -46,6 +46,10 @@ Hàng tặng 0đ bằng mã không gửi thuế in thành phiếu riêng đi kè
 | R10 | Quà 0đ của chương trình gắn với một mặt hàng dưới 24 tháng thì bỏ cờ gửi thuế ngay lúc chốt nên sang bill Z; tiền, tồn, công nợ không đổi. Quà cả đơn, quà tay, quà đổi điểm ở lại bill chính. Mã quà còn gửi thuế thì vẫn báo hoặc chặn như R05 | `apps/api/src/ban-hang/bill-z.ts#splitYoungGifts` · `apps/api/src/hoa-don/duoi-24.ts#ageOf` |
 | R11 | Trả hàng của bill Z không lập hoá đơn điều chỉnh, vì dòng đó chưa từng lên hoá đơn; trả cùng hàng chính thì hoá đơn điều chỉnh chỉ có hàng chính | `apps/api/src/hoa-don/dieu-chinh.ts#loadAdjustment` |
 
+## Việc mở
+
+- R08, dòng có thu tiền mà không lên hoá đơn: chủ dự án đồng ý hướng **vẫn tách thuế theo loại hàng** (01/01/2027), **chờ kế toán trưởng ký**. Ký xong thì sửa cùng lúc ở Kế toán. Tới lúc đó mã vẫn theo R08.
+
 ## Khác biệt đã biết
 
 <!-- [2026-12-27 01:57 PM Johnny Chu - Chu Hoàng Anh] L2-Z -->
@@ -64,6 +68,7 @@ Hàng tặng 0đ bằng mã không gửi thuế in thành phiếu riêng đi kè
 
 ## Lịch sử
 
+- 2027-01-01: 0.5.2, thêm Việc mở cho R08. Luật không đổi. <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — chờ kế toán trưởng -->
 - 2026-12-28: 0.5.1, thêm ca cho R01: mã đuôi Z còn gửi thuế thì ở bill chính (POS-RULE-135). Luật không đổi.
 - 2026-12-28: 0.5.0, thêm R11 — hồi cứu từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586 (POS-RULE-126); luật đã chạy từ P5-HDDT-DC, lần này thêm ca kiểm; không tính là bằng chứng native (UIU-05b).
 - 2026-12-27: 0.4.0, thêm R10 — hồi cứu từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586 (`functions/class-tgs-pos-order-handler.php:49-96,148-213`); dùng chung luật xét tuổi với `retail.e-invoice`; không tính là bằng chứng native (UIU-05b).

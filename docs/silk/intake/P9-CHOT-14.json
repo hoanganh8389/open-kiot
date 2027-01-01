@@ -1,0 +1,41 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "P9-CHOT-14",
+  "ref": "V2-C-4,C2,V2-D-3,V2-D-4,GIA-Q4,GIA-Q5",
+  "target_branch": "main",
+  "base_sha": "5b535c3a0afb9c765617b9c9e8d7d2b04574f41d",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "bán khi mất mạng có hạn theo lần kiểm quyền cuối; quyền Kế toán cấp là mức trần; đổi chủ quản trị cần hai bên xác nhận; điểm chỉ dùng trong cùng sổ",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:40:26.927Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "bán khi mất mạng có hạn theo lần kiểm quyền cuối; quyền Kế toán cấp là mức trần; đổi chủ quản trị cần hai bên xác nhận; điểm chỉ dùng trong cùng sổ",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:40:26.927Z"
+    },
+    {
+      "op": "library.search",
+      "query": "bán khi mất mạng có hạn theo lần kiểm quyền cuối; quyền Kế toán cấp là mức trần; đổi chủ quản trị cần hai bên xác nhận; điểm chỉ dùng trong cùng sổ",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:40:26.927Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "identity.erp-authority-axis",
+      "retail.offline-sale",
+      "retail.point-redemption"
+    ]
+  }
+}

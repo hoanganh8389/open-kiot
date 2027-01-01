@@ -21,7 +21,7 @@ Nguyên tắc: mỗi phase chia thành PR nhỏ, mỗi PR có lệnh test và b�
 | P6 | Đơn từ Open-Cake | Chưa (chặn: ORDER-FLOW còn nháp, nơi nhận là đường WP) | — |
 | P7 | Cấp phát / nhiều shop / vận hành | Chưa (chặn: Open-Setup chưa có API cho app TS) | — |
 | P8 | Chuyển đổi / bóng / thí điểm | Chưa | — |
-| **P9** | [Quản trị cửa hàng và chuỗi](P9-QUAN-TRI-CUA-HANG/README.md) (nguồn open-pos-backend) | **Đã duyệt quyết định nền (nhóm B) 01/01/2027, chờ C7**; chưa viết mã. Gồm phần nhiều cửa hàng của P7 và chuyển đổi của P8 | [bảng điểm](../nghiem-thu/BACKEND-PARITY.md): 0 năng lực đã chạy |
+| **P9** | [Quản trị cửa hàng và chuỗi](P9-QUAN-TRI-CUA-HANG/README.md) (nguồn open-pos-backend) | **Đã duyệt nhóm B, mở C7 cho đợt nền 01/01/2027** <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-C7 -->; đang làm đợt nền. Gồm phần nhiều cửa hàng của P7 và chuyển đổi của P8 | [bảng điểm](../nghiem-thu/BACKEND-PARITY.md): 0 năng lực đã chạy |
 
 ## Định hướng đã chốt (2026-12-01)
 

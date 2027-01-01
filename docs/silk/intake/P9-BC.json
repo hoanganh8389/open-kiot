@@ -1,0 +1,49 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "P9-BC",
+  "ref": "P9-BC (BC-1, BC-2), trang 61",
+  "target_branch": "main",
+  "base_sha": "9ce317ab92949eaa878f28253de7246ecc7fde54",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "bằng chứng giả không được tính là đã chạy",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:23:26.061Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "bằng chứng giả không được tính là đã chạy",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:23:26.061Z"
+    },
+    {
+      "op": "library.search",
+      "query": "bằng chứng giả không được tính là đã chạy",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:23:26.061Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": [
+      "trust.capability-evidence"
+    ]
+  },
+  "asset_decisions": [
+    {
+      "id": "trust.capability-evidence",
+      "decision": "CREATE"
+    },
+    {
+      "id": "hoanganh8389/open-silk:trust.evidence-integrity",
+      "decision": "REUSE"
+    }
+  ]
+}

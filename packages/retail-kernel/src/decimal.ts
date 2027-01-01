@@ -3,8 +3,9 @@
 // [2026-12-01 11:05 PM Johnny Chu - Chu Hoàng Anh] P2-1 — số thập phân dạng chuỗi ↔ bigint theo thang, không qua JS number (ràng buộc 8, ADR-0011).
 //   Chuỗi vào phải là số thập phân thuần (không mũ, không hex, không khoảng trắng giữa); quá số lẻ của thang ⇒ lỗi, không làm tròn ngầm.
 
-/** Thang dùng chung: tiền 2 số lẻ (xu), số lượng 4 số lẻ, tỉ lệ ĐVT 6 số lẻ, thuế suất 2 số lẻ (% × 100). */
-export const SCALE = { money: 2, qty: 4, ratio: 6, rate: 2 } as const;
+// [2027-01-01 05:02 PM Johnny Chu - Chu Hoàng Anh] P9-GIA — thêm thang của đơn giá: gồm thuế 4 số lẻ (kiot_gia.gia), trước thuế 6 số lẻ
+/** Thang dùng chung: tiền 2 số lẻ (xu), số lượng 4 số lẻ, tỉ lệ ĐVT 6 số lẻ, thuế suất 2 số lẻ (% × 100), đơn giá gồm thuế 4, đơn giá trước thuế 6. */
+export const SCALE = { money: 2, qty: 4, ratio: 6, rate: 2, unitPrice: 4, netPrice: 6 } as const;
 
 const DECIMAL_RE = /^-?\d+(\.\d+)?$/;
 

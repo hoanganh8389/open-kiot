@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineModule, type ModuleManifestLike } from '@bizcity/module-sdk';
 import { KIOT_PERMISSIONS } from './authz.js'; // đứng TRƯỚC module nghiệp vụ: tự đăng ký quyền khi nạp
-import { Gia, HangBan, ManGia, ManHangBan, ManMaVachLo, ManNhomChienLuoc, ManVoucherGiay, MaVachLo, NhomChienLuoc, VoucherGiay } from '@open-kiot/module-ban-hang'; // loại chứng từ kiot.sale + quyền theo loại (P2-5); màn thuế / giá (P2-6)
+import { Gia, HangBan, ManGia, ManHangBan, ManMaVachLo, ManNhomChienLuoc, ManVoucherGiay, MaVachLo, NhomChienLuoc, priceSetAction, VoucherGiay } from '@open-kiot/module-ban-hang'; // loại chứng từ kiot.sale + quyền theo loại (P2-5); màn thuế / giá (P2-6)
 import { ManQuay, ManQuayNguoi, ManTaiKhoanThu, ManVung, KhoQua, ManKhoQua, Quay, QuayNguoi, TaiKhoanThu, Vung } from '@open-kiot/module-quay';
 // [2026-12-15 02:21 PM Johnny Chu - Chu Hoàng Anh] P2-6 — validator máy chủ của màn thuế / giá
 import { registerGiftKhoValidator } from './kho-qua/kiem.js';
@@ -139,6 +139,7 @@ export const KiotModule = {
     actions: [ // mỗi nhóm một dòng: nhiều nhánh cùng thêm action mà không đụng nhau
       systemInfoAction, // nền
       saleQuoteAction, saleConfirmAction, saleSearchItemsAction, saleItemsNowAction, saleListAction, saleGetAction, counterMineAction, saleRuleGetAction, saleRuleSetAction, saleCancelAction, qrConfirmAction, qrReceivedAction, qrRenewAction, // bán hàng
+      priceSetAction, // giá bán, nói rõ trước thuế hay đã gồm thuế
       stockCountAction, stockPolicyGetAction, stockPolicySetAction, // tồn kho
       cutoverGetAction, cutoverSetAction, lienThongGetAction, lienThongSetAction, lienThongCapQuyenAction, lienThongQuyenCuaAction, // chuyển đổi, liên thông
       promoListAction, promoSaveAction, promoArchiveAction, // khuyến mại

@@ -1,0 +1,18 @@
+{
+  "schema_version": "bizcity_silk_evolve@1",
+  "task_id": "P9-GIA-1A",
+  "id": "retail.line-money",
+  "tool": "silk.evolve",
+  "base_sha": "37a0958505098d70c57b0d5d6373307d9b4d68c7",
+  "before_version": "0.2.1",
+  "after_version": "0.3.0",
+  "rules_added": [
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10"
+  ],
+  "origin": "native",
+  "digest": "sha256:cf08eb32f7812a77989fe1817657a77a113c92c2e897b5d6cda162f5eb6374c3"
+}

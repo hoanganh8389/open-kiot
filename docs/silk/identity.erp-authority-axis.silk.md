@@ -4,13 +4,13 @@ id: identity.erp-authority-axis
 title: Kiot cài một mình hoặc nối Open Kế toán theo trục quản trị
 intent: Cài một mình thì app tự quản người dùng và vai; khi một trục giao cho Open Kế toán thì quyền chỉ đến qua lệnh cấp quyền có phiên bản, ghi tay ở app bị chặn, khi không chắc thì không cấp quyền.
 keywords: [lien-thong, erp, authority, sso, grant, configure-once]
-version: 0.1.0
+version: 0.2.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 8101baa52b9d2d32f09a76ae6673aa259a971535
-updated: 2026-12-27
+commit: eab6e3f3d1cd76b0b77caa0fde53df714bf75432
+updated: 2027-01-01
 origin: native
-spec: proposed
+spec: mixed
 implementation: partial
 verification: none
 acceptance: not-recorded
@@ -35,6 +35,17 @@ Cài một mình thì app tự quản người dùng và vai; khi một trục g
 | R03 | Lệnh cấp quyền áp theo phiên bản của từng sub: mới hơn thì áp, cũ hơn bỏ, trùng nội dung là duplicate, cùng phiên bản khác nội dung là VERSION_CONFLICT | `apps/api/src/lien-thong/quyen.ts#decideGrant` · `apps/api/src/actions/lien-thong.ts#lienThongCapQuyenAction` |
 | R04 | Quyền suy từ vai do app định nghĩa; vai lạ bị từ chối; khoá thì không quyền nào, tắt tài khoản và thu hồi phiên ngay | `apps/api/src/lien-thong/quyen.ts#permsOfGrant` · `apps/api/src/actions/lien-thong.ts#lienThongCapQuyenAction` |
 | R05 | Người chưa từng được cấp hoặc bị khoá thì trần quyền phiên là rỗng (đóng khi không chắc) | `apps/api/src/actions/lien-thong.ts#erpSessionPerms` |
+| R06 | **Đã duyệt 01/01/2027, nghiệm thu TC-15 chưa đạt.** Trục vai đã giao cho Kế toán thì quyền Kế toán cấp là mức trần: vai riêng ở Kiot không cho thêm quyền vượt mức đó | `docs/phases/P9-QUAN-TRI-CUA-HANG/21-DINH-DANH-VA-THAM-QUYEN.md` (TC-15) |
+| R07 | **Đã duyệt 01/01/2027, chưa có mã.** Đổi nơi quản một trục cần người làm xác nhận lại mật khẩu và bên kia đồng ý | `docs/phases/P9-QUAN-TRI-CUA-HANG/21-DINH-DANH-VA-THAM-QUYEN.md` |
+| R08 | **Đã duyệt 01/01/2027, chưa có mã.** Mã người từ bên ngoài luôn kèm nơi cấp; hai nơi cấp cùng một số vẫn là hai người | `docs/phases/P9-QUAN-TRI-CUA-HANG/21-DINH-DANH-VA-THAM-QUYEN.md` |
+
+## Việc mở
+
+- Chưa đạt R06 thì chưa giao trục vai của cửa hàng thật cho Kế toán (điều kiện ở trang 00 của P9). R08 phải xong trước khi nối WordPress thứ hai.
+
+## Lịch sử
+
+- 2027-01-01: 0.2.0 (EVOLVE, biên nhận `P9-CHOT-14`): thêm R06, R07, R08 theo quyết định của chủ dự án. Chưa đổi mã. <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — ba luật mới -->
 
 ## Nguồn
 

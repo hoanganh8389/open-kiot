@@ -1,0 +1,9 @@
+{
+  "schema_version": "bizcity_silk_scaffold@1",
+  "task_id": "P9-GIA-1B",
+  "id": "retail.tax-rate-by-date",
+  "tool": "silk.new",
+  "base_sha": "37a0958505098d70c57b0d5d6373307d9b4d68c7",
+  "rules": 7,
+  "digest": "sha256:e66605b60ce1bf4fa270924eaa740af0cfc723cc8676a8a36d2cf12b80fcecf0"
+}

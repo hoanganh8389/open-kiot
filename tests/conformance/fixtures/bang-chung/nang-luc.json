@@ -1,0 +1,20 @@
+{
+  "id": "QTCH-L1-901",
+  "lane": "L1",
+  "group": "Ca mẫu",
+  "name": "Năng lực mẫu của bộ ca thử phá",
+  "behavior": "Dữ liệu tổng hợp, không phải năng lực thật.",
+  "surface": ["QT-MAN:mau"],
+  "files": ["mau.php"],
+  "source": ["mau.php:1"],
+  "disposition": "PORT",
+  "reason": "ca mẫu",
+  "depends": [],
+  "tests": { "source": [], "target": "apps/api/test/ca-mau.test.ts" },
+  "scenarios": [
+    { "id": "QTCH-L1-901#cua-hang-khac-bi-chan", "file": "apps/api/test/ca-mau.test.ts", "name": "thu ngân cửa hàng A không mở được cửa hàng B",
+      "gate_ids": ["X04"], "module": "open-kiot.kiot", "host": "H1", "scope": { "tenant": "shop-a", "target": "shop-b", "role": "thu-ngan" }, "peer": "none" }
+  ],
+  "status": "DA_CHAY",
+  "blocker": null
+}

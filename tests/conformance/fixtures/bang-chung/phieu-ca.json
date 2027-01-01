@@ -1,0 +1,17 @@
+{
+  "schema": "kiot_scenario_result@1",
+  "scenario_id": "QTCH-L1-901#cua-hang-khac-bi-chan",
+  "gate_ids": ["X04"],
+  "steps_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "module": { "id": "open-kiot.kiot", "version": "0.0.1", "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222" },
+  "contracts": [{ "id": "hop-dong-mau", "version": "1.0.0", "sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333" }],
+  "host": { "class": "H1", "installation": "sha256:4444444444444444444444444444444444444444444444444444444444444444", "db_isolated": true, "migration": "0001" },
+  "peer": { "kind": "none" },
+  "scope": { "tenant": "shop-a", "target": "shop-b", "role": "thu-ngan" },
+  "fixture_sha256": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "test": { "file": "apps/api/test/ca-mau.test.ts", "name": "thu ngân cửa hàng A không mở được cửa hàng B" },
+  "steps": [
+    { "id": "1", "negative": false, "expect": "200", "actual": "200", "refused": false, "ok": true },
+    { "id": "2", "negative": true, "expect": "403", "actual": "403", "refused": true, "ok": true }
+  ]
+}

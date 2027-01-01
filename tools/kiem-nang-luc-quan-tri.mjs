@@ -4,8 +4,10 @@
 //   node tools/kiem-nang-luc-quan-tri.mjs            kiểm + in tổng hợp, thoát 1 khi còn lỗi
 //   node tools/kiem-nang-luc-quan-tri.mjs --write    kiểm, không còn lỗi thì ghi backend-parity-summary.json và BACKEND-PARITY.md
 //   node tools/kiem-nang-luc-quan-tri.mjs --lane L1  chỉ xét mục của một lane
+// [2027-01-01 05:06 PM Johnny Chu - Chu Hoàng Anh] P9-BC — "đã chạy" do bang-chung.mjs kết luận từ lượt chạy thật, không theo chữ gõ ở status hay số phần tử của evidence.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { taoNguCanh, xetBangChung } from './bang-chung.mjs';
 
 const DIR = 'docs/phases/P9-QUAN-TRI-CUA-HANG/kiem-ke';
 const OUT = 'docs/nghiem-thu';
@@ -52,6 +54,15 @@ for (const c of caps) {
 }
 for (const c of caps) for (const d of c.depends ?? []) if (/^QTCH-/.test(d) && !ids.has(d) && !only) errors.push(`${c._file} ${c.id}: depends tới mã không có ${d}`);
 
+// Ô trống của mục chưa ai nhận là đã chạy thì không in; mọi trường hợp khác nêu lý do.
+const nguCanh = taoNguCanh();
+const ketLuan = new Map(caps.map((c) => [c, xetBangChung(c, nguCanh)]));
+const chuaTinh = [];
+for (const [c, k] of ketLuan) {
+  if (k.ketQua === 'PASS' || (k.lyDo === 'EVIDENCE_EMPTY' && !/^DA_/.test(c.status) && !c.evidence?.length)) continue;
+  (k.loi ? errors : chuaTinh).push(`${c._file} ${c.id}: bằng chứng ${k.ketQua} ${k.lyDo} — ${k.chu}`);
+}
+
 const inScope = (id) => !only || laneOf.surface[id] === only;
 const missingSurface = surface.filter((s) => inScope(s.id) && !coveredBy.has(s.id)).map((s) => s.id);
 const missingFiles = [...fileSet].filter((f) => (!only || laneOf.files[f] === only) && !filesBy.has(f));
@@ -64,7 +75,7 @@ const tally = (list, key) => Object.fromEntries([...new Set(list.map((c) => c[ke
 const dropped = (c) => c.disposition === 'PROPOSE_NOT_APPLICABLE' && Boolean(c.owner_approved);
 const applicable = shown.filter((c) => !dropped(c));
 const toBuild = shown.filter((c) => !['PROPOSE_NOT_APPLICABLE', 'SOURCE_BLOCKED'].includes(c.disposition));
-const ran = (c) => ['DA_CHAY', 'DA_NGHIEM_THU'].includes(c.status) && Boolean(c.evidence?.length);
+const ran = (c) => ketLuan.get(c).ketQua === 'PASS';
 const fnMapped = functions.filter((f) => filesBy.has(f.source[0].replace(/:\d+$/, ''))).length;
 const summary = {
   schema: 'kiot_backend_parity_summary@1',
@@ -77,6 +88,7 @@ const summary = {
 };
 console.log(JSON.stringify(summary, null, 2));
 for (const e of errors.slice(0, 60)) console.error(`LỖI ${e}`);
+for (const e of chuaTinh.slice(0, 60)) console.error(`CHƯA TÍNH ${e}`);
 for (const s of missingSurface.slice(0, 80)) console.error(`CHƯA PHỦ ${s}`);
 for (const f of missingFiles.slice(0, 60)) console.error(`CHƯA PHỦ TỆP ${f}`);
 const bad = errors.length + missingSurface.length + missingFiles.length;

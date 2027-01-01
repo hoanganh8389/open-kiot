@@ -1,0 +1,52 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "P9-GIA-1B",
+  "ref": "docs/adr/ADR-0013-gia-goc-truoc-thue.md",
+  "target_branch": "main",
+  "base_sha": "33781aa8f83258d2e8004f7eb0fd70449a8f254e",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "mức thuế theo ngày bán",
+      "status": "OK",
+      "ids": [
+        "retail.sales-report",
+        "retail.unsent-invoice-reminder",
+        "retail.sale-receipt",
+        "retail.line-money",
+        "retail.sale-group-notice"
+      ],
+      "result_digest": "sha256:872e7978acc86ac2f30b75ded4fd452da12a5fb9c884fcc94956ee6b72b0ac4f",
+      "at": "2027-01-01T10:17:25.651Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "mức thuế theo ngày bán",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T10:17:25.651Z"
+    },
+    {
+      "op": "library.search",
+      "query": "mức thuế theo ngày bán",
+      "status": "ALSO_IN_LIBRARY",
+      "ids": [
+        "hoanganh8389/open-ketoan:pricing.fixed-selling-price",
+        "hoanganh8389/open-ketoan:sales.pos-line-money"
+      ],
+      "result_digest": "sha256:5c1d37f932fba61881ae7d2111268c429a81715ceaa0992f0f0a4a5c44e01f12",
+      "at": "2027-01-01T10:17:25.651Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": []
+  },
+  "asset_decisions": [
+    {
+      "id": "retail.tax-rate-by-date",
+      "decision": "CREATE"
+    }
+  ]
+}

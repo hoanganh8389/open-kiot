@@ -112,6 +112,15 @@ importers:
       '@bizcity/platform':
         specifier: https://github.com/hoanganh8389/open-backend/releases/download/v0.9.18/bizcity-platform-0.9.18.tgz
         version: https://github.com/hoanganh8389/open-backend/releases/download/v0.9.18/bizcity-platform-0.9.18.tgz(@fastify/swagger@9.9.5)(fastify@5.12.8)(kysely@0.28.20)(openapi-types@12.1.3)(pg@8.13.1)(zod@4.6.7)
+      '@open-kiot/retail-kernel':
+        specifier: workspace:*
+        version: link:../../packages/retail-kernel
+      kysely:
+        specifier: 0.28.20
+        version: 0.28.20
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
   modules/quay:
     dependencies:

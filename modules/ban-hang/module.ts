@@ -10,6 +10,7 @@ import { defineEntity, field } from '@bizcity/platform/entity/entity';
 import { defineScreen } from '@bizcity/platform/entity/screen';
 
 export { ManNhomChienLuoc, NhomChienLuoc } from './nhom-chien-luoc.js';
+export { itemUnits, priceSetAction } from './ghi-gia.js'; // P9-GIA
 
 export const SALE_DOC_TYPE = 'kiot.sale';
 

@@ -23,17 +23,26 @@
 - 2027-01-01 — <!-- [2027-01-01 03:28 AM Johnny Chu - Chu Hoàng Anh] CA-F7 --> **Mở ca xong bấm F7 là ra hộp Thanh toán.** Trước đây màn bán phải hỏi lại máy chủ mới biết ca đã mở; mạng chậm thì hộp Mở ca bật lại.
 
 ### Sửa nâng cấp
+- 2027-01-01 — <!-- [2027-01-01 06:42 PM Johnny Chu - Chu Hoàng Anh] P9-GIA --> **Nâng module `kiot` lên 0.1.22.** Thêm lệnh `kiot.price.set` (`POST /api/v1/kiot/bang-gia`): đặt giá phải nói rõ trước thuế hay đã gồm thuế. Bảng giá lưu thêm giá trước thuế (migration 0321). **Chưa đổi số tiền bán:** quầy vẫn tính theo giá gồm thuế, và mặt hàng khai 8% vẫn bán 8% tới bước GIA-3.
 - 2027-01-01 — <!-- [2027-01-01 01:52 AM Johnny Chu - Chu Hoàng Anh] KIOT-0.1.21 --> **Nâng module `kiot` lên 0.1.21.** Màn duyệt đơn mất mạng thêm lệnh đọc `kiot.ca.closed`; giữ 0.1.20 thì cửa hàng đã cài số đó không nâng cấp được (`MODULE_IMMUTABLE`).
 - 2026-12-31 — <!-- [2026-12-31 11:42 PM Johnny Chu - Chu Hoàng Anh] KIOT-0.1.20 --> **Nâng module `kiot` lên 0.1.20.** Mã trong `modules/` đã đổi ở lõi 0.9.18 và phần nhận đơn mất mạng mà số phiên bản giữ nguyên, nên cửa hàng đã cài 0.1.19 chạy migrate là dừng với `MODULE_IMMUTABLE`.
 
+### Quyết định
+- 2027-01-01 — <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 --> **Chủ dự án chốt 11 câu về giá, chốt ngày, điểm và quyền của P9.** Ba câu về đơn chờ QR, thuế quà tặng và hàng không lên hoá đơn còn chờ kế toán trưởng. Chỉ tài liệu và Silk, chưa đổi mã.
+
 ### Sửa bộ kiểm
 - 2027-01-01 — <!-- [2027-01-01 10:32 AM Johnny Chu - Chu Hoàng Anh] L2-SOAT-CHEO-3 --> **Thêm ca màn hình cho ba điểm của luồng thanh toán.** Hoá đơn chờ máy chủ xác nhận thì nút Thanh toán khoá kèm lý do; ngày xuất theo giờ Việt Nam quanh nửa đêm; một ô mã giảm giá thì voucher đổi điểm được xét trước, kể cả khi trùng mã với một chương trình khuyến mãi. Không đổi mã chạy ở cửa hàng.
+
+- 2027-01-01 — <!-- [2027-01-01 05:45 PM Johnny Chu - Chu Hoàng Anh] P9-BC --> **Bảng điểm quản trị cửa hàng không còn tin chữ gõ tay.** Một mục chỉ được tính khi bộ kiểm tự mở được lượt chạy và kiểm được. Chưa mục nào có điểm, vẫn 0 / 194.
+- 2027-01-01 — <!-- [2027-01-01 05:38 PM Johnny Chu - Chu Hoàng Anh] P9-DO --> **Khoá nợ phụ thuộc giữa các phần của mã.** `selfcheck` đỏ khi có bảng hoặc thao tác không chủ, ghi chéo, gọi ngược hay vòng mới; nợ cũ giữ ở mức hôm nay và chỉ được giảm. Lệnh lấy số migration chạy lại được với dải 0200–0399.
 - 2027-01-01 — <!-- [2027-01-01 04:31 AM Johnny Chu - Chu Hoàng Anh] E2E-DON-CONG-TAC --> **Ca kiểm duyệt đơn mất mạng tắt lại công tắc khi xong.** Trước đó công tắc vẫn bật cho các ca chạy sau, nên ca "bốn lần gửi đều hết giờ" chuyển sang bán mất mạng và trượt khi chạy trọn bộ. Không đổi mã chạy ở cửa hàng.
 
 ### Thêm (nối Kế toán)
 - 2026-12-31 — <!-- [2026-12-31 05:24 PM Johnny Chu - Chu Hoàng Anh] KT-NGUON --> **Đơn bán và phiếu trả gửi sang Kế toán kèm quầy, ca, thu ngân và kênh** ở `extra.retail` (hợp đồng `bizcity_retail_source@1` của open-ketoan). Bán ngoài ca gửi `shift: null`. Không gửi tên hay số điện thoại khách trong khối này. Đơn đã gửi từ trước giữ nguyên, không ghi sổ lại. Không có migration. Kế toán lưu khối này nhưng chưa có màn nào đọc.
 
 ### Tài liệu
+- 2027-01-01 — <!-- [2027-01-01 01:56 PM Johnny Chu - Chu Hoàng Anh] P9-GIA --> **Chốt cách tính voucher (ADR-0013):** voucher cửa hàng là giảm giá; voucher đổi điểm là hình thức thanh toán, thuế tính trên giá đủ. Chỉ tài liệu, cách tính ở quầy chưa đổi.
+- 2027-01-01 — <!-- [2027-01-01 01:04 PM Johnny Chu - Chu Hoàng Anh] P9-THUE --> **Ghi quyết định thuế:** hàng đang khai 8% chuyển sang 10% từ 01/01/2027. Chỉ tài liệu; mức thuế của từng mặt hàng chưa đổi. Thêm ADR-0013 (đã duyệt): giá gốc trước thuế, thuế theo ngày, khuyến mại và quà gửi đủ nguồn.
 - 2027-01-01 — <!-- [2027-01-01 12:38 PM Johnny Chu - Chu Hoàng Anh] P9-V2 --> **Nâng tài liệu P9 theo bản V2 của chủ dự án**, chưa viết mã. Thêm trang danh tính và quyền sửa, thao tác hai chiều, chứng từ và ngày cửa hàng, chia module, kế thừa lõi, bộ kiểm bằng chứng, bảng điểm module; kiểm kê 387 thao tác hiện có. 18 câu hỏi mới ở trang 70, nhóm E.
 - 2027-01-01 — <!-- [2027-01-01 11:33 AM Johnny Chu - Chu Hoàng Anh] P9-B --> **Chủ dự án duyệt tám quyết định nền của P9 (nhóm B).** Chuỗi và "một người nhiều cửa hàng" đặt ở lõi; đơn mua lập ở Kế toán; bỏ 39 năng lực nên mẫu số bảng điểm là 194. Chưa viết mã, còn chờ câu C7.
 - 2027-01-01 — <!-- [2027-01-01 11:21 AM Johnny Chu - Chu Hoàng Anh] P9-0 --> **Kế hoạch phase P9: quản trị cửa hàng và chuỗi**, chuyển từ open-pos-backend, chờ duyệt, chưa viết mã. Gồm kiểm kê nguồn bằng máy (748 mục bề mặt, 233 năng lực), tài liệu từng lane, đặc tả có hình, bảng điểm riêng và hai công cụ kiểm kê. ROADMAP cập nhật theo lõi 0.9.18 và các PR đã gộp.
