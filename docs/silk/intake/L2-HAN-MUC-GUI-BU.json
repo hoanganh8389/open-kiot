@@ -1,0 +1,45 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-HAN-MUC-GUI-BU",
+  "ref": "POS-RULE-107",
+  "target_branch": "main",
+  "base_sha": "b7b30c945d4057b180f01c33b128fb1cc5c5fd7c",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "đơn gửi bù bán đúng hạn mức đã kẹp thì không phải chờ duyệt",
+      "status": "OK",
+      "ids": [
+        "retail.checkout-attempt",
+        "retail.e-invoice",
+        "retail.return-approval",
+        "retail.awaiting-transfer",
+        "retail.qr-setup"
+      ],
+      "result_digest": "sha256:61f2a7e1d1c8c4f069a16b910ce194140048a4abd5291eec1e84e778bd56e182",
+      "at": "2027-01-01T07:19:25.811Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "đơn gửi bù bán đúng hạn mức đã kẹp thì không phải chờ duyệt",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T07:19:25.811Z"
+    },
+    {
+      "op": "library.search",
+      "query": "đơn gửi bù bán đúng hạn mức đã kẹp thì không phải chờ duyệt",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T07:19:25.811Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.offline-sale"
+    ]
+  }
+}
