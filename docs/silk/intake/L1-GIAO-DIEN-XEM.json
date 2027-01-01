@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-GIAO-DIEN-XEM",
+  "ref": "GIAO-19",
+  "target_branch": "main",
+  "base_sha": "ee2f480e9983991102fccfa8292fb071d26690d5",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "cấu hình giao diện màn bán của cửa hàng, nhắc tới khi chi nhánh đã mở xem trang chọn giao diện",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:39:17.415Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "cấu hình giao diện màn bán của cửa hàng, nhắc tới khi chi nhánh đã mở xem trang chọn giao diện",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:39:17.415Z"
+    },
+    {
+      "op": "library.search",
+      "query": "cấu hình giao diện màn bán của cửa hàng, nhắc tới khi chi nhánh đã mở xem trang chọn giao diện",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:39:17.415Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.shop-profile"
+    ]
+  }
+}
