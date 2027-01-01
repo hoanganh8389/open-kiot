@@ -6,6 +6,7 @@ import { Btn, State } from '@bizcity/web-shell/ui-kit';
 import { shopInfo, useShopInfo } from '../../controller/print/shop-info';
 import { useLoaded } from '../../controller/useLoaded';
 import { shopInfoApi } from '../../model/print/shop';
+import { FUND_HASH, TRANSFER_HASH } from '../../model/route';
 import { cashierError } from '../../model/sale/errors';
 import { offlineSwitchApi, saleSwitchApi, type SaleSwitch, type SwitchApi } from '../../model/settings/sale-switch';
 import type { SectionProps } from './SettingsPage';
@@ -32,6 +33,13 @@ export function OfflineSaleSection(p: SectionProps) {
   const { call } = p, api = useMemo(() => offlineSwitchApi(call), [call]);
   return <SwitchSection {...p} field="offline_sale" own={api} done={() => { void shopInfoApi(call).get().then(shopInfo.set, () => { /* nuot-loi: công tắc đã lưu, máy này nhận khi tải lại */ }); }} word={{ title: 'mm_title', intro: 'mm_intro', off: 'mm_off', on: 'mm_on', saved: 'mm_saved' }} />;
 }
+// [2027-01-01 10:13 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-QUY — nhóm Quỹ - Ngân hàng trên menu quầy; menu trên máy này đổi ngay. Nhóm tắt rồi thì đây là chỗ vào lại màn quỹ.
+export const MoneySection = (p: SectionProps) => (
+  <>
+    <SwitchSection {...p} field="money_section" done={(on) => { const now = shopInfo.now(); if (now) shopInfo.set({ ...now, money_section: on }); }} word={{ title: 'mq_title', intro: 'mq_intro', off: 'mq_off', on: 'mq_on', saved: 'gt_saved' }} />
+    <p><a href={FUND_HASH}>{p.t('fund')}</a> · <a href={TRANSFER_HASH}>{p.t('transfer')}</a></p>
+  </>
+);
 interface Words { title: string; intro: string; off: string; on: string; saved: string }
 
 function SwitchSection({ call, canEdit, t, f, field, own, word, done }: SectionProps & { field: SaleSwitch | 'offline_sale'; /** Action riêng của công tắc này. */ own?: SwitchApi; word: Words; done?: (on: boolean) => void }) {

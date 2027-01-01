@@ -65,8 +65,8 @@ function withAdmin(group: MenuGroup, admin: readonly AdminGroup[]): MenuGroup {
 }
 
 /** Menu của người đang đứng quầy. `admin`: null = không được vào trang quản trị. */
-export function menuFor(p: { hidden: ReadonlySet<Screen>; admin: readonly AdminGroup[] | null }): readonly MenuGroup[] {
-  return GROUPS.map((g) => (g.key === 'setup' && p.admin ? withAdmin(g, p.admin) : g))
+export function menuFor(p: { hidden: ReadonlySet<Screen>; admin: readonly AdminGroup[] | null; /** Công tắc mục tiền của cửa hàng: false = bỏ cả nhóm Quỹ - Ngân hàng, lọc theo khoá nhóm. */ money?: boolean }): readonly MenuGroup[] {
+  return GROUPS.filter((g) => g.key !== 'fund' || p.money !== false).map((g) => (g.key === 'setup' && p.admin ? withAdmin(g, p.admin) : g))
     .map((g) => ({ ...g, columns: g.columns.map((c) => ({ ...c, items: c.items.filter((x) => !x.screen || !p.hidden.has(x.screen)) })).filter((c) => c.items.length > 0) })).filter((g) => g.columns.length > 0);
 }
 
