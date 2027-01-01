@@ -69,6 +69,7 @@ Người đứng quầy mở máy là bán được ngay: đăng nhập xong ở
 | R08 | negative | `apps/web/test/menu-nhom.test.ts` | tắt mục tiền thì mất cả nhóm, các nhóm khác còn nguyên; chưa đọc được cài đặt hay chưa chọn quầy thì hiện đủ |
 | R09 | negative | `apps/web/e2e/menu-quy.e2e.ts` | đầu trang có logo và tên cửa hàng của chi nhánh; chưa khai logo hoặc ảnh hỏng thì là chữ cái đầu; quầy chi nhánh khác không đổi |
 | R07 | negative | `apps/web/e2e/menu-quy.e2e.ts` | Báo cáo và Quỹ - Ngân hàng mở ra chia cột cạnh nhau đúng mục; mở nhóm này thì nhóm kia đóng |
+| R08 | positive | `apps/api/test/thong-tin-in.test.ts` | sổ quỹ của chi nhánh tắt thì báo fund = false để menu ẩn mục; cửa hàng khác không đổi; bật lại thì báo lại true |
 
 ## Nguồn
 
