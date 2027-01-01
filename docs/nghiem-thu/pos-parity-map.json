@@ -11959,6 +11959,257 @@
       "decision": "DROP",
       "approved_by": "chủ dự án 2026-12-28",
       "reason": "lệnh chạy một lần ở Open POS"
+    },
+    "POS-UIA-105": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::cắt mạng vẫn bán được",
+        "apps/web/test/offline-order.test.ts::phiên bản còn đúng thì chỉ ghi giờ xác nhận"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-190": {
+      "tests": [
+        "apps/web/test/offline.test.ts::trùng mã đứng đầu, rồi mã bắt đầu bằng",
+        "apps/web/test/offline.test.ts::một ô mã vạch nhiều mã thì mã nào cũng quét được"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-236": {
+      "tests": [
+        "apps/web/test/offline.test.ts::bán dự phòng chặn đổi hàng, ghi nợ, ship thu hộ, đổi điểm, voucher, QR",
+        "apps/web/test/offline-engine.test.ts::đơn có phần chỉ máy chủ làm được thì chờ mạng"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-277": {
+      "tests": [
+        "apps/web/test/offline-engine.test.ts::mở lại máy bán mà còn đơn chờ",
+        "apps/web/test/offline-order.test.ts::nhận đủ các trang mới thay bản đang dùng"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-279": {
+      "tests": [
+        "apps/web/test/offline-order.test.ts::gói quá 30 phút thì tải lại cả gói"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "ADAPT",
+      "reason": "phiên bản dạng lưu thay cho dò từng ô thiếu"
+    },
+    "POS-UIA-280": {
+      "tests": [
+        "apps/web/test/offline-order.test.ts::phiên bản còn đúng thì chỉ ghi giờ xác nhận"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-307": {
+      "tests": [
+        "apps/web/test/offline.test.ts::ba lỗi liên tiếp mới tự bật",
+        "apps/web/test/offline-engine.test.ts::một lần không trả lời thì trả lời bằng gói trên máy"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-308": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::cắt mạng vẫn bán được"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-310": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::cắt mạng vẫn bán được"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-313": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::khuyến mại và làm tròn tính trên máy",
+        "apps/web/test/offline.test.ts::cửa sổ khác đang gửi thì không gửi"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-314": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::khuyến mại và làm tròn tính trên máy",
+        "apps/web/test/offline.test.ts::tự bật thì máy chủ trả lời và hết đơn chờ mới tắt"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-316": {
+      "tests": [
+        "apps/web/test/offline.test.ts::hết phiên thì dừng, giữ nguyên hàng đợi",
+        "apps/web/test/offline-engine.test.ts::hết phiên khi gửi bù thì báo đăng nhập lại"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-317": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::đơn đã ghi mà mất trả lời rồi mất mạng",
+        "apps/api/test/mat-mang-don.test.ts::đơn có mạng đã ghi: gửi bù cùng khoá trả đơn đó"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "ADAPT",
+      "reason": "Kiot tra theo khoá chống trùng và trả đúng đơn đã ghi"
+    },
+    "POS-UIA-318": {
+      "tests": [
+        "apps/web/test/offline.test.ts::gửi theo thứ tự lập, đúng khoá",
+        "apps/web/test/offline.test.ts::máy chủ từ chối hẳn một đơn"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-319": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::cắt mạng vẫn bán được",
+        "apps/web/test/offline-order.test.ts::bill, đơn gửi bù và tiền thu là một số",
+        "apps/web/test/offline-order.test.ts::chọn quà: dòng quà 0đ không gửi thuế nằm ở bill Z"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-320": {
+      "tests": [
+        "apps/web/e2e/mat-mang.e2e.ts::cắt mạng vẫn bán được",
+        "apps/web/test/offline-engine.test.ts::đơn dự phòng nằm trong hàng đợi rồi mới có biên nhận"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "ADAPT",
+      "reason": "hàng đợi trên máy; không có sổ tạm WP vì Kiot chỉ có một máy chủ"
+    },
+    "POS-UIA-322": {
+      "tests": [
+        "apps/web/test/offline.test.ts::chưa có dải thì xin 50",
+        "apps/web/test/offline-engine.test.ts::có mạng: xin gói và dải số trước"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-UIA-324": {
+      "tests": [
+        "apps/web/e2e/mat-mang-ca.e2e.ts::chốt ca khi còn đơn mất mạng",
+        "apps/web/test/offline.test.ts::đơn bị từ chối vẫn nằm trong số tiền chưa gửi khi chốt ca"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "ADAPT",
+      "reason": "vẫn chốt được khi ghi lý do; số đơn và tổng nằm ở biên bản ca"
+    },
+    "POS-UIA-437": {
+      "tests": [
+        "apps/web/test/offline-order.test.ts::chương trình lưu quá 60 phút hoặc sang ngày khác"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "ADAPT",
+      "reason": "máy tính lại khuyến mại bằng cùng bộ tính với máy chủ từ gói đã lưu"
+    },
+    "POS-UIB-079": {
+      "tests": [
+        "apps/web/e2e/mat-mang-ca.e2e.ts::chốt ca khi còn đơn mất mạng"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "ADAPT",
+      "reason": "số đơn, tổng và lý do lưu vào biên bản ca"
+    },
+    "POS-UIB-080": {
+      "tests": [
+        "apps/web/e2e/mat-mang-ca.e2e.ts::chốt ca khi còn đơn mất mạng"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-SRV-036": {
+      "tests": [
+        "apps/api/test/mat-mang-don.test.ts::khớp: ghi như đơn thường",
+        "apps/api/test/mat-mang-don.test.ts::gửi lại cùng khoá: trả đúng đơn cũ"
+      ],
+      "silk": [
+        "retail.offline-sale"
+      ],
+      "decision": "ADAPT",
+      "reason": "đơn gửi bù ghi thẳng vào sổ bán của Kiot, máy chủ tính lại để soát"
+    },
+    "POS-SRV-037": {
+      "tests": [
+        "apps/api/test/mat-mang-duyet.test.ts::danh sách: chờ duyệt đứng trước"
+      ],
+      "silk": [
+        "retail.offline-sale"
+      ],
+      "decision": "ADAPT",
+      "reason": "danh sách đơn mất mạng theo trạng thái duyệt"
+    },
+    "POS-RULE-142": {
+      "tests": [
+        "apps/web/test/offline-engine.test.ts::khoá đơn do máy bán sinh là UUID v7"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
+    },
+    "POS-RULE-148": {
+      "tests": [
+        "apps/web/test/offline.test.ts::chưa có dải thì xin 50",
+        "apps/web/test/offline.test.ts::hai cửa sổ cùng lấy thì không ai trùng số",
+        "apps/api/test/mat-mang-dai-so.test.ts::hai yêu cầu cùng lúc không nhận chung số nào"
+      ],
+      "silk": [
+        "retail.offline-counter"
+      ],
+      "decision": "PORT"
     }
   }
 }
