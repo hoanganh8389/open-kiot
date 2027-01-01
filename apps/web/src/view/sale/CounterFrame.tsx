@@ -22,6 +22,7 @@ import { GroupMenu } from '../shell/GroupMenu';
 import { MENU, type Screen } from '../../model/menu';
 import { ShopLogo } from '../shell/ShopLogo';
 import { TabStrip } from '../shell/TabStrip';
+import { VersionFooter } from '../shell/VersionFooter'; // L1-CHAN-TRANG
 import { TABLE_CSS } from '../shell/table-css';
 import { CounterBell } from '../CounterBell'; // P5-NHAC
 import './sale.css';
@@ -54,6 +55,7 @@ export function CounterFrame({ c, here, lockCounter, shift, call, onSignedOut, t
       </header>
       <TabStrip t={t} labelOf={(key) => t(MENU.find(([, href]) => tabKey(href) === key)?.[2] ?? key)} />
       <Gate c={c} anyCounter={anyCounter} t={t} f={f}>{children}</Gate>
+      <VersionFooter call={call} />
       {overlay}
     </div>
   );
