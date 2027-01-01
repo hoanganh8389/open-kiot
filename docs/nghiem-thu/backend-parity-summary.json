@@ -31,11 +31,11 @@
     }
   },
   "parity": {
-    "applicable": 233,
+    "applicable": 194,
     "to_build": 174,
     "run_verified": 0,
     "source_blocked": 20,
-    "exclusions_waiting_owner": 39
+    "exclusions_waiting_owner": 0
   },
   "errors": 0,
   "unmapped": {

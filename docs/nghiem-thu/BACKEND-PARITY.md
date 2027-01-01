@@ -8,11 +8,11 @@ Nguồn `hoanganh8389/open-pos-backend@1a5050ff`. Bảng này **không** cộng 
 |---|---|
 | Bề mặt nguồn đã gán năng lực | 748 / 748 (100.0%) |
 | Hàm nguồn đã gán, tính theo tệp | 2205 / 2205 (100.0%) |
-| Năng lực tính vào mẫu số | 233 |
+| Năng lực tính vào mẫu số | 194 |
 | Trong đó đã xếp việc phải làm | 174 |
-| Năng lực đã chạy có bằng chứng | **0 / 233 (0.0%)** |
+| Năng lực đã chạy có bằng chứng | **0 / 194 (0.0%)** |
 | Thiếu mã nguồn để đối chiếu (vẫn tính vào mẫu số) | 20 |
-| Đề xuất bỏ, chờ chủ dự án duyệt (vẫn tính vào mẫu số) | 39 |
+| Đề xuất bỏ, chờ chủ dự án duyệt (vẫn tính vào mẫu số) | 0 |
 
 "Đã gán" nghĩa là đã có dòng năng lực và cách xử lý, chưa phải đã chuyển. `REUSE_EXISTING` cũng chỉ được tính điểm khi có lượt chạy đối chiếu với nguồn này.
 

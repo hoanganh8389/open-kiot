@@ -1,7 +1,7 @@
 # 10 · Hiện trạng và kiểm kê nguồn
 <!-- [2027-01-01 11:15 AM Johnny Chu - Chu Hoàng Anh] P9-0 — kiểm kê open-pos-backend, cách đếm, phần thiếu nguồn; chờ duyệt, chưa viết mã -->
 
-> **Trạng thái:** tài liệu chờ chủ dự án duyệt. Mọi năng lực đang là `CHUA_LAM` theo nghĩa của bảng điểm này: chưa năng lực nào có lượt chạy đối chiếu với nguồn.
+> **Trạng thái:** nhóm B đã duyệt ngày 01/01/2027. Mọi năng lực đang là `CHUA_LAM` theo nghĩa của bảng điểm này: chưa năng lực nào có lượt chạy đối chiếu với nguồn.
 
 ## 1. Kết luận
 
@@ -65,10 +65,10 @@ Lệnh thứ hai báo lỗi khi còn một mục bề mặt hoặc một tệp c
 | `PORT` | 80 | Viết ở Kiot theo luật cũ |
 | `ADAPT_CORE` | 41 | Làm bằng khung của lõi, có chỗ cần lõi bổ sung |
 | `UPSTREAM_FIX` | 1 | Phải sửa ở lõi |
-| `PROPOSE_NOT_APPLICABLE` | 39 | Đề nghị không mang sang, **chờ chủ dự án duyệt** |
+| `PROPOSE_NOT_APPLICABLE` | 39 | Không mang sang, **chủ dự án duyệt 01/01/2027** |
 | `SOURCE_BLOCKED` | 20 | Thiếu mã nguồn |
 
-174 năng lực đã xếp việc phải làm. Mẫu số bảng điểm vẫn là đủ 233: mục đề xuất bỏ chỉ được trừ sau khi chủ dự án duyệt. Số theo nhóm: [BACKEND-PARITY](../../nghiem-thu/BACKEND-PARITY.md).
+174 năng lực đã xếp việc phải làm. Mẫu số bảng điểm là 194: 233 trừ 39 mục đã duyệt bỏ. 20 mục thiếu nguồn vẫn nằm trong mẫu số. Số theo nhóm: [BACKEND-PARITY](../../nghiem-thu/BACKEND-PARITY.md).
 
 ## 6. Phần thiếu mã nguồn
 

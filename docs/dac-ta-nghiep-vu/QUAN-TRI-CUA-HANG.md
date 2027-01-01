@@ -20,7 +20,7 @@ Viết tắt nguồn: **KI** open-kiot@ee2f480e · **OB18** open-backend@61c9c79
 
 **Cửa hàng lẻ** không thấy gì thay đổi.
 
-**Cần quyết trước khi làm:** chỗ đặt tầng chuỗi (Q1), văn phòng chuỗi (Q2), trả hàng khi đình chỉ (Q3), quản vùng xem hay sửa (Q4), khuôn mã cửa hàng (Q6).
+**Đã quyết 01/01/2027:** tầng chuỗi đặt ở lõi (Q1), có văn phòng chuỗi (Q2). **Còn cần quyết:** trả hàng khi đình chỉ (Q3), quản vùng xem hay sửa (Q4), khuôn mã cửa hàng (Q6).
 
 ## 2. Hiện trạng
 
@@ -339,7 +339,7 @@ Tất cả **chưa chạy**.
 | Truy vết và Silk | 5 | Đã đặc tả | 3,5 |
 | **Tổng** | **100** | | **69** |
 
-**Điều kiện chặn:** Q1, Q2, Q3, Q4, Q6 chưa quyết. Lõi chưa có năm phần ở mục 5. Kết luận: **Chưa sẵn sàng triển khai**.
+**Điều kiện chặn:** Q3, Q4, Q6 chưa quyết. Lõi chưa có năm phần ở mục 5. Kết luận: **Chưa sẵn sàng triển khai**.
 
 ## 18. Bảng điểm Silk
 
@@ -360,8 +360,8 @@ Q1 tới Q7 ở đây là Q-L1-1 tới Q-L1-7 của tài liệu lane. Thứ tự
 
 | Mã | Câu hỏi | Repo đã có gì | Còn phải chốt | Đề xuất | Hệ quả | Ai quyết | Chặn |
 |---|---|---|---|---|---|---|---|
-| Q1 | Tầng chuỗi và "một người nhiều cửa hàng" đặt ở lõi? | mô hình nhóm đã duyệt ở Kế toán | đưa vào open-backend hay để ở Kiot | lõi | ở Kiot thì thành hệ danh tính thứ hai | chủ dự án | có |
-| Q2 | Mỗi chuỗi có một văn phòng chuỗi không bán hàng? | `ho_tenant_id` trong ADR-0022 | dùng cho Kiot không | có | không có thì cần luật tách dữ liệu mới | chủ dự án | có |
+| Q1 | Tầng chuỗi và "một người nhiều cửa hàng" đặt ở lõi? | mô hình nhóm đã duyệt ở Kế toán | đưa vào open-backend hay để ở Kiot | lõi | ở Kiot thì thành hệ danh tính thứ hai | chủ dự án | **đã quyết 01/01/2027: ở lõi** |
+| Q2 | Mỗi chuỗi có một văn phòng chuỗi không bán hàng? | `ho_tenant_id` trong ADR-0022 | dùng cho Kiot không | có | không có thì cần luật tách dữ liệu mới | chủ dự án | **đã quyết 01/01/2027: có** |
 | Q3 | Đình chỉ rồi còn nhận trả hàng không? | `NOT_FOUND` ở ADR, CAU-HOI-P0, Silk | luật | không nhận | nhận thì két còn biến động | chủ dự án | có |
 | Q4 | Quản vùng vào cửa hàng được sửa không? | chuẩn: quản vùng không mở hết sổ | mức mặc định | chỉ xem | cho sửa thì một người đổi nhiều nơi | chủ dự án | có |
 | Q5 | Ai được tạo cửa hàng? | `NOT_FOUND` | vai | chỉ quản chuỗi | rộng hơn thì khó kiểm | chủ dự án | không |
@@ -388,8 +388,8 @@ silk_handoff:
   requirements: [FR01, FR02, FR03, FR04, FR05, FR06, FR07, FR08, FR09, FR10, FR11, FR12]
   uat: [UAT01, UAT02, UAT03, UAT04, UAT05, UAT06, UAT07, UAT08, UAT09, UAT10, UAT11, UAT12, UAT13, UAT14, UAT15, UAT16, UAT17]
   confirmed: [một cửa hàng là một đơn vị, chuỗi là nhiều đơn vị, một cửa hàng nối đúng một đơn vị Kế toán, Kế toán tắt vẫn bán]
-  open_decisions: [Q1, Q2, Q3, Q4, Q5, Q6, Q7]
-  blocking: [Q1, Q2, Q3, Q4, Q6]
+  open_decisions: [Q3, Q4, Q5, Q6, Q7]
+  blocking: [Q3, Q4, Q6]
   sources: [docs/adr/ADR-0004-mo-hinh-trien-khai.md, docs/phases/CAU-HOI-P0.md, docs/phases/P9-QUAN-TRI-CUA-HANG/20-LANE1-CUA-HANG-VA-CHUOI.md, open-ketoan ADR-0022, open-ketoan ADR-0037, bizcity-platform BIZCITY-USERS-ROLES-v1, bizcity-platform NC-006]
   contributors: []
   sharing: private
