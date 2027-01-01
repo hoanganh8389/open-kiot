@@ -7,6 +7,9 @@
 | Trạng thái | **Chấp nhận** — 2026-12-01 (chủ dự án chốt theo [CAU-HOI-P0](../phases/CAU-HOI-P0.md)) |
 | Brief | A05, R07, R08, R16 |
 
+<!-- [2027-01-01 01:29 PM Johnny Chu - Chu Hoàng Anh] P9-GIA — mục 7, giá gốc lưu trước thuế -->
+> **Thay một phần ngày 01/01/2027:** mục 7, giá gốc lưu trước thuế, xem [ADR-0013](ADR-0013-gia-goc-truoc-thue.md). Mã hiện tại vẫn theo bản cũ tới khi xong GIA-3.
+
 ## Bối cảnh
 
 - Hệ cũ: `tgs_catalog_source` (local | ketoan) mỗi blog; khi `ketoan` thì khoá trường hàng / ĐVT / mã vạch / giá / thuế (403) ở mọi trạng thái kết nối; đổi chủ có điều kiện (C R-A04, R-A05, R-A05b).

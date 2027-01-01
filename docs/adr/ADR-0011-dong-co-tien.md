@@ -8,6 +8,9 @@
 | Brief | ràng buộc 8, R04, I-5 |
 | Liên quan | CONFLICTS C-06; [02 §2](../research/02-retail-business-canon.md) |
 
+<!-- [2027-01-01 01:29 PM Johnny Chu - Chu Hoàng Anh] P9-GIA — mục 2 và 4, tính từ giá trước thuế -->
+> **Thay một phần ngày 01/01/2027:** mục 2 và 4, tính từ giá trước thuế, xem [ADR-0013](ADR-0013-gia-goc-truoc-thue.md). Mã hiện tại vẫn theo bản cũ tới khi xong GIA-3.
+
 ## Bối cảnh
 
 Hệ cũ có ba cách bóc VAT (KB-TIEN-04) và tiền là float. Ketoan không tính lại thuế, chỉ kiểm tổng chính xác tới xu (E §1.5).
