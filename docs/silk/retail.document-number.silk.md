@@ -7,7 +7,7 @@ keywords: [mã phiếu, phiếu thu, phiếu chi, số phiếu, đánh số, n�
 version: 0.2.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 08a290d6728d1af44a8b81394142c5a6df36b242
+commit: b025c12d1f3addb64706b2d53d3b113e2e95b038
 updated: 2027-01-01
 origin: retrospective
 spec: proposed
@@ -93,3 +93,4 @@ Cửa hàng chuyển phần mềm mà mã phiếu vẫn chạy tiếp, nhìn mã
 | R09 | negative | `apps/api/test/ma-thu-chi.test.ts` | chi nhánh đánh số theo năm: khoản thu và phiếu trả không có mã riêng, thu nợ vẫn là TN |
 | R10 | negative | `apps/api/test/ma-thu-chi.test.ts` | nối tiếp phần mềm cũ: gõ mã phiếu thu, phiếu chi cuối cùng thì chạy tiếp; mã sai cửa hàng, mã thấp hơn sổ thì báo; mất cài đặt thì lấy lại theo sổ |
 | R10 | positive | `apps/web/e2e/thiet-lap.e2e.ts` | mã phiếu thu, phiếu chi: chủ gõ mã cuối của phần mềm cũ, khoản thu và lần trả tiền kế tiếp mang mã nối tiếp ở báo cáo thu tiền và phiếu hoàn |
+| R09 | positive | `apps/api/test/mat-mang-phieu.test.ts` | chi nhánh dùng mã theo cửa hàng: đơn gửi bù lấy mã phiếu thu lúc máy chủ ghi; gửi lại cùng đơn không tốn thêm mã |
