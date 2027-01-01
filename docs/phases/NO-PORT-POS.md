@@ -2,15 +2,15 @@
 
 <!-- [2026-12-29 08:41 PM Johnny Chu - Chu Hoàng Anh] NO-PORT-POS -->
 
-Chủ dự án tạm dừng port, 29/12/2026. Đã xong **1.183 / 1.281** chức năng, còn nợ **98**. Mỗi mục chỉ rời sổ khi [bảng điểm](../nghiem-thu/POS-PARITY.md) tính là đạt. Cách làm tiếp, thứ tự gộp và lưu ý khi cài: [TAM-DUNG-2026-12-28](TAM-DUNG-2026-12-28.md).
+Chủ dự án tạm dừng port, 29/12/2026. Tới 01/01/2027 đã xong **1.208 / 1.281** chức năng, còn nợ **73**. Mỗi mục chỉ rời sổ khi [bảng điểm](../nghiem-thu/POS-PARITY.md) tính là đạt. Cách làm tiếp, thứ tự gộp và lưu ý khi cài: [TAM-DUNG-2026-12-28](TAM-DUNG-2026-12-28.md).
 
 | Khoản nợ | Số mục | Trả được khi |
 |---|---:|---|
-| A. Bán khi mất mạng | 43 | gộp tám PR #305–#312 và hai nhánh dở, chạy đủ test và E2E |
+| A. Bán khi mất mạng | 18 | viết ca trên màn hình cho phần còn thiếu |
 | B. Chờ nhà cung cấp thật | 36 | có tài khoản thử của ngân hàng, hoá đơn điện tử, Zalo, tra mã số thuế, bot đơn online |
 | C. Chưa xong mã hoặc thiếu ca kiểm | 15 | xong các nhánh TD-1 đến TD-6 |
 | D. Thiếu ca trên màn hình | 4 | viết ca E2E |
-| **Tổng** | **98** | |
+| **Tổng** | **73** | |
 
 ## Nợ kiểm thử và vận hành
 
@@ -27,6 +27,9 @@ Chủ dự án tạm dừng port, 29/12/2026. Đã xong **1.183 / 1.281** chức
 | NK-9 | Tám lý do xuất kho (CPMAR, XTA, XTA1.2, XTA_64113, XTA_642, XDT_642, XHH03, XDC) chưa có mục đích xuất bên Kế toán | Chủ dự án chốt nhập tay bên Kế toán; Kiot chặn |
 
 ## Lỗi phải sửa trước khi gộp tám PR
+
+<!-- [2027-01-01 10:55 AM Johnny Chu - Chu Hoàng Anh] CHAM-MAT-MANG -->
+> Đã xong: tám PR #305–#312 và các lỗi bên dưới đã sửa, gộp vào main ngày 31/12/2026 và 01/01/2027. Giữ lại phần này để tra.
 
 <!-- [2026-12-29 11:06 PM Johnny Chu - Chu Hoàng Anh] KIEM-MAT-MANG -->
 
@@ -47,55 +50,32 @@ Tìm ra khi đọc mã trên bản gộp thử vào main `dce994a7`, chưa chạ
 - **Còn thiếu:** E2E bán lúc mất mạng trên trình duyệt thật; ca chứng minh tải lại trang còn giữ hàng đợi.
 - **Chờ chủ dự án quyết:** quản lý có được tự duyệt đơn mất mạng do chính mình bán không. Mã ở #311 đang cho phép.
 
-## A. Bán khi mất mạng (43)
+## A. Bán khi mất mạng: có mã, thiếu ca trên màn hình (18)
 
-Thứ tự gộp: #305 → #308 → #306 → #310 → #311 → #307 → #309 → #312. Có PR chưa có nghĩa là mục đã đạt: đối chiếu từng mục sau khi gộp.
+<!-- [2027-01-01 10:55 AM Johnny Chu - Chu Hoàng Anh] CHAM-MAT-MANG -->
 
-| Mục | Khu vực | Chức năng của OpenPOS |
-|---|---|---|
-| POS-UIA-105 | Bán hàng | Hiện dải cảnh báo mất kết nối máy chủ / đang bán theo danh mục lưu trên máy (kèm giờ đồng bộ cuối) |
-| POS-UIA-112 | Bán dự phòng | Bấm "Bán dự phòng" để chuyển đơn đang chờ sang bán dự phòng |
-| POS-UIA-113 | Khuyến mại | Hiện ghi chú khuyến mại theo kết quả lưu lúc mất mạng |
-| POS-UIA-190 | Bán hàng | Gõ SKU / barcode / tên để tìm trong danh mục trên máy (không dấu) |
-| POS-UIA-202 | Bán hàng | Khoá ô tìm khi danh mục đang tải ("Đang tải danh mục…"); hiện lỗi danh mục |
-| POS-UIA-213 | Khách hàng | Mất mạng / bán dự phòng: ghi khách theo SĐT (tên không bắt buộc), kế toán khớp khách và tích điểm khi gửi bù |
-| POS-UIA-226 | Thanh toán | Sau khi chốt: làm trống hoá đơn (id mới), bỏ số phiếu đã dùng, bù số mới, tải lại tồn / hạn mức / điểm / đơn online |
-| POS-UIA-233 | Thanh toán | Lỗi chưa rõ nhiều lần liên tiếp: tự chuyển chế độ dự phòng, gợi ý "Bán dự phòng" |
-| POS-UIA-236 | Thanh toán | Chế độ dự phòng: chặn đổi / hoàn hàng, QR, ghi nợ, ship thu hộ, voucher, đổi điểm |
-| POS-UIA-267 | Thanh toán | Ghi rõ đơn bán dự phòng / đơn trả lại từ lần gửi trước / số lần gửi lại không tạo trùng |
-| POS-UIA-277 | Danh mục | Dùng danh mục lưu trên máy ngay khi mở màn, tải lại khi bootstrap báo phiên bản mới |
-| POS-UIA-278 | Danh mục | Đang bán theo bản cũ vì không tải được: thử tải lại mỗi 60 giây |
-| POS-UIA-279 | Danh mục | Bản lưu thiếu ô Biến thể / Gửi thuế (bản cũ) thì tải lại dù cùng phiên bản |
-| POS-UIA-280 | Danh mục | Ghi giờ đồng bộ khi máy chủ xác nhận bản lưu còn đúng phiên bản |
-| POS-UIA-307 | Bán dự phòng | Tự bật chế độ dự phòng khi API kế toán lỗi chưa rõ 3 lần liên tiếp |
-| POS-UIA-308 | Bán dự phòng | Hiện dải "Đang bán chế độ dự phòng" / "Còn đơn dự phòng chưa gửi" kèm số đơn chờ gửi |
-| POS-UIA-309 | Bán dự phòng | Hiện số phiếu dự trữ còn lại (≤ 10 thì ghi "sắp hết") |
-| POS-UIA-310 | Bán dự phòng | Bấm "Gửi lại ngay" để gửi bù đơn dự phòng lên kế toán |
-| POS-UIA-311 | Bán dự phòng | Bấm "Tắt dự phòng" (khi không còn đơn chờ) |
-| POS-UIA-312 | Bán dự phòng | Bấm "Bật dự phòng" bật tay (ghi "(bật tay)") |
-| POS-UIA-313 | Bán dự phòng | Tự gửi bù hàng đợi mỗi 20 giây; báo số đơn đã gửi, còn lại, số đơn chờ quản lý duyệt kèm lý do |
-| POS-UIA-314 | Bán dự phòng | Tự thử nối lại máy chủ mỗi 15 giây và khi trình duyệt báo có mạng (dự phòng tự bật, không còn đơn chờ) |
-| POS-UIA-315 | Bán dự phòng | Tắt dự phòng thì tính lại khuyến mại bằng Core (bỏ kết quả lưu lúc mất mạng) |
-| POS-UIA-316 | Bán dự phòng | Hết phiên khi gửi bù (401): dừng và báo "tải lại trang (F5)" |
-| POS-UIA-317 | Bán dự phòng | Gửi bù gặp mã đơn đã có (ORDER_ID_REUSED / IDEMPOTENCY_MISMATCH): tra đơn, có rồi thì coi như đã gửi |
-| POS-UIA-318 | Bán dự phòng | Gửi bù dừng khi kế toán vẫn lỗi; đơn bị từ chối hẳn giữ lại để xử lý tay (đếm số lần thử) |
-| POS-UIA-319 | Bán dự phòng | Bán dự phòng: dựng đơn tạm trên máy từ đơn đã gửi (đóng băng giá, SL, giảm, quà), tách bill Z, tính tiền thối |
-| POS-UIA-320 | Bán dự phòng | Ghi đơn dự phòng vào hàng đợi trên máy (IndexedDB) và về WP (sổ tạm) |
-| POS-UIA-321 | Bán dự phòng | Báo hết số phiếu dự trữ (bill in mã tạm DP…) hoặc còn ≤ 10 số |
-| POS-UIA-322 | Bán dự phòng | Giữ sẵn dải 50 số phiếu thật trên máy, còn dưới 20 thì xin thêm (kiểm mỗi 2 phút khi có mạng + ca mở) |
-| POS-UIA-323 | Bán dự phòng | Lưu thông tin ca bán (bootstrap) xuống máy; F5 lúc mất mạng dùng bản cùng cửa hàng, cùng ngày và bật thẳng dự phòng |
-| POS-UIA-324 | Bán dự phòng | Đơn dự phòng chưa gửi: chặn chốt ca, ghép số đơn / tổng tiền vào ghi chú ca (≤ 500 ký tự) |
-| POS-UIA-434 | Khuyến mại | Tải hạn mức số lượng quà / hàng được giảm của chương trình, 3 phút một lần; mất mạng dùng số đã lưu |
-| POS-UIA-437 | Khuyến mại | Mất mạng: dùng kết quả khuyến mãi đã lưu của đúng giỏ (cùng ngày, ≤ 60 phút, chương trình còn cùng bản); không có thì bán giá thường không quà |
-| POS-UIA-438 | Khuyến mại | Tải bản chiếu chính sách bán của cửa hàng khi mở màn bán và 10 phút một lần |
-| POS-UIA-439 | Khuyến mại | Hiện câu trên giỏ khi khuyến mại không do Core tính ngay (kết quả lưu lúc HH:MM / chưa tính được) |
-| POS-UIB-079 | Ca bán | Chặn chốt khi máy còn đơn bán lúc mất mạng chưa gửi về kế toán: hiện số đơn + tổng tiền, bắt gửi bù hoặc ghi lý do |
-| POS-UIB-080 | Ca bán | Gửi bù ngay các đơn mất mạng rồi tải lại số liệu ca |
-| POS-SRV-036 | Bán hàng | Nhận đơn bán dự phòng khi API kế toán chết (ghi ngay vào sổ shop) |
-| POS-SRV-037 | Bán hàng | Liệt kê đơn dự phòng chưa được bản sao chính thức ghi đè |
-| POS-RULE-107 | Khuyến mại | Chương trình bị kẹp hạn mức mà không còn dòng nào thì coi như không áp (bỏ khỏi policyRefs); mất mạng kẹp theo số lưu gần nhất |
-| POS-RULE-142 | Đánh số | Id đơn do máy bán sinh: UUID v7 (48 bit thời gian ms + ngẫu nhiên), sắp theo thời gian |
-| POS-RULE-148 | Đánh số | Dải số phiếu giữ sẵn trên máy: còn dưới 20 thì xin cho đủ 50; dải hết hạn thì bỏ; gộp dải bỏ trùng, giữ hạn sớm hơn; hết dải mới dùng mã DP… |
+Mã của cả 43 mục đã vào main ngày 31/12/2026 và 01/01/2027. 25 mục có ca kiểm đúng việc nên đã rời sổ. 18 mục dưới đây chưa có ca chứng minh.
+
+| Mục | Khu vực | Chức năng của OpenPOS | Ca còn thiếu |
+|---|---|---|---|
+| POS-UIA-112 | Bán dự phòng | Bấm "Bán dự phòng" để chuyển đơn đang chờ sang bán dự phòng | bấm "Bán dự phòng" cho đơn đang chờ (ca hiện có chỉ bấm khi nút kịp hiện) |
+| POS-UIA-113 | Khuyến mại | Hiện ghi chú khuyến mại theo kết quả lưu lúc mất mạng | câu ghi chú khuyến mại lúc mất mạng |
+| POS-UIA-202 | Bán hàng | Khoá ô tìm khi danh mục đang tải ("Đang tải danh mục…"); hiện lỗi danh mục | khoá ô tìm lúc danh mục đang tải; Kiot tìm ở máy chủ, cần chốt cách xử lý |
+| POS-UIA-213 | Khách hàng | Mất mạng / bán dự phòng: ghi khách theo SĐT (tên không bắt buộc), kế toán khớp khách và tích điểm khi gửi bù | bán lúc mất mạng có khách theo SĐT (đã có test máy chủ) |
+| POS-UIA-226 | Thanh toán | Sau khi chốt: làm trống hoá đơn (id mới), bỏ số phiếu đã dùng, bù số mới, tải lại tồn / hạn mức / điểm / đơn online | dọn hoá đơn sau khi chốt lúc mất mạng |
+| POS-UIA-233 | Thanh toán | Lỗi chưa rõ nhiều lần liên tiếp: tự chuyển chế độ dự phòng, gợi ý "Bán dự phòng" | gợi ý "Bán dự phòng" sau nhiều lỗi |
+| POS-UIA-267 | Thanh toán | Ghi rõ đơn bán dự phòng / đơn trả lại từ lần gửi trước / số lần gửi lại không tạo trùng | câu báo trên biên nhận dự phòng |
+| POS-UIA-278 | Danh mục | Đang bán theo bản cũ vì không tải được: thử tải lại mỗi 60 giây | nhịp tải lại 60 giây khi bản lưu đã cũ |
+| POS-UIA-309 | Bán dự phòng | Hiện số phiếu dự trữ còn lại (≤ 10 thì ghi "sắp hết") | số phiếu dự trữ còn lại, "sắp hết" |
+| POS-UIA-311 | Bán dự phòng | Bấm "Tắt dự phòng" (khi không còn đơn chờ) | nút "Tắt dự phòng" |
+| POS-UIA-312 | Bán dự phòng | Bấm "Bật dự phòng" bật tay (ghi "(bật tay)") | nút "Bật dự phòng" |
+| POS-UIA-315 | Bán dự phòng | Tắt dự phòng thì tính lại khuyến mại bằng Core (bỏ kết quả lưu lúc mất mạng) | tính lại giỏ khi tắt dự phòng |
+| POS-UIA-321 | Bán dự phòng | Báo hết số phiếu dự trữ (bill in mã tạm DP…) hoặc còn ≤ 10 số | câu báo hết số, còn ≤ 10 số |
+| POS-UIA-323 | Bán dự phòng | Lưu thông tin ca bán (bootstrap) xuống máy; F5 lúc mất mạng dùng bản cùng cửa hàng, cùng ngày và bật thẳng dự phòng | F5 lúc đang mất mạng (ca hiện có tải lại khi đã có mạng) |
+| POS-UIA-434 | Khuyến mại | Tải hạn mức số lượng quà / hàng được giảm của chương trình, 3 phút một lần; mất mạng dùng số đã lưu | hạn mức đã lưu dùng lúc mất mạng |
+| POS-UIA-438 | Khuyến mại | Tải bản chiếu chính sách bán của cửa hàng khi mở màn bán và 10 phút một lần | nhịp tải lại chính sách |
+| POS-UIA-439 | Khuyến mại | Hiện câu trên giỏ khi khuyến mại không do Core tính ngay (kết quả lưu lúc HH:MM / chưa tính được) | câu trên giỏ khi khuyến mại lấy từ bản lưu |
+| POS-RULE-107 | Khuyến mại | Chương trình bị kẹp hạn mức mà không còn dòng nào thì coi như không áp (bỏ khỏi policyRefs); mất mạng kẹp theo số lưu gần nhất | kẹp hạn mức theo số đã lưu lúc mất mạng |
 
 ## B. Chờ nhà cung cấp thật (36)
 

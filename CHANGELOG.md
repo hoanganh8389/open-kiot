@@ -28,6 +28,10 @@
 - 2026-12-31 — <!-- [2026-12-31 05:24 PM Johnny Chu - Chu Hoàng Anh] KT-NGUON --> **Đơn bán và phiếu trả gửi sang Kế toán kèm quầy, ca, thu ngân và kênh** ở `extra.retail` (hợp đồng `bizcity_retail_source@1` của open-ketoan). Bán ngoài ca gửi `shift: null`. Không gửi tên hay số điện thoại khách trong khối này. Đơn đã gửi từ trước giữ nguyên, không ghi sổ lại. Không có migration. Kế toán lưu khối này nhưng chưa có màn nào đọc.
 
 ### Tài liệu
+- 2027-01-01 — <!-- [2027-01-01 12:38 PM Johnny Chu - Chu Hoàng Anh] P9-V2 --> **Nâng tài liệu P9 theo bản V2 của chủ dự án**, chưa viết mã. Thêm trang danh tính và quyền sửa, thao tác hai chiều, chứng từ và ngày cửa hàng, chia module, kế thừa lõi, bộ kiểm bằng chứng, bảng điểm module; kiểm kê 387 thao tác hiện có. 18 câu hỏi mới ở trang 70, nhóm E.
+- 2027-01-01 — <!-- [2027-01-01 11:33 AM Johnny Chu - Chu Hoàng Anh] P9-B --> **Chủ dự án duyệt tám quyết định nền của P9 (nhóm B).** Chuỗi và "một người nhiều cửa hàng" đặt ở lõi; đơn mua lập ở Kế toán; bỏ 39 năng lực nên mẫu số bảng điểm là 194. Chưa viết mã, còn chờ câu C7.
+- 2027-01-01 — <!-- [2027-01-01 11:21 AM Johnny Chu - Chu Hoàng Anh] P9-0 --> **Kế hoạch phase P9: quản trị cửa hàng và chuỗi**, chuyển từ open-pos-backend, chờ duyệt, chưa viết mã. Gồm kiểm kê nguồn bằng máy (748 mục bề mặt, 233 năng lực), tài liệu từng lane, đặc tả có hình, bảng điểm riêng và hai công cụ kiểm kê. ROADMAP cập nhật theo lõi 0.9.18 và các PR đã gộp.
+- 2027-01-01 — <!-- [2027-01-01 10:55 AM Johnny Chu - Chu Hoàng Anh] CHAM-MAT-MANG --> Bảng điểm OpenPOS lên 1.208/1.281: 25 mục bán khi mất mạng có ca chứng minh; 18 mục còn lại ghi rõ thiếu ca nào.
 - 2026-12-31 — <!-- [2026-12-31 11:59 PM Johnny Chu - Chu Hoàng Anh] README-OWNER-FIRST --> README bỏ khối liên hệ cuối trang; điện thoại và email vẫn ở thư đầu trang (chủ 2026-12-31).
 - 2026-12-31 — <!-- [2026-12-31 11:32 PM Johnny Chu - Chu Hoàng Anh] README-OWNER-FIRST --> **README viết lại cho chủ cửa hàng** (ba cách dùng, cài thử, hiện trạng thật); thêm ba hướng dẫn ở `docs/huong-dan/`; khối Silk chuyển sang `docs/silk/README.md`.
 
