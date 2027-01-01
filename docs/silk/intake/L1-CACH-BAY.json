@@ -1,0 +1,39 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L1-CACH-BAY",
+  "ref": "GIAO-19",
+  "target_branch": "main",
+  "base_sha": "ee2f480e9983991102fccfa8292fb071d26690d5",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "cách bày màn bán cho màn chạm, điện thoại và máy tính bảng; hỏi một lần cửa hàng chọn kiểu bày",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:33:31.104Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "cách bày màn bán cho màn chạm, điện thoại và máy tính bảng; hỏi một lần cửa hàng chọn kiểu bày",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:33:31.104Z"
+    },
+    {
+      "op": "library.search",
+      "query": "cách bày màn bán cho màn chạm, điện thoại và máy tính bảng; hỏi một lần cửa hàng chọn kiểu bày",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:33:31.104Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "CREATE",
+    "ids": [
+      "retail.touch-sale"
+    ]
+  }
+}
