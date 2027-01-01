@@ -7,7 +7,7 @@ keywords: [mất mạng, bán dự phòng, gửi bù, hàng đợi trên máy, d
 version: 0.6.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: f7b0c83a593a124636e140de644eeb3172d02620
+commit: c677aaf92dc3342b0708ba8e2af012362fd09aae
 updated: 2027-01-01
 origin: native
 spec: proposed
