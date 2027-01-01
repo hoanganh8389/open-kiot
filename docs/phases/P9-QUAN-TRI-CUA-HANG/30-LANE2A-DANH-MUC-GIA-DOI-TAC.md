@@ -10,7 +10,7 @@ Trạng thái: **mới là kế hoạch**. Chưa có dòng mã nào của P9 đ�
 - Việc quan trọng nhất: một màn **Hàng hoá** thấy đủ mã, tên, nhóm, đơn vị, giá, thuế, mã vạch; một form lưu một lần; một màn **Bảng giá**; một màn **Nhập từ Excel** thay cho khoảng 15 màn nhập của phần mềm cũ.
 - Khi cửa hàng nối Kế toán và Kế toán giữ danh mục, hôm nay Kiot **chưa khoá** giá và thuế, cũng **chưa kéo** hàng và giá về. Phải khoá trước, rồi mới làm các màn sửa.
 - Với chuỗi nhiều cửa hàng, chép toàn bộ hàng và giá về từng cửa hàng là quá nhiều dữ liệu. Đề xuất: mỗi cửa hàng chỉ giữ mặt hàng mình bán, còn giá chung nằm một chỗ ở cấp chuỗi. Việc này cần một quyết định kiến trúc mới (mục 6).
-- Mức thuế 8 % trong phần mềm cũ được ghi là dùng tới 31/12/2026. Ngày viết tài liệu là 01/01/2027. Cần chốt ngay (Q-L2A-3).
+- Mức thuế 8 % trong phần mềm cũ được ghi là dùng tới 31/12/2026. Ngày viết tài liệu là 01/01/2027. Chủ dự án chốt ngày 01/01/2027: hàng 8 % chuyển sang 10 % từ ngày này ([70, A1](70-CAU-HOI-CHU-DU-AN.md)).
 
 | Cách xử lý | Số năng lực |
 |---|---:|
@@ -101,7 +101,7 @@ Cột "Kiot": **Có** · **Một phần** · **Chưa**.
 
 | # | Luật | Nguồn | Kiot | Cách xử lý |
 |---|---|---|---|---|
-| L20 | Giá gồm VAT, cho trọn một đơn vị tính | `T:catalog-price.php:95`, `K:modules/ban-hang/module.ts:96` | Có | Giữ |
+| L20 | Giá gồm VAT, cho trọn một đơn vị tính | `T:catalog-price.php:95`, `K:modules/ban-hang/module.ts:96` | Có | **Đổi:** giá gốc là giá trước thuế, giá gồm thuế là số tính ra ([ADR-0013](../../adr/ADR-0013-gia-goc-truoc-thue.md)) |
 | L21 | Một cửa hàng áp đúng một bảng giá; một bảng dùng được cho nhiều cửa hàng | `TM:2026_08_13_000200_create_htsoft_price_list_tables.php:11`, `T:price-list.php:102` | Chưa | Bảng giá + dòng gán |
 | L22 | Bảng đầu tiên tự thành bảng đang áp; bảng sau thì không | `TT:shop-price-lists-wp.php:96`, `:110` | Chưa | Giữ |
 | L23 | Tên bảng bắt buộc, bỏ khoảng trắng thừa, không trùng (không phân biệt hoa thường) | `T:shop-price-lists.php:354`, `TT:shop-price-lists-wp.php:105` | Chưa | Giữ |
@@ -408,7 +408,7 @@ Số liệu lấy từ test và tài liệu nghiệm thu của nguồn, **đã t
 | G-36 | 21.000 gồm VAT 5 %; 15.000 KCT | 20.000 và 1.000; 15.000 và 0 | Tính theo `T:catalog-rules.php:161` |
 | G-37 | Hàng chưa khai thuế đưa vào đơn | Kiot không cho bán, nêu tên hàng | `K:apps/api/test/gia-thue.test.ts` |
 | G-38 | Mức 8 %, ngày 05/12/2026; ngày 23/11/2026 | Nhắc sắp hết hạn; không nhắc | `TT:catalog-standard-wp.php:64`, `:65` |
-| G-39 | Mức 8 % đặt hết hạn 31/12/2026, ngày 01/01/2027 | Báo mức đã hết hạn. Chặn bán hay không: chờ Q-L2A-3 | đề xuất |
+| G-39 | Mức 8 % đặt hết hạn 31/12/2026, ngày 01/01/2027 | Báo mức đã hết hạn, chỉ sang đổi hàng loạt 8 % → 10 %. Không chặn bán | đề xuất |
 | G-40 | Thêm mã đã có trong danh sách dưới 24 tháng | Không thêm dòng, báo đã có | `TA:global-milk-under24m.php:350` |
 | G-41 | Lô dưới 24 tháng có một mã lạ | Từ chối cả lô, nêu mã lạ | `K:apps/api/src/hoa-don/duoi-24.ts:62` |
 | G-42 | Tệp: đơn vị "hộp", giá "27.000" | Hộp, 27.000 | `TT:excel-unit-price-wp.php:52` |
@@ -485,7 +485,7 @@ Làm song song được: 01, 03, 12, 14. Năng lực 024, 045, 052 đã có, ch�
 |---|---|---|---|---|
 | Q-L2A-1 | Chuỗi nhiều cửa hàng giữ hàng và giá ở đâu? | Phương án D: bản gốc cấp chuỗi, cửa hàng chỉ nhận hàng mình bán, giá đọc chung | Cần ADR mới và lõi mở thêm. Nếu chọn chép hết: làm sớm hơn nhưng mỗi lần đổi giá ghi rất nhiều | PR 19, 20 |
 | Q-L2A-2 | Cửa hàng trong chuỗi có được đặt giá riêng không? Khi chuỗi nối Kế toán, ai giữ giá? | Mặc định không; trụ sở bật cho từng cửa hàng. Kế toán của trụ sở giữ giá nếu đã chuyển chủ | Một nguồn giá cho mỗi cửa hàng | PR 20 |
-| Q-L2A-3 | Mức 8 % còn dùng sau 31/12/2026 không? Hàng đang khai 8 % chuyển sang mức nào, từ ngày nào? | Nhờ kế toán xác nhận văn bản hiện hành. Phần mềm chỉ nhắc và có nút đổi hàng loạt, không tự đổi | Sai mức là sai hoá đơn. Nếu bật chặn bán thì quầy có thể dừng bán các mã đó | PR 10; **nên trả lời ngay** |
+| Q-L2A-3 (**đã trả lời 01/01/2027: sang 10 %**) | Mức 8 % còn dùng sau 31/12/2026 không? Hàng đang khai 8 % chuyển sang mức nào, từ ngày nào? | Nhờ kế toán xác nhận văn bản hiện hành. Phần mềm chỉ nhắc và có nút đổi hàng loạt, không tự đổi | Sai mức là sai hoá đơn. Nếu bật chặn bán thì quầy có thể dừng bán các mã đó | PR 10; **nên trả lời ngay** |
 | Q-L2A-4 | Hàng để trống thuế thì xử lý sao? | Giữ cách của Kiot: coi là chưa khai, không cho bán; form điền sẵn mức mặc định | Khi chuyển dữ liệu phải khai hết hàng trống thuế | PR 04, 11 |
 | Q-L2A-5 | Có cần giá theo kênh bán, giá hẹn ngày? | Chưa làm. Kênh dùng khuyến mại; đổi giá theo ngày dùng đổi bảng giá | Nếu cần thì thêm một chiều cho bảng giá trước PR 08 | PR 08 |
 | Q-L2A-6 | Mã hàng 9 ký tự theo nhóm có bắt buộc cho mọi cửa hàng dùng Kiot? | Tuỳ chọn, mặc định tắt; chuỗi đang dùng thì bật | Cửa hàng khác đặt mã tự do | PR 07 |

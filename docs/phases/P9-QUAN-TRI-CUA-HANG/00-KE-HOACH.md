@@ -36,6 +36,7 @@ Các lane viết song song nên có chỗ chọn khác nhau. Bảng này là b�
 | Số migration | `kiot_*`: L1 0400–0419, L2A 0420–0449, L2B 0450–0479, L3 0480–0499. Module mới đánh số riêng |
 | Chia `kiot` | P9 giữ năm module. Trong `kiot` chia mười khoang, mỗi bảng một khoang ghi; chưa tách khoang thành module ([51](51-CHIA-MODULE-THEO-NGHIEP-VU.md)). Thanh toán tại quầy vẫn là một giao dịch |
 | Ai được sửa | Mỗi loại dữ liệu, mỗi lúc chỉ một nơi được sửa; chuyển chủ một lần, có số phiên ([21](21-DINH-DANH-VA-THAM-QUYEN.md)). Kiot giữ danh sách cửa hàng tới khi Kế toán mở được cửa hàng thật (chờ V2-C-1) |
+| Giá và thuế | Giá gốc là giá trước thuế, thuế theo ngày; [ADR-0013](../../adr/ADR-0013-gia-goc-truoc-thue.md) đã duyệt 01/01/2027. L2A-01 và mọi việc về giá làm theo GIA-1 tới GIA-5 |
 | Chốt ngày | Kế toán chốt, Kiot chỉ gửi số và hiện kết quả. Giữ chính sách 24/12/2026: nợ, thu nợ, đơn về muộn được ghi ngay ([41, mục 6](41-CHUNG-TU-VA-NGAY-CUA-HANG.md)) |
 | Ghi "đã chạy" | Chỉ sau khi BC-1, BC-2 xong, tức là bộ kiểm đã từ chối được bằng chứng giả ([61](61-BANG-CHUNG-VA-BO-KIEM.md)) |
 | Mẫu số bảng điểm | 194 năng lực: 233 trừ 39 mục chủ dự án duyệt bỏ ngày 01/01/2027. 20 mục thiếu nguồn vẫn tính |
@@ -74,6 +75,7 @@ LOI-1 tới LOI-5 dựa trên mô hình nhóm đã duyệt bên Kế toán (ADR-
 | Lõi | LOI-MOI-D-1 | Chỉ cần bản 0.9.19 chính thức, đã có mã | Nối nhiều cửa hàng |
 | Kế toán | KT-MOI-C-1 tới C-5 | Mở cửa hàng, gửi quyền, hộp yêu cầu, trung tâm kết nối | J01–J04 |
 | Kế toán | KT-MOI-D-1 tới D-7 | Cho cổng chốt ngày nhận chứng từ Kiot | X08, cổng S2 |
+| Kế toán | KT-MOI-E-1, E-2 | Bảng giá và máy bán tính từ giá trước thuế | ADR-0013, GIA-3 |
 | Kế toán | KT-MOI-A-1 | Ghi biên nhận phía Kế toán khi kiểm chung | Cổng S2 |
 
 Chi tiết: [21, mục 10](21-DINH-DANH-VA-THAM-QUYEN.md#10-việc-phải-làm), [41, mục 9](41-CHUNG-TU-VA-NGAY-CUA-HANG.md#9-việc-ở-từng-repo), [52, mục 5](52-KE-THUA-LOI.md#5-việc-gửi-lên-lõi), [61, mục 9](61-BANG-CHUNG-VA-BO-KIEM.md#9-chia-pr).
@@ -98,7 +100,7 @@ flowchart LR
 | Đợt | Việc | Chờ lõi? |
 |---|---|---|
 | 1. Nền | **BC-1, BC-2 đi đầu**; KT-0.4 (đo phụ thuộc) rồi KT-0.1, KT-0.3, KT-0.5; sửa `so-migration.mjs`; trọn bộ test trên lõi 0.9.18 có biên nhận | Không |
-| 2a. Danh mục | L2A-01 (khoá giá, thuế) đi đầu; rồi L2A-03, 12, 14 | Không |
+| 2a. Danh mục | GIA-1, GIA-2 trước; L2A-01 (khoá giá, thuế) đi đầu; rồi L2A-03, 12, 14 | Không |
 | 2b. Nhận hàng | KHO-1 (ADR) → KHO-2 → KHO-2b → KHO-3 → KHO-4 | Không |
 | 2c. Quản trị một cửa hàng | P9-L1-01 tới 08; P9-C-01, 02 (mã cố định cho bản cài, cho khách) | Không |
 | 2d. Kế toán thật | L3-K01 → K02 → K03; D-K01, D-K02, D-K05 | Không; cần bản Kế toán thử |
@@ -124,7 +126,7 @@ flowchart LR
 | Bộ kiểm bằng chứng | 8 | 61, mục 9 |
 | Danh tính, thao tác hai chiều ở Kiot | 9 | 21, mục 10 |
 | Chứng từ, ngày cửa hàng ở Kiot | 6 | 41, mục 9 (D-K01 gộp vào L3-K03) |
-| Ở open-ketoan, thêm | 13 | mục 4.1; một phần chia nhỏ từ 9 việc ở trên |
+| Ở open-ketoan, thêm | 15 | mục 4.1; một phần chia nhỏ từ 9 việc ở trên |
 | Ở lõi | 12 việc + 13 đề nghị mới | mục 4; ba đề nghị đã gộp hoặc chỉ cần nâng bản |
 
 Chưa ước lượng ngày công: phụ thuộc số người làm và thời điểm lõi nhận việc.
