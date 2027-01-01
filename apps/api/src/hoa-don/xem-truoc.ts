@@ -64,5 +64,13 @@ async function buyerOf(tx: Tx, tenantId: string, s: { partner_code: string; part
 }
 
 export const totalsOf = (lines: readonly InvoiceItem[]) => ({ net: sumAmounts(lines.map((l) => l.net)), tax: sumAmounts(lines.map((l) => l.tax)), gross: sumAmounts(lines.map((l) => l.gross)) });
+// [2027-01-01 12:17 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z — open-pos@104b3075:react/src/features/einvoice/EinvoiceDialog.tsx
+/** Dòng đang nằm trên bản hoá đơn lỗi mà sau đó đã sang bill Z: gửi lại nguyên bản cũ sẽ khai nhầm hàng này. Bản chưa rõ kết quả thì không xét ở đây: phải tra nhà cung cấp trước. */
+export const staleZ = ({ row, lines }: Pick<Review, 'row' | 'lines'>): string[] => {
+  if (row?.state !== 'issue_error' || row.uncertain) return [];
+  const drafted = new Set(row.lines.map((l) => l.line_key));
+  return lines.filter((l) => l.lock === 'z' && drafted.has(l.line_key)).map((l) => l.line_key);
+};
+export const STALE_Z = { code: 'EINVOICE_HAS_Z', message: 'Hoá đơn còn dòng đã sang bill Z: bấm Gửi thuế để lập lại, không gửi lại bản cũ' } as const;
 /** Đơn không có dòng nào gửi thuế (toàn bill Z). */
 export const allZ = (lines: readonly { lock: LineLock | null }[]): boolean => lines.length > 0 && lines.every((l) => l.lock === 'z');

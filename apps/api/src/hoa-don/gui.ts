@@ -1,8 +1,10 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer app
 // [2026-12-27 05:17 PM Johnny Chu - Chu Hoàng Anh] P5-HDDT-MC — một lượt phát hành: nhận việc → gọi nhà cung cấp NGOÀI giao dịch → chốt. Lần trước chưa rõ kết quả thì tra theo mã giao dịch trước; có rồi thì lấy số đó, không phát hành thêm.
+import { sql } from 'kysely';
 import { eachSite } from '@bizcity/platform/core/events';
 import { currentRequest, withRequestContext } from '@bizcity/platform/core/request-context';
+import type { Tx } from '../ban-hang/nap.js';
 import { queueBill } from '../bao-zalo/gui.js';
 import { bookClosed } from '../khoa-so/chan.js';
 import { mayPost } from '../ke-toan/duoc-ghi.js';
@@ -12,7 +14,7 @@ import { validEmail } from '@open-kiot/retail-kernel';
 import { CALL_TIMEOUT_MS, defaultProvider, InvoiceRejected, within, type InvoiceProvider, type ProviderFactory } from './nha-cung-cap.js';
 import { mailOut, mailTenants, sendMails } from './thu.js';
 import { acrossShops, DUE_WORK } from '../moi-cua-hang.js';
-import { issuerOf } from './xem-truoc.js';
+import { issuerOf, STALE_Z } from './xem-truoc.js';
 
 export { CALL_TIMEOUT_MS };
 const BATCH = 20;
@@ -26,12 +28,17 @@ const closedStop = (tenantId: string, c: Claimed, state: 'issue_error' | 'cqt_er
   const message = await bookClosed(tx, tenantId, { einvoice: c.id });
   return message === null ? null : { kind: 'stopped', state, code: 'BOOK_CLOSED', message };
 });
+// [2027-01-01 12:17 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z
+/** Dòng của bản sắp gửi đã sang bill Z sau lúc lập: dừng để người lập gửi lại từ các dòng còn phải khai. Hoá đơn điều chỉnh đi theo phiếu trả nên không xét. */
+const movedToZ = async (tx: Tx, c: Claimed): Promise<boolean> => !c.adjusts && (await sql`SELECT 1 FROM kiot_einvoice e JOIN kiot_sale_chuyen_z z ON z.tenant_id = e.tenant_id AND z.sale_id = e.sale_id
+  WHERE e.id = ${c.id}::bigint AND z.line_key = ANY(${c.lines.map((l) => l.line_key)}::text[]) LIMIT 1`.execute(tx)).rows.length > 0;
 /** Lúc sắp phát hành mà cửa hàng đã giao việc cho Kế toán, tắt hoá đơn, hoặc quầy không còn ghi sổ ở Kiot thì dừng: hai nơi không cùng phát hành một đơn. */
 const stopReason = (tenantId: string, c: Claimed): Promise<Result | null> => inTx(async (tx) => {
   const issuer = await issuerOf(tx, tenantId);
   if (issuer === 'accounting') return { kind: 'stopped', state: c.adjusts ? 'issue_error' : 'accounting', message: 'Cửa hàng đã giao Kế toán phát hành hoá đơn' };
   if (issuer !== 'kiot') return { kind: 'stopped', state: 'issue_error', message: 'Cửa hàng đã tắt phát hành hoá đơn' };
   if (!(await mayPost(tx, tenantId, { quayId: c.quay_id }))) return { kind: 'stopped', state: 'issue_error', message: 'Quầy không ghi sổ ở Kiot lúc này' };
+  if (await movedToZ(tx, c)) return { kind: 'stopped', state: 'issue_error', ...STALE_Z };
   return null;
 });
 
