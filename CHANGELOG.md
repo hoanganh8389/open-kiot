@@ -12,6 +12,8 @@
 - 2027-01-01 — <!-- [2027-01-01 01:26 AM Johnny Chu - Chu Hoàng Anh] DN-BO-DON-VI --> **Bỏ ô Mã đơn vị khỏi màn đăng nhập.** Chỉ cần email và mật khẩu, máy chủ tự nhận cửa hàng. Máy chủ chứa nhiều cửa hàng thì phải đặt `VITE_KIOT_TENANT` khi dựng web; ô chọn cửa hàng làm sau, cùng phần quản lý nhiều cửa hàng.
 
 ### Sửa màn bán
+- 2027-01-01 — <!-- [2027-01-01 02:11 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG --> **Lỡ tải lại trang lúc mất mạng vẫn bán tiếp được.** Trước đây trang trắng hoặc về màn đăng nhập, phải chờ có mạng. Nay máy vào lại đúng quầy, bán dự phòng ngay; đơn lập lúc này ghi rõ chưa kiểm được người bán để quản lý soát. Chỉ dùng trong cùng ngày bán, không dùng khi đã đăng xuất hoặc cửa hàng tắt bán khi mất mạng.
+- 2027-01-01 — <!-- [2027-01-01 02:11 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG --> **Mất mạng vẫn ghi được khách theo số điện thoại.** Gõ đủ 10 số rồi bấm Ghi khách theo SĐT, tên không bắt buộc. Lúc gửi bù, máy chủ gắn đúng khách đã có hoặc thêm khách mới, và tích điểm.
 - 2027-01-01 — <!-- [2027-01-01 03:28 AM Johnny Chu - Chu Hoàng Anh] CA-F7 --> **Mở ca xong bấm F7 là ra hộp Thanh toán.** Trước đây màn bán phải hỏi lại máy chủ mới biết ca đã mở; mạng chậm thì hộp Mở ca bật lại.
 
 ### Sửa nâng cấp

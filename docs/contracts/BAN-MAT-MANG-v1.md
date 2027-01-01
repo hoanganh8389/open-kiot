@@ -150,7 +150,7 @@ Ra (`200`):
 | `UNIT_MISMATCH` | Tỉ lệ ĐVT khác, hoặc ĐVT không còn |
 | `PROMO_VERSION_STALE` | Bản chương trình máy dùng không phải bản hiệu lực lúc lập đơn |
 | `PROMO_MISMATCH` | Tiền giảm hoặc quà của chương trình khác |
-| `PROMO_QUOTA` | Vượt hạn mức số lượng |
+| `PROMO_QUOTA` | Phiếu đã in giảm hoặc tặng quá phần hạn mức còn lại lúc nhận đơn; đi kèm `PROMO_MISMATCH`. Máy đã kẹp đúng phần còn lại thì không có lý do này <!-- [2027-01-01 02:19 PM Johnny Chu - Chu Hoàng Anh] L2-HAN-MUC-GUI-BU --> |
 | `STOCK_SHORT` | Bán quá tồn. Luôn xét, kể cả khi cửa hàng cho bán âm |
 | `QTY_DECIMAL` | Số lượng lẻ không hợp lệ với ĐVT |
 | `MANUAL_NO_RIGHT` | Giảm tay hoặc quà tay mà người lập không có quyền, hay thiếu lý do |

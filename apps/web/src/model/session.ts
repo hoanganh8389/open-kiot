@@ -3,6 +3,7 @@
 // [2026-12-26 11:59 PM Johnny Chu - Chu Hoàng Anh] SR-K1B — phiên đăng nhập của web Kiot, phần thuần (không React): màn đăng nhập / đổi mật khẩu là của lõi (@bizcity/web-shell auth-screen),
 //   Kiot chỉ quyết khung nào hiện và gắn vé vào mỗi lần gọi. Vé truy cập chỉ ở bộ nhớ; vé làm mới ở cookie HttpOnly do máy chủ đặt.
 //   Gọi bị 401 (vé hết hạn) ⇒ làm mới MỘT lần rồi gọi lại; làm mới hỏng ⇒ về màn đăng nhập. Gọi core.auth.* không tự làm mới (tránh vòng lặp).
+// [2027-01-01 01:39 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — vào app bằng bản lưu trên máy thì chưa có kết quả đăng nhập.
 import type { Call } from '@bizcity/web-shell/components';
 import type { KeyedCall } from './http';
 import { nextAfterSignIn, type LoginResult } from '@bizcity/web-shell/auth-model';
@@ -11,7 +12,7 @@ export type Stage =
   | { kind: 'checking' }
   | { kind: 'signin' }
   | { kind: 'change-password'; login: LoginResult }
-  | { kind: 'app'; login: LoginResult };
+  | { kind: 'app'; /** Trống = mở lại trang lúc mất mạng, vào bằng bản lưu trên máy. */ login?: LoginResult };
 
 /** Khung kế tiếp sau khi có kết quả đăng nhập (mật khẩu tạm ⇒ bắt đổi trước khi vào app). */
 export function stageAfter(r: LoginResult): Stage {

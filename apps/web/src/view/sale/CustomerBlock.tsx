@@ -2,6 +2,7 @@
 // @bizcity-layer web
 // [2027-01-01 12:29 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-2 — ghi chú tổng về khối khách như mockup; các nút tra cứu đứng cùng hàng với ghi chú.
 // [2026-12-27 12:13 PM Johnny Chu - Chu Hoàng Anh] L1-KHACH — VIEW khối khách hàng ở chân màn bán: ô tìm (F4), khách mới theo SĐT, thông tin khách chỉ đọc. ADAPT open-pos@104b3075:react/src/features/sale/{parts/SaleCustomerBlock,legacy/LegacyCustomerSearch}.tsx.
+// [2027-01-01 01:43 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — ô ghi khách theo SĐT khi mất mạng.
 import { useState } from 'react';
 import type { ShellT } from '@bizcity/web-shell/i18n-core';
 import { Btn } from '@bizcity/web-shell/ui-kit';
@@ -42,7 +43,8 @@ export function CustomerBlock({ s, t, f }: { s: Sale; t: ShellT; f: Fmt }) {
         {(c || box.q) && !locked ? <button type="button" className="ks-x ks-customer-x" aria-label={t(c ? 'customer_drop' : 'customer_wipe')} title={t(c ? 'customer_drop' : 'customer_wipe')} onClick={c ? box.clear : box.reset}>×</button> : null}
         <button type="button" className="ks-x ks-customer-globe" aria-label={t('cb_globe')} title={t('cb_globe')} onClick={lookup}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></button>
         {!c && !locked ? <button type="button" className="ks-customer-add" title={t('cb_add_hint')} onClick={() => care.openAdd(box.q)}>{t('cb_add')}</button> : null}
-        {box.error ? <p className="ks-warn" role="alert">{cashierError(box.error, [], t, f).title}</p> : null}
+        {c && box.byPhone ? <p className="ks-warn" role="status">{t('off_customer_said', { phone: box.byPhone })}</p> : null}
+        {box.offlinePhone ? <OfflineCustomer key={box.offlinePhone} phone={box.offlinePhone} take={box.takePhone} t={t} /> : box.error ? <p className="ks-warn" role="alert">{cashierError(box.error, [], t, f).title}</p> : null}
         {c && box.existed ? <p className="ks-warn" role="status">{t('customer_existed', { phone: box.existed.phone, name: box.existed.name, code: box.existed.code })}</p> : null}
         {!c && box.creating ? <NewCustomer s={s} t={t} /> : !c && box.items ? (
           <div className="ks-found ks-found-up" onMouseDown={(e) => e.preventDefault()}>
@@ -80,6 +82,16 @@ export function CustomerBlock({ s, t, f }: { s: Sale; t: ShellT; f: Fmt }) {
       </div>
       {care.ask ? <CustomerSheet api={s.customers} ask={care.ask} canEdit={care.editOn} onDone={care.done} onClose={care.closeForm} t={t} f={f} /> : null}
     </div>
+  );
+}
+
+function OfflineCustomer({ phone, take, t }: { phone: string; take: (name: string) => void; t: ShellT }) {
+  const [name, setName] = useState('');
+  return (
+    <form className="ks-found ks-found-up ks-new-customer" aria-label={t('off_customer')} onSubmit={(e) => { e.preventDefault(); take(name); }}>
+      <label className="ks-field"><span>{t('off_customer_name', { phone })}</span><input value={name} maxLength={200} placeholder={t('off_customer_ph')} onChange={(e) => setName(e.target.value)} /></label>
+      <Btn type="submit" size="sm" tone="primary">{t('off_customer')}</Btn>
+    </form>
   );
 }
 
