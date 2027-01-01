@@ -13,6 +13,7 @@ import { recordPaper, viewPaper, type PaidIn } from '../voucher/giay.js';
 import { ledgerMethodOf, recordVouchers, saleVouchers, VOUCHER_METHOD, type ShopPlan } from '../voucher/tren-don.js';
 import { giftTaxWarnings, zCodeOf, zKeys } from './bill-z.js';
 import { collectionIds, insertSale, type QrWait } from './ghi.js';
+import { nextCashNos } from '../ma-phieu/cap-so.js';
 import { insertPromoUses, insertUses, quoteBundles, viewStored, viewUses, type PromoResult, type StoredUse } from './khuyen-mai.js';
 import type { QuayBan, Tx } from './nap.js';
 import { insertShortfalls, viewShortfalls } from './tang-thieu.js';
@@ -37,7 +38,8 @@ export interface SaleRecord {
 export async function recordSale(ctx: ActionContext, r: SaleRecord) {
   const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id, { key, saleNo, businessDate, quay, quote, promo, young, redeem, vouchers, buyer, note, source, pay, payments, ship, qr, offline: off } = r;
   const docRef = saleDocRef(key), seller = off?.cashier ?? { id: ctx.actor.id, name: ctx.actor.name };
-  await insertSale(tx, { tenantId: t, docRef, saleNo, quay, businessDate, buyer, actor: seller.id, actorName: seller.name, note, source, reasons: r.reasons, rewards: new Map((redeem?.gifts ?? []).map((g) => [g.lineKey, g.key])),
+  const receiptNos = await nextCashNos(ctx, quay, 'receipt', payments.length - (qr ? 1 : 0)); // L2-MA-THU-CHI — mỗi khoản thu một mã; phần QR chờ thì lấy mã lúc tiền về
+  await insertSale(tx, { tenantId: t, docRef, saleNo, receiptNos, quay, businessDate, buyer, actor: seller.id, actorName: seller.name, note, source, reasons: r.reasons, rewards: new Map((redeem?.gifts ?? []).map((g) => [g.lineKey, g.key])),
     ...(promo?.lots.size ? { lots: lotsToTake(promo.lots) } : {}), ...(r.intentKey ? { intentKey: r.intentKey } : {}), ...(off ? { createdAt: off.at, printedNo: off.printedNo } : {}) }, quote, pay, payments, r.ex?.returnId, qr);
   if (promo?.lots.size) await assertLots(tx, t, docRef, promo.lots);
   if (r.onlineId) await finishOnline(ctx, r.onlineId, docRef, saleNo);

@@ -50,7 +50,7 @@ function Body({ d, t, f }: { d: ReturnDoc; t: ShellT; f: Fmt }) {
       </div>
       <p>{t('return_items')}: {showQty(d.items, f)}{tagsOf(d, t, f).map((g) => <Badge key={g} tone="warning">{g}</Badge>)}</p>
       <p className="ks-due"><span>{t('o_total')}</span><b data-testid="return-doc-total">{showMoney(d.total, f)}</b></p>
-      {sign(d.refund.paid) > 0 ? <p data-testid="return-paid">{t('return_paid_out', { amount: showMoney(d.refund.paid, f), by: methodText(d, t), at: dateTime(d.created_at, f), ref: d.refund.collection_id })}</p> : null}
+      {sign(d.refund.paid) > 0 ? <p data-testid="return-paid">{t('return_paid_out', { amount: showMoney(d.refund.paid, f), by: methodText(d, t), at: dateTime(d.created_at, f), ref: d.refund.payment_no || d.refund.collection_id })}</p> : null}
       {sign(d.refund.offset) > 0 ? <p data-testid="return-paid">{t('return_offset_into', { amount: showMoney(d.refund.offset, f), no: d.exchange_sale_no })}</p> : null}
     </div>
   );

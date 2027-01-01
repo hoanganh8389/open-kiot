@@ -9,6 +9,9 @@
 ### Đăng nhập
 - 2027-01-01 — <!-- [2027-01-01 01:26 AM Johnny Chu - Chu Hoàng Anh] DN-BO-DON-VI --> **Bỏ ô Mã đơn vị khỏi màn đăng nhập.** Chỉ cần email và mật khẩu, máy chủ tự nhận cửa hàng. Máy chủ chứa nhiều cửa hàng thì phải đặt `VITE_KIOT_TENANT` khi dựng web; ô chọn cửa hàng làm sau, cùng phần quản lý nhiều cửa hàng.
 
+### Mã phiếu
+- 2027-01-01 — <!-- [2027-01-01 11:51 AM Johnny Chu - Chu Hoàng Anh] L2-MA-THU-CHI --> **Phiếu thu, phiếu chi có mã nối tiếp theo cửa hàng**, dạng `26001T01K234` và `26001C01K234`. Chi nhánh chọn mã theo cửa hàng ở Thiết lập › Mã phiếu thì mỗi khoản thu lúc bán, mỗi lần thu nợ, mỗi lần tiền chuyển khoản về lấy một mã thu; mỗi lần trả tiền khách lấy một mã chi. Chuyển từ phần mềm cũ thì gõ mã cuối cùng để chạy tiếp. Chi nhánh đánh số theo năm không đổi.
+
 ### Sửa màn bán
 - 2027-01-01 — <!-- [2027-01-01 03:28 AM Johnny Chu - Chu Hoàng Anh] CA-F7 --> **Mở ca xong bấm F7 là ra hộp Thanh toán.** Trước đây màn bán phải hỏi lại máy chủ mới biết ca đã mở; mạng chậm thì hộp Mở ca bật lại.
 

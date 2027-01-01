@@ -15,6 +15,7 @@ import { cutoverAt } from '../ban-hang/cai-dat.js';
 import { money, readSale, saleBranch } from '../ban-hang/doc.js';
 import { putBackSale } from '../ban-hang/ghi.js';
 import { shipOf } from '../ban-hang/tien-ship.js'; // L2-SHIP
+import { nextCashNos } from '../ma-phieu/cap-so.js';
 import { assertCounterStaff, type Tx } from '../ban-hang/nap.js';
 import { completeSale, undoRedeem } from '../diem/ghi-doi-diem.js';
 import { paidByCustomer, releaseVouchers } from '../voucher/tren-don.js';
@@ -64,8 +65,9 @@ export async function receive(ctx: ActionContext, i: Received, source: 'bank' | 
   if (s.sale_status !== 'awaiting_payment' && s.sale_status !== 'voided') return readSale(tx, t, i.sale_id, actor);
   refuse(refuseReceived(s.rule, { source, amount: i.amount }));
   const at = i.paid_at ? new Date(i.paid_at) : new Date();
-  await sql`INSERT INTO kiot_sale_payment (tenant_id, sale_id, method_code, amount, reference, collection_id)
-    VALUES (${t}::bigint, ${s.id}::bigint, ${QR_METHOD}, ${s.qr_total}::numeric, ${i.payment_ref ?? ''}, ${s.qr_collection_id})`.execute(tx);
+  const [receiptNo] = await nextCashNos(ctx, { chiNhanh: (await saleBranch(tx, t, i.sale_id)) ?? '' }, 'receipt', 1); // L2-MA-THU-CHI — tiền về mới cấp mã phiếu thu
+  await sql`INSERT INTO kiot_sale_payment (tenant_id, sale_id, method_code, amount, reference, collection_id, receipt_no)
+    VALUES (${t}::bigint, ${s.id}::bigint, ${QR_METHOD}, ${s.qr_total}::numeric, ${i.payment_ref ?? ''}, ${s.qr_collection_id}, ${receiptNo ?? null})`.execute(tx);
   await sql`UPDATE kiot_sale SET sale_status = 'confirmed', qr_status = 'paid', qr_paid_at = ${at}, qr_source = ${source}, qr_confirmed_by = ${ctx.actor.id}, qr_note = ${i.note ?? ''},
       paid_total = paid_total + qr_total, payment_status = CASE WHEN debt_total = 0 THEN 'paid' ELSE 'partially_paid' END, updated_at = now()
     WHERE tenant_id = ${t}::bigint AND id = ${s.id}::bigint`.execute(tx);

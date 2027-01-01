@@ -78,4 +78,15 @@ describe('P-OFF — phiếu đã in: khuyến mại, ca và số phiếu', () =>
     const hai = await m.k.ok(m.send({ ...(await m.bill(r, [{ item_id: X, qty: '1' }], { sale_no: null })), printed_no: no })), x = await m.k.goi('ql', 'GET', `/kiot/tra-hang/chuan-bi?quay=${m.Q}&sale_no=${no}`);
     expect([x.statusCode, x.json().error.details]).toEqual([409, expect.objectContaining({ code: 'SALE_NO_AMBIGUOUS', items: [o.sale_no, hai.sale_no] })]);
   });
+
+  // [2027-01-01 11:51 AM Johnny Chu - Chu Hoàng Anh] L2-MA-THU-CHI
+  it('chi nhánh dùng mã theo cửa hàng: đơn gửi bù lấy mã phiếu thu lúc máy chủ ghi; gửi lại cùng đơn không tốn thêm mã', async () => {
+    const dat = (style: string) => m.k.ok(m.k.goi('ql', 'PUT', '/kiot/cai-dat/ma-phieu', { branch: 'CN01', style, shop_code: '26071' })) as Promise<Row>;
+    expect((await dat('bt')).next_receipt).toBe('26071T00A000');
+    const b = await m.bill(r, [{ item_id: X, qty: '1' }]), o = await m.k.ok(m.send(b)), lai = await m.k.ok(m.send(b));
+    expect(lai.sale_id).toBe(o.sale_id);
+    expect(await pgq('SELECT p.receipt_no AS no FROM kiot_sale_payment p JOIN kiot_sale s ON s.id = p.sale_id WHERE s.doc_ref = $1', [o.sale_id])).toEqual([{ no: '26071T00A000' }]);
+    expect((await dat('bt')).next_receipt).toBe('26071T00A001');
+    await dat('kiot');
+  });
 });
