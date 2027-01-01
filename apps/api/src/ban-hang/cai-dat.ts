@@ -42,6 +42,8 @@ export const ASK_METHODS = ['CK', 'QR', 'POS'] as const;
 export const METHOD_ASK_KEY = (m: (typeof ASK_METHODS)[number]) => `bizcity.kiot.method_ask.${m.toLowerCase()}`;
 // [2026-12-28 10:37 PM Johnny Chu - Chu Hoàng Anh] P-OFF-MAY-CHU — bán hàng khi mất mạng, mặc định tắt (ADR-0007 bổ sung 28/12)
 export const OFFLINE_SALE_KEY = 'bizcity.kiot.offline_sale';
+// [2027-01-01 10:13 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-QUY — nhóm Quỹ - Ngân hàng trên menu quầy, mặc định bật như Open POS đang chạy (open-pos@104b3075:include/class-tmdpos-init.php:199)
+export const MONEY_SECTION_KEY = 'bizcity.kiot.money_section';
 type Db = Parameters<typeof getSetting>[0];
 
 const ENTRIES: SettingEntry[] = [{
@@ -91,6 +93,11 @@ const ENTRIES: SettingEntry[] = [{
   key: ONLINE_ORDERS_KEY, label: 'Đơn online', owner: 'kiot', scopes: ['tenant'],
   storage: 'tenants.settings.kiot.online_orders', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
   valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.online.create' }, { kind: 'action', ref: 'kiot.online-bot.create' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
+},
+{
+  key: MONEY_SECTION_KEY, label: 'Nhóm Quỹ - Ngân hàng trên menu quầy', owner: 'kiot', scopes: ['tenant'],
+  storage: 'tenants.settings.kiot.money_section', default: '"on"', class: 'B', permission: 'kiot:cau-hinh-sua',
+  valueType: 'enum(off|on)', usedBy: [{ kind: 'action', ref: 'kiot.shop-info.get' }, { kind: 'action', ref: 'kiot.sale-rule.set' }],
 },
 {
   key: EINVOICE_ISSUER_KEY, label: 'Nơi phát hành hoá đơn điện tử', owner: 'kiot', scopes: ['tenant'],

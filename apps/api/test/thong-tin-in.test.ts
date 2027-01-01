@@ -18,7 +18,7 @@ afterAll(() => env?.server.close());
 
 describe('P5-TC thông tin cửa hàng in trên phiếu', () => {
   it('chưa khai thì mọi ô trống, không có số mẫu; thu ngân đọc được để in', async () => {
-    expect(await get(A.cashier)).toEqual({ shop: TRONG, branches: [{ branch: 'CN01', ...TRONG, theme: '', accent: '' }], counters: [{ code: A.quay, branch: 'CN01' }], einvoice_issuer: 'none', online_orders: true, online_left: 0, offline_sale: false });
+    expect(await get(A.cashier)).toEqual({ shop: TRONG, branches: [{ branch: 'CN01', ...TRONG, theme: '', accent: '', fund: true }], counters: [{ code: A.quay, branch: 'CN01' }], einvoice_issuer: 'none', online_orders: true, online_left: 0, offline_sale: false, money_section: true });
   });
   it('lưu chung và lưu riêng chi nhánh: làm sạch chữ, ô không gửi thì giữ nguyên, cửa hàng khác không đổi, có dòng nhật ký', async () => {
     expect((await put({ branch: '*', name: '  Sữa <b>Mẫu</b>\n ', phone: '19001234', hours: '7h - 21h30', logo: 'https://anh.mau/l.png' })).statusCode).toBe(200);
@@ -47,6 +47,13 @@ describe('P5-TC thông tin cửa hàng in trên phiếu', () => {
     expect([await theme('CN01', 'la'), await theme('CN01', 'dien_thoai'), await theme('LA', 'noel')].map((r) => r.statusCode)).toEqual([400, 400, 404]);
     expect((await theme('CN01', 'mac_dinh')).statusCode).toBe(200);
     expect((await of(A)).theme).toBe('mac_dinh');
+  });
+  it('sổ quỹ của chi nhánh tắt thì báo fund = false để menu ẩn mục; cửa hàng khác không đổi; bật lại thì báo lại true', async () => {
+    const turn = async (on: boolean) => expect((await env.req('PUT', '/api/v1/kiot/quy/bat-tat', A.key, { chi_nhanh: 'CN01', on })).statusCode).toBe(200), fund = async (key: string) => (await get(key)).branches[0].fund;
+    await turn(false);
+    expect([await fund(A.cashier), await fund(B.key)]).toEqual([false, true]);
+    await turn(true);
+    expect(await fund(A.cashier)).toBe(true);
   });
   it('màu chủ đạo: chủ đặt và bỏ được, nhận mã ngắn, không đụng giao diện; mã sai, chi nhánh lạ, thu ngân bị từ chối', async () => {
     const color = (v: string, key = A.key, branch = 'CN01') => env.req('PUT', '/api/v1/kiot/cai-dat/mau-chu-dao', key, { branch, color: v }), of = async (s: Shop) => (await get(s.key)).branches[0];
