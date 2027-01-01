@@ -273,3 +273,6 @@
   .ks .ks-lines .ks-qty input, .ks .ks-lines[data-cart] :is(select, .ks-discount) { height: 42px; }
   .ks .ks-tab > .ks-x { height: 42px; width: 42px; }
 }
+/* L1-CHAN-TRANG */
+.ks > .bz-footer { flex: none; margin-top: -6px; }
+.ks > .bz-footer > .bz-footer-line { padding-block: 2px !important; }
