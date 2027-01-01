@@ -29,6 +29,10 @@ export function themeAt(info: ShopInfo | null, quay: string | null | undefined):
   return key && Object.hasOwn(THEMES, key) ? (key as ThemeKey) : DEFAULT_THEME;
 }
 
+// [2027-01-01 10:39 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM — menu nhắc tới khi chi nhánh mở trang chọn giao diện một lần; máy chủ cũ hoặc chưa đọc được thì không nhắc, người không bán hàng thì không ghi nhận được nên cũng không nhắc
+export const themeUnseen = (info: ShopInfo | null, quay: string | null | undefined, permissions: readonly string[] | undefined): boolean => permissions?.includes('kiot:ban-hang-lap') === true && info?.branches.find((b) => b.branch === info.counters.find((c) => c.code === quay)?.branch)?.theme_seen === false;
+export const markThemeSeen = async (call: KeyedCall, branch: string): Promise<void> => { await call('kiot.shop-theme.seen', { branch }, { key: newId(), timeoutMs: 10_000 }); };
+
 /** Màu chủ đạo riêng của chi nhánh có quầy này; trống = theo giao diện. */
 export function accentAt(info: ShopInfo | null, quay: string | null | undefined): string {
   const branch = info?.counters.find((c) => c.code === quay)?.branch, a = info?.branches.find((b) => b.branch === branch)?.accent ?? '';

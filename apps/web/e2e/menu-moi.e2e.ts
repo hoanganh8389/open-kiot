@@ -24,6 +24,8 @@ test('mục mới đeo chấm, nhóm có mục mới bên trong cũng đeo; mở
   await expect(page.getByRole('link', { name: 'Giá bán', exact: true })).not.toHaveAttribute('data-new');
   await khoQua.click();
   await expect(page.getByText('Quản trị cửa hàng')).toBeVisible();
+  await page.goto('/#/thiet-lap/giao-dien'); // [2027-01-01 10:40 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM — trang chọn giao diện chưa ai mở cũng làm nhóm Thiết lập đeo chấm
+  await expect(page.getByRole('link', { name: 'Giao diện máy bán', exact: true })).not.toHaveAttribute('data-new');
   await page.goto('/#/ban-hang');
   await page.reload();
   await expect(search(page)).toBeFocused();

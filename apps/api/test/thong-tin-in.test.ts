@@ -18,7 +18,7 @@ afterAll(() => env?.server.close());
 
 describe('P5-TC thông tin cửa hàng in trên phiếu', () => {
   it('chưa khai thì mọi ô trống, không có số mẫu; thu ngân đọc được để in', async () => {
-    expect(await get(A.cashier)).toEqual({ shop: TRONG, branches: [{ branch: 'CN01', ...TRONG, theme: '', accent: '' }], counters: [{ code: A.quay, branch: 'CN01' }], einvoice_issuer: 'none', online_orders: true, online_left: 0, offline_sale: false });
+    expect(await get(A.cashier)).toEqual({ shop: TRONG, branches: [{ branch: 'CN01', ...TRONG, theme: '', accent: '', theme_seen: false }], counters: [{ code: A.quay, branch: 'CN01' }], einvoice_issuer: 'none', online_orders: true, online_left: 0, offline_sale: false });
   });
   it('lưu chung và lưu riêng chi nhánh: làm sạch chữ, ô không gửi thì giữ nguyên, cửa hàng khác không đổi, có dòng nhật ký', async () => {
     expect((await put({ branch: '*', name: '  Sữa <b>Mẫu</b>\n ', phone: '19001234', hours: '7h - 21h30', logo: 'https://anh.mau/l.png' })).statusCode).toBe(200);
@@ -47,6 +47,19 @@ describe('P5-TC thông tin cửa hàng in trên phiếu', () => {
     expect([await theme('CN01', 'la'), await theme('CN01', 'dien_thoai'), await theme('LA', 'noel')].map((r) => r.statusCode)).toEqual([400, 400, 404]);
     expect((await theme('CN01', 'mac_dinh')).statusCode).toBe(200);
     expect((await of(A)).theme).toBe('mac_dinh');
+  });
+  // [2027-01-01 10:39 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM —
+  it('đã xem trang giao diện: ghi một lần cho cả chi nhánh, giữ giờ lần đầu; không thành đã chọn giao diện; chi nhánh lạ, người lạ bị từ chối', async () => {
+    const seen = (key: string, branch = 'CN01') => env.req('POST', '/api/v1/kiot/cai-dat/giao-dien/da-xem', key, { branch }), of = async (s: Shop) => (await get(s.key)).branches[0];
+    const gio = async () => (await q<{ x: string }>("SELECT theme_seen_at::text AS x FROM kiot_thong_tin_in WHERE tenant_id = $1 AND chi_nhanh = 'CN01'", [B.tenant]))[0]?.x;
+    expect((await of(B)).theme_seen).toBe(false);
+    expect([await seen(B.key, 'LA'), await seen('kiottc_khong_co')].map((r) => r.statusCode)).toEqual([404, 401]);
+    expect((await of(B)).theme_seen).toBe(false);
+    expect((await seen(B.cashier)).json().data).toEqual({ branch: 'CN01', theme_seen: true });
+    const dau = await gio();
+    expect([(await seen(B.key)).statusCode < 300, await gio()]).toEqual([true, dau]);
+    expect(await of(B)).toMatchObject({ theme_seen: true, theme: '', accent: '' });
+    expect((await env.req('GET', '/api/v1/kiot/cai-dat/giao-dien/chi-nhanh', B.key)).json().data.counts).toEqual({ untouched: 1, default: 0, changed: 0 });
   });
   it('màu chủ đạo: chủ đặt và bỏ được, nhận mã ngắn, không đụng giao diện; mã sai, chi nhánh lạ, thu ngân bị từ chối', async () => {
     const color = (v: string, key = A.key, branch = 'CN01') => env.req('PUT', '/api/v1/kiot/cai-dat/mau-chu-dao', key, { branch, color: v }), of = async (s: Shop) => (await get(s.key)).branches[0];

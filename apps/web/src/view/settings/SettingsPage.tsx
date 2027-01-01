@@ -3,13 +3,16 @@
 // [2027-01-01 12:28 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-2 — tiêu đề màn và nút việc tách khỏi khối lọc.
 // [2026-12-27 06:25 PM Johnny Chu - Chu Hoàng Anh] P5-MP — VIEW màn Thiết lập của cửa hàng; mỗi mục một thẻ, thêm mục thì thêm một dòng ở SECTIONS.
 import { State } from '@bizcity/web-shell/ui-kit';
-import { useMemo, type ComponentType } from 'react';
+import { useEffect, useMemo, type ComponentType } from 'react';
 import type { ShellT } from '@bizcity/web-shell/i18n-core';
+import { shopInfo, useShopInfo } from '../../controller/print/shop-info';
 import { useCounter } from '../../controller/sale/useCounter';
 import { useSaleT } from '../../i18n/sale';
 import type { KeyedCall } from '../../model/http';
 import { saleApi, type Identity } from '../../model/sale/api';
 import type { Fmt } from '../../model/sale/money';
+import { markThemeSeen, themeUnseen } from '../../model/settings/theme';
+import { shopInfoApi } from '../../model/print/shop';
 import { SETTINGS_HASH, SETTINGS_READ, SETTINGS_WRITE } from '../../model/settings/doc-code';
 import { CounterFrame, type CounterPageProps } from '../sale/CounterFrame';
 import { ReturnRuleSection } from '../return-approval/ReturnRuleSection';
@@ -70,15 +73,19 @@ const SECTIONS: readonly (readonly [slug: string, label: string, view: Component
 ];
 
 export function SettingsPage({ call, identity, hash, onSignedOut }: CounterPageProps & { identity?: Identity; hash: string }) {
-  const c = useCounter(useMemo(() => saleApi(call), [call]), identity), { t, f } = useSaleT();
+  const c = useCounter(useMemo(() => saleApi(call), [call]), identity), { t, f } = useSaleT(), shop = useShopInfo();
   const slug = hash.split('/')[2]?.split('?')[0], [here, , Section, open] = SECTIONS.find(([s]) => s === slug) ?? SECTIONS[0]!;
+  // [2027-01-01 10:40 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM — mở mục Giao diện là chi nhánh của quầy đã xem; chấm trên menu và ở mục này tắt
+  const fresh = here === 'giao-dien' && themeUnseen(shop, c.quay, c.who?.permissions) ? shop!.counters.find((x) => x.code === c.quay)!.branch : null;
+  useEffect(() => { if (fresh !== null) void markThemeSeen(call, fresh).then(shopInfoApi(call).get).then(shopInfo.set).catch(() => { /* nuot-loi: chưa ghi được thì chấm còn đó, lần mở sau ghi lại */ }); }, [fresh, call]);
   const can = (p: string) => Boolean(c.who?.permissions?.includes(p));
   return (
     <CounterFrame c={c} here="settings" call={call} onSignedOut={onSignedOut} anyCounter={!open} t={t} f={f}>
       {(quay) => (
         <main className="ks-orders">
           <PageHead title={t('settings')} />
-          <nav className="ks-chips" aria-label={t('settings')}>{SECTIONS.map(([s, label]) => <a key={s} className="bz-btn" href={`${SETTINGS_HASH}/${s}`} aria-current={s === here ? 'page' : undefined}>{t(label)}</a>)}</nav>
+          <nav className="ks-chips" aria-label={t('settings')}>{SECTIONS.map(([s, label]) => <a key={s} className="bz-btn" href={`${SETTINGS_HASH}/${s}`} aria-current={s === here ? 'page' : undefined}
+            {...(s === 'giao-dien' && themeUnseen(shop, quay, c.who?.permissions) ? { 'data-new': true, title: t('menu_new') } : {})}>{t(label)}</a>)}</nav>
           {open || can(SETTINGS_READ) ? <Section call={call} scope={c.scope} quay={quay} canEdit={can(SETTINGS_WRITE)} canRead={can(SETTINGS_READ)} t={t} f={f} /> : <State kind="denied" title={t('st_forbidden')} />}
         </main>
       )}

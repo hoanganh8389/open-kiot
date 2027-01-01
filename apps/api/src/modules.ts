@@ -37,7 +37,7 @@ import { saleBrowseAction, saleGroupsAction, shownGroupsListAction, shownGroupsS
 import { minTotalGetAction, minTotalSetAction } from './khung-gio/tong-toi-thieu.js';
 import { branchMinListAction, branchMinSetAction, saleMinTotalAction } from './khung-gio/toi-thieu-chi-nhanh.js';
 import { activityReportAction, activityTrackAction } from './nhat-ky/actions.js';
-import { accentSetAction, themeReportAction, themeSetAction } from './cua-hang/giao-dien.js';
+import { accentSetAction, themeReportAction, themeSeenAction, themeSetAction } from './cua-hang/giao-dien.js';
 import { caClosedAction, caGetAction } from './ban-mat-mang/ca.js';
 import { offlineRuleGetAction, offlineRuleSetAction } from './ban-mat-mang/cong-tac.js';
 import { offlineRangeAction } from './ban-mat-mang/dai-so.js';
@@ -148,7 +148,7 @@ export const KiotModule = {
       ...ONLINE_BOT_ACTIONS, ...ONLINE_SHOP_ACTIONS, // đơn online
       voucherCampaignListAction, voucherCampaignSaveAction, voucherIssueAction, voucherCodeListAction, voucherRevokeAction, voucherReportAction, paperVoucherTypesAction, // voucher
       saleSourceListAction, saleSourceCreateAction, saleSourceUpdateAction, saleNoteSetAction, salePrintedAction, saleMoveToZAction, // nguồn bán, ghi chú, bill Z
-      caCurrentAction, caOpenAction, caCloseAction, caRuleGetAction, caRuleSetAction, docCodeListAction, docCodeSetAction, saleWindowListAction, saleWindowSetAction, minTotalGetAction, minTotalSetAction, saleMinTotalAction, branchMinListAction, branchMinSetAction, activityReportAction, activityTrackAction, shopInfoGetAction, shopInfoSetAction, themeSetAction, accentSetAction, themeReportAction, counterUsersAction, counterUserSetAction, counterLimitAction, manualStaffListAction, manualStaffSetAction, zaloListAction, zaloSetAction, // ca, mã phiếu, khung giờ, đơn tối thiểu, nhật ký, thông tin in, giao diện
+      caCurrentAction, caOpenAction, caCloseAction, caRuleGetAction, caRuleSetAction, docCodeListAction, docCodeSetAction, saleWindowListAction, saleWindowSetAction, minTotalGetAction, minTotalSetAction, saleMinTotalAction, branchMinListAction, branchMinSetAction, activityReportAction, activityTrackAction, shopInfoGetAction, shopInfoSetAction, themeSetAction, themeSeenAction, accentSetAction, themeReportAction, counterUsersAction, counterUserSetAction, counterLimitAction, manualStaffListAction, manualStaffSetAction, zaloListAction, zaloSetAction, // ca, mã phiếu, khung giờ, đơn tối thiểu, nhật ký, thông tin in, giao diện
   notificationListAction, notificationReadAction,
       returnRequestCreateAction, returnRequestDecideAction, returnRequestListAction, returnRuleListAction, returnRuleSetAction, // [2026-12-28 12:11 AM Johnny Chu - Chu Hoàng Anh] L2-TRA-DUYET — duyệt trả, luật nhận trả
       returnPrepareAction, returnCreateAction, returnListAction, returnGetAction, exchangeCreateAction, // trả hàng, đổi hàng

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { TOKENS_CSS } from '@bizcity/web-shell/ui-kit-tokens';
 import { saleT } from '../src/i18n/sale';
 import type { ShopInfo } from '../src/model/print/shop';
-import { accentAt, accentCss, onWhite, readHex, themeAt, themeCss, THEMES, THEME_KEYS, type Theme } from '../src/model/settings/theme';
+import { accentAt, accentCss, onWhite, readHex, themeAt, themeCss, themeUnseen, THEMES, THEME_KEYS, type Theme } from '../src/model/settings/theme';
 import { THEMES as SERVER } from '../../api/src/cua-hang/giao-dien';
 
 const lum = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i]!, 0);
@@ -42,5 +42,12 @@ describe('P5-GD giao diện máy bán', () => {
     const o = { name: '', phone: '', address: '', hours: '', website: '', logo: '' };
     const info: ShopInfo = { shop: o, branches: [{ branch: 'A', ...o, accent: '#2b5ba8' }, { branch: 'B', ...o, accent: 'x' }], counters: [{ code: 'QA', branch: 'A' }, { code: 'QB', branch: 'B' }] };
     expect(['QA', 'QB', 'LA', null].map((q) => accentAt(info, q))).toEqual(['#2b5ba8', '', '', '']);
+  });
+  // [2027-01-01 10:40 AM Johnny Chu - Chu Hoàng Anh] L1-GIAO-DIEN-XEM —
+  it('nhắc xem trang giao diện: chỉ khi chi nhánh của quầy chưa mở và người này bán hàng; chưa đọc được, máy chủ cũ hay chưa chọn quầy thì không nhắc', () => {
+    const o = { name: '', phone: '', address: '', hours: '', website: '', logo: '' }, ban = ['kiot:ban-hang-lap'];
+    const info: ShopInfo = { shop: o, branches: [{ branch: 'A', ...o, theme_seen: false }, { branch: 'B', ...o, theme_seen: true }, { branch: 'C', ...o }], counters: [['QA', 'A'], ['QB', 'B'], ['QC', 'C']].map(([code, branch]) => ({ code: code!, branch: branch! })) };
+    expect(['QA', 'QB', 'QC', 'LA', null].map((q) => themeUnseen(info, q, ban))).toEqual([true, false, false, false, false]);
+    expect([themeUnseen(null, 'QA', ban), themeUnseen(info, 'QA', []), themeUnseen(info, 'QA', undefined)]).toEqual([false, false, false]);
   });
 });

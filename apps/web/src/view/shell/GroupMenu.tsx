@@ -20,18 +20,19 @@ import { Icon } from './Icon';
 const ALL = 'all';
 /** Màn có nhiều phần, mỗi phần một mục riêng trên menu. */
 const PARTS: readonly Screen[] = ['stock', 'stock-move', 'reports'];
-export function GroupMenu({ here, hidden, call, t }: { here: Screen; /** Màn đang ẩn theo quyền hay công tắc của cửa hàng. */ hidden: ReadonlySet<Screen>; call: KeyedCall; t: ShellT }) {
+export function GroupMenu({ here, hidden, call, t, newTheme }: { /** Chi nhánh chưa mở trang chọn giao diện: chấm ở mục Thiết lập. */ newTheme?: boolean; here: Screen; /** Màn đang ẩn theo quyền hay công tắc của cửa hàng. */ hidden: ReadonlySet<Screen>; call: KeyedCall; t: ShellT }) {
   const [open, setOpen] = useState<string | null>(null), narrow = useNarrow(), tabs = useContext(PageTabsContext), seen = useContext(PageNewsContext);
   const allowed = useContext(AdminAllowedContext), admin = useAdminMenu(call, allowed && (open === 'setup' || open === ALL)), pending = usePendingCount(call, useTabShown() && !hidden.has('offline-review'));
   const groups = menuFor({ hidden, admin: allowed ? admin ?? [] : null }), now = currentHref(here, location.hash);
   /** Màn đã mở và để đúng phần đó thì về chỗ đang xem dở; khác phần thì mở đúng phần vừa bấm. */
   const go = ({ screen, href }: MenuItem) => { const x = tabs?.tabs.find((y) => y.key === tabKey(href)), path = (h: string) => h.split('?')[0]; return x?.seen && tabs!.active !== x.key && (path(x.hash) === path(href) || !PARTS.includes(screen!)) ? x.hash : href; };
+  const isNew = (x: MenuItem) => isNewPage(x.href, seen) || (x.screen === 'settings' && newTheme === true); // L1-GIAO-DIEN-XEM
   /** Chưa tải danh sách mục quản trị thì chưa biết trong nhóm có gì: báo theo danh sách màn mới. */
-  const fresh = (g: MenuGroup) => g.columns.some((c) => c.items.some((x) => isNewPage(x.href, seen))) || (g.key === 'setup' && allowed && !admin?.length && hasNews(seen));
+  const fresh = (g: MenuGroup) => g.columns.some((c) => c.items.some(isNew)) || (g.key === 'setup' && allowed && !admin?.length && hasNews(seen));
   const has = (g: MenuGroup) => !hidden.has('offline-review') && inGroup(g, 'offline-review');
   const column = (c: MenuColumn, title: string) => (
     <section key={c.key} aria-label={title}><b>{title}</b>{c.items.map((x) => (
-      <a key={x.href} href={go(x)} aria-current={x.href === now ? 'page' : undefined} {...(isNewPage(x.href, seen) ? { 'data-new': true, title: t('menu_new') } : {})}>
+      <a key={x.href} href={go(x)} aria-current={x.href === now ? 'page' : undefined} {...(isNew(x) ? { 'data-new': true, title: t('menu_new') } : {})}>
         <Icon name={x.icon} /><span>{x.text ?? t(x.label)}</span>{x.screen === 'offline-review' ? <PendingCount n={pending} id="om-menu-count" t={t} /> : null}
       </a>))}
     </section>
