@@ -4,11 +4,11 @@ id: retail.offline-counter
 title: Bán hàng khi máy bán mất mạng
 intent: Quầy vẫn bán được khi không tới được máy chủ; đơn nằm bền trên máy, mỗi đơn một khoá, có mạng thì gửi bù theo thứ tự lập mà không mất đơn và không tạo đơn thứ hai.
 keywords: [mất mạng, bán dự phòng, gửi bù, hàng đợi trên máy, dải số phiếu, offline sale, outbox, POS]
-version: 0.5.0
+version: 0.6.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: bab28cff4de1c9756e8d85b14125dce0551b2f3e
-updated: 2026-12-31
+commit: f7b0c83a593a124636e140de644eeb3172d02620
+updated: 2027-01-01
 origin: native
 spec: proposed
 implementation: partial
@@ -31,6 +31,7 @@ related: [retail.checkout-attempt, retail.document-number, retail.shift-cash]
 <!-- [2026-12-30 06:00 PM Johnny Chu - Chu Hoàng Anh] MM-4 — đọc lại và ghim 770f53bb5: gộp phần sửa của #307 -->
 <!-- [2026-12-31 07:10 PM Johnny Chu - Chu Hoàng Anh] MM-4 — đọc lại và ghim 4395c5c63: gộp phần sửa của #307 -->
 <!-- [2026-12-31 09:14 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3, MM-5, MM-6 — đọc lại và ghim bab28cff4: thêm R21–R26 -->
+<!-- [2027-01-01 05:44 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — đọc lại và ghim f7b0c83a: thêm R27, R28 -->
 
 # Silk — Bán hàng khi máy bán mất mạng
 
@@ -68,6 +69,8 @@ Quầy vẫn bán được khi không tới được máy chủ; đơn nằm b�
 | R24 | Dải số thuộc người lập theo đúng mã máy chủ ghi (`user:<id>`), không so với id trần của phiên | `apps/web/src/model/offline/engine.ts#offlineEngine` |
 | R25 | Người bán của đơn là người xin dải số: đổi người đứng quầy thì xin dải mới và trả số chưa dùng; mất mạng mà chưa có dải của mình thì không bán bằng dải của người cũ | `apps/web/src/model/offline/code-pool.ts#codePool` · `apps/web/src/model/offline/engine.ts#offlineEngine` |
 | R26 | Chốt ca khi máy còn đơn mất mạng của ca: gửi bù trước, hoặc khai số đơn, tổng tiền và lý do từ 3 ký tự; số đơn đọc lại lúc bấm chốt; đơn của ca trước không khai lại | `apps/web/src/model/offline/queue.ts#owedOf` · `apps/web/src/model/shift/count.ts#closeBody` · `apps/web/src/controller/shift/useShift.ts#useShift` |
+| R27 | Tải lại trang lúc máy chủ không trả lời: có bản lưu cùng ngày bán thì vào thẳng quầy đang đứng ở chế độ dự phòng, dưới tên người đăng nhập gần nhất, đơn mang dấu chưa kiểm được người bán. Bản lưu không giữ vé hay mật khẩu; khác ngày, đã đăng xuất hoặc cửa hàng tắt công tắc thì không dùng; có mạng mà vé là của người khác thì mở lại trang | `apps/web/src/model/offline/boot-snapshot.ts#bootSnapshot` · `apps/web/src/model/offline/engine.ts#offlineEngine` |
+| R28 | Mất mạng thì ghi khách theo SĐT đủ 10 số, tên không bắt buộc; máy chủ gắn khách đã có hoặc thêm khách mới lúc gửi bù, rồi tích điểm | `apps/web/src/controller/sale/useCustomer.ts#useCustomer` |
 
 ## Kiểm chứng
 
@@ -130,11 +133,30 @@ Quầy vẫn bán được khi không tới được máy chủ; đơn nằm b�
 | R25 | negative | `apps/web/test/offline-nhieu-quay.test.ts` | đổi người khi đang mất mạng: chưa có dải của mình thì không bán bằng dải của người cũ |
 | R26 | positive | `apps/web/test/offline-nhieu-quay.test.ts` | đếm đơn của quầy từ lúc mở ca, cả khi màn bán đã đóng; đơn ca trước không tính; gửi bù ngay mở lại được quầy |
 | R26 | limit | `apps/web/test/offline.test.ts` | đơn bị từ chối vẫn nằm trong số tiền chưa gửi khi chốt ca; ghi chú ca không quá 500 ký tự |
+| R01 | positive | `apps/web/e2e/mat-mang-du-phong.e2e.ts` | đơn đang chờ máy chủ: nhiều lỗi liên tiếp thì máy bật dự phòng và mời bấm Bán dự phòng; bấm là chốt đúng đơn đó, biên nhận ghi rõ, có mạng gửi bù thành một đơn |
+| R28 | positive | `apps/web/e2e/mat-mang-du-phong.e2e.ts` | mất mạng vẫn ghi được khách theo SĐT, tên không bắt buộc: gửi bù thì vào đúng khách đã có, khách chưa có thì thêm mới, cả hai được tích điểm |
+| R06 | positive | `apps/web/e2e/mat-mang-du-phong.e2e.ts` | chốt lúc mất mạng: hoá đơn trống và sẵn bán tiếp, số phiếu đã dùng bỏ khỏi dải, còn từ 10 số thì ghi "sắp hết", có mạng lại thì xin bù cho đủ 50 |
+| R06 | limit | `apps/web/e2e/mat-mang-du-phong.e2e.ts` | hết số phiếu dự trữ: máy báo bill in mã tạm DP, vẫn bán được; gửi bù thì máy chủ cấp số và máy nêu cả hai số |
+| R11 | negative | `apps/web/e2e/mat-mang-khuyen-mai.e2e.ts` | chương trình đổi ở máy chủ thì máy tải lại theo nhịp; mất mạng giỏ tính theo bản lưu và ghi giờ lưu; bản lưu quá cũ thì bán giá thường và nói rõ |
+| R09 | detects | `apps/web/e2e/mat-mang-khuyen-mai.e2e.ts` | không tải được danh mục mới thì báo đang dùng bản lưu lúc mấy giờ và thử lại mỗi 60 giây; tải được thì về nhịp 2 phút |
+| R01 | positive | `apps/web/e2e/mat-mang-khuyen-mai.e2e.ts` | thu ngân bật dự phòng bằng tay rồi tắt: lúc bật giỏ tính theo bản lưu, tắt xong giỏ do máy chủ tính lại ngay |
+| R10 | limit | `apps/web/e2e/mat-mang-khuyen-mai.e2e.ts` | mất mạng dùng hạn mức đã lưu: còn mấy suất thì giảm mấy suất; hết suất thì coi như không áp, đơn gửi bù không mang chương trình |
+| R27 | positive | `apps/web/e2e/mat-mang-tai-lai.e2e.ts` | tải lại trang lúc mất mạng: vào thẳng quầy đang đứng ở chế độ dự phòng, giỏ còn nguyên, bán được; có mạng thì gửi đúng người, đúng số và tự tắt dự phòng |
+| R27 | limit | `apps/web/e2e/mat-mang-tai-lai.e2e.ts` | bản lưu của hôm trước: tải lại trang lúc mất mạng không vào được màn bán; bản lưu không giữ vé hay mật khẩu |
+| R27 | negative | `apps/web/e2e/mat-mang-tai-lai.e2e.ts` | cửa hàng tắt công tắc hoặc thu ngân đăng xuất thì máy bỏ bản lưu: lúc mất mạng người sau không vào được bằng tên người trước |
+| R27 | positive | `apps/web/test/offline-mo-lai.test.ts` | đủ người, quầy, thông tin cửa hàng thì lưu; mở lại trang thì trả lời bằng bản lưu, không hỏi máy chủ, tới khi có vé |
+| R27 | negative | `apps/web/test/offline-mo-lai.test.ts` | thiếu một phần, khác ngày bán, bản hỏng, cửa hàng tắt công tắc, đã đăng xuất: không dùng bản lưu |
+| R27 | limit | `apps/web/test/offline-mo-lai.test.ts` | máy để mở qua đêm: gói dữ liệu còn được máy chủ trả thì bản lưu sang ngày mới |
+| R27 | detects | `apps/web/test/offline-mo-lai.test.ts` | có mạng lại mà vé là của người khác thì báo để mở lại trang |
+| R27 | detects | `apps/web/test/offline-mo-lai.test.ts` | bảng tuyến: máy chủ không trả lời đúng thì lấy bản lưu; chưa có bản lưu thì báo lỗi như cũ |
+| R27 | positive | `apps/web/test/offline-mo-lai.test.ts` | vào thẳng dự phòng dù chưa có lỗi nào; đơn mang dấu chưa kiểm được người bán; máy chủ nhận ra rồi thì đơn sau không mang dấu. Chưa có gói thì không vào |
 
 ## Nguồn
 
 - Hợp đồng máy bán và máy chủ BAN-MAT-MANG-v1 của Lane 2 (nhánh feat/lane2-ban-mat-mang, b9b04c8f, chưa ở main)
 - `open-pos@104b3075:react/src/features/fallback/store.ts`
+- `open-pos@104b3075:react/src/features/fallback/bootSnapshot.ts`
+- `open-pos@104b3075:react/src/features/sale/legacy/LegacyCustomerSearch.tsx`
 - `open-pos@104b3075:react/src/features/fallback/codePool.ts`
 - `open-pos@104b3075:react/src/features/catalog/searchCatalog.ts`
 - `open-pos@104b3075:react/src/features/promotions/offlinePromo.ts`
@@ -142,6 +164,7 @@ Quầy vẫn bán được khi không tới được máy chủ; đơn nằm b�
 
 ## Lịch sử
 
+- 2027-01-01: 0.6.0, thêm R27, R28: tải lại trang lúc mất mạng, ghi khách theo SĐT; thêm ca màn hình cho R01, R06, R10, R11, R14 (L2-CA-MAT-MANG).
 - 2026-12-31: 0.5.0, thêm R21–R26: đơn quầy khác, số trên phiếu, chưa có gói, người lập dải số, đổi người, chốt ca (MM-5, MM-6).
 - 2026-12-31: 0.2.2, gộp R20 đã sửa của #307 (MM-4).
 - 2026-12-31: 0.1.2, R20 gồm mọi lỗi 4xx của riêng một đơn, kể cả giờ lập ở tương lai (MM-4).

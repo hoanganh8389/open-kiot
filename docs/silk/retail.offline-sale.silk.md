@@ -4,11 +4,11 @@ id: retail.offline-sale
 title: Đơn bán lập lúc mất mạng
 intent: Quầy vẫn bán được khi mất mạng; đơn gửi bù được tính lại theo giá, thuế, khuyến mại lúc lập đơn chứ không theo lúc máy chủ nhận.
 keywords: []
-version: 0.6.0
+version: 0.7.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 98f61e54992973b4db1ce0e4120cff2b215810c9
-updated: 2026-12-31
+commit: f7b0c83a593a124636e140de644eeb3172d02620
+updated: 2027-01-01
 origin: native
 spec: proposed
 implementation: partial
@@ -18,6 +18,7 @@ sharing: repo
 ---
 
 <!-- sinh bằng silk.mjs new (việc P-OFF-MAY-CHU); trạng thái để mức thấp nhất, nâng khi có bằng chứng -->
+<!-- [2027-01-01 05:44 PM Johnny Chu - Chu Hoàng Anh] L2-HAN-MUC-GUI-BU — đọc lại và ghim f7b0c83a: R13 nói rõ khi nào hạn mức là lý do chờ duyệt -->
 
 # Silk — Đơn bán lập lúc mất mạng
 
@@ -41,7 +42,7 @@ Quầy vẫn bán được khi mất mạng; đơn gửi bù được tính lạ
 | R10 | Mã giảm giá và chương trình theo hạng, sinh nhật, lô, lượt, hồ sơ khách không áp lúc mất mạng | `apps/api/src/ban-mat-mang/chuong-trinh.ts#onlineOnly` |
 | R11 | Một khoá ý định chỉ ra một đơn, dù chốt có mạng hay gửi bù, dù gửi bao nhiêu lần cùng lúc | `apps/api/src/ban-mat-mang/y-dinh.ts#lockIntent` · `db/migrations/0288_kiot_don_mat_mang.sql` |
 | R12 | Đơn gửi bù khớp với kết quả tính lại thì ghi như đơn thường, mang giờ lập và người lập của dải số | `apps/api/src/ban-mat-mang/nhan-don.ts#recordOffline` |
-| R13 | Lệch giá, thuế, khuyến mại hoặc thiếu tồn thì ghi đúng số đã thu, trừ tồn, chờ duyệt; chưa phát sự kiện nào cho Kế toán | `apps/api/src/ban-mat-mang/nhan-don.ts#recordOffline` · `apps/api/src/ban-mat-mang/phieu-in.ts#printedQuote` |
+| R13 | Lệch giá, thuế, khuyến mại hoặc thiếu tồn thì ghi đúng số đã thu, trừ tồn, chờ duyệt; chưa phát sự kiện nào cho Kế toán. Hạn mức số lượng chỉ là lý do khi phiếu đã in vượt phần còn lại; máy đã kẹp đúng thì đơn khớp | `apps/api/src/ban-mat-mang/nhan-don.ts#recordOffline` · `apps/api/src/ban-mat-mang/phieu-in.ts#printedQuote` |
 | R14 | Giờ lập ở tương lai quá 5 phút, quá 7 ngày, hoặc trước lúc cấp dải thì từ chối | `apps/api/src/ban-mat-mang/nhan-don.ts#recordOffline` |
 | R15 | Chỉ nhận tiền mặt, chuyển khoản, quẹt thẻ thu đủ; ghi nợ, voucher, đổi điểm, mã giảm giá thì từ chối | `apps/api/src/ban-mat-mang/phieu-in.ts#settle` · `apps/api/src/ban-mat-mang/phieu-in.ts#assertAllowed` |
 | R16 | Người gửi phải đứng được quầy; người lập mất quyền, giảm tay không quyền, quầy tắt thì đơn chờ duyệt | `apps/api/src/ban-mat-mang/nhan-don.ts#recordOffline` |
@@ -117,9 +118,12 @@ Quầy vẫn bán được khi mất mạng; đơn gửi bù được tính lạ
 | R30 | positive | `apps/web/e2e/duyet-mat-mang.e2e.ts` | đơn lệch giá: thu ngân không thấy mục; cửa hàng trưởng khác duyệt, bấm hai lần vẫn sang Kế toán đúng một lần |
 | R30 | negative | `apps/web/e2e/duyet-mat-mang.e2e.ts` | người bán là cửa hàng trưởng: nút khoá và nói rõ ai duyệt được; máy chủ vẫn chặn nếu màn đang cũ |
 | R30 | limit | `apps/web/e2e/duyet-mat-mang.e2e.ts` | người khác vừa duyệt, và mất trả lời khi đang duyệt: báo rõ, bấm lại không gửi Kế toán hai lần |
+| R13 | limit | `apps/api/test/mat-mang-don.test.ts` | hạn mức số lượng: máy đã kẹp đúng phần còn lại thì đơn khớp, hết suất thì không áp và vẫn khớp; giảm quá phần còn lại thì chờ duyệt |
+| R13 | positive | `apps/web/e2e/mat-mang-khuyen-mai.e2e.ts` | mất mạng dùng hạn mức đã lưu: còn mấy suất thì giảm mấy suất; hết suất thì coi như không áp, đơn gửi bù không mang chương trình |
 
 ## Nguồn
 
+- `open-pos@104b3075:react/src/features/promotions/promoLimits.ts`
 - `apps/api/src/ban-mat-mang/lich-su.ts`
 - `db/migrations/0286_kiot_lich_su_gia.sql`
 - `apps/api/src/ban-mat-mang/cong-tac.ts`
