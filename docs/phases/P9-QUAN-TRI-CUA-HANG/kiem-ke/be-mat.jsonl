@@ -1,0 +1,748 @@
+{"id":"QT-MAN:adjustment-detail","kind":"man","label":"Chi tiết Phiếu Điều Chỉnh","file":"pages/adjustment-detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:619"]}
+{"id":"QT-MAN:admin-settings","kind":"man","label":"Cài đặt đặc biệt","file":"pages/admin-settings.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:674"]}
+{"id":"QT-MAN:api","kind":"man","label":"Quản lý API","file":"pages/api/api-list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:683"]}
+{"id":"QT-MAN:api-detail","kind":"man","label":"Chi tiết API","file":"pages/api/api-detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:684"]}
+{"id":"QT-MAN:audit-log","kind":"man","label":"Nhật ký thay đổi","file":"pages/audit-log.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:685"]}
+{"id":"QT-MAN:book-close","kind":"man","label":"Khóa sổ đồng bộ HTsoft","file":"pages/book-close.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:689"]}
+{"id":"QT-MAN:brand-settings","kind":"man","label":"Cài đặt thương hiệu","file":"pages/brand-settings.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:676"]}
+{"id":"QT-MAN:categories-excel-import","kind":"man","label":"Nhập danh mục từ Excel","file":"pages/product/categories-excel-import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:612"]}
+{"id":"QT-MAN:categories-v2","kind":"man","label":"Tất cả danh mục","file":"pages/product/categories-v2.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:609"]}
+{"id":"QT-MAN:category-add","kind":"man","label":"Thêm danh mục","file":"pages/product/category-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:610"]}
+{"id":"QT-MAN:category-edit","kind":"man","label":"Sửa danh mục","file":"pages/product/category-edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:611"]}
+{"id":"QT-MAN:contact-detail","kind":"man","label":"Chi tiết liên hệ","file":"pages/contact/contact-detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:679"]}
+{"id":"QT-MAN:contacts","kind":"man","label":"Danh sách liên hệ","file":"pages/contact/contacts.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:677"]}
+{"id":"QT-MAN:customers-excel-import","kind":"man","label":"Nhập khách hàng từ Excel","file":"pages/contact/customers-excel-import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:678"]}
+{"id":"QT-MAN:damage-add","kind":"man","label":"Tạo phiếu hủy hàng","file":"pages/damage/damage-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:630"]}
+{"id":"QT-MAN:dashboard","kind":"man","label":"Chọn khu vực làm việc","file":"pages/dashboard.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:590"]}
+{"id":"QT-MAN:dashboard-global","kind":"man","label":"Dữ liệu toàn cục","file":"pages/dashboard-global.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:593"]}
+{"id":"QT-MAN:dashboard-info","kind":"man","label":"Thông tin thêm","file":"pages/dashboard.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:592"]}
+{"id":"QT-MAN:design-system","kind":"man","label":"Design System","file":"pages/design-system.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:704"]}
+{"id":"QT-MAN:htsoft-reconciliation","kind":"man","label":"Đối chiếu HTSOFT","file":"htsoft-reconciliation","file_exists":false,"hits":1,"source":["tgs-shop-management.php:691"]}
+{"id":"QT-MAN:identifier-generate-detail","kind":"man","label":"Chi tiết phiếu sinh mã","file":"pages/ticket/identifier/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:696"]}
+{"id":"QT-MAN:import","kind":"man","label":"Nhập hàng","file":"pages/import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:617"]}
+{"id":"QT-MAN:internal-transfer","kind":"man","label":"Nhập phiếu chuyển kho từ Excel","file":"internal-transfer","file_exists":false,"hits":1,"source":["tgs-shop-management.php:693"]}
+{"id":"QT-MAN:inventory","kind":"man","label":"Tồn kho","file":"pages/product/inventory.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:613"]}
+{"id":"QT-MAN:inventory-manual-v2","kind":"man","label":"Tồn kho tự điền V2","file":"pages/product/inventory-manual-v2.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:615"]}
+{"id":"QT-MAN:inventory-print","kind":"man","label":"In Báo cáo Tồn kho","file":"pages/product/inventory-print.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:614"]}
+{"id":"QT-MAN:label-print-settings","kind":"man","label":"Cấu hình In Tem","file":"pages/label-print-settings.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:673"]}
+{"id":"QT-MAN:ledger","kind":"man","label":"Sổ cái","file":"pages/ledger.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:618"]}
+{"id":"QT-MAN:lot-tracking","kind":"man","label":"Tra cứu mã định danh","file":"pages/lot-tracking/lot-tracking.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:687"]}
+{"id":"QT-MAN:lots","kind":"man","label":"Lô hàng / Barcode","file":"pages/lots.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:616"]}
+{"id":"QT-MAN:milk-under24m","kind":"man","label":"Sữa < 24 tháng","file":"pages/product/milk-under24m-list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:700"]}
+{"id":"QT-MAN:milk-under24m-import","kind":"man","label":"Nhập Excel Sữa < 24 tháng","file":"pages/product/milk-under24m-import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:701"]}
+{"id":"QT-MAN:payment-v2-add","kind":"man","label":"Tạo phiếu chi","file":"pages/ticket/transaction_create/payment-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:666"]}
+{"id":"QT-MAN:pos-hoa-don","kind":"man","label":"Hóa đơn bán lẻ","file":"pages/pos-hoa-don.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:591"]}
+{"id":"QT-MAN:product-add","kind":"man","label":"Thêm sản phẩm","file":"pages/product/product-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:595"]}
+{"id":"QT-MAN:product-edit","kind":"man","label":"Sửa sản phẩm","file":"pages/product/product-edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:596"]}
+{"id":"QT-MAN:products-blog-price","kind":"man","label":"Bảng giá của shop","file":"pages/product/products-blog-price.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:599"]}
+{"id":"QT-MAN:products-category-import","kind":"man","label":"Nhập danh mục sản phẩm","file":"pages/product/products-category-import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:600"]}
+{"id":"QT-MAN:products-excel-import","kind":"man","label":"Nhập sản phẩm từ Excel","file":"pages/product/products-excel-import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:597"]}
+{"id":"QT-MAN:products-price-merge","kind":"man","label":"Gộp file giá","file":"pages/product/products-price-merge.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:601"]}
+{"id":"QT-MAN:products-smart-barcode-update","kind":"man","label":"Cập nhật Barcode toàn bộ","file":"pages/product/products-smart-barcode-update.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:606"]}
+{"id":"QT-MAN:products-smart-price-split","kind":"man","label":"Tách giá thông minh đơn vị nhỏ nhất","file":"pages/product/products-smart-price-split.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:602"]}
+{"id":"QT-MAN:products-smart-price-update","kind":"man","label":"Cập nhật giá toàn bộ","file":"pages/product/products-smart-price-update.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:603"]}
+{"id":"QT-MAN:products-smart-thumbnail-update","kind":"man","label":"Cập nhật ảnh đại diện toàn bộ","file":"pages/product/products-smart-thumbnail-update.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:604"]}
+{"id":"QT-MAN:products-smart-unit-update","kind":"man","label":"Cập nhật ĐVT toàn bộ","file":"pages/product/products-smart-unit-update.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:605"]}
+{"id":"QT-MAN:products-tax","kind":"man","label":"Quản lý thuế suất","file":"pages/product/products-tax.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:598"]}
+{"id":"QT-MAN:products-tracking-disable","kind":"man","label":"Tắt theo dõi HSD từ Excel","file":"pages/product/products-tracking-disable.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:608"]}
+{"id":"QT-MAN:products-tracking-enable","kind":"man","label":"Bật theo dõi HSD từ Excel","file":"pages/product/products-tracking-enable.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:607"]}
+{"id":"QT-MAN:products-v2","kind":"man","label":"Danh sách sản phẩm","file":"pages/product/products-v2.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:594"]}
+{"id":"QT-MAN:purchase-add","kind":"man","label":"Tạo phiếu mua hàng","file":"pages/purchase/purchase-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:622"]}
+{"id":"QT-MAN:purchase-detail","kind":"man","label":"Chi tiết phiếu mua hàng","file":"pages/purchase/purchase-detail.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:623"]}
+{"id":"QT-MAN:purchases","kind":"man","label":"Phiếu mua hàng","file":"pages/purchase/purchases.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:621"]}
+{"id":"QT-MAN:receipt-v2-add","kind":"man","label":"Tạo phiếu thu","file":"pages/ticket/transaction_create/receipt-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:665"]}
+{"id":"QT-MAN:reports","kind":"man","label":"Báo cáo","file":"pages/reports.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:670"]}
+{"id":"QT-MAN:return-add","kind":"man","label":"Tạo phiếu hoàn hàng","file":"pages/return/return-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:627"]}
+{"id":"QT-MAN:return-free-add","kind":"man","label":"Hàng bán trả lại","file":"pages/return/return-free-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:628"]}
+{"id":"QT-MAN:sale-add","kind":"man","label":"Tạo phiếu bán hàng","file":"pages/sale/sale-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:625"]}
+{"id":"QT-MAN:sale-code-inheritance","kind":"man","label":"Cấu hình mã phiếu kế thừa từ phần mềm cũ","file":"pages/sale-code-inheritance.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:675"]}
+{"id":"QT-MAN:sale-detail","kind":"man","label":"Chi tiết phiếu bán hàng","file":"pages/sale/sale-detail.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:626"]}
+{"id":"QT-MAN:sales","kind":"man","label":"Phiếu bán hàng","file":"pages/sale/sales.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:624"]}
+{"id":"QT-MAN:shops","kind":"man","label":"Shop con","file":"pages/shops.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:669"]}
+{"id":"QT-MAN:stock-in-add","kind":"man","label":"Tạo phiếu nhập kho","file":"pages/stock-in/stock-in-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:661"]}
+{"id":"QT-MAN:stock-in-edit","kind":"man","label":"Sửa phiếu nhập kho","file":"pages/stock-in/stock-in-edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:662"]}
+{"id":"QT-MAN:supplier-global-detail","kind":"man","label":"Chi tiết nhà cung cấp","file":"pages/supplier/supplier-detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:681"]}
+{"id":"QT-MAN:supplier-return-add","kind":"man","label":"Tạo phiếu trả hàng NCC","file":"pages/return/supplier-return-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:629"]}
+{"id":"QT-MAN:supplier-return-edit","kind":"man","label":"Sửa phiếu trả hàng NCC","file":"pages/return/supplier-return-edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:663"]}
+{"id":"QT-MAN:suppliers","kind":"man","label":"Nhà cung cấp","file":"pages/suppliers.php","file_exists":false,"hits":1,"source":["tgs-shop-management.php:668"]}
+{"id":"QT-MAN:suppliers-excel-import","kind":"man","label":"Nhập NCC từ Excel","file":"pages/supplier/suppliers-excel-import.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:682"]}
+{"id":"QT-MAN:suppliers-global","kind":"man","label":"Danh sách nhà cung cấp","file":"pages/supplier/suppliers.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:680"]}
+{"id":"QT-MAN:sync-categories","kind":"man","label":"Đồng bộ danh mục sản phẩm","file":"pages/sync/categories-sync.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:671"]}
+{"id":"QT-MAN:sync-products","kind":"man","label":"Đồng bộ sản phẩm","file":"pages/sync/products-sync.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:672"]}
+{"id":"QT-MAN:ticket-adjustment-add","kind":"man","label":"Phiếu điều chỉnh mới","file":"pages/ticket/adjustment/add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:646"]}
+{"id":"QT-MAN:ticket-adjustment-detail","kind":"man","label":"Chi tiết phiếu điều chỉnh","file":"pages/ticket/adjustment/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:647"]}
+{"id":"QT-MAN:ticket-adjustments","kind":"man","label":"Phiếu điều chỉnh","file":"pages/ticket/adjustment/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:645"]}
+{"id":"QT-MAN:ticket-damage-detail","kind":"man","label":"Chi tiết phiếu hủy (v2)","file":"pages/ticket/damage/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:644"]}
+{"id":"QT-MAN:ticket-damages","kind":"man","label":"Phiếu hủy hàng (v2)","file":"pages/ticket/damage/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:643"]}
+{"id":"QT-MAN:ticket-export-v2-detail","kind":"man","label":"Chi tiết phiếu xuất (v2)","file":"pages/ticket/export_v2/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:658"]}
+{"id":"QT-MAN:ticket-exports-v2","kind":"man","label":"Phiếu xuất kho","file":"pages/ticket/export_v2/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:657"]}
+{"id":"QT-MAN:ticket-import-v2-detail","kind":"man","label":"Tổng hợp mua hàng","file":"pages/ticket/import_v2/goto-purchase-sum.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:656"]}
+{"id":"QT-MAN:ticket-imports-v2","kind":"man","label":"Phiếu nhập (v2)","file":"pages/ticket/import_v2/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:653"]}
+{"id":"QT-MAN:ticket-payment-v2-detail","kind":"man","label":"Chi tiết phiếu chi (v2)","file":"pages/ticket/payment_v2/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:652"]}
+{"id":"QT-MAN:ticket-payments-v2","kind":"man","label":"Phiếu chi (v2)","file":"pages/ticket/payment_v2/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:651"]}
+{"id":"QT-MAN:ticket-purchase-detail","kind":"man","label":"Chi tiết phiếu mua (v2)","file":"pages/ticket/purchase/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:633"]}
+{"id":"QT-MAN:ticket-purchase-edit","kind":"man","label":"Sửa phiếu mua hàng","file":"pages/ticket/purchase/edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:634"]}
+{"id":"QT-MAN:ticket-purchases","kind":"man","label":"Phiếu mua hàng (v2)","file":"pages/ticket/purchase/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:632"]}
+{"id":"QT-MAN:ticket-receipt-v2-detail","kind":"man","label":"Chi tiết phiếu thu (v2)","file":"pages/ticket/receipt_v2/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:650"]}
+{"id":"QT-MAN:ticket-receipts-v2","kind":"man","label":"Phiếu thu (v2)","file":"pages/ticket/receipt_v2/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:649"]}
+{"id":"QT-MAN:ticket-relationships","kind":"man","label":"Sổ nhật ký","file":"pages/ticket-relationship/ticket-relationships.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:620"]}
+{"id":"QT-MAN:ticket-return-detail","kind":"man","label":"Chi tiết phiếu hoàn (v2)","file":"pages/ticket/return/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:639"]}
+{"id":"QT-MAN:ticket-returns","kind":"man","label":"Phiếu hoàn hàng (v2)","file":"pages/ticket/return/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:638"]}
+{"id":"QT-MAN:ticket-sale-detail","kind":"man","label":"Chi tiết phiếu bán (v2)","file":"pages/ticket/sale/detail.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:636"]}
+{"id":"QT-MAN:ticket-sale-edit","kind":"man","label":"Sửa phiếu bán hàng","file":"pages/ticket/sale/edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:637"]}
+{"id":"QT-MAN:ticket-sales","kind":"man","label":"Phiếu bán hàng (v2)","file":"pages/ticket/sale/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:635"]}
+{"id":"QT-MAN:ticket-supplier-return-detail","kind":"man","label":"Tổng hợp mua hàng","file":"pages/ticket/import_v2/goto-purchase-sum.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:642"]}
+{"id":"QT-MAN:ticket-supplier-returns","kind":"man","label":"Phiếu trả hàng NCC (v2)","file":"pages/ticket/supplier_return/list.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:640"]}
+{"id":"QT-MAN:tools-merge-guest-persons","kind":"man","label":"Gộp khách lẻ trùng lặp","file":"pages/tools/merge-guest-persons.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:698"]}
+{"id":"QT-MAN:usage-add","kind":"man","label":"Tạo phiếu xuất","file":"pages/usage/usage-add.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:659"]}
+{"id":"QT-MAN:usage-edit","kind":"man","label":"Sửa phiếu xuất","file":"pages/usage/usage-edit.php","file_exists":true,"hits":1,"source":["tgs-shop-management.php:660"]}
+{"id":"QT-MENU:activity-log","kind":"menu","label":"Nhật ký người dùng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:481"]}
+{"id":"QT-MENU:admin-settings","kind":"menu","label":"Cài đặt đặc biệt","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:825"]}
+{"id":"QT-MENU:ai-guides","kind":"menu","label":"AI hướng dẫn sử dụng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:788"]}
+{"id":"QT-MENU:ai-settings","kind":"menu","label":"AI nhận diện hình ảnh","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:789"]}
+{"id":"QT-MENU:analytics-report-inventory","kind":"menu","label":"Báo cáo tồn kho rollup","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:770"]}
+{"id":"QT-MENU:analytics-report-overview","kind":"menu","label":"Báo cáo điều hành","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:768"]}
+{"id":"QT-MENU:analytics-report-sales","kind":"menu","label":"Báo cáo doanh số rollup","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:769"]}
+{"id":"QT-MENU:analytics-report-transfer","kind":"menu","label":"Báo cáo luân chuyển rollup","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:771"]}
+{"id":"QT-MENU:api","kind":"menu","label":"API","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:792"]}
+{"id":"QT-MENU:audit-log","kind":"menu","label":"Nhật ký thay đổi","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:785"]}
+{"id":"QT-MENU:book-close","kind":"menu","label":"Khóa sổ đồng bộ HTsoft","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:816"]}
+{"id":"QT-MENU:box-list","kind":"menu","label":"Định danh thùng hàng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:791"]}
+{"id":"QT-MENU:bp-chinh-sach-ban","kind":"menu","label":"Chính sách bán hàng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:797"]}
+{"id":"QT-MENU:bp-luong-mua-hang","kind":"menu","label":"Luồng mua hàng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:796"]}
+{"id":"QT-MENU:bp-tong-quan","kind":"menu","label":"Blueprint nghiệp vụ","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:795"]}
+{"id":"QT-MENU:brand-settings","kind":"menu","label":"Cài đặt thương hiệu","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:827"]}
+{"id":"QT-MENU:categories-v2","kind":"menu","label":"Nhóm hàng","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:534"]}
+{"id":"QT-MENU:contacts","kind":"menu","label":"Khách hàng","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:524"]}
+{"id":"QT-MENU:doc-tracker-dashboard","kind":"menu","label":"Theo dõi chứng từ","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:790"]}
+{"id":"QT-MENU:email-report-dashboard","kind":"menu","label":"Gửi báo cáo qua email","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:775"]}
+{"id":"QT-MENU:hcl-items","kind":"menu","label":"Danh sách hàng chiến lược","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:678"]}
+{"id":"QT-MENU:hcl-kpi","kind":"menu","label":"KPI HCL","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:680"]}
+{"id":"QT-MENU:htsoft-monitor","kind":"menu","label":"HTSoft Monitor","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:809"]}
+{"id":"QT-MENU:label-print-settings","kind":"menu","label":"Cấu hình in tem","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:824"]}
+{"id":"QT-MENU:milk-under24m","kind":"menu","label":"Sữa < 24 tháng","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:684"]}
+{"id":"QT-MENU:multisite-hierarchy","kind":"menu","label":"Sơ đồ quan hệ chi nhánh","route_in_repo":false,"hits":2,"source":["admin-views/components/header-mega-nav.php:529","admin-views/components/header-mega-nav.php:814"]}
+{"id":"QT-MENU:my-permissions","kind":"menu","label":"Quyền của tôi","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:828"]}
+{"id":"QT-MENU:poa-create","kind":"menu","label":"Tạo PO chờ cập nhật tồn","route_in_repo":false,"hits":2,"source":["admin-views/components/header-mega-nav.php:582","admin-views/components/header-mega-nav.php:712"]}
+{"id":"QT-MENU:poa-delivery-schedule","kind":"menu","label":"Cấu hình lịch up hàng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:531"]}
+{"id":"QT-MENU:poa-list","kind":"menu","label":"Danh sách PO","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:581"]}
+{"id":"QT-MENU:poa-scan","kind":"menu","label":"Quét tồn để tạo yêu cầu","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:719"]}
+{"id":"QT-MENU:pos-hoa-don","kind":"menu","label":"Hóa đơn bán lẻ (POS)","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:667"]}
+{"id":"QT-MENU:products-blog-price","kind":"menu","label":"Bảng giá của shop","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:537"]}
+{"id":"QT-MENU:products-excel-import","kind":"menu","label":"Nhập mặt hàng từ Excel","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:538"]}
+{"id":"QT-MENU:products-htsoft-converter","kind":"menu","label":"Quản lý đơn vị tính và giá theo ĐVT","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:674"]}
+{"id":"QT-MENU:products-tax","kind":"menu","label":"Quản lý thuế suất","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:536"]}
+{"id":"QT-MENU:products-v2","kind":"menu","label":"Mặt hàng","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:535"]}
+{"id":"QT-MENU:purchase-add","kind":"menu","label":"Tạo đơn đặt mua","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:569"]}
+{"id":"QT-MENU:purchase-analysis","kind":"menu","label":"Phân tích mua theo NCC","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:578"]}
+{"id":"QT-MENU:purchase-analysis-layout","kind":"menu","label":"Bố trí bảng phân tích mua","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:628"]}
+{"id":"QT-MENU:purchase-batches","kind":"menu","label":"Danh sách batch","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:592"]}
+{"id":"QT-MENU:purchase-dashboard","kind":"menu","label":"Tổng quan mua hàng","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:577"]}
+{"id":"QT-MENU:purchase-orders","kind":"menu","label":"Danh sách đơn đặt mua","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:568"]}
+{"id":"QT-MENU:purchase-policies","kind":"menu","label":"Chính sách mua","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:591"]}
+{"id":"QT-MENU:purchase-sell-speed-config","kind":"menu","label":"Cấu hình tốc độ bán","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:584"]}
+{"id":"QT-MENU:purchase-stock-config","kind":"menu","label":"Cấu hình Min/Max","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:583"]}
+{"id":"QT-MENU:return-free-add","kind":"menu","label":"Hàng bán trả lại","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:668"]}
+{"id":"QT-MENU:rollup-sync","kind":"menu","label":"Đồng bộ dữ liệu","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:818"]}
+{"id":"QT-MENU:sale-code-inheritance","kind":"menu","label":"Mã phiếu kế thừa PM cũ","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:826"]}
+{"id":"QT-MENU:selling-policies","kind":"menu","label":"Quản lý khuyến mãi","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:675"]}
+{"id":"QT-MENU:selling-policy-report","kind":"menu","label":"Báo cáo chính sách bán","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:774"]}
+{"id":"QT-MENU:staff-management","kind":"menu","label":"Quản lý nhân viên","route_in_repo":false,"hits":2,"source":["admin-views/components/header-mega-nav.php:473","admin-views/components/header-mega-nav.php:815"]}
+{"id":"QT-MENU:stock-in-add","kind":"menu","label":"Tạo phiếu nhập kho","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:572"]}
+{"id":"QT-MENU:stock-max-registration","kind":"menu","label":"Chi nhánh đăng ký tồn max cho sản phẩm mới","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:587"]}
+{"id":"QT-MENU:storekeeper-stock-report","kind":"menu","label":"Báo cáo thủ kho","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:764"]}
+{"id":"QT-MENU:supplier-return-add","kind":"menu","label":"Tạo phiếu trả NCC","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:639"]}
+{"id":"QT-MENU:tgs-backup","kind":"menu","label":"Sao lưu & khôi phục dữ liệu","route_in_repo":false,"hits":2,"source":["admin-views/components/header-mega-nav.php:484","admin-views/components/header-mega-nav.php:817"]}
+{"id":"QT-MENU:ticket-adjustment-add","kind":"menu","label":"Tạo phiếu điều chỉnh","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:745"]}
+{"id":"QT-MENU:ticket-adjustments","kind":"menu","label":"Danh sách phiếu điều chỉnh","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:746"]}
+{"id":"QT-MENU:ticket-exports-v2","kind":"menu","label":"Danh sách phiếu xuất điều chỉnh","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:671"]}
+{"id":"QT-MENU:ticket-relationships","kind":"menu","label":"Sổ nhật ký chứng từ","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:810"]}
+{"id":"QT-MENU:ticket-transfer-exports","kind":"menu","label":"Phiếu chuyển kho","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:707"]}
+{"id":"QT-MENU:training-manager","kind":"menu","label":"Quản lý Đào tạo","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:821"]}
+{"id":"QT-MENU:transfer-export-add","kind":"menu","label":"Tạo phiếu chuyển kho","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:708"]}
+{"id":"QT-MENU:transfer-report","kind":"menu","label":"Báo cáo chuyển kho nội bộ","route_in_repo":false,"hits":2,"source":["admin-views/components/header-mega-nav.php:709","admin-views/components/header-mega-nav.php:836"]}
+{"id":"QT-MENU:usage-add","kind":"menu","label":"Xuất điều chỉnh","route_in_repo":true,"hits":1,"source":["admin-views/components/header-mega-nav.php:669"]}
+{"id":"QT-MENU:viettel-invoice-settings","kind":"menu","label":"Cấu hình Viettel Invoice","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:822"]}
+{"id":"QT-MENU:viettel-mail-settings","kind":"menu","label":"Cài đặt gửi mail","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:823"]}
+{"id":"QT-MENU:website-list","kind":"menu","label":"Chuyển chi nhánh","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:485"]}
+{"id":"QT-MENU:zalo-oa","kind":"menu","label":"Zalo OA","route_in_repo":false,"hits":1,"source":["admin-views/components/header-mega-nav.php:813"]}
+{"id":"QT-AJAX:tgs_adjustment_approve","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:15"]}
+{"id":"QT-AJAX:tgs_adjustment_create_ticket","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:14"]}
+{"id":"QT-AJAX:tgs_adjustment_get_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:17"]}
+{"id":"QT-AJAX:tgs_adjustment_get_form_defaults","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:13"]}
+{"id":"QT-AJAX:tgs_adjustment_list_tickets","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:12"]}
+{"id":"QT-AJAX:tgs_adjustment_reject","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:16"]}
+{"id":"QT-AJAX:tgs_adjustment_search_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:18"]}
+{"id":"QT-AJAX:tgs_adjustment_update_dates","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-adjustment.php:19"]}
+{"id":"QT-AJAX:tgs_admin_material_retail_get","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:46"]}
+{"id":"QT-AJAX:tgs_admin_material_retail_save","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:48"]}
+{"id":"QT-AJAX:tgs_admin_material_retail_search","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:47"]}
+{"id":"QT-AJAX:tgs_admin_material_retail_sync_descendants","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:49"]}
+{"id":"QT-AJAX:tgs_admin_settings_bulk_set_hsd_milk_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:43"]}
+{"id":"QT-AJAX:tgs_admin_settings_check","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:40"]}
+{"id":"QT-AJAX:tgs_admin_settings_get","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:34"]}
+{"id":"QT-AJAX:tgs_admin_settings_save","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:37"]}
+{"id":"QT-AJAX:tgs_assign_blank_codes_to_item","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:44"]}
+{"id":"QT-AJAX:tgs_blog_price_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:33"]}
+{"id":"QT-AJAX:tgs_blog_price_list_activate","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:38"]}
+{"id":"QT-AJAX:tgs_blog_price_list_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:36"]}
+{"id":"QT-AJAX:tgs_blog_price_list_rename","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:37"]}
+{"id":"QT-AJAX:tgs_blog_price_lists","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:35"]}
+{"id":"QT-AJAX:tgs_blog_price_save","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:34"]}
+{"id":"QT-AJAX:tgs_catalog_readiness_scan","kind":"ajax","hits":1,"source":["functions/class-tgs-catalog-readiness-admin.php:23"]}
+{"id":"QT-AJAX:tgs_change_password","kind":"ajax","hits":1,"source":["functions/tgs-account-ajax.php:16"]}
+{"id":"QT-AJAX:tgs_check_ledger_code_source_duplicate","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:92"]}
+{"id":"QT-AJAX:tgs_create_transaction_from_pending","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-transaction-create.php:27"]}
+{"id":"QT-AJAX:tgs_dashboard_stats","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-dashboard.php:11"]}
+{"id":"QT-AJAX:tgs_delete_lots_permanent","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:37"]}
+{"id":"QT-AJAX:tgs_delivery_schedule_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-delivery-schedule.php:12"]}
+{"id":"QT-AJAX:tgs_delivery_schedule_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-delivery-schedule.php:10"]}
+{"id":"QT-AJAX:tgs_delivery_schedule_managed_blogs","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-delivery-schedule.php:14"]}
+{"id":"QT-AJAX:tgs_delivery_schedule_save","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-delivery-schedule.php:11"]}
+{"id":"QT-AJAX:tgs_delivery_schedule_summary","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-delivery-schedule.php:13"]}
+{"id":"QT-AJAX:tgs_excel_batch_import_category","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:193"]}
+{"id":"QT-AJAX:tgs_excel_batch_import_customer","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:195"]}
+{"id":"QT-AJAX:tgs_excel_batch_import_product","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:189"]}
+{"id":"QT-AJAX:tgs_excel_batch_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:194"]}
+{"id":"QT-AJAX:tgs_excel_batch_update_product_category","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:221"]}
+{"id":"QT-AJAX:tgs_excel_check_category_paths","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:141"]}
+{"id":"QT-AJAX:tgs_excel_check_customer_phones","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:173"]}
+{"id":"QT-AJAX:tgs_excel_check_skus","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:134"]}
+{"id":"QT-AJAX:tgs_excel_disable_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:166"]}
+{"id":"QT-AJAX:tgs_excel_enable_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:163"]}
+{"id":"QT-AJAX:tgs_excel_import_category","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:144"]}
+{"id":"QT-AJAX:tgs_excel_import_customer","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:176"]}
+{"id":"QT-AJAX:tgs_excel_import_product","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:131"]}
+{"id":"QT-AJAX:tgs_excel_reconcile_apply","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:192"]}
+{"id":"QT-AJAX:tgs_excel_reconcile_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:191"]}
+{"id":"QT-AJAX:tgs_excel_smart_update_barcode","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:215"]}
+{"id":"QT-AJAX:tgs_excel_smart_update_price","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:200"]}
+{"id":"QT-AJAX:tgs_excel_smart_update_thumbnail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:205"]}
+{"id":"QT-AJAX:tgs_excel_smart_update_unit","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:210"]}
+{"id":"QT-AJAX:tgs_excel_update_customer_address","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:183"]}
+{"id":"QT-AJAX:tgs_excel_update_product_category","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:220"]}
+{"id":"QT-AJAX:tgs_generate_blank_codes","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:26"]}
+{"id":"QT-AJAX:tgs_get_generated_code_ledgers","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:34"]}
+{"id":"QT-AJAX:tgs_get_lot_detail_full","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:44"]}
+{"id":"QT-AJAX:tgs_get_lot_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:38"]}
+{"id":"QT-AJAX:tgs_get_lots_by_gen_ticket_code","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:47"]}
+{"id":"QT-AJAX:tgs_get_pending_transactions","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-transaction-create.php:21"]}
+{"id":"QT-AJAX:tgs_get_product_lots","kind":"ajax","hits":1,"source":["functions/tgs-woocommerce-product-lots-display.php:28"]}
+{"id":"QT-AJAX:tgs_get_transaction_history","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-transaction-create.php:24"]}
+{"id":"QT-AJAX:tgs_global_category_clean_orphans","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:62"]}
+{"id":"QT-AJAX:tgs_global_category_count_affected","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:51"]}
+{"id":"QT-AJAX:tgs_global_category_count_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:45"]}
+{"id":"QT-AJAX:tgs_global_category_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:48"]}
+{"id":"QT-AJAX:tgs_global_category_create_default","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:61"]}
+{"id":"QT-AJAX:tgs_global_category_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:42"]}
+{"id":"QT-AJAX:tgs_global_category_delete_broken_paths","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:66"]}
+{"id":"QT-AJAX:tgs_global_category_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:36"]}
+{"id":"QT-AJAX:tgs_global_category_export_excel","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:57"]}
+{"id":"QT-AJAX:tgs_global_category_find_broken_paths","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:65"]}
+{"id":"QT-AJAX:tgs_global_category_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:30"]}
+{"id":"QT-AJAX:tgs_global_category_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:33"]}
+{"id":"QT-AJAX:tgs_global_category_reset_path_by_code","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:60"]}
+{"id":"QT-AJAX:tgs_global_category_sku_info","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:54"]}
+{"id":"QT-AJAX:tgs_global_category_tree","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:27"]}
+{"id":"QT-AJAX:tgs_global_category_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:39"]}
+{"id":"QT-AJAX:tgs_global_supplier_attachment_download","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:44"]}
+{"id":"QT-AJAX:tgs_global_supplier_attachment_view","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:43"]}
+{"id":"QT-AJAX:tgs_global_supplier_batch_import","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:53"]}
+{"id":"QT-AJAX:tgs_global_supplier_bulk_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:37"]}
+{"id":"QT-AJAX:tgs_global_supplier_bulk_restore","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:38"]}
+{"id":"QT-AJAX:tgs_global_supplier_check_code","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:40"]}
+{"id":"QT-AJAX:tgs_global_supplier_check_phone","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:41"]}
+{"id":"QT-AJAX:tgs_global_supplier_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:33"]}
+{"id":"QT-AJAX:tgs_global_supplier_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:32"]}
+{"id":"QT-AJAX:tgs_global_supplier_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:35"]}
+{"id":"QT-AJAX:tgs_global_supplier_export_all","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:52"]}
+{"id":"QT-AJAX:tgs_global_supplier_get","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:39"]}
+{"id":"QT-AJAX:tgs_global_supplier_restore","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:36"]}
+{"id":"QT-AJAX:tgs_global_supplier_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:34"]}
+{"id":"QT-AJAX:tgs_global_supplier_upload_attachment","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:42"]}
+{"id":"QT-AJAX:tgs_identifier_generate_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:30"]}
+{"id":"QT-AJAX:tgs_identifier_generate_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:29"]}
+{"id":"QT-AJAX:tgs_identifier_generate_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:31"]}
+{"id":"QT-AJAX:tgs_inventory_manual_export_json","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-inventory-manual.php:73"]}
+{"id":"QT-AJAX:tgs_inventory_manual_get_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-inventory-manual.php:58"]}
+{"id":"QT-AJAX:tgs_inventory_manual_match_skus","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-inventory-manual.php:70"]}
+{"id":"QT-AJAX:tgs_inventory_manual_save_snapshot","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-inventory-manual.php:67"]}
+{"id":"QT-AJAX:tgs_inventory_manual_update_qty","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-inventory-manual.php:61"]}
+{"id":"QT-AJAX:tgs_inventory_manual_update_qty_by_id","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-inventory-manual.php:64"]}
+{"id":"QT-AJAX:tgs_landing_change_password","kind":"ajax","hits":1,"source":["functions/class-tgs-landing-page.php:24"]}
+{"id":"QT-AJAX:tgs_load_internal_usage_for_edit","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:60"]}
+{"id":"QT-AJAX:tgs_load_purchase_for_edit","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:51"]}
+{"id":"QT-AJAX:tgs_load_sale_for_edit","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:54"]}
+{"id":"QT-AJAX:tgs_load_stock_in_for_edit","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:57"]}
+{"id":"QT-AJAX:tgs_load_supplier_return_for_edit","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:61"]}
+{"id":"QT-AJAX:tgs_lot_bulk_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:32"]}
+{"id":"QT-AJAX:tgs_lot_get_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:26"]}
+{"id":"QT-AJAX:tgs_lot_print_all_tracked_barcodes","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:53"]}
+{"id":"QT-AJAX:tgs_lot_print_barcodes","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:35"]}
+{"id":"QT-AJAX:tgs_lot_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:29"]}
+{"id":"QT-AJAX:tgs_manual_edit_lock","kind":"ajax","hits":1,"source":["functions/tgs-helper-functions.php:105"]}
+{"id":"QT-AJAX:tgs_manual_edit_unlock","kind":"ajax","hits":1,"source":["functions/tgs-helper-functions.php:95"]}
+{"id":"QT-AJAX:tgs_milk_under24m_batch_import","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:37"]}
+{"id":"QT-AJAX:tgs_milk_under24m_bulk_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:31"]}
+{"id":"QT-AJAX:tgs_milk_under24m_check_skus","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:33"]}
+{"id":"QT-AJAX:tgs_milk_under24m_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:25"]}
+{"id":"QT-AJAX:tgs_milk_under24m_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:27"]}
+{"id":"QT-AJAX:tgs_milk_under24m_import_single","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:35"]}
+{"id":"QT-AJAX:tgs_milk_under24m_restore","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-milk-under24m.php:29"]}
+{"id":"QT-AJAX:tgs_notrack_print_labels","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:50"]}
+{"id":"QT-AJAX:tgs_purchase_policy_assistant_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-purchase-policy-assistant.php:41"]}
+{"id":"QT-AJAX:tgs_purchase_policy_assistant_index","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-purchase-policy-assistant.php:40"]}
+{"id":"QT-AJAX:tgs_purchase_policy_assistant_sku_suggestions","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-purchase-policy-assistant.php:42"]}
+{"id":"QT-AJAX:tgs_quick_approve_transaction","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-transaction-create.php:30"]}
+{"id":"QT-AJAX:tgs_quick_reject_transaction","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-transaction-create.php:33"]}
+{"id":"QT-AJAX:tgs_quick_return_lot","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:47"]}
+{"id":"QT-AJAX:tgs_reverse_all_lots_permanent","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:40"]}
+{"id":"QT-AJAX:tgs_sale_code_inherit_get","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sale-code-inheritance.php:38"]}
+{"id":"QT-AJAX:tgs_sale_code_inherit_save","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sale-code-inheritance.php:39"]}
+{"id":"QT-AJAX:tgs_sale_code_mode_save","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sale-code-inheritance.php:40"]}
+{"id":"QT-AJAX:tgs_sample_library_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sample-library.php:32"]}
+{"id":"QT-AJAX:tgs_sample_library_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sample-library.php:29"]}
+{"id":"QT-AJAX:tgs_sample_library_upload","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sample-library.php:26"]}
+{"id":"QT-AJAX:tgs_save_brand_settings","kind":"ajax","hits":1,"source":["functions/tgs-ajax-functions.php:76"]}
+{"id":"QT-AJAX:tgs_shop_add_customer","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-customer.php:17"]}
+{"id":"QT-AJAX:tgs_shop_add_supplier","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-supplier.php:17"]}
+{"id":"QT-AJAX:tgs_shop_adjustment_ledger_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:137"]}
+{"id":"QT-AJAX:tgs_shop_contact_bulk_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:33"]}
+{"id":"QT-AJAX:tgs_shop_contact_bulk_restore","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:34"]}
+{"id":"QT-AJAX:tgs_shop_contact_change_password","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:37"]}
+{"id":"QT-AJAX:tgs_shop_contact_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:29"]}
+{"id":"QT-AJAX:tgs_shop_contact_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:31"]}
+{"id":"QT-AJAX:tgs_shop_contact_export_all","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:38"]}
+{"id":"QT-AJAX:tgs_shop_contact_get_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:35"]}
+{"id":"QT-AJAX:tgs_shop_contact_restore","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:32"]}
+{"id":"QT-AJAX:tgs_shop_contact_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:30"]}
+{"id":"QT-AJAX:tgs_shop_contact_update_account","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:36"]}
+{"id":"QT-AJAX:tgs_shop_contacts_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-contact.php:28"]}
+{"id":"QT-AJAX:tgs_shop_delete_customer","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-customer.php:19"]}
+{"id":"QT-AJAX:tgs_shop_delete_label_print_profile","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-settings-print.php:25"]}
+{"id":"QT-AJAX:tgs_shop_delete_supplier","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-supplier.php:19"]}
+{"id":"QT-AJAX:tgs_shop_get_label_print_profiles","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-settings-print.php:24"]}
+{"id":"QT-AJAX:tgs_shop_get_label_print_settings","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-settings-print.php:22"]}
+{"id":"QT-AJAX:tgs_shop_global_search_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-lot.php:41"]}
+{"id":"QT-AJAX:tgs_shop_inventory_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:130"]}
+{"id":"QT-AJAX:tgs_shop_inventory_export","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:131"]}
+{"id":"QT-AJAX:tgs_shop_inventory_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:127"]}
+{"id":"QT-AJAX:tgs_shop_inventory_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:129"]}
+{"id":"QT-AJAX:tgs_shop_inventory_product_export","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:132"]}
+{"id":"QT-AJAX:tgs_shop_inventory_stats","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:128"]}
+{"id":"QT-AJAX:tgs_shop_inventory_update_lots_exp","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:133"]}
+{"id":"QT-AJAX:tgs_shop_ledger_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:47"]}
+{"id":"QT-AJAX:tgs_shop_ledger_export","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:48"]}
+{"id":"QT-AJAX:tgs_shop_ledger_get_relationships","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:44"]}
+{"id":"QT-AJAX:tgs_shop_merge_guest_persons_count","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-merge-guest.php:19"]}
+{"id":"QT-AJAX:tgs_shop_merge_guest_persons_run","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-merge-guest.php:20"]}
+{"id":"QT-AJAX:tgs_shop_product_assign_default_category","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:149"]}
+{"id":"QT-AJAX:tgs_shop_product_bulk_update_all_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:156"]}
+{"id":"QT-AJAX:tgs_shop_product_bulk_update_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:153"]}
+{"id":"QT-AJAX:tgs_shop_product_bulk_update_under_24m","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:159"]}
+{"id":"QT-AJAX:tgs_shop_product_check_barcode","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:117"]}
+{"id":"QT-AJAX:tgs_shop_product_check_sku","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:118"]}
+{"id":"QT-AJAX:tgs_shop_product_clean_invalid_categories","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:148"]}
+{"id":"QT-AJAX:tgs_shop_product_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:113"]}
+{"id":"QT-AJAX:tgs_shop_product_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:124"]}
+{"id":"QT-AJAX:tgs_shop_product_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:115"]}
+{"id":"QT-AJAX:tgs_shop_product_delete_all_children","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:193"]}
+{"id":"QT-AJAX:tgs_shop_product_delete_all_children_impact","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:192"]}
+{"id":"QT-AJAX:tgs_shop_product_delete_unassigned_identifiers","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:168"]}
+{"id":"QT-AJAX:tgs_shop_product_export_excel","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:145"]}
+{"id":"QT-AJAX:tgs_shop_product_generate_sku","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:119"]}
+{"id":"QT-AJAX:tgs_shop_product_generate_special_barcode","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:182"]}
+{"id":"QT-AJAX:tgs_shop_product_get","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:112"]}
+{"id":"QT-AJAX:tgs_shop_product_get_multisite_blogs","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:174"]}
+{"id":"QT-AJAX:tgs_shop_product_get_stock_info","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:121"]}
+{"id":"QT-AJAX:tgs_shop_product_hsd_children","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:177"]}
+{"id":"QT-AJAX:tgs_shop_product_hsd_create_child","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:178"]}
+{"id":"QT-AJAX:tgs_shop_product_hsd_delete_child","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:181"]}
+{"id":"QT-AJAX:tgs_shop_product_hsd_delete_child_impact","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:180"]}
+{"id":"QT-AJAX:tgs_shop_product_hsd_find_child","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:183"]}
+{"id":"QT-AJAX:tgs_shop_product_hsd_update_child","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:179"]}
+{"id":"QT-AJAX:tgs_shop_product_ledger_history","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:136"]}
+{"id":"QT-AJAX:tgs_shop_product_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:111"]}
+{"id":"QT-AJAX:tgs_shop_product_permanently_delete_all","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:165"]}
+{"id":"QT-AJAX:tgs_shop_product_quick_update_price","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:140"]}
+{"id":"QT-AJAX:tgs_shop_product_quick_update_quantity","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:142"]}
+{"id":"QT-AJAX:tgs_shop_product_quick_update_status","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:141"]}
+{"id":"QT-AJAX:tgs_shop_product_smart_delete_identifiers","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:171"]}
+{"id":"QT-AJAX:tgs_shop_product_smart_sync_parent_qty","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:186"]}
+{"id":"QT-AJAX:tgs_shop_product_smart_update_no_hsd_qty","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:189"]}
+{"id":"QT-AJAX:tgs_shop_product_smart_update_tracking","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:162"]}
+{"id":"QT-AJAX:tgs_shop_product_stats","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:116"]}
+{"id":"QT-AJAX:tgs_shop_product_sync_category_ids","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:150"]}
+{"id":"QT-AJAX:tgs_shop_product_sync_stock","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:120"]}
+{"id":"QT-AJAX:tgs_shop_product_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-product.php:114"]}
+{"id":"QT-AJAX:tgs_shop_recreate_db_tables","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-merge-guest.php:21"]}
+{"id":"QT-AJAX:tgs_shop_save_import","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-import.php:19"]}
+{"id":"QT-AJAX:tgs_shop_save_label_print_settings","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-settings-print.php:21"]}
+{"id":"QT-AJAX:tgs_shop_save_print_settings","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-settings-print.php:20"]}
+{"id":"QT-AJAX:tgs_shop_select_label_print_profile","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-settings-print.php:23"]}
+{"id":"QT-AJAX:tgs_shop_sync_categories","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:16"]}
+{"id":"QT-AJAX:tgs_shop_sync_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:17"]}
+{"id":"QT-AJAX:tgs_shop_sync_selected_categories","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:20"]}
+{"id":"QT-AJAX:tgs_shop_sync_selected_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:21"]}
+{"id":"QT-AJAX:tgs_shop_sync_source_categories","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:18"]}
+{"id":"QT-AJAX:tgs_shop_sync_source_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:19"]}
+{"id":"QT-AJAX:tgs_shop_sync_sources","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-sync.php:15"]}
+{"id":"QT-AJAX:tgs_shop_tax_import_batch","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-tax.php:38"]}
+{"id":"QT-AJAX:tgs_shop_tax_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-tax.php:35"]}
+{"id":"QT-AJAX:tgs_shop_tax_save_one","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-tax.php:37"]}
+{"id":"QT-AJAX:tgs_shop_tax_stats","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-tax.php:36"]}
+{"id":"QT-AJAX:tgs_shop_update_customer","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-customer.php:18"]}
+{"id":"QT-AJAX:tgs_shop_update_supplier","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-supplier.php:18"]}
+{"id":"QT-AJAX:tgs_shop_validate_email","kind":"ajax","hits":2,"source":["functions/ajax/class-tgs-ajax-contact.php:43","functions/ajax/class-tgs-ajax-contact.php:44"]}
+{"id":"QT-AJAX:tgs_shop_validate_phone","kind":"ajax","hits":2,"source":["functions/ajax/class-tgs-ajax-contact.php:41","functions/ajax/class-tgs-ajax-contact.php:42"]}
+{"id":"QT-AJAX:tgs_supplier_product_add","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:48"]}
+{"id":"QT-AJAX:tgs_supplier_product_browse","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:46"]}
+{"id":"QT-AJAX:tgs_supplier_product_bulk_add","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:49"]}
+{"id":"QT-AJAX:tgs_supplier_product_get_all_ids","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:50"]}
+{"id":"QT-AJAX:tgs_supplier_product_import_confirm","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:55"]}
+{"id":"QT-AJAX:tgs_supplier_product_import_preview","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:54"]}
+{"id":"QT-AJAX:tgs_supplier_product_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:47"]}
+{"id":"QT-AJAX:tgs_supplier_product_remove","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:51"]}
+{"id":"QT-AJAX:tgs_supplier_product_search","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-global-supplier.php:45"]}
+{"id":"QT-AJAX:tgs_ticket_approve","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:39"]}
+{"id":"QT-AJAX:tgs_ticket_bulk_update_warehouse_zone","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:29"]}
+{"id":"QT-AJAX:tgs_ticket_create_transaction","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:41"]}
+{"id":"QT-AJAX:tgs_ticket_datatable","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:27"]}
+{"id":"QT-AJAX:tgs_ticket_excel_bulk_create_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-excel-import.php:30"]}
+{"id":"QT-AJAX:tgs_ticket_excel_check_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-excel-import.php:28"]}
+{"id":"QT-AJAX:tgs_ticket_excel_check_skus","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-excel-import.php:26"]}
+{"id":"QT-AJAX:tgs_ticket_export_items_csv","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:27"]}
+{"id":"QT-AJAX:tgs_ticket_export_items_data","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:28"]}
+{"id":"QT-AJAX:tgs_ticket_file_library_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:36"]}
+{"id":"QT-AJAX:tgs_ticket_file_library_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:34"]}
+{"id":"QT-AJAX:tgs_ticket_file_library_upload","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:35"]}
+{"id":"QT-AJAX:tgs_ticket_get_all_items_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:33"]}
+{"id":"QT-AJAX:tgs_ticket_get_copy_data","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:64"]}
+{"id":"QT-AJAX:tgs_ticket_get_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:30"]}
+{"id":"QT-AJAX:tgs_ticket_get_item_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:32"]}
+{"id":"QT-AJAX:tgs_ticket_get_ledger_log_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:31"]}
+{"id":"QT-AJAX:tgs_ticket_products_js","kind":"ajax","hits":1,"source":["functions/tgs-ticket-products-catalog.php:173"]}
+{"id":"QT-AJAX:tgs_ticket_reject","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:40"]}
+{"id":"QT-AJAX:tgs_ticket_restore","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:68"]}
+{"id":"QT-AJAX:tgs_ticket_soft_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:67"]}
+{"id":"QT-AJAX:tgs_ticket_stock_excel_bulk_create_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-stock-excel-import.php:37"]}
+{"id":"QT-AJAX:tgs_ticket_stock_excel_check_skus","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-stock-excel-import.php:35"]}
+{"id":"QT-AJAX:tgs_ticket_stock_excel_export_template","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-stock-excel-import.php:39"]}
+{"id":"QT-AJAX:tgs_ticket_trash_count","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:69"]}
+{"id":"QT-AJAX:tgs_ticket_update_note","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:72"]}
+{"id":"QT-AJAX:tgs_validate_blank_code","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-identifier.php:43"]}
+{"id":"QT-AJAX:tgs_warehouse_zone_bulk_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:22"]}
+{"id":"QT-AJAX:tgs_warehouse_zone_create","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:21"]}
+{"id":"QT-AJAX:tgs_warehouse_zone_delete","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:24"]}
+{"id":"QT-AJAX:tgs_warehouse_zone_list","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:20"]}
+{"id":"QT-AJAX:tgs_warehouse_zone_update","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-warehouse-zone.php:23"]}
+{"id":"QT-AJAX:tgs_work_blog_list","kind":"ajax","hits":1,"source":["includes/class-tgs-work-blog.php:152"]}
+{"id":"QT-AJAX:tgs_work_blog_set","kind":"ajax","hits":1,"source":["includes/class-tgs-work-blog.php:153"]}
+{"id":"QT-AJAX:ticket_assign_lots_to_item","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:63"]}
+{"id":"QT-AJAX:ticket_check_stock_availability","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:31"]}
+{"id":"QT-AJAX:ticket_generate_code","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:28"]}
+{"id":"QT-AJAX:ticket_get_available_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:51"]}
+{"id":"QT-AJAX:ticket_get_batch_suggestions","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:70"]}
+{"id":"QT-AJAX:ticket_get_child_tickets","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:47"]}
+{"id":"QT-AJAX:ticket_get_detail_lots_serverside","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:54"]}
+{"id":"QT-AJAX:ticket_get_parent_ticket_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:46"]}
+{"id":"QT-AJAX:ticket_get_parent_tickets","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:45"]}
+{"id":"QT-AJAX:ticket_get_product_stock","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:30"]}
+{"id":"QT-AJAX:ticket_get_supplier_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:73"]}
+{"id":"QT-AJAX:ticket_get_unit_conversion_mappings","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:75"]}
+{"id":"QT-AJAX:ticket_reload_products","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:74"]}
+{"id":"QT-AJAX:ticket_save_damage","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:38"]}
+{"id":"QT-AJAX:ticket_save_free_return","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:86"]}
+{"id":"QT-AJAX:ticket_save_internal_usage","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:39"]}
+{"id":"QT-AJAX:ticket_save_purchase","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:35"]}
+{"id":"QT-AJAX:ticket_save_return","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:36"]}
+{"id":"QT-AJAX:ticket_save_sale","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:34"]}
+{"id":"QT-AJAX:ticket_save_stock_in","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:40"]}
+{"id":"QT-AJAX:ticket_save_supplier_return","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:37"]}
+{"id":"QT-AJAX:ticket_search_lot_by_barcode","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:57"]}
+{"id":"QT-AJAX:ticket_smart_scan_lot","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:66"]}
+{"id":"QT-AJAX:ticket_smart_scan_lot_batch","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:67"]}
+{"id":"QT-AJAX:ticket_stock_in_purchase_detail","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:42"]}
+{"id":"QT-AJAX:ticket_stock_in_purchase_search","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:41"]}
+{"id":"QT-AJAX:ticket_update_internal_usage","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:89"]}
+{"id":"QT-AJAX:ticket_update_purchase","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:78"]}
+{"id":"QT-AJAX:ticket_update_sale","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:81"]}
+{"id":"QT-AJAX:ticket_update_stock_in","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:84"]}
+{"id":"QT-AJAX:ticket_update_supplier_return","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:85"]}
+{"id":"QT-AJAX:ticket_validate_barcodes","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:29"]}
+{"id":"QT-AJAX:ticket_validate_selected_lots","kind":"ajax","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:60"]}
+{"id":"QT-REST:GET /customers","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-customers.php:23"]}
+{"id":"QT-REST:GET /customers/(?P<id>\\d+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-customers.php:77"]}
+{"id":"QT-REST:GET /customers/(?P<id>\\d+)/sales","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-customers.php:94"]}
+{"id":"QT-REST:GET /customers/multisite-orders","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-customer-insights.php:48"]}
+{"id":"QT-REST:GET /customers/wallet-history","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-customer-insights.php:25"]}
+{"id":"QT-REST:GET /global-lots","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:34"]}
+{"id":"QT-REST:GET /global-lots/(?P<id>\\d+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:50"]}
+{"id":"QT-REST:GET /global-lots/barcode/(?P<barcode>[a-zA-Z0-9_-]+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:89"]}
+{"id":"QT-REST:GET /global-lots/by-shop/(?P<blog_id>\\d+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:141"]}
+{"id":"QT-REST:GET /lots/(?P<id>\\d+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-lots.php:24"]}
+{"id":"QT-REST:GET /lots/(?P<id>\\d+)/time-info","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-lots.php:78"]}
+{"id":"QT-REST:GET /lots/barcode/(?P<barcode>[a-zA-Z0-9_-]+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-lots.php:42"]}
+{"id":"QT-REST:GET /lots/code/(?P<code>[a-zA-Z0-9_-]+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-lots.php:60"]}
+{"id":"QT-REST:GET /products","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-products.php:21"]}
+{"id":"QT-REST:GET /products/(?P<id>\\d+)","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-products.php:78"]}
+{"id":"QT-REST:GET /products/(?P<id>\\d+)/stock","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-products.php:101"]}
+{"id":"QT-REST:GET /products/find","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-products.php:32"]}
+{"id":"QT-REST:GET /products/stock","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-products.php:57"]}
+{"id":"QT-REST:POST /customers","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-customers.php:47"]}
+{"id":"QT-REST:POST /global-lots/bulk","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:103"]}
+{"id":"QT-REST:POST /global-lots/transfer","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:177"]}
+{"id":"QT-REST:POST /sales/create","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-sales.php:22"]}
+{"id":"QT-REST:PUT /global-lots/bulk-status","kind":"rest","hits":1,"source":["functions/api/class-tgs-api-global-lots.php:117"]}
+{"id":"QT-PHAT:tgs_admin_settings_feature_sections","kind":"phat-hook","hits":1,"source":["admin-views/pages/admin-settings.php:165"]}
+{"id":"QT-PHAT:tgs_after_purchase_import_created","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:1162"]}
+{"id":"QT-PHAT:tgs_after_purchase_order_created","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:933"]}
+{"id":"QT-PHAT:tgs_after_stock_in_created","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:1240"]}
+{"id":"QT-PHAT:tgs_audit_log_compress_days","kind":"phat-hook","hits":1,"source":["functions/tgs-helper-functions.php:287"]}
+{"id":"QT-PHAT:tgs_audit_log_retention_days","kind":"phat-hook","hits":1,"source":["functions/tgs-helper-functions.php:288"]}
+{"id":"QT-PHAT:tgs_book_close_set","kind":"phat-hook","hits":1,"source":["functions/class-tgs-book-close.php:89"]}
+{"id":"QT-PHAT:tgs_cache_invalidate","kind":"phat-hook","hits":1,"source":["tools/lat-doc-seed.php:128"]}
+{"id":"QT-PHAT:tgs_catalog_changed","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-rules.php:175"]}
+{"id":"QT-PHAT:tgs_catalog_ketoan_price_url","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-blog-price.php:88"]}
+{"id":"QT-PHAT:tgs_catalog_new_site_store","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-store.php:166"]}
+{"id":"QT-PHAT:tgs_catalog_readiness_cap","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-readiness-admin.php:29"]}
+{"id":"QT-PHAT:tgs_catalog_readiness_panels","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-readiness-admin.php:113"]}
+{"id":"QT-PHAT:tgs_catalog_readonly","kind":"phat-hook","hits":1,"source":["functions/tgs-helper-functions.php:21"]}
+{"id":"QT-PHAT:tgs_catalog_readonly_message","kind":"phat-hook","hits":1,"source":["functions/tgs-helper-functions.php:37"]}
+{"id":"QT-PHAT:tgs_catalog_site_edit_roles","kind":"phat-hook","hits":1,"source":["functions/class-tgs-shop-price-lists.php:51"]}
+{"id":"QT-PHAT:tgs_catalog_source_admin_after_shop","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source-admin.php:259"]}
+{"id":"QT-PHAT:tgs_catalog_source_cap","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source-admin.php:35"]}
+{"id":"QT-PHAT:tgs_catalog_source_changed","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source.php:57"]}
+{"id":"QT-PHAT:tgs_catalog_source_default","kind":"phat-hook","hits":2,"source":["functions/class-tgs-catalog-source.php:32","functions/class-tgs-catalog-source.php:72"]}
+{"id":"QT-PHAT:tgs_catalog_standard_checked","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-standard.php:392"]}
+{"id":"QT-PHAT:tgs_catalog_store_changed","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-store.php:200"]}
+{"id":"QT-PHAT:tgs_catalog_switch_to_ketoan","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source-admin.php:93"]}
+{"id":"QT-PHAT:tgs_catalog_switch_to_ketoan_ajax","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source-admin.php:144"]}
+{"id":"QT-PHAT:tgs_catalog_switch_to_ketoan_ready","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source.php:135"]}
+{"id":"QT-PHAT:tgs_catalog_write_gate_allow","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source.php:205"]}
+{"id":"QT-PHAT:tgs_catalog_write_gate_message","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source.php:209"]}
+{"id":"QT-PHAT:tgs_data_branch_code","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-warehouses.php:52"]}
+{"id":"QT-PHAT:tgs_data_buffer_changed","kind":"phat-hook","hits":2,"source":["functions/class-tgs-data-mode.php:290","functions/class-tgs-data-suppliers.php:230"]}
+{"id":"QT-PHAT:tgs_data_catalog_pull_wanted","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-mode.php:351"]}
+{"id":"QT-PHAT:tgs_data_catalog_puller_ready","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-mode.php:343"]}
+{"id":"QT-PHAT:tgs_data_mode_api_available","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-mode.php:130"]}
+{"id":"QT-PHAT:tgs_data_mode_cap","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-mode-admin.php:25"]}
+{"id":"QT-PHAT:tgs_data_mode_changed","kind":"phat-hook","hits":2,"source":["functions/class-tgs-data-mode.php:193","functions/class-tgs-data-mode.php:208"]}
+{"id":"QT-PHAT:tgs_data_mode_client","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-mode.php:123"]}
+{"id":"QT-PHAT:tgs_data_mode_default","kind":"phat-hook","hits":1,"source":["functions/class-tgs-data-mode.php:87"]}
+{"id":"QT-PHAT:tgs_default_vat_rate","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-rules.php:30"]}
+{"id":"QT-PHAT:tgs_env_label","kind":"phat-hook","hits":1,"source":["admin-views/layouts/main-layout.php:212"]}
+{"id":"QT-PHAT:tgs_global_transfer_changed","kind":"phat-hook","hits":1,"source":["functions/class-tgs-global-transfer.php:659"]}
+{"id":"QT-PHAT:tgs_hcl_build_product_filter","kind":"phat-hook","hits":1,"source":["functions/class-tgs-global-product-source.php:699"]}
+{"id":"QT-PHAT:tgs_ledger_log_enabled","kind":"phat-hook","hits":1,"source":["functions/tgs-ledger-log-helper.php:33"]}
+{"id":"QT-PHAT:tgs_ledger_status_changed","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket.php:1299"]}
+{"id":"QT-PHAT:tgs_okt_connected","kind":"phat-hook","hits":1,"source":["functions/class-tgs-catalog-source.php:146"]}
+{"id":"QT-PHAT:tgs_okt_map_cap","kind":"phat-hook","hits":1,"source":["functions/class-tgs-okt-map-admin.php:28"]}
+{"id":"QT-PHAT:tgs_products_excel_reconciled","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-excel-import.php:3146"]}
+{"id":"QT-PHAT:tgs_purchase_policy_assistant_suggest_ticket_types","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-purchase-policy-assistant.php:54"]}
+{"id":"QT-PHAT:tgs_sale_completed","kind":"phat-hook","hits":1,"source":["functions/api/class-tgs-api-sales.php:972"]}
+{"id":"QT-PHAT:tgs_shop_advanced_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:512"]}
+{"id":"QT-PHAT:tgs_shop_ai_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:505"]}
+{"id":"QT-PHAT:tgs_shop_dashboard_routes","kind":"phat-hook","hits":2,"source":["admin-views/components/header-mega-nav.php:231","tgs-shop-management.php:714"]}
+{"id":"QT-PHAT:tgs_shop_docs_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:519"]}
+{"id":"QT-PHAT:tgs_shop_product_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:109"]}
+{"id":"QT-PHAT:tgs_shop_report_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:474"]}
+{"id":"QT-PHAT:tgs_shop_report_menu_after_inventory","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:446"]}
+{"id":"QT-PHAT:tgs_shop_settings_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:576"]}
+{"id":"QT-PHAT:tgs_shop_sidebar_brand_icon","kind":"phat-hook","hits":2,"source":["admin-views/components/header-mega-nav.php:29","admin-views/components/sidebar.php:36"]}
+{"id":"QT-PHAT:tgs_shop_sidebar_brand_title","kind":"phat-hook","hits":2,"source":["admin-views/components/header-mega-nav.php:28","admin-views/components/sidebar.php:30"]}
+{"id":"QT-PHAT:tgs_shop_sidebar_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:416"]}
+{"id":"QT-PHAT:tgs_shop_sidebar_template","kind":"phat-hook","hits":1,"source":["admin-views/layouts/main-layout.php:229"]}
+{"id":"QT-PHAT:tgs_shop_staff_entry_url","kind":"phat-hook","hits":1,"source":["tgs-shop-management.php:309"]}
+{"id":"QT-PHAT:tgs_shop_system_menu","kind":"phat-hook","hits":1,"source":["admin-views/components/sidebar.php:540"]}
+{"id":"QT-PHAT:tgs_shop_workflow_nav","kind":"phat-hook","hits":1,"source":["admin-views/components/header-mega-nav.php:850"]}
+{"id":"QT-PHAT:tgs_sidebar_category_tree_extra_nodes","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-global-category.php:84"]}
+{"id":"QT-PHAT:tgs_ticket_create_after_modals","kind":"phat-hook","hits":1,"source":["admin-views/pages/ticket/create/ticket-create-base.php:295"]}
+{"id":"QT-PHAT:tgs_ticket_create_scripts","kind":"phat-hook","hits":1,"source":["admin-views/pages/ticket/create/ticket-create-base.php:687"]}
+{"id":"QT-PHAT:tgs_ticket_created","kind":"phat-hook","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:1358"]}
+{"id":"QT-PHAT:tgs_ticket_default_export_reason","kind":"phat-hook","hits":1,"source":["admin-views/pages/ticket/create/configs/ticket_import_reasons.php:265"]}
+{"id":"QT-PHAT:tgs_ticket_default_import_reason","kind":"phat-hook","hits":1,"source":["admin-views/pages/ticket/create/configs/ticket_import_reasons.php:251"]}
+{"id":"QT-PHAT:tgs_ticket_detail_actions","kind":"phat-hook","hits":1,"source":["admin-views/pages/ticket/base/ticket-detail-base.php:1311"]}
+{"id":"QT-PHAT:tgs_ticket_export_reasons","kind":"phat-hook","hits":2,"source":["admin-views/pages/ticket/create/configs/ticket_import_reasons.php:177","admin-views/pages/ticket/create/configs/ticket_import_reasons.php:228"]}
+{"id":"QT-PHAT:tgs_ticket_import_reasons","kind":"phat-hook","hits":2,"source":["admin-views/pages/ticket/create/configs/ticket_import_reasons.php:120","admin-views/pages/ticket/create/configs/ticket_import_reasons.php:163"]}
+{"id":"QT-PHAT:tgs_wp_user_created_for_person","kind":"phat-hook","hits":1,"source":["functions/class-tgs-wp-user-helper.php:125"]}
+{"id":"QT-NGHE:add_meta_boxes","kind":"nghe-hook","hits":1,"source":["functions/tgs-woocommerce-product-lots-display.php:19"]}
+{"id":"QT-NGHE:admin_bar_menu","kind":"nghe-hook","hits":1,"source":["tgs-shop-management.php:226"]}
+{"id":"QT-NGHE:admin_enqueue_scripts","kind":"nghe-hook","hits":4,"source":["functions/tgs-inventory-scripts.php:52","functions/tgs-ticket-scripts.php:364","functions/tgs-woocommerce-product-lots-display.php:31","tgs-shop-management.php:232"]}
+{"id":"QT-NGHE:admin_footer","kind":"nghe-hook","hits":1,"source":["tgs-shop-management.php:229"]}
+{"id":"QT-NGHE:admin_head","kind":"nghe-hook","hits":2,"source":["tgs-shop-management.php:242","tgs-shop-management.php:244"]}
+{"id":"QT-NGHE:admin_init","kind":"nghe-hook","hits":4,"source":["functions/class-tgs-catalog-store.php:58","tgs-shop-management.php:212","tgs-shop-management.php:213","tgs-shop-management.php:1030"]}
+{"id":"QT-NGHE:admin_menu","kind":"nghe-hook","hits":4,"source":["functions/class-tgs-catalog-readiness-admin.php:22","functions/class-tgs-catalog-source-admin.php:28","functions/class-tgs-okt-map-admin.php:20","tgs-shop-management.php:223"]}
+{"id":"QT-NGHE:admin_notices","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-standard.php:48"]}
+{"id":"QT-NGHE:admin_post_","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-data-mode-admin.php:20"]}
+{"id":"QT-NGHE:admin_post_tgs_book_close_save","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-book-close.php:41"]}
+{"id":"QT-NGHE:admin_post_tgs_catalog_readiness_fix","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-readiness-admin.php:24"]}
+{"id":"QT-NGHE:admin_post_tgs_catalog_source_restore","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-source-admin.php:29"]}
+{"id":"QT-NGHE:admin_post_tgs_catalog_source_to_ketoan","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-source-admin.php:30"]}
+{"id":"QT-NGHE:admin_post_tgs_okt_map_auto","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-okt-map-admin.php:22"]}
+{"id":"QT-NGHE:admin_post_tgs_okt_map_save","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-okt-map-admin.php:21"]}
+{"id":"QT-NGHE:admin_post_tgs_okt_selfcheck","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-okt-map-admin.php:23"]}
+{"id":"QT-NGHE:init","kind":"nghe-hook","hits":5,"source":["config/transaction-settings.php:27","functions/class-tgs-debug-adjustment.php:98","functions/tgs-helper-functions.php:337","includes/class-tgs-work-blog.php:72","tgs-shop-management.php:217"]}
+{"id":"QT-NGHE:login_redirect","kind":"nghe-hook","hits":1,"source":["tgs-shop-management.php:214"]}
+{"id":"QT-NGHE:pre_option_home","kind":"nghe-hook","hits":1,"source":["includes/class-tgs-work-blog.php:70"]}
+{"id":"QT-NGHE:pre_option_siteurl","kind":"nghe-hook","hits":1,"source":["includes/class-tgs-work-blog.php:71"]}
+{"id":"QT-NGHE:rest_api_init","kind":"nghe-hook","hits":1,"source":["tgs-shop-management.php:220"]}
+{"id":"QT-NGHE:show_admin_bar","kind":"nghe-hook","hits":2,"source":["tgs-shop-management.php:202","tgs-shop-management.php:236"]}
+{"id":"QT-NGHE:shutdown","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-standard.php:47"]}
+{"id":"QT-NGHE:template_include","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-landing-page.php:29"]}
+{"id":"QT-NGHE:tgs_audit_log_daily_cleanup","kind":"nghe-hook","hits":1,"source":["functions/tgs-helper-functions.php:338"]}
+{"id":"QT-NGHE:tgs_cache_ajax_writes","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-shop-cache-bridge.php:26"]}
+{"id":"QT-NGHE:tgs_catalog_changed","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-standard.php:46"]}
+{"id":"QT-NGHE:tgs_catalog_source_admin_after_shop","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-data-mode-admin.php:19"]}
+{"id":"QT-NGHE:tgs_catalog_store_changed","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-data-mode.php:54"]}
+{"id":"QT-NGHE:tgs_pos_commit_return_order","kind":"nghe-hook","hits":1,"source":["functions/api/class-tgs-api-return.php:32"]}
+{"id":"QT-NGHE:tgs_pos_prepare_return_order","kind":"nghe-hook","hits":1,"source":["functions/api/class-tgs-api-return.php:31"]}
+{"id":"QT-NGHE:tgs_sale_completed","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-global-customer-history.php:81"]}
+{"id":"QT-NGHE:tgs_shop_create_sale_from_pos","kind":"nghe-hook","hits":1,"source":["functions/api/class-tgs-api-sales.php:114"]}
+{"id":"QT-NGHE:tgs_shop_ledger_approved","kind":"nghe-hook","hits":1,"source":["functions/tgs-woocommerce-ledger-sync.php:42"]}
+{"id":"QT-NGHE:tgs_ticket_create_scripts","kind":"nghe-hook","hits":3,"source":["admin-views/pages/return/supplier-return-edit.php:61","admin-views/pages/stock-in/stock-in-edit.php:83","admin-views/pages/usage/usage-edit.php:78"]}
+{"id":"QT-NGHE:user_has_cap","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-shop-price-lists.php:39"]}
+{"id":"QT-NGHE:woocommerce_product_data_panels","kind":"nghe-hook","hits":1,"source":["functions/tgs-woocommerce-product-lots-display.php:25"]}
+{"id":"QT-NGHE:woocommerce_product_data_tabs","kind":"nghe-hook","hits":1,"source":["functions/tgs-woocommerce-product-lots-display.php:22"]}
+{"id":"QT-NGHE:wp_die_ajax_handler","kind":"nghe-hook","hits":4,"source":["tools/golden/sw1-10-g1-g4.php:33","tools/golden/sw3-3-g17-ban.php:11","tools/golden/sw4-dong-ca-vang.php:22","tools/lat-doc-docker/sale-l2.php:28"]}
+{"id":"QT-NGHE:wp_doing_ajax","kind":"nghe-hook","hits":4,"source":["tools/golden/sw1-10-g1-g4.php:31","tools/golden/sw3-3-g17-ban.php:9","tools/golden/sw4-dong-ca-vang.php:20","tools/lat-doc-docker/sale-l2.php:27"]}
+{"id":"QT-NGHE:wp_enqueue_scripts","kind":"nghe-hook","hits":1,"source":["tgs-shop-management.php:235"]}
+{"id":"QT-NGHE:wp_head","kind":"nghe-hook","hits":1,"source":["tgs-shop-management.php:243"]}
+{"id":"QT-NGHE:wp_initialize_site","kind":"nghe-hook","hits":1,"source":["functions/class-tgs-catalog-store.php:60"]}
+{"id":"QT-NEN:self::CRON_HOOK","kind":"viec-nen","hits":1,"source":["functions/class-tgs-catalog-standard.php:353"]}
+{"id":"QT-NEN:tgs_audit_log_daily_cleanup","kind":"viec-nen","hits":1,"source":["functions/tgs-helper-functions.php:334"]}
+{"id":"QT-OPT:admin_email","kind":"tuy-chon","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:2612"]}
+{"id":"QT-OPT:blog_charset","kind":"tuy-chon","hits":1,"source":["functions/tgs-helper-functions.php:437"]}
+{"id":"QT-OPT:blogname","kind":"tuy-chon","hits":4,"source":["admin/class-tgs-settings-print.php:571","admin/class-tgs-settings-print.php:577","functions/ajax/class-tgs-ajax-ticket-base.php:2611","includes/class-tgs-shop-site.php:95"]}
+{"id":"QT-OPT:home","kind":"tuy-chon","hits":3,"source":["includes/class-tgs-shop-site.php:90","includes/class-tgs-work-blog.php:64","includes/class-tgs-work-blog.php:221"]}
+{"id":"QT-OPT:siteurl","kind":"tuy-chon","hits":2,"source":["includes/class-tgs-shop-site.php:95","includes/class-tgs-work-blog.php:65"]}
+{"id":"QT-OPT:tgs_admin_feature_settings","kind":"tuy-chon","hits":1,"source":["functions/class-tgs-landing-page.php:33"]}
+{"id":"QT-OPT:tgs_cat_parent_id_done","kind":"tuy-chon","hits":1,"source":["database/migrations/scripts/2026_09_09_add_category_model.php:86"]}
+{"id":"QT-OPT:tgs_catalog_source","kind":"tuy-chon","hits":3,"source":["functions/class-tgs-catalog-source.php:33","functions/class-tgs-catalog-source.php:52","functions/class-tgs-catalog-source.php:71"]}
+{"id":"QT-OPT:tgs_catalog_source_log","kind":"tuy-chon","hits":2,"source":["functions/class-tgs-catalog-source.php:82","functions/class-tgs-catalog-source.php:101"]}
+{"id":"QT-OPT:tgs_check_stock","kind":"tuy-chon","hits":1,"source":["functions/base/class-tgs-base-import-export.php:71"]}
+{"id":"QT-OPT:tgs_default_vat_rate","kind":"tuy-chon","hits":1,"source":["functions/class-tgs-catalog-rules.php:27"]}
+{"id":"QT-OPT:tgs_global_expense_reason_seeded","kind":"tuy-chon","hits":2,"source":["database/class-tgs-database.php:2438","database/class-tgs-database.php:2491"]}
+{"id":"QT-OPT:tgs_global_income_reason_htsoft_seeded","kind":"tuy-chon","hits":2,"source":["database/class-tgs-database.php:2568","database/class-tgs-database.php:2621"]}
+{"id":"QT-OPT:tgs_global_income_reason_seeded","kind":"tuy-chon","hits":2,"source":["database/class-tgs-database.php:2509","database/class-tgs-database.php:2554"]}
+{"id":"QT-OPT:tgs_global_payment_method_seeded","kind":"tuy-chon","hits":2,"source":["database/class-tgs-database.php:2141","database/class-tgs-database.php:2203"]}
+{"id":"QT-OPT:tgs_global_sku_collation_aligned","kind":"tuy-chon","hits":3,"source":["database/migrations/2026_09_01_000400_align_global_sku_collation.php:41","database/migrations/2026_09_01_000400_align_global_sku_collation.php:74","database/migrations/2026_09_01_000400_align_global_sku_collation.php:113"]}
+{"id":"QT-OPT:tgs_global_tables_ddl_version","kind":"tuy-chon","hits":2,"source":["database/migrations/scripts/2026_09_09_add_category_model.php:88","database/migrations/scripts/2026_09_09_add_sync_api_columns.php:87"]}
+{"id":"QT-OPT:tgs_multisite_hierarchy_data","kind":"tuy-chon","hits":2,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:309","functions/ajax/class-tgs-ajax-admin-settings.php:849"]}
+{"id":"QT-OPT:tgs_pos_gift_tax_mode","kind":"tuy-chon","hits":3,"source":["functions/ajax/class-tgs-ajax-admin-settings.php:130","functions/ajax/class-tgs-ajax-admin-settings.php:1011","functions/ajax/class-tgs-ajax-ticket-base.php:500"]}
+{"id":"QT-OPT:tgs_product_cat_id_done","kind":"tuy-chon","hits":1,"source":["database/migrations/scripts/2026_09_09_add_category_model.php:87"]}
+{"id":"QT-OPT:tgs_purchase_policy_assistant_suggest_ticket_types","kind":"tuy-chon","hits":1,"source":["functions/ajax/class-tgs-ajax-purchase-policy-assistant.php:47"]}
+{"id":"QT-OPT:tgs_shop_address","kind":"tuy-chon","hits":2,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:2616","functions/api/class-tgs-api-sales.php:925"]}
+{"id":"QT-OPT:tgs_shop_brand_favicon_id","kind":"tuy-chon","hits":1,"source":["admin-views/pages/brand-settings.php:23"]}
+{"id":"QT-OPT:tgs_shop_brand_favicon_url","kind":"tuy-chon","hits":1,"source":["admin-views/pages/brand-settings.php:22"]}
+{"id":"QT-OPT:tgs_shop_brand_logo_id","kind":"tuy-chon","hits":2,"source":["admin-views/pages/brand-settings.php:21","functions/tgs-ajax-functions.php:93"]}
+{"id":"QT-OPT:tgs_shop_brand_logo_url","kind":"tuy-chon","hits":3,"source":["admin-views/components/header-mega-nav.php:27","admin-views/pages/brand-settings.php:20","functions/tgs-ajax-functions.php:92"]}
+{"id":"QT-OPT:tgs_shop_brand_title","kind":"tuy-chon","hits":3,"source":["admin-views/components/header-mega-nav.php:26","admin-views/pages/brand-settings.php:19","functions/tgs-ajax-functions.php:91"]}
+{"id":"QT-OPT:tgs_shop_phone","kind":"tuy-chon","hits":1,"source":["functions/ajax/class-tgs-ajax-ticket-base.php:2615"]}
+{"id":"QT-OPT:tgs_shop_version","kind":"tuy-chon","hits":1,"source":["tgs-shop-management.php:414"]}
+{"id":"QT-OPT:tgs_sync_api_columns_done","kind":"tuy-chon","hits":1,"source":["database/migrations/scripts/2026_09_09_add_sync_api_columns.php:86"]}
+{"id":"QT-OPT:tgs_transaction_quick_approve_enabled","kind":"tuy-chon","hits":4,"source":["config/transaction-settings.php:28","config/transaction-settings.php:31","functions/ajax/class-tgs-ajax-transaction-create.php:880","functions/tgs-ticket-scripts.php:336"]}
+{"id":"QT-OPT:woocommerce_store_address","kind":"tuy-chon","hits":1,"source":["admin-views/pages/product/inventory-print.php:413"]}
+{"id":"QT-OPT:woocommerce_store_phone","kind":"tuy-chon","hits":1,"source":["admin-views/pages/product/inventory-print.php:414"]}
+{"id":"QT-BANG:global_bank","kind":"bang","scope":"mang","hits":1,"source":["database/class-tgs-database.php:2055"]}
+{"id":"QT-BANG:global_batch","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:270"]}
+{"id":"QT-BANG:global_batch_movement","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:273"]}
+{"id":"QT-BANG:global_box_manager","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:1962","database/migrations/2026_06_01_000100_drop_variant_tables_and_columns.php:42"]}
+{"id":"QT-BANG:global_cash_transfer","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_09_19_000500_create_global_cash_transfer.php:26"]}
+{"id":"QT-BANG:global_customer_directory","kind":"bang","scope":"mang","hits":5,"source":["database/class-tgs-database.php:3103","database/migrations/2026_08_25_000300_create_global_customer_directory.php:62","database/migrations/2026_08_25_000400_add_name_fulltext_to_customer_directory.php:67","database/migrations/2026_08_26_000100_add_customer_profile_fields_to_global_tables.php:28","includes/class-tgs-constants.php:331"]}
+{"id":"QT-BANG:global_customer_purchase","kind":"bang","scope":"mang","hits":5,"source":["database/class-tgs-database.php:2992","database/migrations/2026_08_25_000100_create_global_customer_purchase_table.php:51","database/migrations/2026_08_25_000300_create_global_customer_directory.php:58","database/migrations/2026_08_26_000100_add_customer_profile_fields_to_global_tables.php:25","includes/class-tgs-constants.php:320"]}
+{"id":"QT-BANG:global_delivery_schedule","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3396","database/migration-add-sync-columns.php:193","includes/class-tgs-constants.php:308"]}
+{"id":"QT-BANG:global_deployment_shops","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:390","database/class-tgs-database.php:2798"]}
+{"id":"QT-BANG:global_email_report_log","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:321","database/migration-add-sync-columns.php:136"]}
+{"id":"QT-BANG:global_email_report_recipients","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:326","database/migration-add-sync-columns.php:143"]}
+{"id":"QT-BANG:global_expense_reason","kind":"bang","scope":"mang","hits":4,"source":["database/class-tgs-database.php:2236","database/class-tgs-database.php:2442","database/class-tgs-database.php:2513","database/class-tgs-database.php:2572"]}
+{"id":"QT-BANG:global_htsoft_policy_sync_log","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:62"]}
+{"id":"QT-BANG:global_htsoft_price_list","kind":"bang","scope":"mang","hits":5,"source":["database/class-tgs-database.php:740","database/migrations/2026_08_13_000200_create_htsoft_price_list_tables.php:44","database/migrations/2026_09_01_000100_create_htsoft_unit_base.php:46","database/migrations/2026_09_01_000200_add_price_to_htsoft_unit_base.php:29","database/migrations/2026_09_13_000100_add_htsoft_pricegroup_to_price_list.php:17"]}
+{"id":"QT-BANG:global_htsoft_price_list_blog","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:771","database/migrations/2026_08_13_000200_create_htsoft_price_list_tables.php:45"]}
+{"id":"QT-BANG:global_htsoft_promotion_audit_log","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:414","database/class-tgs-database.php:3042"]}
+{"id":"QT-BANG:global_htsoft_promotion_policy_debug_log","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:60"]}
+{"id":"QT-BANG:global_htsoft_promotion_policy_link","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:59"]}
+{"id":"QT-BANG:global_htsoft_promotion_policy_sync_run","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:61"]}
+{"id":"QT-BANG:global_htsoft_stock_convert","kind":"bang","scope":"mang","hits":10,"source":["database/class-tgs-database.php:704","database/migrations/2026_05_25_000100_add_unit_to_htsoft_stock_convert.php:32","database/migrations/2026_05_25_000100_add_unit_to_htsoft_stock_convert.php:84","database/migrations/2026_05_25_000200_add_price_to_htsoft_stock_convert.php:29","database/migrations/2026_06_10_000100_add_unit_conversion_weight_columns.php:31"]}
+{"id":"QT-BANG:global_htsoft_unit_base","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:802","database/migrations/2026_09_01_000100_create_htsoft_unit_base.php:44","database/migrations/2026_09_01_000200_add_price_to_htsoft_unit_base.php:27"]}
+{"id":"QT-BANG:global_lot_item_shop_config","kind":"bang","scope":"mang","hits":2,"source":["database/migrations/2026_06_19_000200_drop_purchase_lot_contract_tables.php:19","includes/class-tgs-constants.php:285"]}
+{"id":"QT-BANG:global_lot_variant_map","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_06_01_000100_drop_variant_tables_and_columns.php:24"]}
+{"id":"QT-BANG:global_loyalty_log","kind":"bang","scope":"cua-hang","hits":3,"source":["database/class-tgs-database.php:109","database/class-tgs-database.php:2712","database/migration-add-sync-columns.php:113"]}
+{"id":"QT-BANG:global_loyalty_policy","kind":"bang","scope":"cua-hang","hits":3,"source":["database/class-tgs-database.php:105","database/class-tgs-database.php:2682","database/migration-add-sync-columns.php:107"]}
+{"id":"QT-BANG:global_milk_under24m","kind":"bang","scope":"mang","hits":2,"source":["database/migration-add-sync-columns.php:278","includes/class-tgs-constants.php:304"]}
+{"id":"QT-BANG:global_money_allocation","kind":"bang","scope":"mang","hits":1,"source":["database/class-tgs-database.php:2375"]}
+{"id":"QT-BANG:global_money_voucher","kind":"bang","scope":"mang","hits":1,"source":["database/class-tgs-database.php:2296"]}
+{"id":"QT-BANG:global_money_voucher_log","kind":"bang","scope":"mang","hits":1,"source":["database/class-tgs-database.php:2406"]}
+{"id":"QT-BANG:global_payment_method","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:2097","database/class-tgs-database.php:2145"]}
+{"id":"QT-BANG:global_po_adjustment","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3316","database/migration-add-sync-columns.php:176","database/migrations/2026_09_19_000400_add_htsoft_so_columns_to_global_po_adjustment.php:25"]}
+{"id":"QT-BANG:global_po_adjustment_item","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3367","database/migration-add-sync-columns.php:184","database/migrations/2026_09_19_000600_add_lot_exp_to_global_po_adjustment_item.php:12"]}
+{"id":"QT-BANG:global_product_cat","kind":"bang","scope":"mang","hits":4,"source":["database/migrations/2026_11_24_000100_add_sku_code_to_global_product_cat.php:31","database/migrations/scripts/2026_09_09_add_category_model.php:32","database/migrations/scripts/2026_09_09_add_sync_api_columns.php:33","includes/class-tgs-constants.php:246"]}
+{"id":"QT-BANG:global_product_hsd_identifiers","kind":"bang","scope":"mang","hits":2,"source":["database/migration-add-sync-columns.php:100","includes/class-tgs-constants.php:294"]}
+{"id":"QT-BANG:global_product_lots","kind":"bang","scope":"mang","hits":3,"source":["database/migrations/2026_03_31_000100_add_previous_status_to_global_product_lots.php:14","database/migrations/2026_06_01_000100_drop_variant_tables_and_columns.php:30","includes/class-tgs-constants.php:236"]}
+{"id":"QT-BANG:global_product_name","kind":"bang","scope":"mang","hits":7,"source":["database/migrations/2026_09_01_000300_fix_global_product_sku_collation.php:45","database/migrations/2026_09_26_000100_add_htsoft_type_to_global_product_name.php:35","database/migrations/2026_11_09_000100_add_item_id_variant_to_global_product_name.php:34","database/migrations/2026_11_09_000200_add_send_tax_to_global_product_name.php:30","database/migrations/scripts/2026_09_09_add_category_model.php:33"]}
+{"id":"QT-BANG:global_product_sci_mapping","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_05_08_000100_create_global_product_sci_mapping.php:22"]}
+{"id":"QT-BANG:global_product_variants","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_06_01_000100_drop_variant_tables_and_columns.php:23"]}
+{"id":"QT-BANG:global_purchase_analysis_htsoft","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3427","database/migration-add-sync-columns.php:199","includes/class-tgs-constants.php:336"]}
+{"id":"QT-BANG:global_purchase_analysis_layout","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3462","database/migration-add-sync-columns.php:207","includes/class-tgs-constants.php:340"]}
+{"id":"QT-BANG:global_purchase_lot","kind":"bang","scope":"mang","hits":2,"source":["database/migrations/2026_06_19_000200_drop_purchase_lot_contract_tables.php:21","includes/class-tgs-constants.php:261"]}
+{"id":"QT-BANG:global_purchase_lot_item","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_06_19_000200_drop_purchase_lot_contract_tables.php:20"]}
+{"id":"QT-BANG:global_purchase_policy","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:264"]}
+{"id":"QT-BANG:global_purchase_policy_item","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:267"]}
+{"id":"QT-BANG:global_reorder_suggestion","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:288"]}
+{"id":"QT-BANG:global_selling_policy","kind":"bang","scope":"mang","hits":2,"source":["database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:22","includes/class-tgs-constants.php:279"]}
+{"id":"QT-BANG:global_selling_policy_components","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:58"]}
+{"id":"QT-BANG:global_selling_policy_group_entry","kind":"bang","scope":"mang","hits":2,"source":["database/migrations/2026_08_03_000100_add_deleted_at_to_selling_policy_group_entry.php:27","database/migrations/2026_08_03_000100_add_deleted_at_to_selling_policy_group_entry.php:66"]}
+{"id":"QT-BANG:global_selling_policy_items","kind":"bang","scope":"mang","hits":3,"source":["database/migration-add-sync-columns.php:85","database/migrations/2026_10_16_000100_drop_htsoft_selling_policy_sync.php:23","includes/class-tgs-constants.php:282"]}
+{"id":"QT-BANG:global_sku_sell_speed_config","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:1533","database/migration-add-sync-columns.php:77"]}
+{"id":"QT-BANG:global_sku_stock_config","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:1484","database/migration-add-sync-columns.php:70"]}
+{"id":"QT-BANG:global_stock_max_existing_item","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3696","database/migration-add-sync-columns.php:262","database/migrations/2026_06_19_000300_create_stock_max_existing_request_tables.php:20"]}
+{"id":"QT-BANG:global_stock_max_existing_log","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3731","database/migration-add-sync-columns.php:270","database/migrations/2026_06_19_000300_create_stock_max_existing_request_tables.php:21"]}
+{"id":"QT-BANG:global_stock_max_existing_request","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3652","database/migration-add-sync-columns.php:254","database/migrations/2026_06_19_000300_create_stock_max_existing_request_tables.php:19"]}
+{"id":"QT-BANG:global_stock_max_request","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:3494","database/migration-add-sync-columns.php:214"]}
+{"id":"QT-BANG:global_stock_max_request_item","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:3532","database/migration-add-sync-columns.php:222","database/migrations/2026_06_17_000100_drop_stock_max_temp_product.php:23"]}
+{"id":"QT-BANG:global_stock_max_request_log","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:3621","database/migration-add-sync-columns.php:246"]}
+{"id":"QT-BANG:global_stock_max_request_shop","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:3559","database/migration-add-sync-columns.php:230"]}
+{"id":"QT-BANG:global_stock_max_request_value","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:3589","database/migration-add-sync-columns.php:238"]}
+{"id":"QT-BANG:global_stock_max_temp_product","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_06_17_000100_drop_stock_max_temp_product.php:22"]}
+{"id":"QT-BANG:global_supplier","kind":"bang","scope":"mang","hits":8,"source":["database/class-tgs-database.php:2011","database/migrations/2026_06_06_000100_add_supplier_phone_index.php:24","database/migrations/2026_06_06_000100_add_supplier_phone_index.php:45","database/migrations/2026_06_11_000100_require_unique_supplier_code.php:25","database/migrations/2026_06_11_000100_require_unique_supplier_code.php:55"]}
+{"id":"QT-BANG:global_supplier_contract","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_06_19_000200_drop_purchase_lot_contract_tables.php:22"]}
+{"id":"QT-BANG:global_supplier_payment","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:276"]}
+{"id":"QT-BANG:global_supplier_product","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:2627","database/migration-add-sync-columns.php:92","database/migrations/2026_06_06_000200_refactor_global_supplier_product_to_sku.php:22"]}
+{"id":"QT-BANG:global_training_content","kind":"bang","scope":"mang","hits":1,"source":["database/class-tgs-database.php:384"]}
+{"id":"QT-BANG:global_transfer","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:421","database/class-tgs-database.php:430","database/class-tgs-database.php:2834"]}
+{"id":"QT-BANG:global_transfer_item","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:425","database/class-tgs-database.php:2876","database/migrations/2026_11_10_000100_add_lot_no_to_global_transfer_item.php:23"]}
+{"id":"QT-BANG:global_transfer_voucher_tracker","kind":"bang","scope":"mang","hits":4,"source":["database/class-tgs-database.php:394","database/class-tgs-database.php:2937","database/migrations/2026_08_15_000100_add_created_product_skus_to_transfer_tracker.php:15","database/migrations/2026_08_15_000100_add_created_product_skus_to_transfer_tracker.php:55"]}
+{"id":"QT-BANG:global_vat_shops","kind":"bang","scope":"mang","hits":2,"source":["database/class-tgs-database.php:400","database/class-tgs-database.php:2909"]}
+{"id":"QT-BANG:global_zalo_message_log","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_05_21_000100_add_provider_to_zalo_tables.php:70"]}
+{"id":"QT-BANG:global_zalo_message_queue","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_05_21_000100_add_provider_to_zalo_tables.php:56"]}
+{"id":"QT-BANG:global_zalo_templates","kind":"bang","scope":"mang","hits":1,"source":["database/migrations/2026_05_21_000100_add_provider_to_zalo_tables.php:33"]}
+{"id":"QT-BANG:local_doc_tracker_session","kind":"bang","scope":"cua-hang","hits":1,"source":["database/migration-add-sync-columns.php:60"]}
+{"id":"QT-BANG:local_htsoft_import_log","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:159"]}
+{"id":"QT-BANG:local_ledger","kind":"bang","scope":"cua-hang","hits":11,"source":["database/migrations/2026_04_15_000100_add_supplier_id_to_product_lots_and_ledger.php:37","database/migrations/2026_04_15_000100_add_supplier_id_to_product_lots_and_ledger.php:69","database/migrations/2026_05_27_000100_add_software_source_advance_meta_to_local_ledger.php:38","database/migrations/2026_05_27_000100_add_software_source_advance_meta_to_local_ledger.php:67","database/migrations/2026_06_03_000100_add_local_ledger_code_source.php:24"]}
+{"id":"QT-BANG:local_ledger_item","kind":"bang","scope":"cua-hang","hits":18,"source":["database/migrations/2026_04_15_000100_add_supplier_id_to_product_lots_and_ledger.php:47","database/migrations/2026_04_15_000100_add_supplier_id_to_product_lots_and_ledger.php:77","database/migrations/2026_04_16_000100_add_is_tracking_to_local_ledger_item.php:23","database/migrations/2026_04_16_000100_add_is_tracking_to_local_ledger_item.php:37","database/migrations/2026_05_08_000100_add_tax_filter_columns_to_local_ledger_item.php:21"]}
+{"id":"QT-BANG:local_ledger_logs","kind":"bang","scope":"cua-hang","hits":3,"source":["database/migrations/2026_06_22_000100_create_local_ledger_logs_table.php:33","database/migrations/2026_06_22_000100_create_local_ledger_logs_table.php:57","includes/class-tgs-constants.php:120"]}
+{"id":"QT-BANG:local_ledger_meta","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migrations/2026_06_13_000200_add_dates_to_local_ledger.php:27","includes/class-tgs-constants.php:113"]}
+{"id":"QT-BANG:local_ledger_person","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migrations/2026_09_29_000100_add_pos_customer_runtime_columns.php:22","includes/class-tgs-constants.php:124"]}
+{"id":"QT-BANG:local_outbound_scan_check","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migrations/2026_06_14_000200_create_outbound_scan_check_tables.php:21","includes/class-tgs-constants.php:101"]}
+{"id":"QT-BANG:local_outbound_scan_check_item","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migrations/2026_06_14_000200_create_outbound_scan_check_tables.php:24","includes/class-tgs-constants.php:105"]}
+{"id":"QT-BANG:local_person_loyalty_logs","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:128"]}
+{"id":"QT-BANG:local_product_cat","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:152"]}
+{"id":"QT-BANG:local_product_name","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:148"]}
+{"id":"QT-BANG:local_unified_product","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:144"]}
+{"id":"QT-BANG:local_viettel_invoice","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migration-add-sync-columns.php:43","includes/class-tgs-constants.php:136"]}
+{"id":"QT-BANG:local_viettel_invoice_log","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migration-add-sync-columns.php:51","includes/class-tgs-constants.php:140"]}
+{"id":"QT-BANG:local_warehouse_zone","kind":"bang","scope":"cua-hang","hits":4,"source":["database/migration-add-sync-columns.php:27","database/migrations/2026_06_04_000100_add_warehouse_zone.php:23","database/migrations/2026_06_04_000100_add_warehouse_zone.php:92","includes/class-tgs-constants.php:109"]}
+{"id":"QT-BANG:local_zns_log","kind":"bang","scope":"cua-hang","hits":2,"source":["database/migration-add-sync-columns.php:34","includes/class-tgs-constants.php:132"]}
+{"id":"QT-BANG:roll_up","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:165"]}
+{"id":"QT-BANG:roll_up_meta","kind":"bang","scope":"cua-hang","hits":1,"source":["includes/class-tgs-constants.php:170"]}
+{"id":"QT-BANG:tgs_okt_map","kind":"bang","scope":"cua-hang","hits":1,"source":["database/class-tgs-database.php:4053"]}
+{"id":"QT-BANG:tgs_product_woo_sync","kind":"bang","scope":"cua-hang","hits":1,"source":["database/migrations/create-product-woo-sync-table.php:18"]}
+{"id":"QT-BANG:tgs_zalo_message_log","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:348"]}
+{"id":"QT-BANG:tgs_zalo_message_queue","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:345"]}
+{"id":"QT-BANG:tgs_zalo_templates","kind":"bang","scope":"mang","hits":1,"source":["includes/class-tgs-constants.php:351"]}
+{"id":"QT-BANG:transfer_ledger","kind":"bang","scope":"cua-hang","hits":1,"source":["database/class-tgs-database.php:3940"]}
+{"id":"QT-BANG:wallet","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:309","database/class-tgs-database.php:2741","database/migration-add-sync-columns.php:121"]}
+{"id":"QT-BANG:wallet_log","kind":"bang","scope":"mang","hits":3,"source":["database/class-tgs-database.php:314","database/class-tgs-database.php:2767","database/migration-add-sync-columns.php:128"]}
+{"id":"QT-BANG:zalo_message_log","kind":"bang","scope":"mang","hits":1,"source":["database/migration-add-sync-columns.php:159"]}
+{"id":"QT-BANG:zalo_message_queue","kind":"bang","scope":"mang","hits":1,"source":["database/migration-add-sync-columns.php:151"]}
+{"id":"QT-BANG:zalo_templates","kind":"bang","scope":"mang","hits":1,"source":["database/migration-add-sync-columns.php:168"]}

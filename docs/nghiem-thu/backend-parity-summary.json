@@ -1,0 +1,45 @@
+{
+  "schema": "kiot_backend_parity_summary@1",
+  "source": {
+    "repo": "hoanganh8389/open-pos-backend",
+    "sha": "1a5050fff32cf5dc63cd8573a6593da76326d1a1"
+  },
+  "census": {
+    "surface_total": 748,
+    "surface_mapped": 748,
+    "functions_total": 2205,
+    "functions_mapped_by_file": 2205
+  },
+  "capabilities": {
+    "total": 233,
+    "by_disposition": {
+      "ADAPT_CORE": 41,
+      "PORT": 80,
+      "PROPOSE_NOT_APPLICABLE": 39,
+      "REUSE_EXISTING": 52,
+      "SOURCE_BLOCKED": 20,
+      "UPSTREAM_FIX": 1
+    },
+    "by_lane": {
+      "L1": 58,
+      "L2A": 57,
+      "L2B": 78,
+      "L3": 40
+    },
+    "by_status": {
+      "CHUA_LAM": 233
+    }
+  },
+  "parity": {
+    "applicable": 233,
+    "to_build": 174,
+    "run_verified": 0,
+    "source_blocked": 20,
+    "exclusions_waiting_owner": 39
+  },
+  "errors": 0,
+  "unmapped": {
+    "surface": 0,
+    "files": 0
+  }
+}

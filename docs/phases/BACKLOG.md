@@ -23,6 +23,12 @@ Cột **Trạng thái**: `☐` chưa làm · `◐` đang làm · `☑ verified` 
 | ~~**P3-1c**~~ — ☑ xong <!-- [2026-12-15 02:20 PM Johnny Chu - Chu Hoàng Anh] P3-1c -->: `kiot.stock.count` (`POST /api/v1/kiot/ton-kho/kiem-ke`, quyền `kiot:ton-kho-sua`) nhận số đếm, máy chủ tính chênh; 5 test HTTP + PG, số dư = tổng chuyển động. Nội dung gốc: Nhập tồn đầu kỳ + điều chỉnh tồn (chuyển động `opening` / `adjust`); chưa có thì chính sách `block` chặn mọi lần bán <!-- [2026-12-15 02:09 PM Johnny Chu - Chu Hoàng Anh] P3-1 --> | ADR-0009 §1 | số dư = tổng chuyển động; test dựng lại số dư | P3-1 |
 | **NO-TEST-1** (nợ) Test chập chờn chưa rõ: ngày 2026-12-15, lúc làm P3-1b, một lần chạy cả bộ có 1 test đỏ (1 / 101), các lần sau qua 6 lần liền; chưa bắt được tên test <!-- [2026-12-15 02:51 PM Johnny Chu - Chu Hoàng Anh] NO-TEST-1 — ghi nợ theo yêu cầu chủ dự án, làm sau -->. Nghi: tranh chấp giữa các tệp test chạy song song trên cùng CSDL (G09, khoá `Idempotency-Key`, dữ liệu sót từ lần chạy trước) | §3 "Test" | chạy cả bộ ≥ 20 lần liền, ghi tên test nếu đỏ (`vitest run --reporter=verbose`); tìm ra nguyên nhân và sửa, hoặc ghi rõ vì sao an toàn | — |
 
+## P9 — Quản trị cửa hàng và chuỗi
+
+<!-- [2027-01-01 11:21 AM Johnny Chu - Chu Hoàng Anh] P9-0 -->
+
+Danh sách PR nằm ở trang từng lane, thứ tự chung ở [kế hoạch P9](P9-QUAN-TRI-CUA-HANG/00-KE-HOACH.md). **Chưa nhận việc nào** cho tới khi chủ dự án duyệt [các câu hỏi chặn](P9-QUAN-TRI-CUA-HANG/70-CAU-HOI-CHU-DU-AN.md).
+
 ## P0 — Kiểm kê nguồn & chốt canon
 
 | PR | Nội dung | Phụ thuộc | Tiêu chí đạt | Lệnh kiểm | Trạng thái |

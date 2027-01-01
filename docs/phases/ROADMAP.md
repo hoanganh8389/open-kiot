@@ -4,21 +4,24 @@
 
 Nguyên tắc: mỗi phase chia thành PR nhỏ, mỗi PR có lệnh test và bằng chứng. "Xong" = tệp và test có trong repo + lệnh chạy lại được + PostgreSQL thật + kiểm chuẩn + người dùng thao tác thử + exit code. Chi tiết PR: [BACKLOG](BACKLOG.md).
 
-## Trạng thái hiện tại (2026-12-28)
+## Trạng thái hiện tại (2027-01-01)
+
+<!-- [2027-01-01 11:21 AM Johnny Chu - Chu Hoàng Anh] P9-0 -->
 
 <!-- [2026-12-29 01:12 AM Johnny Chu - Chu Hoàng Anh] TICH-HOP-12 -->
 
 | Phase | Tên | Trạng thái | Bằng chứng |
 |---|---|---|---|
 | **P0** | Kiểm kê nguồn & chốt canon | **Xong** — chủ dự án chốt 2026-12-01 | `docs/research/*`, 11 ADR Chấp nhận, `tests/golden/*`, selfcheck PASS |
-| **P1** | Khởi tạo trên OpenSilk | **Đã có** trên lõi 0.9.17 | lượt `20261228T173624496Z-5a3847f94b38f63d` |
+| **P1** | Khởi tạo trên OpenSilk | **Đã có**; lõi nay là 0.9.18 (#317), lượt ở cột bên chạy trên lõi 0.9.17 | lượt `20261228T173624496Z-5a3847f94b38f63d` |
 | P2 | Danh mục & mô hình bán lẻ | **Đã có** danh mục, giá, thuế, định mức | [bảng điểm](../nghiem-thu/POS-PARITY.md) |
-| P3 | Checkout một cửa hàng | **Đã có** bán, thu tiền, in bill, khuyến mại, voucher, điểm; bán khi mất mạng đang ở 8 PR mở, chưa gộp | [bảng điểm](../nghiem-thu/POS-PARITY.md) |
-| P4 | Cổng kế toán | **Đã có mã, mới chạy với Kế toán giả lập**; chưa thử với Open Kế toán thật | [bảng điểm](../nghiem-thu/POS-PARITY.md) |
+| P3 | Checkout một cửa hàng | **Đã có** bán, thu tiền, in bill, khuyến mại, voucher, điểm; tám PR bán khi mất mạng (#305–#312) đã gộp, công tắc mặc định tắt | [bảng điểm](../nghiem-thu/POS-PARITY.md) |
+| P4 | Cổng kế toán | **Đã có mã.** Bộ thử thường dùng Kế toán giả lập; có bộ 10 ca với Kế toán thật cho một cửa hàng, mới chạy tay ở máy phát triển | [bảng điểm](../nghiem-thu/POS-PARITY.md) |
 | P5 | Trả hàng & ca / két | **Đã có** ca, két, trả, đổi, sổ quỹ, chuyển kho | [bảng điểm](../nghiem-thu/POS-PARITY.md) |
 | P6 | Đơn từ Open-Cake | Chưa (chặn: ORDER-FLOW còn nháp, nơi nhận là đường WP) | — |
 | P7 | Cấp phát / nhiều shop / vận hành | Chưa (chặn: Open-Setup chưa có API cho app TS) | — |
 | P8 | Chuyển đổi / bóng / thí điểm | Chưa | — |
+| **P9** | [Quản trị cửa hàng và chuỗi](P9-QUAN-TRI-CUA-HANG/README.md) (nguồn open-pos-backend) | **Chỉ có tài liệu, chờ chủ dự án duyệt**; chưa viết mã. Gồm phần nhiều cửa hàng của P7 và chuyển đổi của P8 | [bảng điểm](../nghiem-thu/BACKEND-PARITY.md): 0 năng lực đã chạy |
 
 ## Định hướng đã chốt (2026-12-01)
 
