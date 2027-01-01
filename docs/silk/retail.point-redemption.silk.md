@@ -4,10 +4,10 @@ id: retail.point-redemption
 title: Đổi điểm lấy quà hoặc voucher tại quầy
 intent: Khách dùng điểm đổi quà hoặc voucher ngay trong đơn; điểm trừ một lần, voucher dùng một lần, và huỷ đơn thì khách không mất gì.
 keywords: [đổi điểm, đổi quà, voucher đổi điểm, điểm là thanh toán, points as tender, 3387, redeem, reward, loyalty voucher]
-version: 0.3.0
+version: 0.3.1
 language: vi
 repo: hoanganh8389/open-kiot
-commit: edeb45c68d70c4e68fe966bef985c3798247d4f8
+commit: fbbe5497b091c3c13aaeee7822a58df56c66ed4f
 updated: 2027-01-01
 origin: retrospective
 spec: mixed
@@ -63,6 +63,7 @@ Khách dùng điểm đổi quà hoặc voucher ngay trong đơn; điểm trừ 
 
 ## Lịch sử
 
+- 2027-01-01: 0.3.1: ghim lại: ở commit cũ ADR-0013 còn ghi GIA-Q5 là câu mở. Nội dung luật không đổi. <!-- [2027-01-01 07:19 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — sửa theo lượt soát độc lập -->
 - 2027-01-01: 0.3.0 (EVOLVE, biên nhận `P9-CHOT-14`): thêm R09, đóng GIA-Q5 cho đợt đầu. Chưa đổi mã. <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 — điểm trong cùng sổ -->
 - 2027-01-01: 0.2.0 (EVOLVE, biên nhận `P9-VOUCHER-DIEM`): thêm R07, R08 theo quyết định của chủ dự án; R04 ghi là luật sắp thay. Chưa đổi mã, chưa có test cho R07, R08. PR #340 đã chốt quyết định mà không sửa sợi; đây là phần bù.
 - 2026-12-27: hồi cứu (origin retrospective) từ hoanganh8389/open-ketoan@e387cf7f4e566a2bada0737756187175f1f35705; không tính là bằng chứng native (UIU-05b).
