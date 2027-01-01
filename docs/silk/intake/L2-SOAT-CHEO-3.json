@@ -1,0 +1,41 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-SOAT-CHEO-3",
+  "ref": "POS-UIA-431",
+  "target_branch": "main",
+  "base_sha": "ee2f480e9983991102fccfa8292fb071d26690d5",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "nhập mã giảm giá: voucher đổi điểm trước, chương trình khuyến mãi sau",
+      "status": "OK",
+      "ids": [
+        "retail.promotion"
+      ],
+      "result_digest": "sha256:3cf1732465b3a5aac6dda90e68fa5a37fe30faeda3f7555204a469542764b1ff",
+      "at": "2027-01-01T03:31:29.423Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "nhập mã giảm giá: voucher đổi điểm trước, chương trình khuyến mãi sau",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:31:29.423Z"
+    },
+    {
+      "op": "library.search",
+      "query": "nhập mã giảm giá: voucher đổi điểm trước, chương trình khuyến mãi sau",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T03:31:29.423Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.promotion"
+    ]
+  }
+}

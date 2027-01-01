@@ -19,6 +19,7 @@
 - 2026-12-31 — <!-- [2026-12-31 11:42 PM Johnny Chu - Chu Hoàng Anh] KIOT-0.1.20 --> **Nâng module `kiot` lên 0.1.20.** Mã trong `modules/` đã đổi ở lõi 0.9.18 và phần nhận đơn mất mạng mà số phiên bản giữ nguyên, nên cửa hàng đã cài 0.1.19 chạy migrate là dừng với `MODULE_IMMUTABLE`.
 
 ### Sửa bộ kiểm
+- 2027-01-01 — <!-- [2027-01-01 10:32 AM Johnny Chu - Chu Hoàng Anh] L2-SOAT-CHEO-3 --> **Thêm ca màn hình cho ba điểm của luồng thanh toán.** Hoá đơn chờ máy chủ xác nhận thì nút Thanh toán khoá kèm lý do; ngày xuất theo giờ Việt Nam quanh nửa đêm; một ô mã giảm giá thì voucher đổi điểm được xét trước, kể cả khi trùng mã với một chương trình khuyến mãi. Không đổi mã chạy ở cửa hàng.
 - 2027-01-01 — <!-- [2027-01-01 04:31 AM Johnny Chu - Chu Hoàng Anh] E2E-DON-CONG-TAC --> **Ca kiểm duyệt đơn mất mạng tắt lại công tắc khi xong.** Trước đó công tắc vẫn bật cho các ca chạy sau, nên ca "bốn lần gửi đều hết giờ" chuyển sang bán mất mạng và trượt khi chạy trọn bộ. Không đổi mã chạy ở cửa hàng.
 
 ### Thêm (nối Kế toán)
