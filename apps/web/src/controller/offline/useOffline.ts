@@ -3,11 +3,13 @@
 // [2026-12-31 07:12 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3 — xin trình duyệt không tự dọn kho trên máy khi ổ đĩa đầy: trong đó có đơn đã thu tiền mà chưa gửi.
 // [2026-12-30 06:05 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3 — kho trên máy vẫn mở khi cửa hàng tắt công tắc: cần để gửi nốt đơn còn lại.
 // [2026-12-28 11:06 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3 — CONTROLLER bán khi mất mạng: một bộ điều phối cho cả trang, nhịp thử nối lại 15 giây, gửi bù 20 giây, giữ gói và dải số 2 phút (hỏng thì 1 phút). Theo open-pos@104b3075:react/src/features/fallback/{store.ts,FallbackBanner.tsx}.
+// [2027-01-01 01:39 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — bộ điều phối biết màn đang mở bằng bản lưu.
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { openLocalStore } from '../../core-candidate/local-store';
 import { openOutboxStore } from '../../core-candidate/outbox-store';
 import { clockSkew } from '../../model/clock';
 import { newId, type KeyedCall } from '../../model/http';
+import { boot } from '../../model/offline/boot-snapshot';
 import { offlineEngine, startView, type OfflineEngine, type OfflineRow, type OfflineView } from '../../model/offline/engine';
 import { PROBE_MS, REPLAY_MS } from '../../model/offline/mode';
 import { offlineApi } from '../../model/offline/offline-api';
@@ -31,7 +33,7 @@ const tryOpen = <T extends object>(open: () => T): T => { try { return open(); }
 const engines = new WeakMap<KeyedCall, OfflineEngine>();
 export function engineOf(call: KeyedCall): OfflineEngine {
   let e = engines.get(call);
-  if (!e) engines.set(call, (e = offlineEngine({ call, kv: tryOpen(() => openLocalStore('open-kiot-mat-mang', 'kho')), outbox: tryOpen(() => openOutboxStore<OfflineRow>('open-kiot-gui-bu')), now: serverNow, newId, device: deviceId(), ...(globalThis.navigator?.locks ? { locks: navigator.locks } : {}) })));
+  if (!e) engines.set(call, (e = offlineEngine({ call, kv: tryOpen(() => openLocalStore('open-kiot-mat-mang', 'kho')), outbox: tryOpen(() => openOutboxStore<OfflineRow>('open-kiot-gui-bu')), now: serverNow, newId, device: deviceId(), unverified: boot.unverified, ...(globalThis.navigator?.locks ? { locks: navigator.locks } : {}) })));
   return e;
 }
 

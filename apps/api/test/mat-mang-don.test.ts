@@ -107,6 +107,22 @@ describe('P-OFF — nhận đơn gửi bù', () => {
     expect(await line(p.sale_id)).toHaveLength(1);
   });
 
+  // [2027-01-01 02:19 PM Johnny Chu - Chu Hoàng Anh] L2-HAN-MUC-GUI-BU — POS-RULE-107
+  it('hạn mức số lượng: máy đã kẹp đúng phần còn lại thì đơn khớp, hết suất thì không áp và vẫn khớp; giảm quá phần còn lại thì chờ duyệt', async () => {
+    const p = await program({ kind: 'percent', rules: [{ type: 'percent', item_id: G, pct: '10' }], options: { limits: { discount_qty: { total: '2' } } } });
+    const ba = [{ item_id: G, qty: '3' }], q = await m.k.ok(m.k.goi('tn', 'POST', '/kiot/ban-hang/bao-gia', { quay: m.Q, lines: [{ line_key: '1', ...ba[0] }], promo: {} })), promo = { selected: q.promo.selected };
+    const dung = await m.bill(r, ba, { promo }), qua = await m.bill(r, ba, { promo }); // hai đơn cùng lập theo số còn lại đã lưu: 2 suất
+    expect([dung.result.total, dung.result.programs.length]).toEqual(['280000', 1]);
+    expect(await m.k.ok(m.send(dung))).toMatchObject({ outcome: 'posted', reasons: [], total: '280000' });
+    const o = await m.k.ok(m.send(qua));
+    expect(m.reasons(o)).toEqual(['TOTAL_MISMATCH', 'PROMO_MISMATCH', 'PROMO_QUOTA']);
+    expect(o).toMatchObject({ review_status: 'pending', total: '280000' });
+    const het = await m.bill(r, ba, { promo });
+    expect([het.result.total, het.result.programs]).toEqual(['300000', []]);
+    expect(await m.k.ok(m.send(het))).toMatchObject({ outcome: 'posted', reasons: [], total: '300000' });
+    await m.k.ok(m.k.goi('ql', 'POST', `/kiot/khuyen-mai/${p.id}/luu-tru`, {}));
+  });
+
   it('giờ lập ở tương lai, quá 7 ngày, trước lúc cấp dải: từ chối, không ghi gì', async () => {
     const left = await m.stock(X), at = (h: number) => m.bill(r, [{ item_id: X, qty: '1' }], { at: new Date(Date.now() + h * HOUR) });
     expect(await m.fail(m.send(await at(0.2)))).toEqual([409, 'OFFLINE_TIME_FUTURE', 'retry']);

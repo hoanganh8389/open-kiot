@@ -4,6 +4,7 @@
 
 | Đợt | Việc | Phạm vi | Người nhận | Nhánh | Trạng thái | Từ ngày |
 |---|---|---|---|---|---|---|
+| CA-MAT-MANG | Lane 2, 18 mục nhóm A của NO-PORT-POS: ca màn hình còn thiếu của bán khi mất mạng, kèm phần mã thiếu (tải lại trang, ghi khách theo SĐT) <!-- [2027-01-01 02:11 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG --> | `apps/web/src/{model,controller}/offline/**`, `useSession`, `useCustomer`, `main.tsx`, `apps/web/e2e/mat-mang-*` | Lane 2 | `feat/lane2-ca-mat-mang` | đang làm | 2027-01-01 |
 | P9-BC | BC-1, BC-2: bộ kiểm P9 từ chối bằng chứng giả <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-BC --> | `tools/kiem-nang-luc-quan-tri.mjs`, ca thử phá trong `tests/conformance` | điều phối | `chore/p9-bo-kiem-bang-chung` | trả trong PR này | 2027-01-01 |
 | P9-DO | KT-0.4: đo phụ thuộc module, khoá nợ ở mức hôm nay; sửa `so-migration.mjs` <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-DO --> | `tests/conformance/**` (tệp mới), `tools/so-migration.mjs`, `db/migrations/README.md` | điều phối | `chore/p9-do-phu-thuoc` | trả trong PR này | 2027-01-01 |
 | P9-GIA | GIA-1, GIA-2: thuế theo ngày, cột giá trước thuế, dữ liệu mẫu (ADR-0013) <!-- [2027-01-01 04:56 PM Johnny Chu - Chu Hoàng Anh] P9-GIA --> | `db/migrations/0321*`…, `packages/retail-kernel/**`, dữ liệu dựng test | điều phối | `feat/p9-gia-truoc-thue` | đang làm | 2027-01-01 |

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer app
+// [2027-01-01 02:19 PM Johnny Chu - Chu Hoàng Anh] L2-HAN-MUC-GUI-BU — hết hạn mức chỉ là lý do chờ duyệt khi phiếu đã in khác số máy chủ tính; máy đã kẹp đúng hạn mức thì đơn khớp (POS-RULE-107).
 // [2026-12-28 10:51 PM Johnny Chu - Chu Hoàng Anh] P-OFF-MAY-CHU — tính lại đơn lập lúc mất mạng theo dữ liệu của giờ lập đơn rồi so với kết quả máy bán đã in. PORT open-ketoan@e387cf7f4:modules/pos/api/domain/offline-review.ts; Kiot tính theo giờ lập đơn thay vì giờ nhận.
 import type { ActionContext } from '@bizcity/platform/core/actions';
 import { AppError } from '@bizcity/platform/core/errors';
@@ -27,7 +28,6 @@ export async function recompute(ctx: ActionContext, quay: QuayBan, i: SubmitIn, 
     const base = quoteSale(lines, items);
     if (!c.promo) return { quote: base, promo: null, young: new Set() };
     const promo = await promote(ctx, quay, { ...c.promo, auto_select: false }, lines, base, items, { code: customerCode(c), name: c.partner_name ?? '', phone: c.partner_phone ?? '' }, channel, false, at);
-    if (promo.limits.length) why.add('PROMO_QUOTA', promo.limits[0]!.text);
     if (promo.needCustomer.length) why.add('PROMO_MISMATCH', promo.needCustomer[0]!.text);
     if (promo.spent.length) why.add('PROMO_QUOTA', promo.spent[0]!.text);
     if (c.promo.selected.some((k) => !promo.outcome.selected.includes(k))) why.add('PROMO_MISMATCH', 'Có chương trình máy đã áp mà giỏ này không đủ điều kiện ở giờ lập đơn');
@@ -63,4 +63,5 @@ export function compare(now: Recomputed, r: SubmitIn['result'], why: Reasons, sk
   const applied = new Set([...used, ...(now.promo?.outcome.applied ?? []).map((a) => a.programId)]);
   if (r.programs.some((p) => !applied.has(p.program_id))) why.add('PROMO_MISMATCH', 'Phiếu đã in có chương trình máy chủ không áp');
   if (!same(now.quote.totals.total, r.total, 2)) why.add('TOTAL_MISMATCH', `Máy chủ tính ${now.quote.totals.total}, máy bán đã thu ${r.total}`);
+  if (now.promo?.limits.length && why.has('PROMO_MISMATCH', 'TOTAL_MISMATCH')) why.add('PROMO_QUOTA', now.promo.limits[0]!.text);
 }

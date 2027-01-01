@@ -4,6 +4,7 @@
 // [2026-12-27 01:17 PM Johnny Chu - Chu Hoàng Anh] L1-QUET — mỗi mã trong hàng đợi mang theo hoá đơn lúc bấm Enter: máy chủ trả lời chậm thì món vẫn vào đúng hoá đơn đó.
 // [2026-12-27 11:16 AM Johnny Chu - Chu Hoàng Anh] P3-2 — CONTROLLER tìm / quét. Gõ ⇒ bảng gợi ý (↑ ↓ di chuyển, Enter thêm dòng đang trỏ, bấm dòng để chọn nhiều mã — LegacyProductSearch.tsx của OpenPOS).
 //   Enter khi bảng chưa kịp trả đúng chuỗi đang gõ (máy quét) ⇒ vào hàng đợi rồi xoá ô ngay: quét liền tay nhiều mã không mất mã nào, không thêm nhầm dòng của lần tìm trước.
+// [2027-01-01 04:51 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — xoá ô tìm thì bỏ luôn kết quả cũ: bán xong gõ lại đúng chữ đó phải thấy tồn mới (POS-UIA-226).
 import { useEffect, useRef, useState } from 'react';
 import { askAgain } from '../../model/ask-again';
 import type { SaleApi } from '../../model/sale/api';
@@ -50,7 +51,7 @@ export function useSearch(api: SaleApi, quay: string | null, owner: string | nul
   const q = text.trim();
   const items = found?.q === q && q ? found.items : null;
   const show = (r: { q: string; items: FoundItem[] } | null) => { setFound(r); setCursor(0); setPicked([]); };
-  const setText = (v: string) => { typed.current = v; setTextState(v); setNote(null); };
+  const setText = (v: string) => { typed.current = v; setTextState(v); setNote(null); if (!v.trim()) show(null); };
   const clear = () => { setText(''); show(null); };
   /** Không thấy mã: trả chữ về ô để sửa, trừ khi thu ngân đã gõ hay quét tiếp. */
   const missed = (code: string, to: Target) => { if (typed.current === '' && targetNow().id === to.id) { setText(code); show({ q: code, items: [] }); } setNote({ kind: 'not-found', q: code }); };

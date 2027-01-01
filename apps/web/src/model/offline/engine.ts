@@ -4,6 +4,7 @@
 // [2026-12-31 07:12 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3 — còn đơn chờ mà máy chưa có gói thì không vào dự phòng; nêu câu máy chủ báo khi đơn gửi mãi chưa được nhận.
 // [2026-12-30 06:03 PM Johnny Chu - Chu Hoàng Anh] MM-5, MM-6 — thấy và gửi cả đơn của quầy khác cùng đơn vị trên máy này; báo khi số máy chủ khác số đã in; nhớ phiếu đã gửi để bấm lại không ra phiếu thứ hai.
 // [2026-12-28 11:06 PM Johnny Chu - Chu Hoàng Anh] L1-MAT-MANG-3 — MODEL (không React): điều phối bán dự phòng của một quầy: giữ gói và dải số mới, đổi chế độ, lập đơn vào hàng đợi, gửi bù. Theo open-pos@104b3075:react/src/features/fallback/store.ts.
+// [2027-01-01 01:39 PM Johnny Chu - Chu Hoàng Anh] L2-CA-MAT-MANG — mở màn bằng bản lưu trên máy thì vào thẳng dự phòng, đơn mang dấu chưa kiểm được người bán.
 import type { LocalStore } from '../../core-candidate/local-store';
 import type { OutboxStore, Queued } from '../../core-candidate/outbox-store';
 import { noAnswer } from '../ask-again';
@@ -28,7 +29,7 @@ export interface OfflineView {
   /** Giờ máy chủ xác nhận gói gần nhất; null = chưa có gói. */ syncedAt: string | null; /** Lần hỏi gói gần nhất không được. */ stale: boolean;
   /** Gửi bù dừng vì hết phiên hoặc thiếu quyền. */ login: boolean; sending: boolean; news: SyncNews | null;
 }
-export interface EngineDeps { call: KeyedCall; kv: LocalStore; outbox: OutboxStore<OfflineRow>; /** Giờ máy chủ. */ now: () => number; newId: () => string; device: string; locks?: LockManager }
+export interface EngineDeps { call: KeyedCall; kv: LocalStore; outbox: OutboxStore<OfflineRow>; /** Giờ máy chủ. */ now: () => number; newId: () => string; device: string; locks?: LockManager; /** Mở màn bằng bản lưu trên máy, máy chủ chưa xác nhận người đang đăng nhập. */ unverified?: () => boolean }
 export interface Place { tenantId: string; userId: string; quay: string }
 
 const NO_LEFT: Left = { waiting: 0, refused: 0, total: '0' };
@@ -76,6 +77,8 @@ export function offlineEngine(d: EngineDeps) {
     };
   };
   const success = () => { mode = noteSuccess(mode, waiting()); show(); };
+  /** Màn vừa mở: còn đơn chờ, hoặc mở bằng bản lưu, thì vào thẳng dự phòng. */
+  const begin = () => { mode = resume(mode, waiting()); if (d.unverified?.()) mode = trip(mode); };
   /** Chưa có gói trên máy thì bật dự phòng cũng không bán được. */
   const failure = () => { if (shop) { mode = noteFailure(mode); show(); } };
 
@@ -147,14 +150,14 @@ export function offlineEngine(d: EngineDeps) {
       if (at !== p) return;
       adopt(b);
       await recount();
-      if (shop) mode = resume(mode, waiting()); // chưa có gói thì không trả lời thay máy chủ được
+      if (shop) begin(); // chưa có gói thì không trả lời thay máy chủ được
       show({ syncedAt: b?.confirmedAt ?? null });
       if (mode.allowed) await engine.keep();
       if (rows.length || view.others.length) await engine.push();
     },
     close() { at = null; shop = null; bundle = null; rows = []; show({ ...startView }); },
     /** Công tắc của cửa hàng. Tắt thì thôi bán dự phòng; đơn đã lập vẫn gửi. */
-    allow(v: boolean) { if (v === mode.allowed) return; mode = setAllowed(mode, v); if (v && shop) mode = resume(mode, waiting()); show(); if (v && at) void engine.keep(); },
+    allow(v: boolean) { if (v === mode.allowed) return; mode = setAllowed(mode, v); if (v && shop) begin(); show(); if (v && at) void engine.keep(); },
     /** Lấy gói mới, xin thêm số khi còn ít. */
     keep: (): Promise<void> => (!at || !mode.allowed ? Promise.resolve() : (keeping ??= keepAll().finally(() => { keeping = null; }))),
     /** `all`: gửi cả đơn máy chủ đã từ chối (thu ngân bấm). */
@@ -178,7 +181,7 @@ export function offlineEngine(d: EngineDeps) {
       try { old = (await had()) ?? (await ledger(mine).get(key)); } catch { throw refusal('OFFLINE_NOT_SAVED', NOT_SAVED); }
       if (old) return old;
       if (!shop || !bundle) throw refusal('OFFLINE_NO_DATA', 'Máy chưa có danh mục để bán khi mất mạng');
-      const now = d.now(), base = { key, body, shown, uses: usesOf(shop, body, shown, now), bundleVersion: bundle.version, now }, s = shop;
+      const now = d.now(), base = { key, body, shown, uses: usesOf(shop, body, shown, now), bundleVersion: bundle.version, now, ...(d.unverified?.() ? { unverified: true } : {}) }, s = shop;
       try { sellOffline(s, { ...base, range: { rangeId: '', code: null } }); } catch (e) { throw localRefusal(e); } // đơn sai luật thì không tốn số phiếu
       const from = await pool().take(owner());
       if (!from) throw refusal('OFFLINE_NO_RANGE', 'Máy chưa giữ số phiếu cho ca này nên chưa bán được khi mất mạng');
