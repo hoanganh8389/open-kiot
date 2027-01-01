@@ -7,7 +7,7 @@ keywords: [ý định trả tiền, chống bấm đôi, gửi lại cùng khoá
 version: 0.5.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: c85ef1d57f72a4c5a6933d181978e08798b41945
+commit: 2eff7203b776b1fa38f40a54f7a269728b8f01b7
 updated: 2026-12-27
 origin: retrospective
 spec: proposed
@@ -86,6 +86,7 @@ Mỗi lần thu ngân xác nhận trả tiền là một ý định có một kh
 | R08 | negative | `apps/api/test/hoi-hinh-thuc.test.ts` | thu ngân không đổi được; câu quá dài hoặc không có gì để đổi thì từ chối, câu đang có còn nguyên |
 | R03 | negative | `apps/web/test/sale-checkout.test.ts` | máy chủ báo khoá này đã có đơn ⇒ không phải từ chối, dù là lần gửi đầu; nêu mã đơn thì mở đúng đơn đó |
 | R03 | detects | `apps/web/e2e/don-da-ghi.e2e.ts` | khoá đã có đơn: mở đúng đơn đã ghi, giỏ trống, không trả tiền lần hai; chưa đọc được đơn thì giỏ vẫn khoá |
+| R04 | negative | `apps/web/e2e/soat-cheo-3.e2e.ts` | hoá đơn đang chờ máy chủ xác nhận: nút Thanh toán khoá kèm lý do, F7 không mở hộp; xác nhận xong thì hoá đơn sau thanh toán được |
 
 ## Nguồn
 

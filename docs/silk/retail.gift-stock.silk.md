@@ -7,8 +7,8 @@ keywords: [kho-qua, KKM, qua-tang, khuyen-mai, ton-kho, gift-stock]
 version: 0.2.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 6325a35d595a5ffe32fd91662168d2e0a5ce2b44
-updated: 2026-12-28
+commit: 7e96d5e8c6d24290b880fbca3d38e96c39d45120
+updated: 2027-01-01
 origin: native
 spec: proposed
 implementation: partial
@@ -63,6 +63,8 @@ Hàng tặng xuất và nhập ở kho quà riêng khi chi nhánh có kho đó, 
 | R08 | positive | `apps/web/test/gift-stock.test.ts` | thiếu = số tặng trừ tồn, tồn âm tính như 0, tính theo ĐVT nhỏ nhất và làm tròn lên |
 | R08 | positive | `apps/web/e2e/kho-qua.e2e.ts` | quà hết ở kho quà: chuyển từ kho bán ngay trong bảng khuyến mãi; quá tồn kho bán thì chặn; mất trả lời bấm lại không chuyển hai lần |
 | R08 | negative | `apps/web/e2e/kho-qua.e2e.ts` | chi nhánh không có kho quà riêng: hộp quà tay hiện tồn kho bán, quà hết tồn thì không có nút chuyển |
+| R01 | positive | `apps/web/e2e/don-day-du.e2e.ts` | đơn đủ khách, khuyến mãi, quà, điểm, voucher, ghi chú bấm ở máy bán: gửi đủ, ghi đủ, quà trừ kho quà, chứng từ sang Kế toán mang mã chi nhánh của quầy |
+| R07 | positive | `apps/web/e2e/don-day-du.e2e.ts` | đơn đủ khách, khuyến mãi, quà, điểm, voucher, ghi chú bấm ở máy bán: gửi đủ, ghi đủ, quà trừ kho quà, chứng từ sang Kế toán mang mã chi nhánh của quầy |
 
 ## Nguồn
 

@@ -16,6 +16,11 @@ export const Z_COLS = sql`(l.send_tax AND NOT ${moved}) AS send_tax, (l.bill_z O
 export const hasZ = sql`(EXISTS (SELECT 1 FROM kiot_sale_line l WHERE l.tenant_id = kiot_sale.tenant_id AND l.sale_id = kiot_sale.id AND l.bill_z)
   OR EXISTS (SELECT 1 FROM kiot_sale_chuyen_z z WHERE z.tenant_id = kiot_sale.tenant_id AND z.sale_id = kiot_sale.id))`;
 
+// [2027-01-01 07:10 PM Johnny Chu - Chu Hoàng Anh] PT-NO — khoang hoá đơn hỏi qua đây, không đọc thẳng bảng
+/** Trong các dòng này của đơn có dòng nào đã chuyển sang bill Z sau khi bán không. */
+export const anyMovedToZ = async (tx: Tx, t: string, saleId: string, keys: readonly string[]): Promise<boolean> =>
+  (await sql`SELECT 1 FROM kiot_sale_chuyen_z WHERE tenant_id = ${t}::bigint AND sale_id = ${saleId}::bigint AND line_key = ANY(${[...keys]}::text[]) LIMIT 1`.execute(tx)).rows.length > 0;
+
 const NONE: ReadonlySet<string> = new Set();
 /** Mã bill Z nếu đơn có dòng đi bill Z, không thì chuỗi rỗng. */
 export const zCodeOf = (saleNo: string, lines: readonly { bill_z: boolean }[]) => (lines.some((l) => l.bill_z) ? billZCode(saleNo) : '');

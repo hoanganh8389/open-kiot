@@ -9,6 +9,8 @@ import type { Tx } from '../ban-hang/nap.js';
 import { OFFLINE_SALE_KEY, ONLINE_ORDERS_KEY, switchOn } from '../ban-hang/cai-dat.js';
 import { onlineLeft } from '../don-online/doc.js';
 import { issuerOf } from '../hoa-don/xem-truoc.js';
+import { MONEY_SECTION_KEY } from './cai-dat.js';
+import { fundOffOf } from './cong.js';
 
 const PATH = '/api/v1/kiot/cai-dat/cua-hang', SHOP = '*';
 /** Bỏ thẻ, ký tự điều khiển và khoảng trắng thừa như hệ cũ (sanitize_text_field). */
@@ -17,13 +19,14 @@ const text = (max: number) => z.string().max(max).optional();
 const LOGO = /^https:\/\/[^\s"'<>]+$/;
 const info = z.object({ name: z.string(), phone: z.string(), address: z.string(), hours: z.string(), website: z.string(), logo: z.string() });
 const out = z.object({
-  shop: info.describe('Dòng chung; tên trống = tên cửa hàng đã đăng ký'), branches: z.array(info.extend({ branch: z.string(), theme: z.string().describe('Trống = chưa chọn, dùng mặc định'), accent: z.string().describe('Màu chủ đạo riêng; trống = theo giao diện') })).describe('Ô trống = theo dòng chung'),
+  shop: info.describe('Dòng chung; tên trống = tên cửa hàng đã đăng ký'), branches: z.array(info.extend({ branch: z.string(), theme: z.string().describe('Trống = chưa chọn, dùng mặc định'), accent: z.string().describe('Màu chủ đạo riêng; trống = theo giao diện'), fund: z.boolean().describe('Sổ quỹ két của chi nhánh đang bật') })).describe('Ô trống = theo dòng chung'),
   counters: z.array(z.object({ code: z.string(), branch: z.string() })),
   /** P5-HDDT-CT: Kế toán phát hành thì máy bán ẩn màn Gửi thuế. */
   einvoice_issuer: z.enum(['none', 'kiot', 'accounting']),
   /** L2-ONLINE-TAB: tắt và không còn đơn dở thì máy bán bỏ tab và màn Đơn online. */
   online_orders: z.boolean(), online_left: z.number().int().describe('Đơn online chưa xử lý xong ở chi nhánh của người xem'),
   /** P-OFF: cửa hàng cho bán khi mất mạng. */ offline_sale: z.boolean(),
+  /** L1-MENU-QUY: tắt thì menu quầy không có nhóm Quỹ - Ngân hàng. */ money_section: z.boolean(),
 });
 type Info = z.infer<typeof info>;
 const EMPTY: Info = { name: '', phone: '', address: '', hours: '', website: '', logo: '' };
@@ -32,9 +35,10 @@ export async function shopInfo(ctx: ActionContext): Promise<z.infer<typeof out>>
   const tx = ctx.data.tx as unknown as Tx, t = ctx.tenant.id;
   const { rows } = await sql<Info & { branch: string; theme: string; accent: string }>`SELECT chi_nhanh AS branch, name, phone, address, hours, website, logo, theme, accent FROM kiot_thong_tin_in WHERE tenant_id = ${t}::bigint`.execute(tx);
   const { rows: counters } = await sql<{ code: string; branch: string }>`SELECT code, chi_nhanh AS branch FROM kiot_quay WHERE tenant_id = ${t}::bigint AND archived_at IS NULL ORDER BY code`.execute(tx);
+  const off = await fundOffOf(tx, t); // L1-MENU-QUY
   const seen = counters.filter((c) => !ctx.branchScope || ctx.branchScope.includes(c.branch)), by = new Map(rows.map((r) => [r.branch, r]));
   const pick = (b: string): Info => { const r = by.get(b); return r ? { name: r.name, phone: r.phone, address: r.address, hours: r.hours, website: r.website, logo: r.logo } : EMPTY; };
-  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '' })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
+  return { shop: pick(SHOP), branches: [...new Set(seen.map((c) => c.branch))].sort().map((branch) => ({ branch, ...pick(branch), theme: by.get(branch)?.theme ?? '', accent: by.get(branch)?.accent ?? '', fund: !off.has(branch) })), counters: seen, einvoice_issuer: await issuerOf(tx, t), online_orders: await switchOn(tx, t, ONLINE_ORDERS_KEY), offline_sale: await switchOn(tx, t, OFFLINE_SALE_KEY), money_section: await switchOn(tx, t, MONEY_SECTION_KEY), online_left: await onlineLeft(tx, t, ctx.branchScope, ctx.can('kiot:don-online-chia')) };
 }
 
 export const shopInfoGetAction = defineAction({

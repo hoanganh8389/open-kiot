@@ -7,6 +7,7 @@
 .ks > .ks-top { position: relative; z-index: 25; flex: none; flex-wrap: nowrap; gap: 6px; min-height: 0; padding: 7px 12px 0; border-bottom: 0; background: var(--ks-head); }
 .ks-top > b { display: flex; align-items: center; gap: 8px; min-width: 28px; max-width: 220px; margin-right: 6px; font-size: var(--fs-lg); font-weight: 800; white-space: nowrap; }
 .ks-top > b > i { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 6px; background: var(--primary-hover); color: var(--primary-foreground); font-style: italic; }
+.ks-top > b > .ks-logo { flex: none; height: 28px; max-width: 84px; object-fit: contain; }
 .ks-top > b > span { overflow: hidden; text-overflow: ellipsis; }
 .ks .ks-groups { order: 0; flex: none; display: flex; flex-wrap: nowrap; gap: 6px; padding: 0; }
 .ks .ks-menu-btn, .ks .ks-top .bz-btn, .ks .ks-counter select { min-height: 34px; height: 34px; padding: 0 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--foreground); font-size: var(--fs-sm); font-weight: 600; }
@@ -276,3 +277,9 @@
 /* L1-CHAN-TRANG */
 .ks > .bz-footer { flex: none; margin-top: -6px; }
 .ks > .bz-footer > .bz-footer-line { padding-block: 2px !important; }
+/* [2027-01-01 05:04 PM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG-2 — khổ hẹp trang dài theo nội dung: chân trang dính đáy màn, khối thanh toán đứng ngay trên nó */
+@media (max-width: 860px) {
+  .ks { --ks-chan: 26px; }
+  .ks > .bz-footer { position: sticky; bottom: 0; z-index: 2; height: var(--ks-chan); margin-top: 0; overflow: hidden; background: var(--background); }
+  .ks .ks-pay { bottom: var(--ks-chan); }
+}

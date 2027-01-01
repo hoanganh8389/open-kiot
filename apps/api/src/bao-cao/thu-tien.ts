@@ -9,7 +9,7 @@ export interface KhoanThu { key: string; kind: 'sale' | 'debt'; receipt_no: stri
 /** Ngày thu quyết định khoản nằm trong khoảng: đơn bán theo ngày kinh doanh của đơn, phiếu thu nợ theo ngày của phiếu. Phiếu thu nợ trừ vào nhiều đơn vẫn là một dòng. */
 export async function khoanThu(tx: Tx, l: Loc, f: { method: string; page: number; size: number }) {
   const d = sql`d AS (
-    SELECT p.collection_id AS key, 'sale' AS kind, coalesce(nullif(p.reference, ''), s.sale_no) AS receipt_no, CASE WHEN p.origin_id = s.qr_collection_id THEN coalesce(s.qr_paid_at, p.created_at) ELSE p.created_at END AS received_at,
+    SELECT p.collection_id AS key, 'sale' AS kind, coalesce((SELECT g.receipt_no FROM kiot_sale_payment g WHERE g.tenant_id = p.tenant_id AND g.id = p.id), nullif(p.reference, ''), s.sale_no) AS receipt_no, CASE WHEN p.origin_id = s.qr_collection_id THEN coalesce(s.qr_paid_at, p.created_at) ELSE p.created_at END AS received_at,
            s.doc_ref AS sale_id, s.sale_no, s.created_at AS sale_at, p.amount, p.method_code AS method, s.partner_code, s.partner_name, q.chi_nhanh AS sale_branch, s.note, s.created_by_name, s.business_date, 0 AS nhom, p.id AS so, p.n
       FROM kiot_sale s JOIN kiot_quay q ON q.tenant_id = s.tenant_id AND q.id = s.quay_id JOIN kiot_sale_payment_hl p ON p.tenant_id = s.tenant_id AND p.sale_id = s.id
      WHERE s.tenant_id = ${l.t}::bigint AND q.chi_nhanh = ${l.cn} AND s.business_date BETWEEN ${l.from}::date AND ${l.to}::date AND s.sale_status NOT IN ('awaiting_payment', 'voided') AND p.amount > 0

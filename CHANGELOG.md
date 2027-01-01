@@ -2,7 +2,15 @@
 
 ## [Unreleased]
 
+### Hoá đơn điện tử
+- 2027-01-01 — <!-- [2027-01-01 07:14 PM Johnny Chu - Chu Hoàng Anh] PT-NO --> **Ba khoang cửa hàng, hoá đơn, mã phiếu thôi đọc thẳng bảng của khoang khác**: công tắc sổ quỹ, số phiếu thu chi lớn nhất và dòng đã sang bill Z nay hỏi qua khoang làm chủ dữ liệu. Cách chạy không đổi.
+- 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-GUI-LAI-Z --> **Hoá đơn lỗi có dòng đã sang bill Z thì không gửi lại bản cũ.** Trước đây bấm Gửi lại (hoặc việc ngầm đang chờ) vẫn phát hành cả dòng đó. Nay nút Gửi lại ẩn, máy chủ từ chối kèm lý do; bấm Gửi thuế để lập lại từ các dòng còn phải khai. Lần gửi trước chưa rõ kết quả thì vẫn tra nhà cung cấp trước.
+- 2027-01-01 — <!-- [2027-01-01 12:45 PM Johnny Chu - Chu Hoàng Anh] L2-DON-DAY-DU --> Thêm ca kiểm trên màn hình: một đơn đủ khách, khuyến mãi, quà, điểm, voucher, ghi chú và mã chi nhánh của quầy trên chứng từ Kế toán; khuyến mãi theo lô cận hạn.
+
 ### Đổi giao diện quầy
+- 2027-01-01 — <!-- [2027-01-01 10:32 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-QUY --> **Đầu trang hiện logo và tên cửa hàng của chi nhánh; nhóm Quỹ - Ngân hàng ẩn được.** Chi nhánh tắt sổ quỹ thì menu mất mục Quản lý quỹ; Thiết lập có công tắc "Menu Quỹ - Ngân hàng" để bỏ cả nhóm. Mặc định vẫn hiện đủ như trước.
+
+- 2027-01-01 — <!-- [2027-01-01 05:04 PM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG-2 --> Trên điện thoại, trang dài (như Báo cáo khi có nhiều chi nhánh) vẫn thấy dòng "Open Backend phiên bản …" mà không phải cuộn; dòng này không che khối thanh toán.
 - 2027-01-01 — <!-- [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN --> Thanh bên trang Quản trị có nền trắng, viền nhẹ; mục đang mở có vạch màu.
 - 2027-01-01 — <!-- [2027-01-01 10:11 AM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG --> **Mọi màn quầy có dòng "Open Backend phiên bản …" ở cuối trang.** Trước đó chỉ trang quản trị có. Số lấy từ máy chủ.
 - 2027-01-01 — <!-- [2027-01-01 04:58 AM Johnny Chu - Chu Hoàng Anh] L1-MENU-CON-TRO --> Menu đầu trang không còn tự đóng khi màn vừa mở đặt con trỏ vào ô của nó (gặp ở màn Ca bán).
@@ -10,6 +18,9 @@
 
 ### Đăng nhập
 - 2027-01-01 — <!-- [2027-01-01 01:26 AM Johnny Chu - Chu Hoàng Anh] DN-BO-DON-VI --> **Bỏ ô Mã đơn vị khỏi màn đăng nhập.** Chỉ cần email và mật khẩu, máy chủ tự nhận cửa hàng. Máy chủ chứa nhiều cửa hàng thì phải đặt `VITE_KIOT_TENANT` khi dựng web; ô chọn cửa hàng làm sau, cùng phần quản lý nhiều cửa hàng.
+
+### Mã phiếu
+- 2027-01-01 — <!-- [2027-01-01 11:51 AM Johnny Chu - Chu Hoàng Anh] L2-MA-THU-CHI --> **Phiếu thu, phiếu chi có mã nối tiếp theo cửa hàng**, dạng `26001T01K234` và `26001C01K234`. Chi nhánh chọn mã theo cửa hàng ở Thiết lập › Mã phiếu thì mỗi khoản thu lúc bán, mỗi lần thu nợ, mỗi lần tiền chuyển khoản về lấy một mã thu; mỗi lần trả tiền khách lấy một mã chi. Chuyển từ phần mềm cũ thì gõ mã cuối cùng để chạy tiếp. Chi nhánh đánh số theo năm không đổi.
 
 ### Sửa màn bán
 - 2027-01-01 — <!-- [2027-01-01 03:28 AM Johnny Chu - Chu Hoàng Anh] CA-F7 --> **Mở ca xong bấm F7 là ra hộp Thanh toán.** Trước đây màn bán phải hỏi lại máy chủ mới biết ca đã mở; mạng chậm thì hộp Mở ca bật lại.
@@ -23,6 +34,8 @@
 - 2027-01-01 — <!-- [2027-01-01 05:41 PM Johnny Chu - Chu Hoàng Anh] P9-CHOT-14 --> **Chủ dự án chốt 11 câu về giá, chốt ngày, điểm và quyền của P9.** Ba câu về đơn chờ QR, thuế quà tặng và hàng không lên hoá đơn còn chờ kế toán trưởng. Chỉ tài liệu và Silk, chưa đổi mã.
 
 ### Sửa bộ kiểm
+- 2027-01-01 — <!-- [2027-01-01 10:32 AM Johnny Chu - Chu Hoàng Anh] L2-SOAT-CHEO-3 --> **Thêm ca màn hình cho ba điểm của luồng thanh toán.** Hoá đơn chờ máy chủ xác nhận thì nút Thanh toán khoá kèm lý do; ngày xuất theo giờ Việt Nam quanh nửa đêm; một ô mã giảm giá thì voucher đổi điểm được xét trước, kể cả khi trùng mã với một chương trình khuyến mãi. Không đổi mã chạy ở cửa hàng.
+
 - 2027-01-01 — <!-- [2027-01-01 05:45 PM Johnny Chu - Chu Hoàng Anh] P9-BC --> **Bảng điểm quản trị cửa hàng không còn tin chữ gõ tay.** Một mục chỉ được tính khi bộ kiểm tự mở được lượt chạy và kiểm được. Chưa mục nào có điểm, vẫn 0 / 194.
 - 2027-01-01 — <!-- [2027-01-01 05:38 PM Johnny Chu - Chu Hoàng Anh] P9-DO --> **Khoá nợ phụ thuộc giữa các phần của mã.** `selfcheck` đỏ khi có bảng hoặc thao tác không chủ, ghi chéo, gọi ngược hay vòng mới; nợ cũ giữ ở mức hôm nay và chỉ được giảm. Lệnh lấy số migration chạy lại được với dải 0200–0399.
 - 2027-01-01 — <!-- [2027-01-01 04:31 AM Johnny Chu - Chu Hoàng Anh] E2E-DON-CONG-TAC --> **Ca kiểm duyệt đơn mất mạng tắt lại công tắc khi xong.** Trước đó công tắc vẫn bật cho các ca chạy sau, nên ca "bốn lần gửi đều hết giờ" chuyển sang bán mất mạng và trượt khi chạy trọn bộ. Không đổi mã chạy ở cửa hàng.

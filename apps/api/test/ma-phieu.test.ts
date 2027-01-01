@@ -27,7 +27,7 @@ afterAll(async () => { await env?.server.close(); await fake?.stop(); });
 describe('P5-MP mã phiếu theo chi nhánh', () => {
   it('chưa chọn gì thì giữ số thường; chọn mã riêng thì bán từ 10000, trả từ 00001; tắt đi bật lại chạy tiếp', async () => {
     const nam = new Date().getFullYear();
-    expect([(await A.sell()).no, await list()]).toEqual([`HD-${nam}-0001`, [{ branch: BR, style: 'kiot', shop_code: 'CN01', next_sale: '', next_return: '', last_sale: 0, last_return: 0 }]]);
+    expect([(await A.sell()).no, await list()]).toEqual([`HD-${nam}-0001`, [{ branch: BR, style: 'kiot', shop_code: 'CN01', next_sale: '', next_return: '', last_sale: 0, last_return: 0, next_receipt: '', next_payment: '' }]]);
     expect((await set({ style: 'bt' })).data).toMatchObject({ next_sale: '26001BT10000', next_return: '26001.B00001' });
     const s = await A.sell('2');
     expect([s.no, await returnNo(await A.giveBack(s.no, '1')), (await A.sell()).no]).toEqual(['26001BT10000', '26001.B00001', '26001BT10001']);

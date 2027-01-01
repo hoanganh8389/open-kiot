@@ -4,11 +4,11 @@ id: retail.e-invoice
 title: Hoá đơn điện tử của đơn bán tại cửa hàng
 intent: Hoá đơn khai đúng số khách đã trả, đúng người mua, và không khai hàng không gửi thuế; thiếu thông tin thì báo đúng ô phải sửa trước khi phát hành.
 keywords: [hoá đơn điện tử, HĐĐT, mã số thuế, người mua, số khai, e-invoice, bill Z]
-version: 0.11.0
+version: 0.12.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 6325a35d595a5ffe32fd91662168d2e0a5ce2b44
-updated: 2026-12-28
+commit: 7e96d5e8c6d24290b880fbca3d38e96c39d45120
+updated: 2027-01-01
 origin: retrospective
 spec: proposed
 implementation: partial
@@ -71,6 +71,7 @@ Hoá đơn khai đúng số khách đã trả, đúng người mua, và không k
 | R28 | Mã bill Z trên giấy dẫn về đơn bán gốc: tìm bằng mã đó ra đúng một đơn, cột Ghi chú nói đó là phiếu mã Z, không lên hoá đơn | `apps/api/src/hoa-don/doc.ts#einvoiceListAction` · `apps/web/src/model/einvoice/api.ts#relatedKey` |
 | R29 | Đơn đã đóng vì lỗi kỹ thuật thì vẫn chưa có hoá đơn và gửi lại được từ màn Đơn hàng hoặc màn Gửi thuế; đơn đã có số thì xem PDF ngay từ chi tiết đơn | `apps/web/src/view/orders/OrderTax.tsx#OrderTax` |
 | R30 | Quà không rõ của hàng nào (hàng chính đã ghi không có trong đơn, hoặc quà không có chương trình, lý do hay phần thưởng) thì không tự bỏ khỏi hoá đơn, kể cả khi đơn có hàng dưới 24 tháng; hộp hoá đơn nêu tên dòng để người lập tự quyết. Đã gửi hoặc đơn đã khoá thì thôi báo | `apps/api/src/hoa-don/duoi-24.ts#ageOf` · `apps/api/src/hoa-don/xem-truoc.ts` |
+| R31 | Hoá đơn lỗi còn dòng đã sang bill Z thì không gửi lại nguyên bản cũ: không có nút Gửi lại, máy chủ từ chối, việc đang chờ thì dừng trước khi gọi nhà cung cấp; lập lại từ các dòng còn phải khai. Lần gửi trước chưa rõ kết quả thì vẫn tra trước, có hoá đơn thì nhận số đó | `apps/api/src/hoa-don/xem-truoc.ts#staleZ` · `apps/api/src/hoa-don/gui.ts#stopReason` · `apps/api/src/hoa-don/actions.ts#einvoiceRetryAction` |
 
 ## Khác biệt đã biết
 
@@ -88,6 +89,7 @@ Hoá đơn khai đúng số khách đã trả, đúng người mua, và không k
 
 ## Lịch sử
 
+- 2027-01-01: 0.12.0, thêm R31 (L2-GUI-LAI-Z) — theo hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586 (chặn gửi lại khi đơn có mã Z ở `react/src/features/einvoice/TaxStatusDetailDialog.tsx:72`).
 - 2026-12-28: 0.11.0, thêm R30 — hồi cứu từ hoanganh8389/open-pos@104b3075b3cc0cfc26b270f0952d457fd6124586 (`PLAN_TAX_GIFT_PARENT_LINK_UNDER24.md:108-117`; mã POS đang chạy chưa có câu báo này); không tính là bằng chứng native (UIU-05b).
 - 2026-12-28: 0.10.0, thêm R28, R29.
 - 2026-12-28: 0.9.0, thêm R26, R27; thư gửi tay và bản PDF không còn giữ giao dịch trong lúc chờ nhà cung cấp.
@@ -155,6 +157,11 @@ Hoá đơn khai đúng số khách đã trả, đúng người mua, và không k
 | R29 | positive | `apps/web/e2e/hoa-don-gui-lai.e2e.ts` | không đọc được đơn thì In bill và đóng; hết lỗi thì gửi lại được ở màn Đơn hàng và ở màn Gửi thuế |
 | R30 | positive | `apps/api/test/hoa-don-duoi-24.test.ts` | quà không rõ hàng chính: không tự bỏ dù đơn có hàng dưới 24 tháng, báo rõ dòng nào, người lập bỏ được; quà rõ nguồn thì không báo; gửi rồi thì thôi báo |
 | R30 | positive | `apps/web/e2e/thue-duoi-24.e2e.ts` | quà không rõ của hàng nào: hộp nêu tên quà, không tự bỏ; bỏ chọn rồi gửi thì quà không lên hoá đơn |
+| R31 | positive | `apps/api/test/hoa-don-gui-lai-z.test.ts` | quà trên hoá đơn lỗi đã sang bill Z: không gửi lại được và không có gì tới nhà cung cấp; bấm Gửi thuế thì hoá đơn không còn dòng đó |
+| R31 | negative | `apps/api/test/hoa-don-gui-lai-z.test.ts` | hoá đơn lỗi, chưa có dòng nào sang bill Z: gửi lại được nguyên bản cũ |
+| R31 | positive | `apps/api/test/hoa-don-gui-lai-z.test.ts` | chuyển sang bill Z lúc hoá đơn còn chờ gửi: việc ngầm dừng lại, không phát hành bản cũ |
+| R31 | limit | `apps/api/test/hoa-don-gui-lai-z.test.ts` | lần gửi trước chưa rõ kết quả: Gửi lại vẫn tra trước; có hoá đơn thì nhận số đó, không có thì dừng vì bill Z |
+| R31 | positive | `apps/web/e2e/hoa-don-gui-lai-z.e2e.ts` | hoá đơn lỗi có quà, quà sang bill Z: nút Gửi lại mất, gọi thẳng máy chủ cũng bị chặn; Gửi thuế thì hoá đơn không có quà đó |
 
 ## Nguồn
 

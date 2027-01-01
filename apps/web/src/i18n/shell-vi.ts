@@ -18,4 +18,6 @@ export const shellVi = {
   tabs_online: '{n} đơn online đang chờ', tabs_news: 'Khách vừa phản hồi {n} đơn online (sửa, huỷ, nhắn, khiếu nại).', tabs_news_see: 'Xem', tabs_news_hide: 'Ẩn',
   tabs_waiting: '{receipts} phiếu chờ nhận · {approvals} đề nghị chờ duyệt', tabs_ask_one: 'Đóng {name}?', tabs_ask_all: 'Đóng tất cả trang?', tabs_lose_yes: 'Đóng, bỏ thay đổi',
   tabs_lose_one: 'Trang này đang có thay đổi chưa lưu. Đóng sẽ bỏ các thay đổi đó.', tabs_lose_all: '{n} trang đang có thay đổi chưa lưu. Đóng sẽ bỏ các thay đổi đó.',
+  mq_logo: 'Logo cửa hàng', mq_title: 'Menu Quỹ - Ngân hàng', mq_off: 'Ẩn nhóm này', mq_on: 'Hiện nhóm này',
+  mq_intro: 'Ẩn thì menu ở quầy không còn nhóm Quỹ - Ngân hàng. Số liệu và quyền không đổi, vẫn mở được bằng liên kết dưới đây. Riêng mục Quản lý quỹ tự ẩn ở chi nhánh đang tắt sổ quỹ.',
 } as const;

@@ -80,6 +80,10 @@ import { lienThongCapQuyenAction, lienThongGetAction, lienThongQuyenCuaAction, l
 import { ledgerCashDiffAction, ledgerCheckAction, ledgerConnectAction, ledgerPauseAction, ledgerQueueAction, ledgerReconcileAction, ledgerResendAction, ledgerResumeAction, ledgerStateAction } from './actions/ke-toan.js'; // [2026-12-27 12:23 PM Johnny Chu - Chu Hoàng Anh] P4-3, P4-4
 import { AccountingConnection, AccountingConnectionScreen, AccountingQueue, AccountingQueueScreen, ledgerResendRowAction } from './ke-toan/man-hinh.js';
 import { quyCaiDatAction, quyGhiAction, quySoAction, quyXoaAction } from './quy/actions.js';
+import { highestCash } from './ban-hang/ma-thu-chi.js';
+import { connectHighestCash } from './ma-phieu/cong.js';
+import { connectFundOff } from './cua-hang/cong.js';
+import { fundOff } from './quy/nap.js';
 import { quyBatTatAction } from './quy/bat-tat.js';
 import { chuyenTienFormAction, chuyenTienLapAction, chuyenTienListAction, chuyenTienSuaAction } from './quy/chuyen-tien.js';
 import { chuyenTienXacNhanAction, danhMucAction } from './quy/chuyen-tien-ke-toan.js';
@@ -125,6 +129,9 @@ export const MODULES_DIR = process.env.KIOT_MODULES_DIR || path.resolve(path.dir
 const manifest = JSON.parse(readFileSync(path.join(MODULES_DIR, 'bizcity.module.json'), 'utf8')) as ModuleManifestLike & { version: string };
 
 registerPriceValidators();
+// [2027-01-01 07:10 PM Johnny Chu - Chu Hoàng Anh] PT-NO — khoang lớp trên đưa hàm đọc vào cổng của khoang cửa hàng
+connectFundOff(fundOff);
+connectHighestCash(highestCash);
 registerGiftKhoValidator();
 // [2026-12-15 02:31 PM Johnny Chu - Chu Hoàng Anh] P3-1b — khoá cài đặt chính sách tồn, khai cả ở defineModule({ settings })
 registerKiotSettings();

@@ -7,8 +7,8 @@ keywords: [khuyến mại, promotion, combo, mã giảm giá, voucher, quà tặ
 version: 0.11.0
 language: vi
 repo: hoanganh8389/open-kiot
-commit: 6325a35d595a5ffe32fd91662168d2e0a5ce2b44
-updated: 2026-12-28
+commit: 00347a2679fb48edd9d67e11f3eaaa721df99789
+updated: 2027-01-01
 origin: retrospective
 spec: proposed
 implementation: partial
@@ -239,6 +239,8 @@ Máy tính khuyến mại cho cả giỏ: chương trình nào được áp, gi�
 | R33 | negative | `packages/retail-kernel/test/promo-qua.test.ts` | chương trình cũ không khai choose: kết quả y như trước, và y như khai 1 |
 | R33 | detects | `apps/web/e2e/chon-qua.e2e.ts` | khách chọn 2 trong 3 quà: chưa đủ thì chưa thu tiền được và chưa có dòng quà; chọn món thứ ba thì thay món chọn sớm nhất; đơn lưu đúng hai quà |
 | R33 | positive | `apps/api/test/khuyen-mai-chon.test.ts` | khách chọn 2 trong 3 quà: chưa đủ thì chưa có quà, đủ thì cả hai trừ tồn; khai số chọn sai thì không lưu; chương trình không khai thì câu trả lời không thêm trường |
+| R07 | positive | `apps/web/e2e/soat-cheo-3.e2e.ts` | một ô Mã giảm giá: gõ mã voucher đổi điểm thì áp voucher của khách, trùng mã chương trình vẫn lấy voucher trước; gõ mã khuyến mãi thì áp chương trình, mã lạ thì báo không có |
+| R21 | positive | `apps/web/e2e/khuyen-mai-lo.e2e.ts` | giảm hàng cận hạn: quầy bán 3 thì 2 món của lô cận hạn được giảm, kho trừ lô cận hạn trước; hết lô đó thì bán giá thường |
 
 ## Nguồn
 

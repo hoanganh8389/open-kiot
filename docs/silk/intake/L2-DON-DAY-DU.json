@@ -1,0 +1,41 @@
+{
+  "schema_version": "bizcity_native_intake_start@1",
+  "task_id": "L2-DON-DAY-DU",
+  "ref": "POS-SRV-345",
+  "target_branch": "main",
+  "base_sha": "9710d21c82acdf34ea2ce2f1f726e07ba7f7de88",
+  "discovery": [
+    {
+      "op": "silk.find",
+      "query": "đơn đủ khuyến mại quà voucher ghi chú chi nhánh sang kế toán",
+      "status": "OK",
+      "ids": [
+        "retail.gift-stock"
+      ],
+      "result_digest": "sha256:86e8ebbc62bfd84e146861581ede9a481ea74c44cfbe0c7de39f60caa19a922a",
+      "at": "2027-01-01T05:17:23.706Z"
+    },
+    {
+      "op": "silk.dupes",
+      "query": "đơn đủ khuyến mại quà voucher ghi chú chi nhánh sang kế toán",
+      "status": "OK",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T05:17:23.706Z"
+    },
+    {
+      "op": "library.search",
+      "query": "đơn đủ khuyến mại quà voucher ghi chú chi nhánh sang kế toán",
+      "status": "NOT_FOUND",
+      "ids": [],
+      "result_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "at": "2027-01-01T05:17:23.706Z"
+    }
+  ],
+  "initial_decision": {
+    "decision": "EVOLVE",
+    "ids": [
+      "retail.gift-stock"
+    ]
+  }
+}
