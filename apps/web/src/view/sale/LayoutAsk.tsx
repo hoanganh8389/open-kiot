@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer web
+// [2027-01-01 06:21 PM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — dấu data-shell-sheet: phím tắt của màn bán không chạy sau lưng câu hỏi.
 // [2026-12-28 08:09 PM Johnny Chu - Chu Hoàng Anh] L2-KIEU-BAY — VIEW hộp hỏi một lần: màn bán bày kiểu Đơn giản hay Nhiều thông tin (render(), open-pos@104b3075:includes/class-tgs-pos-pc-ux-choice.php:246-345). Không tích sẵn kiểu nào.
 import type { ShellT } from '@bizcity/web-shell/i18n-core';
 import { Badge, Btn, Sheet } from '@bizcity/web-shell/ui-kit';
@@ -16,7 +17,7 @@ export function LayoutAsk({ call, t, f }: { call: KeyedCall; t: ShellT; f: Fmt }
   return (
     <Sheet open title={t('lo_ask')} busy={x.busy} onClose={x.close} error={e ? [e.title, e.hint].filter(Boolean).join('. ') : null}
       footer={<><Btn disabled={x.busy} onClick={x.close}>{t('lo_later')}</Btn><Btn tone="primary" disabled={!x.picked || x.busy} onClick={() => void x.save()}>{t('lo_yes')}</Btn></>}>
-      <p>{t('lo_ask_sub')}</p>
+      <p data-shell-sheet>{t('lo_ask_sub')}</p>
       <div role="radiogroup" aria-label={t('lo_ask')} style={{ display: 'grid', gap: 'var(--space-3)' }}>
         {LAYOUT_CHOICES.map((k) => (
           <label key={k} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 'var(--space-3)', padding: 'var(--space-3)', cursor: 'pointer', border: x.picked === k ? '2px solid var(--primary)' : '1px solid var(--border)', borderRadius: 'var(--radius)' }}>

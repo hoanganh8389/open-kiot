@@ -91,6 +91,7 @@ test('máy tính: tham số địa chỉ hỏi lại trước khi đổi cho c�
   await open(page, PC, CHU);
   try {
     await toi(page, 'bat'); await expect(dialog(page)).toContainText('Mọi máy tính của cửa hàng');
+    await page.keyboard.press('F4'); await expect(page.getByRole('combobox', { name: 'Khách hàng' })).not.toBeFocused(); // phím tắt không chạy sau lưng hộp
     await dialog(page).getByRole('button', { name: 'Không đổi' }).click();
     await expect(cham(page)).toHaveCount(0); expect(await congTac()).not.toBe('on'); await expect(page).toHaveURL(/#\/ban-hang$/);
     await toi(page, 'bat'); await dialog(page).getByRole('button', { name: 'Bật màn chạm trên máy tính' }).click();

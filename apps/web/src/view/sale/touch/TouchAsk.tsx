@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE.
 // @bizcity-layer web
+// [2027-01-01 06:21 PM Johnny Chu - Chu Hoàng Anh] L1-CACH-BAY — dấu data-shell-sheet: phím tắt của màn bán không chạy sau lưng câu hỏi.
 // [2026-12-28 07:47 PM Johnny Chu - Chu Hoàng Anh] L4-MAN-CHAM — VIEW hỏi lại khi địa chỉ màn bán có man-cham=bat hoặc tat: đổi cho cả cửa hàng nên không tự lưu khi mở một liên kết. PORT open-pos@104b3075:includes/class-tgs-pos-mobile-v2.php:130-155 (tham số địa chỉ, quyền, mã xác nhận).
 import { useState } from 'react';
 import type { ShellT } from '@bizcity/web-shell/i18n-core';
@@ -31,7 +32,7 @@ export function TouchAsk({ call, ask, permissions, t, f }: { call: KeyedCall; as
   return (
     <Sheet open title={t(on ? 'mc_ask_on' : 'mc_ask_off')} onClose={leave} error={error}
       footer={<><Btn onClick={leave}>{t(can && !same ? 'mc_ask_no' : 'o_close')}</Btn>{can && !same ? <Btn tone="primary" disabled={busy} onClick={() => void save()}>{t(on ? 'mc_ask_on' : 'mc_ask_off')}</Btn> : null}</>}>
-      <p>{t(same ? (on ? 'mc_already_on' : 'mc_already_off') : can ? (on ? 'mc_ask_on_text' : 'mc_ask_off_text') : 'mc_ask_denied')}</p>
+      <p data-shell-sheet>{t(same ? (on ? 'mc_already_on' : 'mc_already_off') : can ? (on ? 'mc_ask_on_text' : 'mc_ask_off_text') : 'mc_ask_denied')}</p>
     </Sheet>
   );
 }

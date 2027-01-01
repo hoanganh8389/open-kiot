@@ -48,6 +48,7 @@ test('chủ bật hỏi kèm lý do; thu ngân mở máy bàn thì được hỏ
   await expect(hoi(quay).getByRole('radio', { checked: true })).toHaveCount(0);
   await expect(dongY).toBeDisabled();
   await quay.keyboard.press('F7'); await quay.keyboard.press('F4');
+  await expect(quay.getByRole('combobox', { name: 'Khách hàng' })).not.toBeFocused(); // F4 không kéo con trỏ ra ô khách phía sau hộp
   await expect(quay.getByRole('dialog')).toHaveCount(1);
   await hoi(quay).getByRole('button', { name: 'Để sau' }).click();
   await expect(hoi(quay)).toHaveCount(0);
