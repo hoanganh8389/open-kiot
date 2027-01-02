@@ -31,4 +31,17 @@ export const vi = {
   ledgerCashDiffHint: 'Kế toán ghi thiếu, thừa theo lý do POS-THIEU-KET và POS-THUA-KET. Đếm khớp thì không có phiếu.',
   ledgerCashDiffFailed: 'Chưa đổi được',
   ledgerOwnerOnly: 'Chỉ chủ cửa hàng nối hoặc đổi khoá được.',
+  // [2027-01-02 05:26 PM Johnny Chu - Chu Hoàng Anh] GIA-GO-TAY, MAT-HANG-HOI
+  amountUnclear: '{label}: chưa rõ là bao nhiêu. Gõ 55000 hoặc 55.000 cho năm mươi lăm nghìn; số lẻ dùng dấu phẩy, ví dụ 55,5.',
+  askCode: 'Mã mới',
+  askCodeHint: 'Mã đang dùng: {code}. Mã cũ vẫn tra ra được và không cấp lại cho bản ghi khác.',
+  askStatus: 'Trạng thái mới',
+  askStatusHint: 'Đang là: {now}. Đã ngừng thì không mở lại được.',
+  askStatusEnd: 'Mặt hàng đã ngừng, không đổi trạng thái được nữa.',
+  askPick: 'Chọn trạng thái',
+  askSave: 'Lưu thay đổi',
+  askCancel: 'Đóng',
+  status: { draft: 'Nháp', active: 'Đang dùng', retired: 'Đã ngừng' },
+  adminDenied: 'Tài khoản này không vào được trang quản trị nên đã chuyển về màn bán hàng. Cần đổi giá hoặc cấu hình thì nhờ quản lý.',
+  adminDeniedClose: 'Đã hiểu',
 } as const;
