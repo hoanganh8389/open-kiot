@@ -9,6 +9,7 @@ import { KINDS, newLevel, newPolicy, newReward, policyBody, policyForm, type Kin
 import type { Fmt } from '../../model/sale/money';
 import { PickItems } from '../voucher/PickItems';
 import { RewardFields } from './RewardFields';
+import './loyalty.css';
 
 interface Props { call: KeyedCall; quay: string; tiers: readonly Tier[]; row: Policy | null; /** Trả về câu lỗi, hoặc null khi đã lưu. */ onSave: (p: Policy) => Promise<string | null>; onClose: () => void; t: ShellT; f: Fmt }
 type Text = 'code' | 'title' | 'priority' | 'branches' | 'min_order' | 'max_points' | 'keep_days' | 'earn_rate' | 'earn_unit' | 'multiplier';
@@ -39,7 +40,7 @@ export function PolicySheet({ call, quay, tiers, row, onSave, onClose, t, f }: P
           <PickItems call={call} quay={quay} label={t('la_items')} ids={x.items.map((r) => r.item_id)} onChange={(ids) => set({ items: ids.map((id) => x.items.find((r) => r.item_id === id) ?? { item_id: id, points: '1' }) })} t={t} />
           {x.items.map((r, i) => <label key={r.item_id}>{t('la_item_points', { n: i + 1 })}<input value={r.points} maxLength={15} onChange={(e) => set({ items: x.items.map((v) => (v.item_id === r.item_id ? { ...v, points: e.target.value } : v)) })} /></label>)}
         </> : null}
-        {k === 'bonus' ? <fieldset>
+        {k === 'bonus' ? <fieldset className="ks-la">
           <legend>{t('la_levels')}</legend>
           {x.levels.map((r, i) => <div key={r.id} className="ks-filters">{(['min_amount', 'points'] as const).map((c) => <label key={c}>{t(`la_level.${c}`, { n: i + 1 })}<input value={r[c]} maxLength={15} onChange={(e) => set({ levels: x.levels.map((v) => (v.id === r.id ? { ...v, [c]: e.target.value } : v)) })} /></label>)}
             <Btn size="sm" aria-label={t('la_level_drop', { n: i + 1 })} onClick={() => set({ levels: x.levels.filter((v) => v.id !== r.id) })}>{t('la_drop')}</Btn></div>)}
