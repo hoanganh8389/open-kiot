@@ -80,8 +80,11 @@ describe('MCP-1 trợ lý AI chỉ đọc', () => {
     expect((await call(K.qlB, 'kiot.ca.current', { quay: QUAY })).success).toBe(false);
   });
 
-  it('bán, chốt ca qua trợ lý ⇒ NOT_FOUND, ca vẫn mở và không có đơn', async () => {
-    for (const n of ['kiot.sale.create', 'kiot.ca.close', 'kiot.ca.open']) expect((await call(K.qlA, n, { quay: QUAY })).code).toBe('NOT_FOUND');
+  it('mọi lệnh ghi của Kiot (bán, trả, mở / chốt ca…) gọi qua trợ lý ⇒ NOT_FOUND, ca vẫn mở và không có đơn', async () => {
+    const { listActions } = await import('@bizcity/platform/core/actions');
+    const writes = listActions().filter((a) => a.effect === 'write' && a.id.startsWith('kiot.')).map((a) => a.id.replace(/-/g, '_'));
+    expect(writes).toEqual(expect.arrayContaining(['kiot.sale.confirm', 'kiot.return.create', 'kiot.ca.open']));
+    for (const n of writes) expect((await call(K.qlA, n, { quay: QUAY })).code, n).toBe('NOT_FOUND');
     expect((await call(K.qlA, 'kiot.ca.current', { quay: QUAY })).data).toMatchObject({ status: 'open', order_count: 0 });
   });
 });
