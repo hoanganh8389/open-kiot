@@ -9,7 +9,7 @@ export const MaVachLo = defineEntity({
   permissions: { read: 'kiot:ban-hang-xem', write: 'kiot:danh-muc-sua' },
   fields: {
     ma: field.code('Mã vạch', { unique: true, pattern: /^[\x21-\x7E]{3,64}$/, patternMessage: 'Mã vạch: 3 tới 64 ký tự, không dấu, không khoảng trắng' }),
-    item_id: field.code('Mặt hàng (item_id)', { pattern: /^[0-9A-HJKMNP-TV-Z]{26}$/, patternMessage: 'item_id là ULID của danh mục' }),
+    item_id: field.ref('Mặt hàng', 'catalog.item', { display: 'name', search: true }), // [2027-01-02 05:34 PM Johnny Chu - Chu Hoàng Anh] TEN-HANG-GIA
     so_lo: field.text('Số lô (trống = lô chỉ có hạn dùng)', { max: 64, default: '', search: true }),
     han: field.date('Hạn dùng (trống = không có hạn)', { optional: true }),
     dang_dung: field.bool('Đang dùng', { default: true }),

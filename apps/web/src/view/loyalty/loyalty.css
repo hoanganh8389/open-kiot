@@ -1,0 +1,8 @@
+/* Copyright (c) 2026 Johnny Chu (Chu Hoàng Anh) / BizCity. GPL-2.0-or-later. See LICENSE. */
+/* [2027-01-02 05:38 PM Johnny Chu - Chu Hoàng Anh] DIEM-NHAN-O — khối ô của màn Tích điểm: nhãn nằm trên ô, cách nhau một bậc. Kiểu .ks-form > label chỉ bắt nhãn là con trực tiếp của form, còn ở đây nhãn nằm trong fieldset nên chữ dính vào ô. */
+.ks .ks-form .ks-la { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--space-3); align-items: end; margin: 0; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ks .ks-form .ks-la > legend { padding: 0 var(--space-2); font-weight: 600; }
+.ks .ks-form .ks-la > :not(label) { grid-column: 1 / -1; justify-self: start; max-width: 100%; }
+.ks .ks-form .ks-la > label { display: grid; gap: var(--space-1); font-weight: 600; }
+.ks .ks-form .ks-la > label:has(input[type='checkbox']) { grid-column: 1 / -1; font-weight: 400; }
+.ks .ks-form .ks-la > label > :is(input, select) { width: 100%; box-sizing: border-box; height: var(--control); }

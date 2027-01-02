@@ -5,7 +5,7 @@ export const returnsVi = {
   returns: 'Hoàn hàng', return_more: 'Hoàn tiếp', return_find: 'Hoàn / đổi', return_loading: 'Đang tải phiếu hoàn…', return_failed: 'Không tải được danh sách phiếu hoàn', return_none: 'Không có phiếu hoàn nào trong khoảng lọc.',
   return_cut: 'Khoảng ngày có nhiều phiếu, mới tải {n} trên {all} phiếu. Thu hẹp khoảng ngày để xem đủ.', return_count: '{n} phiếu', return_no: 'Mã hoàn', return_sale: 'Đơn gốc', return_items: 'Số món', return_date: 'Ngày tạo', return_late_tag: 'quá hạn',
   return_title: 'Hoàn hàng đơn {no}', return_paid: 'tổng đơn {amount}', return_deadline: 'hạn đổi trả {date}', return_sold: 'Đã bán', return_before: 'Đã hoàn', return_now: 'Hoàn lần này', return_money: 'Tiền hoàn',
-  return_qty_of: 'Hoàn {name}', return_out: 'Hết', return_gift_too: 'quà trả theo', return_by: 'Hoàn bằng', return_reason: 'Lý do', return_refund: 'Trả khách', return_submit: 'Xác nhận hoàn', return_sending: 'Đang gửi…', return_done: 'Đã hoàn {no}, trả khách',
+  return_qty_of: 'Hoàn {name}', return_out: 'Hết', return_only_left: 'Chỉ còn trả được {qty}, đã lấy {qty}.', return_gift_too: 'quà trả theo', return_by: 'Hoàn bằng', return_reason: 'Lý do', return_refund: 'Trả khách', return_submit: 'Xác nhận hoàn', return_sending: 'Đang gửi…', return_done: 'Đã hoàn {no}, trả khách',
   return_need_qty: 'Chọn số lượng cần hoàn.', return_need_reason: 'Nhập lý do hoàn.', return_all_done: 'Đơn này đã hoàn hết hàng.',
   return_denied: 'Tài khoản này không lập được phiếu hoàn, nhờ quản lý.', return_blocked_voided: 'Đơn đã huỷ, không hoàn hàng được.', return_blocked_awaiting_payment: 'Đơn còn chờ chuyển khoản, chưa hoàn hàng được.',
   'method.DOI_TRU': 'Đối trừ (đổi hàng)',

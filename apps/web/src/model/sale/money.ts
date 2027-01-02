@@ -4,6 +4,7 @@
 //   Chỉ xem trước (tiền thối, phần còn thiếu); số chính thức là của máy chủ (ADR-0006 mục 4).
 import { money, parseNum, qty } from '@bizcity/web-shell/format';
 import { SCALE, fromScaled, qtyFits, toScaled } from '@open-kiot/retail-kernel';
+import { readAmount } from '../amount';
 
 export type Fmt = { locale?: string };
 const M = (v: string) => toScaled(v, SCALE.money);
@@ -12,10 +13,11 @@ const S = (v: bigint) => fromScaled(v, SCALE.money);
 export const showMoney = (v: string | null | undefined, f: Fmt = {}): string => (v === null || v === undefined ? '' : money(Number(v), { ...f, decimals: /\.\d*[1-9]/.test(v) }));
 export const showQty = (v: string, f: Fmt = {}): string => qty(Number(v), f);
 
+// [2027-01-02 05:22 PM Johnny Chu - Chu Hoàng Anh] GIA-GO-TAY — đọc chặt: gõ mơ hồ ("55,000") thì coi như chưa đọc được; trước đây thành 55 đồng.
 /** Chữ người dùng gõ ⇒ chuỗi thập phân không âm; trống hoặc không đọc được ⇒ null. */
 export function readMoney(text: string, f: Fmt = {}): string | null {
-  const n = parseNum(text, SCALE.money, f);
-  return n === null || n < 0 || !Number.isSafeInteger(Math.trunc(n)) ? null : S(M(n.toFixed(SCALE.money)));
+  const v = readAmount(text, SCALE.money, f.locale);
+  return v === null || !Number.isSafeInteger(Math.trunc(Number(v))) ? null : S(M(v));
 }
 /** Số lượng nguyên: đếm tờ tiền, nhận hàng, và ĐVT không bán số lẻ. */
 export function readQty(text: string, f: Fmt = {}): string | null {

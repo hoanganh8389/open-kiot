@@ -28,3 +28,7 @@ body { margin: 0; background: var(--background); color: var(--foreground); font:
 .kiot-crash { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: var(--space-3); padding: var(--space-5); text-align: center; }
 .kiot-crash h1 { margin: 0; font-size: var(--fs-lg); }
 .kiot-crash p { margin: 0; max-width: 480px; word-break: break-word; }
+/* [2027-01-02 05:48 PM Johnny Chu - Chu Hoàng Anh] MAT-HANG-HOI — hộp Đổi mã, Đổi trạng thái; BAO-VE-MAY-BAN — lời báo ở màn bán */
+.kiot-ask { display: grid; gap: var(--space-2); }
+.kiot-ask :is(input, select) { height: var(--control); padding: 0 var(--space-3); border: 1px solid var(--input); border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; }
+.bz-toast { max-width: 420px; }

@@ -97,19 +97,21 @@ export const taxLabel = (code: string) => { const m = /^R0*(\d+)$/.exec(code); r
 
 /** Ô chiết khấu tay: gõ rồi Enter hoặc rời ô ⇒ hỏi lý do; để trống ⇒ bỏ giảm. Không có quyền ⇒ chỉ đọc. */
 function Discount({ kind, line: l, shown, s, locked, t, f }: { kind: ManualDiscount['kind']; line: CartLine; shown: string; s: Sale; locked: boolean } & Pick<Props, 't' | 'f'>) {
-  const [text, setText] = useState<string | null>(null);
+  const [text, setText] = useState<string | null>(null), [bad, setBad] = useState(false);
   if (!s.canManual || locked) return <span title={s.canManual ? undefined : t('manual_denied')}>{shown}</span>;
   const commit = () => {
     if (text === null) return;
+    const v = readMoney(kind === 'percent' ? text.replace(/%\s*$/, '') : text, f);
+    if (text.trim() !== '' && text.trim() !== shown && v === null) return setBad(true); // [2027-01-02 05:32 PM Johnny Chu - Chu Hoàng Anh] GIA-GO-TAY — giữ chữ đang gõ và báo, không lặng lẽ trả số cũ
     setText(null);
     if (text.trim() === shown) return;
-    const v = readMoney(text, f);
     if (text.trim() === '' || (v !== null && sign(v) === 0)) { if (l.discount?.kind === kind) s.discount(l.key, null); } else if (v !== null && validDiscount(l, { kind, value: v })) s.discount(l.key, { kind, value: v });
   };
-  return (
-    <input className="ks-discount" data-kind={kind} inputMode="decimal" aria-label={t(kind === 'percent' ? 'discount_pct_of' : 'discount_of', { name: l.name })} title={l.reason} value={text ?? shown}
-      onFocus={(e) => e.target.select()} onChange={(e) => setText(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } }} />
-  );
+  return (<>
+    <input className="ks-discount" aria-invalid={bad || undefined} data-kind={kind} inputMode="decimal" aria-label={t(kind === 'percent' ? 'discount_pct_of' : 'discount_of', { name: l.name })} title={l.reason} value={text ?? shown}
+      onFocus={(e) => e.target.select()} onChange={(e) => { setText(e.target.value); setBad(false); }} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } }} />
+    {bad ? <small role="alert" className="ks-warn">{t('bad_amount')}</small> : null}
+  </>);
 }
 
 function Qty({ line: l, locked, apply, t, f }: { line: CartLine; locked: boolean; apply: CartHandle['apply'] } & Pick<Props, 't' | 'f'>) {

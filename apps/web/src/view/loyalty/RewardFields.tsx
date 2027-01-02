@@ -6,13 +6,14 @@ import { Btn } from '@bizcity/web-shell/ui-kit';
 import type { KeyedCall } from '../../model/http';
 import type { RewardForm, Tier } from '../../model/loyalty/program';
 import { PickItems } from '../voucher/PickItems';
+import './loyalty.css';
 
 type Text = 'code' | 'name' | 'points' | 'qty' | 'discount_value' | 'max_discount' | 'min_order' | 'use_days';
 export function RewardFields({ call, quay, n, row: r, kind, tiers, onChange, onDrop, t }: { call: KeyedCall; quay: string; n: number; row: RewardForm; kind: 'gift' | 'voucher'; tiers: readonly Tier[]; onChange: (p: Partial<RewardForm>) => void; onDrop: () => void; t: ShellT }) {
   const text = (k: Text, label: string, max = 15) => <label>{label}<input value={r[k]} maxLength={max} autoComplete="off" onChange={(e) => onChange({ [k]: e.target.value })} /></label>;
   const day = (k: 'from' | 'to', label: string) => <label>{label}<input type="date" value={r[k]} onChange={(e) => onChange({ [k]: e.target.value })} /></label>;
   return (
-    <fieldset>
+    <fieldset className="ks-la">
       <legend>{t('la_reward_n', { n })}</legend>
       {text('code', t('la_reward_code'), 40)}{text('name', t(kind === 'gift' ? 'la_gift_name' : 'la_voucher_name'), 200)}
       {text('points', t('la_reward_points'))}

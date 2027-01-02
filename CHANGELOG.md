@@ -11,7 +11,17 @@
 ### Đăng nhập
 - 2027-01-01 — <!-- [2027-01-01 01:26 AM Johnny Chu - Chu Hoàng Anh] DN-BO-DON-VI --> **Bỏ ô Mã đơn vị khỏi màn đăng nhập.** Chỉ cần email và mật khẩu, máy chủ tự nhận cửa hàng. Máy chủ chứa nhiều cửa hàng thì phải đặt `VITE_KIOT_TENANT` khi dựng web; ô chọn cửa hàng làm sau, cùng phần quản lý nhiều cửa hàng.
 
+### Sửa giá và danh mục
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] GIA-GO-TAY --> **Gõ giá 55.000 ở màn Giá bán lưu đúng 55 nghìn.** Trước đây lưu thành 55 đồng và quầy bán 55 đồng. Mọi ô tiền ở quầy và trang Quản trị đọc số theo một luật: gõ chưa rõ (55,000 · 12.34.56 · 55k) thì báo cách gõ, không đoán. **Cửa hàng nên rà giá dưới 1.000 đồng đã lưu trước bản này.**
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-HANG-SUA --> **Chủ và quản lý thêm, sửa được mặt hàng, phân loại, đơn vị, đối tác, kho.** Trước đây mọi ô bị khoá. Danh mục đã giao cho Kế toán giữ thì máy chủ vẫn từ chối sửa.
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] MAT-HANG-HOI --> Nút Đổi mã và Đổi trạng thái hỏi giá trị mới trước khi gửi. Lưu xong, trang chi tiết hiện ngay số mới.
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] TEN-HANG-GIA --> Danh sách Giá bán, Thuế suất, Mã vạch theo lô hiện tên hàng thay mã 26 ký tự; ô mặt hàng là ô chọn. Nâng module `kiot` lên 0.1.23. Không có migration.
+
 ### Sửa màn bán
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] CHOT-SL --> **Bấm F7 khi đang gõ số lượng thì chốt số đó rồi mới kiểm tồn.** Trước đây hộp thanh toán mở với số quá tồn.
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] TRA-QUA-SO --> Hộp Hoàn hàng báo khi gõ quá số còn trả được.
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] BAO-VE-MAY-BAN --> Thu ngân mở trang quản trị bị đưa về màn bán thì có lời báo lý do.
+- 2027-01-02 — <!-- [2027-01-02 05:39 PM Johnny Chu - Chu Hoàng Anh] DIEM-NHAN-O --> Màn Tích điểm: nhãn nằm trên ô, không còn dính vào ô.
 - 2027-01-01 — <!-- [2027-01-01 03:28 AM Johnny Chu - Chu Hoàng Anh] CA-F7 --> **Mở ca xong bấm F7 là ra hộp Thanh toán.** Trước đây màn bán phải hỏi lại máy chủ mới biết ca đã mở; mạng chậm thì hộp Mở ca bật lại.
 
 ### Sửa nâng cấp

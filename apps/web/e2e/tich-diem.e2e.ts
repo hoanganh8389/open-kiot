@@ -23,6 +23,10 @@ test.afterAll(async ({ playwright }) => {
 test('khai hạng, chương trình tích và đổi quà; mất trả lời vẫn một phiên bản; người khác sửa trước thì phải tải lại', async ({ page, request }) => {
   await open(page, 'DIEMMAN', CHU);
   await page.goto('/#/thiet-lap/tich-diem');
+  // [2027-01-02 05:38 PM Johnny Chu - Chu Hoàng Anh] DIEM-NHAN-O — nhãn nằm trên ô, không dính vào ô
+  const kheHo = await page.getByLabel(/^Tên gọi/).evaluate((el) => { const c = document.createRange(); c.selectNode(el.parentElement!.firstChild!); return el.getBoundingClientRect().top - c.getBoundingClientRect().bottom; });
+  expect(kheHo).toBeGreaterThanOrEqual(2);
+  if (process.env.KIOT_ANH) await page.screenshot({ path: `${process.env.KIOT_ANH}/F28-tich-diem.png` });
   await page.getByLabel('Tích điểm khi bán ở quầy').check();
   await page.getByRole('button', { name: 'Thêm hạng' }).click();
   for (const [k, v] of [['Mã hạng', 'vip'], ['Tên hạng', 'Khách quý'], ['Từ tổng điểm', '1.000'], ['Nhân điểm', '1,5']] as const) await page.getByLabel(`${k} dòng ${await page.getByRole('table', { name: 'Hạng khách' }).getByRole('row').count() - 1}`).fill(v);
