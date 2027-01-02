@@ -2,6 +2,7 @@
 // @bizcity-layer app
 // [2026-12-27 12:23 PM Johnny Chu - Chu Hoàng Anh] P4-3, P4-4 — API gửi Kế toán: nối, tổng quan, hàng đợi, gửi lại, tạm dừng / tiếp tục, tự kiểm, đối soát ngày.
 //   Hai action đầu và hai action cuối gọi Kế toán trong lúc người dùng chờ: hạn 10 giây mỗi lần gọi. Khoá API chỉ đi vào, không action nào trả ra.
+// [2027-01-02 07:10 PM Johnny Chu - Chu Hoàng Anh] MCP-1 — mở lệnh ĐỌC cho trợ lý AI; lệnh ghi giữ nguyên deny.
 import { z } from 'zod';
 import { sql } from 'kysely';
 import { defineAction, type ActionContext } from '@bizcity/platform/core/actions';
@@ -43,7 +44,7 @@ async function state(ctx: ActionContext): Promise<z.infer<typeof stateOut>> {
 export const ledgerStateAction = defineAction({
   id: 'kiot.ke-toan.get', title: 'Xem kết nối và hàng đợi gửi Open Kế toán',
   permission: 'kiot:ke-toan-xem', effect: 'read', idempotency: 'natural', input: z.object({}), output: stateOut,
-  expose: { http: { method: 'GET', path: BASE }, mcp: false, ai: 'read' }, handler: (ctx) => state(ctx),
+  expose: { http: { method: 'GET', path: BASE }, mcp: true, ai: 'read' }, handler: (ctx) => state(ctx),
 });
 
 // Nhật ký chỉ che ô api_key: khoá dán nhầm vào ô khác phải bị từ chối ngay ở khuôn vào, trước khi lõi ghi nhật ký. Dạng khoá: open-silk@v0.9.15:packages/platform/src/core/security/password.ts:43
@@ -77,7 +78,7 @@ export const ledgerQueueAction = defineAction({
   input: z.object({ status: z.enum(DELIVERY_STATUSES).optional(), attention: z.enum(['true', 'false']).optional().describe('true = chỉ việc cần người xử lý'), date: day.optional(),
     before_id: z.string().regex(/^\d{1,18}$/).optional(), limit: z.coerce.number().int().min(1).max(200).default(50) }),
   output: z.object({ items: z.array(queueRow), next_before_id: z.string().nullable() }),
-  expose: { http: { method: 'GET', path: `${BASE}/hang-doi` }, mcp: false, ai: 'read' },
+  expose: { http: { method: 'GET', path: `${BASE}/hang-doi` }, mcp: true, ai: 'read' },
   async handler(ctx, i) {
     const rows = await listQueue(txOf(ctx), ctx.tenant.id, { limit: i.limit + 1, attention: i.attention === 'true', ...(i.status ? { status: i.status } : {}), ...(i.date ? { date: i.date } : {}), ...(i.before_id ? { beforeId: i.before_id } : {}) });
     const page = rows.slice(0, i.limit);
