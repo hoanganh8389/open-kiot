@@ -3,7 +3,7 @@
 // [2026-12-27 01:51 PM Johnny Chu - Chu Hoàng Anh] L1-TRA — chọn hàng trả: kẹp số lượng, tiền hoàn khớp đúng khi trả nốt, quà trả theo, thiếu gì báo nấy.
 import { describe, expect, it } from 'vitest';
 import { computeReturn } from '@open-kiot/retail-kernel';
-import { clampQty, missing, planReturn, type ReturnLine } from '../src/model/returns/draft';
+import { clampQty, missing, overLeft, planReturn, type ReturnLine } from '../src/model/returns/draft';
 
 const line = (x: Partial<ReturnLine>): ReturnLine => ({ key: 'a', itemId: '1', name: 'Khăn', sku: 'K', unit: 'Gói', gift: false, sold: '3', returned: '0', left: '3', total: '100000', refunded: '0', ...x });
 
@@ -11,6 +11,11 @@ describe('L1-TRA số lượng hoàn', () => {
   it('kẹp trong 0..còn trả được; chữ lạ, số âm là 0; hàng bán số nguyên thì bỏ phần lẻ', () => {
     const l = line({ returned: '1', left: '2' });
     expect(['', 'abc', '-1', '0', '1', '2', '9', '1,7'].map((x) => clampQty(x, l, { locale: 'vi' }))).toEqual(['0', '0', '0', '0', '1', '2', '2', '1']);
+  });
+  // [2027-01-02 05:32 PM Johnny Chu - Chu Hoàng Anh] TRA-QUA-SO
+  it('gõ quá phần còn trả được thì báo; vừa đủ, trống, chữ lạ thì không', () => {
+    const l = line({ returned: '2', left: '1' });
+    expect(['2', '9', '1', '0', '', 'abc'].map((x) => overLeft(x, l, { locale: 'vi' }))).toEqual([true, true, false, false, false, false]);
   });
   it('hàng bán số lẻ thì trả được số lẻ, tối đa 3 chữ số', () => {
     const l = line({ sold: '1.5', left: '1.25' });

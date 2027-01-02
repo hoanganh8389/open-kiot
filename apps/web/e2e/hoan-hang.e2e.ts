@@ -42,7 +42,7 @@ test('từ chi tiết đơn: thiếu số lượng, thiếu lý do thì báo; ho
   await page.getByRole('button', { name: 'Hoàn / đổi' }).click();
   await expect(line(page, HANG.khan.name).locator('td').nth(2)).toHaveText('1');
   await qty(page, HANG.khan.name).fill('9');
-  await qty(page, HANG.khan.name).blur();
+  await expect(dialog(page).getByRole('alert').filter({ hasText: 'Chỉ còn trả được 2, đã lấy 2.' })).toBeVisible(); await qty(page, HANG.khan.name).blur();
   await expect(qty(page, HANG.khan.name)).toHaveValue('2');
   await expect(qty(page, HANG.ta.name)).toHaveValue('1');
   await expect(line(page, HANG.ta.name)).toContainText('quà trả theo');

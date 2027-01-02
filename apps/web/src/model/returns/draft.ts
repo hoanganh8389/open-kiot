@@ -21,6 +21,10 @@ export function clampQty(text: string, l: ReturnLine, f: Fmt = {}): string {
   return fromScaled(Q(v.toFixed(3)), SCALE.qty);
 }
 
+// [2027-01-02 05:32 PM Johnny Chu - Chu Hoàng Anh] TRA-QUA-SO — số gõ bị hạ về phần còn trả được thì màn phải nói, không hạ im lặng
+/** Chữ gõ xin trả nhiều hơn phần còn trả được. */
+export const overLeft = (text: string, l: ReturnLine, f: Fmt = {}): boolean => (parseNum(text, 3, f) ?? 0) > Number(l.left);
+
 const server = (l: ReturnLine): ReturnableLine => ({ lineKey: l.key, itemId: l.itemId, isGift: l.gift, soldQty: l.sold, returnedQty: l.returned, returnableQty: l.left, lineTotal: l.total, refundedAmount: l.refunded, ...(l.ratio ? { unitRatio: l.ratio } : {}), ...(l.program ? { gift: l.program } : {}) });
 
 /** Số trả của từng dòng (gồm quà phải trả theo) và tiền hoàn. */
