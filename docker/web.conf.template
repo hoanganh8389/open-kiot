@@ -12,6 +12,14 @@ server {
     proxy_set_header X-Forwarded-Proto $scheme;
   }
 
+  # [2027-01-02 07:12 PM Johnny Chu - Chu Hoàng Anh] MCP-1 — trợ lý AI gọi POST /mcp; API tự đòi khoá / phiên
+  location /mcp {
+    proxy_pass http://${KIOT_API};
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
   # Tệp có mã băm trong tên. Thiếu thì phải 404: trả index.html thì máy bán không nhận ra bản mới để tự tải lại.
   location /assets/ {
     try_files $uri =404;

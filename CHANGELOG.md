@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Trợ lý AI
+- 2027-01-02 — <!-- [2027-01-02 07:12 PM Johnny Chu - Chu Hoàng Anh] MCP-1 --> **Trợ lý AI đọc được số liệu cửa hàng qua `POST /mcp`** (`bizcity_mcp@1`, cửa dùng chung của lõi): mặt hàng, giá, số còn bán được, đơn, phiếu trả, ca đang mở, hàng đợi gửi kế toán. Cần khoá hoặc phiên đăng nhập và đúng quyền. Chỉ đọc: bán, trả hàng, chốt ca vẫn do người dùng làm.
+
 ### Đổi giao diện quầy
 - 2027-01-01 — <!-- [2027-01-01 10:43 AM Johnny Chu - Chu Hoàng Anh] L1-THANH-BEN --> Thanh bên trang Quản trị có nền trắng, viền nhẹ; mục đang mở có vạch màu.
 - 2027-01-01 — <!-- [2027-01-01 10:11 AM Johnny Chu - Chu Hoàng Anh] L1-CHAN-TRANG --> **Mọi màn quầy có dòng "Open Backend phiên bản …" ở cuối trang.** Trước đó chỉ trang quản trị có. Số lấy từ máy chủ.

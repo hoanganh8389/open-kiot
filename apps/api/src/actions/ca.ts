@@ -5,6 +5,7 @@
 //   kiot.ca.open: mở ca với tiền đầu ca; quầy đã có ca mở ⇒ 409 SHIFT_ALREADY_OPEN (khoá theo quầy, chống hai người mở cùng lúc).
 //   kiot.ca.close: chốt ca — đếm két (có thể theo mệnh giá; Σ phải = tiền đếm được), phải có, chênh lệch, biên bản lưu trong ca. Ca đã chốt ⇒ 409 SHIFT_CLOSED.
 //   Số liệu lấy từ đơn của quầy trong khoảng mở → chốt; tiền là chuỗi, tính bằng retail-kernel (bigint).
+// [2027-01-02 07:10 PM Johnny Chu - Chu Hoàng Anh] MCP-1 — mở lệnh ĐỌC cho trợ lý AI; lệnh ghi giữ nguyên deny.
 import { z } from 'zod';
 import { sql } from 'kysely';
 import { defineAction } from '@bizcity/platform/core/actions';
@@ -111,7 +112,7 @@ export const caCurrentAction = defineAction({
   id: 'kiot.ca.current', title: 'Xem ca đang mở của quầy',
   permission: 'kiot:ban-hang-xem', effect: 'read', idempotency: 'natural',
   input: z.object({ quay: Quay }), output: summaryOut,
-  expose: { http: { method: 'GET', path: BASE }, mcp: false, ai: 'read' },
+  expose: { http: { method: 'GET', path: BASE }, mcp: true, ai: 'read' },
   branchOf: (ctx, input) => quayBranch(ctx.data.tx as unknown as Tx, ctx.tenant.id, input.quay),
   async handler(ctx, input) {
     const tx = ctx.data.tx as unknown as Tx;
