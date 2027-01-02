@@ -29,7 +29,7 @@ export const saleEn: Record<keyof typeof saleVi, string> = {
   cash_title: 'Cash payment', tendered: 'Cash received', tendered_hint: 'Leave empty for the exact amount.', change: 'Change', short: 'Short by',
   split_title: 'Pay with several methods', split_hint: 'Tick the methods used; the rest goes to the balancing line.', matched: 'Matched', over: 'Over by {amount}', short_by: 'Short by {amount}',
   amount_of: '{method} amount', confirm: 'Confirm (Enter)', cancel: 'Cancel (Esc)', received_note: 'Confirm only after the money has arrived.',
-  issue_none: 'Choose at least one method.', issue_zero: '{method}: enter an amount.', issue_tendered: 'Cash received is less than the cash part.', bad_amount: 'Cannot read this amount.',
+  issue_none: 'Choose at least one method.', issue_zero: '{method}: enter an amount.', issue_tendered: 'Cash received is less than the cash part.', bad_amount: 'Cannot read this amount. Type 55000 or 55,000; use a dot for decimals.',
   method_ask: 'Use "{method}"?', method_ask_yes: 'Yes, use this method', 'method.TM': 'Cash', 'method.CK': 'Bank transfer', 'method.QR': 'QR transfer', 'method.POS': 'Card', 'method.SPLIT': 'Several methods', 'method.VOUCHER': 'Voucher', 'method.CONGNO': 'On credit',
   sending: 'Sending the order…', sending_try: 'Unstable network, resending (attempt {n})…',
   unsure: 'Not sure whether the order was created', unsure_hint: 'Press Resend: if it was created the server returns that same order, never a duplicate.', resend: 'Resend', open_other: 'Open another invoice (+)',

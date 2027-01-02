@@ -27,7 +27,7 @@ export const saleVi = {
   cash_title: 'Thanh toán tiền mặt', to_split: 'Đa hình thức (F9)', tendered: 'Khách đưa', tendered_hint: 'Để trống ô tiền khách đưa = khách đưa đúng số tiền.', change: 'Tiền thối', short: 'Còn thiếu',
   split_title: 'Thanh toán nhiều hình thức', split_hint: 'Tick hình thức khách dùng; phần còn lại tự dồn về dòng cân bằng.', matched: 'Đã khớp', over: 'Thừa {amount}', short_by: 'Còn thiếu {amount}',
   amount_of: 'Số tiền {method}', confirm: 'Xác nhận (Enter)', cancel: 'Huỷ (Esc)', received_note: 'Chỉ xác nhận khi tiền đã về.',
-  issue_none: 'Chọn ít nhất một hình thức.', issue_zero: '{method}: chưa nhập số tiền.', issue_tendered: 'Khách đưa ít hơn phần tiền mặt.', bad_amount: 'Số tiền không đọc được.',
+  issue_none: 'Chọn ít nhất một hình thức.', issue_zero: '{method}: chưa nhập số tiền.', issue_tendered: 'Khách đưa ít hơn phần tiền mặt.', bad_amount: 'Số tiền không đọc được. Gõ 55000 hoặc 55.000; số lẻ dùng dấu phẩy.',
   method_ask: 'Chọn "{method}"?', method_ask_yes: 'Đúng, chọn hình thức này', 'method.TM': 'Tiền mặt', 'method.CK': 'Chuyển khoản', 'method.QR': 'Chuyển khoản QR', 'method.POS': 'Thẻ', 'method.SPLIT': 'Đa hình thức', 'method.VOUCHER': 'Voucher', 'method.CONGNO': 'Ghi nợ',
   sending: 'Đang gửi đơn…', sending_try: 'Mạng chập chờn, gửi lại lần {n}…',
   unsure: 'Chưa rõ đơn đã tạo hay chưa', unsure_hint: 'Bấm Gửi lại: nếu đã tạo, máy chủ trả lại đúng đơn đó, không tạo trùng.', resend: 'Gửi lại', open_other: 'Mở hoá đơn khác (+)',
