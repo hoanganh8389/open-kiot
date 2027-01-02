@@ -4,6 +4,7 @@
 // [2026-12-27 11:15 AM Johnny Chu - Chu Hoàng Anh] P3-2 — VIEW gốc sau đăng nhập: #/ban-hang (và địa chỉ trống) ⇒ màn bán, #/quan-tri và #/<mô-đun>.<màn> ⇒ khung quản trị. Bọc I18nProvider của lõi một lần cho cả hai.
 import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react';
 import { I18nProvider } from '@bizcity/web-shell/i18n';
+import { Btn, Toast } from '@bizcity/web-shell/ui-kit';
 import type { KeyedCall } from '../model/http';
 import type { Identity } from '../model/sale/api';
 import { isAdminHash, isCustomersHash, isEinvoicesHash, isFundHash, isHomeHash, isLookupHash, isOrdersHash, isReturnsHash, isSaleHash, isShiftHash, isStockMoveHash, isTransferHash } from '../model/route';
@@ -82,7 +83,7 @@ const isPage = (hash: string) => screenOf(hash) !== undefined;
 
 // [2026-12-27 07:55 PM Johnny Chu - Chu Hoàng Anh] L1-TAB — mỗi màn quầy đã mở là một tab còn sống (giữ bộ lọc); màn bán luôn dựng mới từ giỏ đã lưu, để giá, tồn, ca là số mới nhất.
 export function Root({ call, identity, onSignedOut }: { call: KeyedCall; identity?: Identity; onSignedOut?: () => void }) {
-  const [hash, setHash] = useState(() => location.hash);
+  const [hash, setHash] = useState(() => location.hash), [denied, setDenied] = useState(false); // BAO-VE-MAY-BAN
   useEffect(() => {
     const on = () => setHash(location.hash);
     addEventListener('hashchange', on);
@@ -94,7 +95,7 @@ export function Root({ call, identity, onSignedOut }: { call: KeyedCall; identit
   const screen = (at: string, Screen = screenOf(at)) => (
     <ScreenGuard at={at}>
       <Suspense fallback={<Waiting text={vi.loadingScreen} />}>
-        {Screen ? <Screen call={call} identity={identity} hash={at} onSignedOut={onSignedOut} /> : isAdminHash(at) ? <AdminGate call={call} identity={identity} onSignedOut={onSignedOut} /> : <NotFound />}
+        {Screen ? <Screen call={call} identity={identity} hash={at} onSignedOut={onSignedOut} /> : isAdminHash(at) ? <AdminGate call={call} identity={identity} onSignedOut={onSignedOut} onDenied={() => setDenied(true)} /> : <NotFound />}
       </Suspense>
     </ScreenGuard>
   );
@@ -106,6 +107,7 @@ export function Root({ call, identity, onSignedOut }: { call: KeyedCall; identit
       <PageTabsContext.Provider value={tabs}>
         {tabs.tabs.filter((x) => x.seen).map((x) => <TabPane key={`${x.key}:${x.gen}`} tab={x.key} shown={tabs.active === x.key}>{screen(x.hash)}</TabPane>)}
         {tabs.active === null || tabs.active === SALE_TAB ? screen(hash) : null}
+        {denied && isSaleHash(hash) ? <Toast tone="err">{vi.adminDenied} <Btn size="sm" onClick={() => setDenied(false)}>{vi.adminDeniedClose}</Btn></Toast> : null}
       </PageTabsContext.Provider>
       </AdminAllowedContext.Provider>
       </PageNewsContext.Provider>

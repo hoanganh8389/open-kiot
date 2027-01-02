@@ -65,7 +65,8 @@ export function debtReceiptDocRef(ulid: string): string {
 // [2026-12-15 02:21 PM Johnny Chu - Chu Hoàng Anh] P2-6 — màn khai thuế + giá bán (bảng kiot_hang_ban / kiot_gia, migration 0203 + 0204), làm như modules/quay:
 //   lõi sinh thêm / sửa / đọc / danh sách / xuất có quyền, bằng chứng, chống gửi lặp. Thu ngân xem; quản lý (kiot:danh-muc-sua) sửa.
 //   Kiểm mặt hàng có thật + ĐVT thuộc mặt hàng nằm ở tầng app (apps/api/src/ban-hang/kiem-gia.ts) vì phải đọc danh mục cc_items của lõi.
-const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
+// [2027-01-02 05:34 PM Johnny Chu - Chu Hoàng Anh] TEN-HANG-GIA — item_id khai là tham chiếu tới danh mục: danh sách hiện tên hàng thay mã 26 ký tự, form là ô chọn. Cột và giá trị gửi lên không đổi; validator ở apps/api vẫn kiểm mặt hàng đã ngừng.
+const ITEM = field.ref('Mặt hàng', 'catalog.item', { display: 'name', search: true });
 const PERM = { read: 'kiot:ban-hang-xem', write: 'kiot:danh-muc-sua' } as const;
 export const TAX_CODES = ['KCT', 'R00', 'R05', 'R08', 'R10'] as const;
 
@@ -73,11 +74,11 @@ export const HangBan = defineEntity({
   key: 'kiot.hang-ban',
   label: 'Thuế suất mặt hàng',
   class: 'record',
-  storage: { table: 'kiot_hang_ban' },
+  storage: { table: 'kiot_hang_ban' }, defaultSort: 'item_id',
   permissions: PERM,
   path: '/api/v1/kiot/hang-ban',
   fields: {
-    item_id: field.code('Mặt hàng (item_id)', { unique: true, pattern: ULID, patternMessage: 'item_id là ULID của danh mục' }),
+    item_id: { ...ITEM, unique: true },
     tax_code: field.enum('Mã thuế', TAX_CODES),
     la_hang_chinh: field.bool('Hàng chính (chỉ lấy giá công ty)', { default: false }),
     // [2026-12-27 01:50 PM Johnny Chu - Chu Hoàng Anh] L2-Z — mã quà / nội bộ bỏ ô này: dòng 0đ đi bill Z, không lên hoá đơn
@@ -98,11 +99,11 @@ export const Gia = defineEntity({
   key: 'kiot.gia',
   label: 'Giá bán',
   class: 'record',
-  storage: { table: 'kiot_gia' },
+  storage: { table: 'kiot_gia' }, defaultSort: 'item_id',
   permissions: PERM,
   path: '/api/v1/kiot/gia',
   fields: {
-    item_id: field.code('Mặt hàng (item_id)', { pattern: ULID, patternMessage: 'item_id là ULID của danh mục' }),
+    item_id: ITEM,
     unit: field.text('ĐVT', { max: 20, search: true, pattern: /^\S{1,20}$/, patternMessage: 'ĐVT không có khoảng trắng, tối đa 20 ký tự' }),
     kho: field.code('Kho (trống = giá công ty)', { upper: true, default: '', pattern: /^$|^[A-Z0-9_.-]{1,20}$/, patternMessage: 'Mã kho hoặc để trống' }),
     gia: field.money('Giá gồm VAT của cả ĐVT', { min: 0, scale: 4 }),

@@ -83,6 +83,17 @@ describe('P2-6 màn giá bán', () => {
     expect([400, 409], dup.body).toContain(dup.statusCode);
   });
 
+  // [2027-01-02 05:34 PM Johnny Chu - Chu Hoàng Anh] TEN-HANG-GIA — mã 26 ký tự không đọc được: danh sách giá và thuế kèm tên mặt hàng, ô mặt hàng là ô chọn
+  it('danh sách giá, thuế kèm tên mặt hàng; form chọn mặt hàng từ danh mục', async () => {
+    for (const path of ['gia', 'hang-ban']) {
+      const rows = (await req('GET', `/api/v1/kiot/${path}?q=${SUA}`, K.tnA)).json().data.data as { item_id: string; item_id__display?: string }[];
+      expect(rows.length, path).toBeGreaterThan(0);
+      expect(rows.map((x) => [x.item_id, x.item_id__display]), path).toEqual(rows.map(() => [SUA, 'Sữa bột 400g']));
+    }
+    const m = (await req('GET', '/api/v1/meta/screens?key=kiot.gia', K.qlA)).json().data.screens[0] as { form: { fields: { name: string; kind: string; ref?: { entity: string } }[] } };
+    expect(m.form.fields.find((f) => f.name === 'item_id')).toMatchObject({ kind: 'ref', readOnly: false, ref: { entity: 'catalog.item', display: 'name' } });
+  });
+
   it('thu ngân xem được, không sửa được', async () => {
     expect((await req('GET', '/api/v1/kiot/gia', K.tnA)).statusCode).toBe(200);
     expect((await req('POST', '/api/v1/kiot/gia', K.tnA, { item_id: SUA, unit: 'Lon', kho: KHO, gia: '1' })).statusCode).toBe(403);
